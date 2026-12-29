@@ -1,0 +1,875 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Play,
+  Pause,
+  Subtitles,
+  Globe,
+  ExternalLink,
+  Bookmark,
+  BookmarkCheck,
+  CheckCircle2,
+  AlertCircle,
+  RotateCcw,
+  BookOpen,
+  ClipboardCheck,
+  FolderKanban,
+  ArrowRight,
+  Coffee,
+  WifiOff,
+  Clock,
+  Info,
+} from 'lucide-react';
+import {
+  AppState,
+  LanguageCode,
+  Lesson,
+  PortfolioProject,
+  QuizAttempt,
+  Role,
+} from '../../types';
+import { StatusBadge } from '../StatusBadge';
+import { MEDIA } from '../../data/seedData';
+import { shortDate } from '../../utils/dates';
+
+interface LessonPlayerViewProps {
+  lesson: Lesson;
+  allLessons: Lesson[];
+  state: AppState;
+  role: Role;
+  onSelectLesson: (lessonId: string) => void;
+  onToggleComplete: (lessonId: string) => void;
+  onToggleBookmark: (lessonId: string) => void;
+  onChangeLanguage: (lang: LanguageCode) => void;
+  onSubmitQuiz: (attempt: QuizAttempt) => void;
+  onSubmitProject: (project: PortfolioProject) => void;
+  onOpenBreak: () => void;
+  onToggleLowBandwidth: () => void;
+  onOpenPortfolio: () => void;
+  onOpenAccount: () => void;
+}
+
+const LANGUAGE_LABELS: Record<LanguageCode, string> = {
+  en: 'English',
+  fr: 'Français',
+  es: 'Español',
+  yo: 'Yorùbá',
+};
+
+export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
+  lesson,
+  allLessons,
+  state,
+  role,
+  onOpenAccount,
+  onSelectLesson,
+  onToggleComplete,
+  onToggleBookmark,
+  onChangeLanguage,
+  onSubmitQuiz,
+  onSubmitProject,
+  onOpenBreak,
+  onToggleLowBandwidth,
+  onOpenPortfolio,
+}) => {
+  const [tab, setTab] = useState<'lesson' | 'quiz' | 'project'>(
+    lesson.isExam ? 'quiz' : 'lesson'
+  );
+  const [playing, setPlaying] = useState(false);
+  const [progressSec, setProgressSec] = useState(0);
+  const [captionsOn, setCaptionsOn] = useState(true);
+
+  // Quiz state
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [timedMode, setTimedMode] = useState(!state.rules.allowUntimedExams);
+  const [examSeconds, setExamSeconds] = useState((lesson.examMinutes || 15) * 60);
+
+  // Practical project submission state
+  const [projTitle, setProjTitle] = useState('Solstice Roasters — Packaging & Mark Draft');
+  const [projSummary, setProjSummary] = useState('');
+  const [projUrl, setProjUrl] = useState('');
+  const [projSaved, setProjSaved] = useState(false);
+
+  const totalSec = lesson.durationMinutes * 60;
+  const isCompleted = state.completedLessonIds.includes(lesson.id);
+  const isBookmarked = state.bookmarkedLessonIds.includes(lesson.id);
+  const previousAttempt = state.quizAttempts[lesson.id];
+
+  // Reset local player & quiz state when switching lesson
+  useEffect(() => {
+    setPlaying(false);
+    setProgressSec(0);
+    setAnswers({});
+    setSubmitted(false);
+    setTab(lesson.isExam ? 'quiz' : 'lesson');
+    setExamSeconds((lesson.examMinutes || 15) * 60);
+    setProjSaved(false);
+  }, [lesson.id, lesson.isExam, lesson.examMinutes]);
+
+  // Simulated gentle playback timer
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => {
+      setProgressSec((s) => (s < totalSec ? s + 5 : totalSec));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [playing, totalSec]);
+
+  // Optional exam countdown
+  useEffect(() => {
+    if (!lesson.isExam || !timedMode || submitted || tab !== 'quiz') return;
+    const id = window.setInterval(() => {
+      setExamSeconds((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [lesson.isExam, timedMode, submitted, tab]);
+
+  // Determine current transcript cue
+  const activeCue =
+    [...lesson.transcript].reverse().find((c) => progressSec >= c.seconds) ||
+    lesson.transcript[0];
+
+  // Score calculation
+  const correctCount = lesson.quiz.filter(
+    (q) => answers[q.id] === q.correctIndex
+  ).length;
+  const scorePct = Math.round((correctCount / Math.max(1, lesson.quiz.length)) * 100);
+  const passed = scorePct >= state.rules.passMarkPercent;
+  const missedQuestions = lesson.quiz.filter(
+    (q) => answers[q.id] !== q.correctIndex
+  );
+
+  const handleGradeQuiz = () => {
+    setSubmitted(true);
+    onSubmitQuiz({
+      lessonId: lesson.id,
+      score: correctCount,
+      total: lesson.quiz.length,
+      passed,
+      missedTopics: missedQuestions.map((m) => m.revisionTopic),
+      attemptCount: (previousAttempt?.attemptCount || 0) + 1,
+      completedAt: '2026-12-29',
+    });
+  };
+
+  const handleRetryQuiz = () => {
+    setAnswers({});
+    setSubmitted(false);
+  };
+
+  const handleProjectSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!projSummary.trim()) return;
+    const newProj: PortfolioProject = {
+      id: `proj-${Date.now()}`,
+      title: projTitle.trim() || 'Practical Design Submission',
+      clientLabel: `Submitted from ${lesson.title}`,
+      pathwayId: lesson.pathwayId,
+      pathwayTitle:
+        state.pathways.find((p) => p.id === lesson.pathwayId)?.title || 'Graphic Design & Brand Identity',
+      learnerName: state.learnerName,
+      summary: projSummary.trim(),
+      deliverables: ['Design rationale', 'Visual draft link'],
+      submissionUrl: projUrl.trim(),
+      image: lesson.thumbnail || MEDIA.solsticeBoard,
+      skills: ['Practical task', 'Visual craft'],
+      status: 'submitted',
+      submittedAt: shortDate(),
+      approvedForPortfolio: false,
+      visibility: 'private',
+    };
+    onSubmitProject(newProj);
+    setProjSaved(true);
+    setProjSummary('');
+  };
+
+  const siblingLessons = allLessons.filter((l) => l.pathwayId === lesson.pathwayId);
+  const currentIdx = siblingLessons.findIndex((l) => l.id === lesson.id);
+  const nextLesson = siblingLessons[currentIdx + 1];
+
+  const formatTime = (s: number) => {
+    const mm = Math.floor(s / 60);
+    const ss = s % 60;
+    return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  };
+
+  return (
+    <div className="space-y-6 animate-view">
+      {/* Top lesson switcher & utility strip */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          {siblingLessons.map((l, idx) => {
+            const done = state.completedLessonIds.includes(l.id);
+            const active = l.id === lesson.id;
+            return (
+              <button
+                key={l.id}
+                type="button"
+                onClick={() => onSelectLesson(l.id)}
+                className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                  active
+                    ? 'bg-[#173B70] border-[#173B70] text-white'
+                    : done
+                    ? 'bg-[#E7F4ED] border-[#B9DFCA] text-[#115E38] hover:bg-[#D7EDDF]'
+                    : 'bg-white border-[#DFE5EE] text-[#475870] hover:bg-[#F5F7FA]'
+                }`}
+              >
+                {done && <CheckCircle2 className="h-3.5 w-3.5" />}
+                <span>{l.isExam ? 'Final Exam' : `Lesson ${idx + 1}`}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleLowBandwidth}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[12px] font-semibold ${
+              state.lowBandwidthMode
+                ? 'border-[#087F8C] bg-[#E6F4F5] text-[#06636D]'
+                : 'border-[#DFE5EE] bg-white text-[#475870] hover:bg-[#F5F7FA]'
+            }`}
+          >
+            <WifiOff className="h-3.5 w-3.5" />
+            {state.lowBandwidthMode ? 'Text-first ON' : 'Text-first'}
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleBookmark(lesson.id)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE5EE] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#475870] hover:text-[#173B70]"
+            aria-pressed={isBookmarked}
+          >
+            {isBookmarked ? (
+              <BookmarkCheck className="h-3.5 w-3.5 text-[#087F8C]" />
+            ) : (
+              <Bookmark className="h-3.5 w-3.5" />
+            )}
+            {isBookmarked ? 'Saved' : 'Save'}
+          </button>
+          <button
+            type="button"
+            onClick={onOpenBreak}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE5EE] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#475870] hover:bg-[#FEF6E1] hover:text-[#734A00]"
+          >
+            <Coffee className="h-3.5 w-3.5" />
+            Break
+          </button>
+        </div>
+      </div>
+
+      {/* Main Layout */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* Left: Stage + Tabs */}
+        <div className="xl:col-span-8 space-y-5">
+          {/* Header & Creator Attribution */}
+          <div className="card-surface rounded-2xl overflow-hidden">
+            {/* Media stage OR Lightweight Text-First card */}
+            {!state.lowBandwidthMode && !lesson.isExam ? (
+              <div className="relative aspect-[16/9] max-h-[380px] w-full bg-[#172B4D] overflow-hidden">
+                <img
+                  src={lesson.thumbnail}
+                  alt={lesson.title}
+                  className="h-full w-full object-cover opacity-80"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#10213D]/95 via-[#10213D]/25 to-[#10213D]/35" />
+
+                {/* Top tags */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#173B70]/90 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur-xs">
+                    <Clock className="h-3.5 w-3.5" />
+                    {lesson.format} · {lesson.durationMinutes} min
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11.5px] font-semibold text-[#172B4D]">
+                    {lesson.creator.platform}
+                  </span>
+                </div>
+
+                {/* Play/Pause center button */}
+                <button
+                  type="button"
+                  onClick={() => setPlaying((p) => !p)}
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-[#173B70] shadow-xl hover:scale-105 transition-transform"
+                  aria-label={playing ? 'Pause lesson preview' : 'Play lesson preview'}
+                >
+                  {playing ? (
+                    <Pause className="h-7 w-7" />
+                  ) : (
+                    <Play className="h-7 w-7 ml-1" />
+                  )}
+                </button>
+
+                {/* Live Captions overlay */}
+                {captionsOn && activeCue && (
+                  <div className="absolute bottom-16 left-4 right-4 flex justify-center">
+                    <p className="max-w-xl rounded-lg bg-[#0F1E36]/90 px-4 py-2 text-center text-[13.5px] leading-snug text-white shadow-lg">
+                      {activeCue.text[state.preferredLanguage]}
+                    </p>
+                  </div>
+                )}
+
+                {/* Player control bar */}
+                <div className="absolute bottom-0 inset-x-0 px-4 py-3 flex items-center gap-3 bg-[#0F1E36]/90 text-white">
+                  <button
+                    type="button"
+                    onClick={() => setPlaying((p) => !p)}
+                    className="rounded-md p-1 hover:bg-white/15"
+                    aria-label={playing ? 'Pause' : 'Play'}
+                  >
+                    {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  </button>
+                  <span className="font-mono text-[11.5px] tnum w-11">
+                    {formatTime(progressSec)}
+                  </span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={totalSec}
+                    value={progressSec}
+                    onChange={(e) => setProgressSec(Number(e.target.value))}
+                    aria-label="Lesson progress scrubber"
+                    className="flex-1 accent-[#23B5C4] cursor-pointer h-1.5"
+                  />
+                  <span className="font-mono text-[11.5px] tnum w-11 text-right">
+                    {formatTime(totalSec)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCaptionsOn((c) => !c)}
+                    className={`rounded-md p-1 transition-colors ${
+                      captionsOn ? 'bg-[#087F8C] text-white' : 'hover:bg-white/15 text-white/75'
+                    }`}
+                    aria-label={captionsOn ? 'Hide captions' : 'Show captions'}
+                    aria-pressed={captionsOn}
+                  >
+                    <Subtitles className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            ) : state.lowBandwidthMode && !lesson.isExam ? (
+              <div className="bg-[#E6F4F5]/70 border-b border-[#B6DFE3] px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#06636D]">
+                <span className="inline-flex items-center gap-2 font-semibold">
+                  <WifiOff className="h-4 w-4" />
+                  Low-bandwidth reading view active — full notes &amp; transcript loaded without heavy video media.
+                </span>
+                <button
+                  type="button"
+                  onClick={onToggleLowBandwidth}
+                  className="underline font-semibold"
+                >
+                  Show media stage
+                </button>
+              </div>
+            ) : null}
+
+            {!lesson.isExam && (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[#EDF1F6] bg-[#F7FAFD] px-6 py-2.5 text-[11.5px] text-[#5F7087]">
+                <Info className="h-3.5 w-3.5 shrink-0 text-[#087F8C]" aria-hidden="true" />
+                <span className="font-semibold text-[#173B70]">Guided transcript preview.</span>
+                <span>
+                  The full class is hosted by {lesson.creator.platform} — use “Open source” below the credits to read or
+                  watch it there, under their terms.
+                </span>
+              </div>
+            )}
+
+            {/* Lesson Title + Creator Attribution */}
+            <div className="p-6 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <StatusBadge
+                      tone={lesson.isExam ? 'amber' : 'navy'}
+                      icon={lesson.isExam ? 'clock' : 'none'}
+                      label={lesson.isExam ? 'Final Assessment' : lesson.format}
+                    />
+                    {isCompleted && <StatusBadge tone="success" icon="check" label="Completed" />}
+                  </div>
+                  <h2 className="text-[22px] sm:text-[25px] font-bold tracking-[-0.02em] text-[#172B4D]">
+                    {lesson.examTitle || lesson.title}
+                  </h2>
+                  <p className="text-[14px] text-[#475870] leading-relaxed max-w-2xl">
+                    {lesson.summary}
+                  </p>
+                </div>
+
+                {!lesson.isExam && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleComplete(lesson.id)}
+                    className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                      isCompleted
+                        ? 'bg-[#E7F4ED] border border-[#B9DFCA] text-[#115E38]'
+                        : 'bg-[#087F8C] text-white hover:bg-[#06636D]'
+                    }`}
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    {isCompleted ? 'Completed' : 'Mark complete'}
+                  </button>
+                )}
+              </div>
+
+              {/* Creator Credit Bar */}
+              <div className="rounded-xl bg-[#FAFBFD] border border-[#EDF1F6] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  {lesson.creator.avatar && (
+                    <img
+                      src={lesson.creator.avatar}
+                      alt={lesson.creator.name}
+                      className="h-9 w-9 rounded-full object-cover border border-[#DFE5EE] shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-semibold text-[#172B4D] truncate">
+                      {lesson.creator.name}{' '}
+                      {lesson.creator.name !== lesson.creator.platform && (
+                        <span className="font-normal text-[#5F7087]">· {lesson.creator.platform}</span>
+                      )}
+                    </div>
+                    <div className="text-[11.5px] text-[#5F7087] truncate">
+                      {lesson.creator.licenseNote}
+                    </div>
+                  </div>
+                </div>
+                {lesson.creator.url.startsWith('http') && (
+                  <a
+                    href={lesson.creator.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#173B70] hover:bg-[#F5F7FA]"
+                  >
+                    Open source
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+              <p className="text-[11.5px] text-[#5F7087] flex items-center gap-1.5 -mt-1.5">
+                <Info className="h-3.5 w-3.5 shrink-0 text-[#087F8C]" />
+                External views and creator earnings depend on each platform’s rules and are never guaranteed by SkillBridge.
+              </p>
+            </div>
+          </div>
+
+          {/* Core Cycle Tabs */}
+          <div className="flex items-center gap-2 border-b border-[#DFE5EE] overflow-x-auto">
+            {([
+              { id: 'lesson', label: 'Lesson & Notes', icon: BookOpen },
+              {
+                id: 'quiz',
+                label: lesson.isExam
+                  ? `Final Exam (${lesson.quiz.length}Q)`
+                  : `Quick Challenge (${lesson.quiz.length}Q)`,
+                icon: ClipboardCheck,
+              },
+              { id: 'project', label: 'Practical Task', icon: FolderKanban },
+            ] as const).map((t) => {
+              const Icon = t.icon;
+              const active = tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id)}
+                  className={`inline-flex items-center gap-2 px-4 py-3 text-[13.5px] font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                    active
+                      ? 'border-[#173B70] text-[#173B70]'
+                      : 'border-transparent text-[#5F7087] hover:text-[#172B4D]'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Tab Panel: Lesson & Notes */}
+          {tab === 'lesson' && (
+            <section className="card-surface rounded-2xl p-6 space-y-5">
+              <div>
+                <h3 className="text-[16px] font-bold text-[#172B4D] mb-2">Key takeaways</h3>
+                <ul className="space-y-2">
+                  {lesson.keyTakeaways.map((kt) => (
+                    <li key={kt} className="flex items-start gap-2.5 text-[14px] text-[#172B4D]">
+                      <CheckCircle2 className="h-4 w-4 text-[#087F8C] shrink-0 mt-1" />
+                      <span className="leading-relaxed">{kt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-[#EDF1F6] space-y-3.5 max-w-[68ch]">
+                <h3 className="text-[16px] font-bold text-[#172B4D]">Reading notes</h3>
+                {lesson.readingBody.map((para, i) => (
+                  <p key={i} className="font-serif text-[16px] leading-[1.7] text-[#283B5C]">
+                    {para}
+                  </p>
+                ))}
+              </div>
+
+              <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EDF1F6]">
+                <span className="text-[13px] text-[#5F7087]">
+                  Ready to check your understanding?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTab('quiz')}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#173B70] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#112C56]"
+                >
+                  Take quick challenge
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </section>
+          )}
+
+          {/* Tab Panel: Interactive Quiz / Exam */}
+          {tab === 'quiz' && (
+            <section className="card-surface rounded-2xl p-6 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EDF1F6]">
+                <div>
+                  <h3 className="text-[17px] font-bold text-[#172B4D]">
+                    {lesson.isExam ? 'Skill Assessment' : 'Quick Understanding Check'}
+                  </h3>
+                  <p className="text-[13px] text-[#5F7087] mt-0.5">
+                    Pass rule: <span className="font-semibold text-[#172B4D]">{state.rules.passMarkPercent}%</span> · Up to{' '}
+                    <span className="font-semibold text-[#172B4D]">{state.rules.maxRetries} retries</span> allowed · Full explanations included.
+                  </p>
+                </div>
+
+                {lesson.isExam && (
+                  <div className="flex items-center gap-2">
+                    {state.rules.allowUntimedExams && (
+                      <button
+                        type="button"
+                        onClick={() => setTimedMode((v) => !v)}
+                        className="rounded-lg border border-[#DFE5EE] bg-[#F5F7FA] px-2.5 py-1.5 text-[12px] font-semibold text-[#173B70]"
+                      >
+                        {timedMode ? 'Switch to untimed' : 'Enable timer'}
+                      </button>
+                    )}
+                    {timedMode && (
+                      <span className="font-mono text-[13px] font-bold tnum rounded-lg bg-[#FEF6E1] border border-[#F0D38C] px-2.5 py-1.5 text-[#734A00]">
+                        {formatTime(examSeconds)}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Questions */}
+              <div className="space-y-6">
+                {lesson.quiz.map((q, qIdx) => {
+                  const chosen = answers[q.id];
+                  const isCorrect = chosen === q.correctIndex;
+                  return (
+                    <fieldset key={q.id} className="space-y-3">
+                      <legend className="text-[14.5px] font-semibold text-[#172B4D] leading-snug">
+                        <span className="text-[#087F8C] font-bold mr-1.5">Q{qIdx + 1}.</span>
+                        {q.prompt}
+                      </legend>
+                      <div className="grid grid-cols-1 gap-2">
+                        {q.options.map((opt, optIdx) => {
+                          const selected = chosen === optIdx;
+                          let style =
+                            'border-[#DFE5EE] bg-white text-[#172B4D] hover:bg-[#F5F7FA]';
+                          if (!submitted && selected) {
+                            style = 'border-[#173B70] bg-[#EBF1F8] text-[#173B70] font-semibold';
+                          } else if (submitted && optIdx === q.correctIndex) {
+                            style = 'border-[#16794A] bg-[#E7F4ED] text-[#115E38] font-semibold';
+                          } else if (submitted && selected && optIdx !== q.correctIndex) {
+                            style = 'border-[#B42318] bg-[#FDECEB] text-[#9A1D13]';
+                          }
+
+                          return (
+                            <label
+                              key={optIdx}
+                              className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-[13.5px] cursor-pointer transition-colors ${style}`}
+                            >
+                              <input
+                                type="radio"
+                                name={q.id}
+                                checked={selected}
+                                disabled={submitted}
+                                onChange={() =>
+                                  setAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
+                                }
+                                className="mt-0.5 accent-[#173B70]"
+                              />
+                              <span className="flex-1">{opt}</span>
+                              {submitted && optIdx === q.correctIndex && (
+                                <CheckCircle2 className="h-4 w-4 text-[#16794A] shrink-0 mt-0.5" />
+                              )}
+                              {submitted && selected && optIdx !== q.correctIndex && (
+                                <AlertCircle className="h-4 w-4 text-[#B42318] shrink-0 mt-0.5" />
+                              )}
+                            </label>
+                          );
+                        })}
+                      </div>
+
+                      {submitted && (
+                        <div
+                          className={`rounded-xl border px-4 py-3 text-[13px] leading-relaxed ${
+                            isCorrect
+                              ? 'border-[#B9DFCA] bg-[#E7F4ED]/65 text-[#115E38]'
+                              : 'border-[#F3C5C1] bg-[#FDECEB]/70 text-[#9A1D13]'
+                          }`}
+                        >
+                          <div className="font-bold flex items-center gap-1.5">
+                            {isCorrect ? (
+                              <>
+                                <CheckCircle2 className="h-4 w-4" /> Spot on
+                              </>
+                            ) : (
+                              <>
+                                <AlertCircle className="h-4 w-4" /> Worth revisiting: {q.revisionTopic}
+                              </>
+                            )}
+                          </div>
+                          <p className="mt-1 text-[#172B4D]">{q.explanation}</p>
+                          {!isCorrect && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onSelectLesson(q.revisionLessonId);
+                                setTab('lesson');
+                              }}
+                              className="mt-2 inline-flex items-center gap-1 font-semibold text-[#173B70] underline"
+                            >
+                              Jump to lesson note ({q.revisionTimestamp})
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </fieldset>
+                  );
+                })}
+              </div>
+
+              {/* Quiz Actions & Summary */}
+              {!submitted ? (
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EDF1F6]">
+                  <span className="text-[12.5px] text-[#5F7087]">
+                    {Object.keys(answers).length} of {lesson.quiz.length} answered
+                  </span>
+                  <button
+                    type="button"
+                    disabled={Object.keys(answers).length < lesson.quiz.length}
+                    onClick={handleGradeQuiz}
+                    className="rounded-xl bg-[#173B70] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#112C56] disabled:opacity-45 disabled:cursor-not-allowed"
+                  >
+                    Check answers
+                  </button>
+                </div>
+              ) : (
+                <div
+                  className={`rounded-2xl border p-5 space-y-3 ${
+                    passed
+                      ? 'border-[#B9DFCA] bg-[#E7F4ED]'
+                      : 'border-[#F0D38C] bg-[#FEF6E1]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      {passed ? (
+                        <CheckCircle2 className="h-6 w-6 text-[#16794A]" />
+                      ) : (
+                        <AlertCircle className="h-6 w-6 text-[#734A00]" />
+                      )}
+                      <div>
+                        <div className="text-[16px] font-bold text-[#172B4D]">
+                          {passed ? 'Passed — well done!' : 'Keep going — targeted revision helps'}
+                        </div>
+                        <div className="text-[13px] text-[#475870] tnum">
+                          Score: {correctCount}/{lesson.quiz.length} ({scorePct}%) · Pass threshold {state.rules.passMarkPercent}%
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={handleRetryQuiz}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE5EE] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#172B4D] hover:bg-[#F5F7FA]"
+                      >
+                        <RotateCcw className="h-4 w-4" />
+                        Retry check
+                      </button>
+                      {nextLesson && passed && (
+                        <button
+                          type="button"
+                          onClick={() => onSelectLesson(nextLesson.id)}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#173B70] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#112C56]"
+                        >
+                          Next lesson
+                          <ArrowRight className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Tab Panel: Practical Project Submission */}
+          {tab === 'project' && (
+            <section className="card-surface rounded-2xl p-6 space-y-5">
+              <div>
+                <h3 className="text-[17px] font-bold text-[#172B4D]">Practical project submission</h3>
+                <p className="text-[13.5px] text-[#475870] mt-1">
+                  Apply this module to a real brief. Once submitted, a mentor reviews your work with constructive rubric feedback before you decide whether to publish it in your portfolio.
+                </p>
+              </div>
+
+              {projSaved ? (
+                <div className="rounded-xl border border-[#B9DFCA] bg-[#E7F4ED] p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-[#115E38] font-bold">
+                    <CheckCircle2 className="h-5 w-5" />
+                    Submitted to the Mentor Review Queue!
+                  </div>
+                  <p className="text-[13px] text-[#172B4D]">
+                    {role === 'tutor' || role === 'admin'
+                      ? 'Open the Tutor & Mentor workspace to review submitted work with the rubric, or view every project inside your Portfolio.'
+                      : 'A mentor reviews your work against the published rubric. You can follow the review status in your Portfolio at any time.'}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {role !== 'tutor' && role !== 'admin' && (
+                      <button
+                        type="button"
+                        onClick={onOpenAccount}
+                        className="rounded-xl border border-[#B9DFCA] bg-white px-4 py-2 text-[13px] font-semibold text-[#115E38] hover:bg-[#F3FAF6]"
+                      >
+                        Become a mentor
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={onOpenPortfolio}
+                      className="rounded-xl bg-[#173B70] px-4 py-2 text-[13px] font-semibold text-white"
+                    >
+                      Open Portfolio &amp; Evidence
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setProjSaved(false)}
+                      className="rounded-xl border border-[#DFE5EE] bg-white px-4 py-2 text-[13px] font-semibold text-[#172B4D]"
+                    >
+                      Submit another draft
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleProjectSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-[13px] font-semibold text-[#172B4D] mb-1">
+                      Project title
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={projTitle}
+                      onChange={(e) => setProjTitle(e.target.value)}
+                      className="w-full rounded-xl border border-[#DFE5EE] px-3.5 py-2.5 text-[13.5px]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[13px] font-semibold text-[#172B4D] mb-1">
+                      Brief rationale &amp; what you learned *
+                    </label>
+                    <textarea
+                      rows={4}
+                      required
+                      value={projSummary}
+                      onChange={(e) => setProjSummary(e.target.value)}
+                      placeholder="Explain your layout, colour choices, contrast checks, and one thing you changed after testing…"
+                      className="w-full rounded-xl border border-[#DFE5EE] px-3.5 py-2.5 text-[13.5px] focus:border-[#087F8C] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[13px] font-semibold text-[#172B4D] mb-1">
+                      Link to draft or prototype (Penpot, Figma, GitHub, Drive)
+                    </label>
+                    <input
+                      type="url"
+                      value={projUrl}
+                      onChange={(e) => setProjUrl(e.target.value)}
+                      placeholder="https://…"
+                      className="w-full rounded-xl border border-[#DFE5EE] px-3.5 py-2.5 text-[13.5px]"
+                    />
+                  </div>
+                  <div className="flex justify-end">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#087F8C] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#06636D]"
+                    >
+                      <FolderKanban className="h-4 w-4" />
+                      Send for mentor feedback
+                    </button>
+                  </div>
+                </form>
+              )}
+            </section>
+          )}
+        </div>
+
+        {/* Right rail: Transcript & Language accessibility */}
+        <aside className="xl:col-span-4 space-y-5">
+          <section className="card-surface rounded-2xl p-5 space-y-4 sticky top-22">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-[15px] font-bold text-[#172B4D]">Transcript &amp; captions</h3>
+                <p className="text-[11.5px] text-[#5F7087]">Click any cue to jump there</p>
+              </div>
+              <div className="inline-flex items-center gap-1 rounded-lg border border-[#DFE5EE] bg-[#F5F7FA] px-2 py-1">
+                <Globe className="h-3.5 w-3.5 text-[#087F8C]" />
+                <select
+                  aria-label="Select transcript language"
+                  value={state.preferredLanguage}
+                  onChange={(e) => onChangeLanguage(e.target.value as LanguageCode)}
+                  className="bg-transparent text-[12px] font-semibold text-[#173B70] focus:outline-none cursor-pointer"
+                >
+                  {(Object.keys(LANGUAGE_LABELS) as LanguageCode[]).map((code) => (
+                    <option key={code} value={code}>
+                      {LANGUAGE_LABELS[code]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <ul className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+              {lesson.transcript.map((cue) => {
+                const isActive = activeCue?.id === cue.id;
+                return (
+                  <li key={cue.id}>
+                    <button
+                      type="button"
+                      onClick={() => setProgressSec(cue.seconds)}
+                      className={`w-full text-left rounded-xl border p-3 transition-colors ${
+                        isActive
+                          ? 'border-[#087F8C] bg-[#E6F4F5]/75'
+                          : 'border-[#EDF1F6] bg-[#FAFBFD] hover:border-[#DFE5EE]'
+                      }`}
+                    >
+                      <span className="font-mono text-[11px] font-semibold text-[#087F8C] tnum">
+                        {cue.time}
+                      </span>
+                      <p className="mt-1 text-[13px] leading-relaxed text-[#172B4D]">
+                        {cue.text[state.preferredLanguage]}
+                      </p>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="text-[11px] text-[#5F7087] leading-relaxed border-t border-[#EDF1F6] pt-3">
+              Translations are provided where permitted by the original creator. Switch back to English at any time.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+};

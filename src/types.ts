@@ -1,0 +1,338 @@
+export type Role = 'learner' | 'tutor' | 'admin';
+
+export type ViewId =
+  | 'dashboard'
+  | 'catalogue'
+  | 'pathway'
+  | 'lesson'
+  | 'practice'
+  | 'community'
+  | 'portfolio'
+  | 'tutor'
+  | 'admin';
+
+export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
+
+export type SessionDuration = 5 | 15 | 30 | 60;
+
+export type LanguageCode = 'en' | 'es' | 'fr' | 'yo';
+
+export interface CreatorCredit {
+  name: string;
+  platform: string;
+  role: string;
+  url: string;
+  licenseNote: string;
+  avatar?: string;
+}
+
+export interface TranscriptCue {
+  id: string;
+  time: string;
+  seconds: number;
+  text: Record<LanguageCode, string>;
+}
+
+export interface QuizQuestion {
+  id: string;
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  revisionTopic: string;
+  revisionLessonId: string;
+  revisionTimestamp: string;
+}
+
+export interface Lesson {
+  id: string;
+  pathwayId: string;
+  moduleId: string;
+  title: string;
+  summary: string;
+  durationMinutes: number;
+  format: 'Video class' | 'Guided reading' | 'Studio walkthrough' | 'Interactive lab';
+  creator: CreatorCredit;
+  thumbnail: string;
+  keyTakeaways: string[];
+  transcript: TranscriptCue[];
+  captionsAvailable: boolean;
+  quiz: QuizQuestion[];
+  isExam?: boolean;
+  examTitle?: string;
+  examMinutes?: number;
+  readingBody: string[];
+}
+
+export interface Module {
+  id: string;
+  title: string;
+  stageLabel: string;
+  description: string;
+  estimatedHours: number;
+  lessonIds: string[];
+}
+
+export interface SkillNode {
+  id: string;
+  label: string;
+  stage: 'Foundations' | 'Craft' | 'Systems' | 'Capstone';
+  level: number;
+  x: number;
+  y: number;
+  prerequisiteIds: string[];
+  lessonId?: string;
+  status: 'completed' | 'in_progress' | 'available' | 'locked';
+}
+
+export interface Pathway {
+  id: string;
+  title: string;
+  category: string;
+  level: string;
+  difficulty: Difficulty;
+  summary: string;
+  coverImage: string;
+  estimatedWeeks: number;
+  totalHours: number;
+  prerequisites: string[];
+  outcomes: string[];
+  platforms: string[];
+  modules: Module[];
+  skillTree: SkillNode[];
+  enrolled: boolean;
+  lastLessonId?: string;
+  capstoneProjectId?: string;
+}
+
+export interface Flashcard {
+  id: string;
+  deck: string;
+  front: string;
+  back: string;
+  hint: string;
+}
+
+export interface MatchPair {
+  id: string;
+  term: string;
+  definition: string;
+  category: string;
+}
+
+export interface DailyMission {
+  id: string;
+  title: string;
+  description: string;
+  duration: string;
+  xp: number;
+  completed: boolean;
+  targetView: ViewId;
+}
+
+export interface MysteryScenario {
+  id: string;
+  title: string;
+  client: string;
+  brief: string;
+  options: {
+    label: string;
+    detail: string;
+    correct: boolean;
+    feedback: string;
+  }[];
+}
+
+export interface DiscussionMessage {
+  id: string;
+  roomId: string;
+  author: string;
+  roleLabel: string;
+  avatar: string;
+  timestamp: string;
+  body: string;
+  helpfulCount: number;
+  reported?: boolean;
+}
+
+export interface StudyRoom {
+  id: string;
+  title: string;
+  topic: string;
+  description: string;
+  coverImage: string;
+  learnersNow: number;
+  pace: string;
+  hostName: string;
+  nextSession: string;
+}
+
+export interface PeerReviewItem {
+  id: string;
+  learnerName: string;
+  avatar: string;
+  projectTitle: string;
+  pathway: string;
+  summary: string;
+  image: string;
+  feedbackCount: number;
+  yourFeedback?: {
+    strength: string;
+    suggestion: string;
+    question: string;
+    submittedAt: string;
+  };
+}
+
+export type ProjectStatus =
+  | 'draft'
+  | 'submitted'
+  | 'mentor_reviewed'
+  | 'portfolio_candidate'
+  | 'published';
+
+export interface RubricScore {
+  criterion: string;
+  score: number;
+  max: number;
+  note: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  clientLabel: string;
+  pathwayId: string;
+  pathwayTitle: string;
+  learnerName: string;
+  summary: string;
+  deliverables: string[];
+  submissionUrl: string;
+  image: string;
+  skills: string[];
+  status: ProjectStatus;
+  submittedAt: string;
+  approvedForPortfolio: boolean;
+  visibility: 'private' | 'link' | 'public';
+  mentorName?: string;
+  mentorAvatar?: string;
+  mentorFeedback?: string;
+  mentorReviewedAt?: string;
+  rubric?: RubricScore[];
+  swatches?: string[];
+}
+
+export interface ExternalCertificate {
+  id: string;
+  title: string;
+  issuer: string;
+  completedDate: string;
+  credentialUrl: string;
+  credentialId: string;
+  skillTags: string[];
+}
+
+export interface CompletionCertificate {
+  id: string;
+  pathwayId: string;
+  pathwayTitle: string;
+  learnerName: string;
+  issuedDate: string;
+  verificationCode: string;
+  averageScore: number;
+  hoursLogged: number;
+  projectsCompleted: number;
+  earned: boolean;
+}
+
+export interface TutorSubmission {
+  id: string;
+  title: string;
+  pathwayTitle: string;
+  moduleTitle: string;
+  creatorName: string;
+  platform: string;
+  sourceUrl: string;
+  durationMinutes: number;
+  format: 'Video class' | 'Guided reading' | 'Studio walkthrough';
+  summary: string;
+  hasCaptions: boolean;
+  rightsConfirmed: boolean;
+  status: 'pending' | 'needs_revision' | 'approved';
+  submittedAt: string;
+  reviewNote?: string;
+}
+
+export interface ModerationReport {
+  id: string;
+  itemType: 'Discussion post' | 'Lesson submission' | 'Peer review';
+  itemTitle: string;
+  reportedBy: string;
+  reason: string;
+  excerpt: string;
+  createdAt: string;
+  status: 'open' | 'resolved' | 'dismissed';
+  resolutionNote?: string;
+}
+
+export interface AssessmentRules {
+  passMarkPercent: number;
+  maxRetries: number;
+  cooldownMinutes: number;
+  allowUntimedExams: boolean;
+  requireMentorBeforePortfolio: boolean;
+  requireCaptionsOnSubmission: boolean;
+}
+
+export interface BadgeItem {
+  id: string;
+  title: string;
+  description: string;
+  earned: boolean;
+  earnedDate?: string;
+  icon: 'compass' | 'palette' | 'check' | 'heart' | 'layers' | 'award';
+}
+
+export interface QuizAttempt {
+  lessonId: string;
+  score: number;
+  total: number;
+  passed: boolean;
+  missedTopics: string[];
+  attemptCount: number;
+  completedAt: string;
+}
+
+export interface AppState {
+  learnerName: string;
+  learnerBio: string;
+  learnerHeadline: string;
+  learnerAvatar: string;
+  role: Role;
+  preferredPace: Difficulty;
+  preferredSession: SessionDuration;
+  preferredLanguage: LanguageCode;
+  lowBandwidthMode: boolean;
+  optInCompetitions: boolean;
+  breakReminders: boolean;
+  portfolioVisibility: 'private' | 'link' | 'public';
+  xp: number;
+  level: number;
+  streakDays: number;
+  restDaysProtected: number;
+  completedLessonIds: string[];
+  bookmarkedLessonIds: string[];
+  quizAttempts: Record<string, QuizAttempt>;
+  flashcardMasteredIds: string[];
+  missions: DailyMission[];
+  pathways: Pathway[];
+  projects: PortfolioProject[];
+  externalCerts: ExternalCertificate[];
+  certificates: CompletionCertificate[];
+  discussionMessages: DiscussionMessage[];
+  peerReviews: PeerReviewItem[];
+  tutorSubmissions: TutorSubmission[];
+  reports: ModerationReport[];
+  rules: AssessmentRules;
+  onboardingCompleted: boolean;
+}

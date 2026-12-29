@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+dist-ssr/
+*.local
+
+# local environment – never commit real project keys
+.env
+.env.*.local
+
+# editor / OS noise
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs, caches, test artefacts
+*.log
+npm-debug.log*
+.cache/
+coverage/
+test-results/
+playwright-report/
+qa/screenshots/
+
+# local package cache and workspace attachments
+.npm/
+uploads/
+*.zip
