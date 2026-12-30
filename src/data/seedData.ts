@@ -6311,6 +6311,1181 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'ai-108', pathwayId: 'ai-automation', moduleId: 'ai-f1',
+    title: 'JSON: The Language Machines Trade In', summary: 'The four shapes you will read every day — object, array, string, number — and how to read a payload without fear.', durationMinutes: 5,
+    format: 'Video class',
+    creator: {
+      name: 'Hostinger Academy', platform: 'YouTube', role: 'Web hosting educator',
+      url: 'https://www.youtube.com/watch?v=cj3h3Fb10QY',
+      licenseNote: 'Official public YouTube upload · rights stay with Hostinger Academy',
+      avatar: avatarDataUri('Hostinger Academy'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'cj3h3Fb10QY', title: 'What is JSON? (Explained in 5 minutes)', channel: 'Hostinger Academy',
+      url: 'https://www.youtube.com/watch?v=cj3h3Fb10QY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Objects use keys, arrays use order; everything else is a string, number, boolean or null.',
+      'Most automation bugs are a wrong key name or a nesting level you did not notice.',
+      'Pretty-print before you debug — one glance beats ten guesses.',
+    ],
+    readingBody: [
+      'Every API, every webhook and every model response is JSON, so slow reading of it slows everything built on top.',
+      'The practical skill is navigation: take a real payload, find the field you need, and write its path like data.customer.email.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Curly braces are an object, square brackets are a list. That distinction solves most confusion.', es: 'Llaves son objeto, corchetes son lista. Esa distinción resuelve casi todo.', fr: 'Accolades = objet, crochets = liste. Cette distinction règle presque tout.', yo: 'Bráketì = ohun kan, àgbá = àkójọ. Ìyàtọ̀ yẹn ń yanjú ọ̀pọ̀.' },
+      },
+      {
+        id: 'c2', time: '03:10', seconds: 190,
+        text: { en: 'Pretty-print, then copy the exact path: data.customer.email, not email.', es: 'Formatea y copia la ruta exacta: data.customer.email, no email.', fr: 'Formatez puis copiez le chemin exact : data.customer.email, pas email.', yo: 'Ṣe àfihàn dáradára, kí o ṣe àdàkọ ọ̀nà gan: data.customer.email, kì í ṣe email.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai108-q1', prompt: 'What is the JSON path to a nested field?',
+        options: [
+          'The key name alone',
+          'The full chain of keys from the root',
+          'The line number',
+          'The value',
+        ],
+        correctIndex: 1, explanation: 'Paths must name every level.',
+        revisionTopic: 'JSON', revisionLessonId: 'ai-108', revisionTimestamp: '03:10',
+      },
+      {
+        id: 'ai108-q2', prompt: 'What usually breaks an automation?',
+        options: [
+          'Large files',
+          'A wrong key name or nesting level',
+          'Slow internet',
+          'Long prompts',
+        ],
+        correctIndex: 1, explanation: 'Most failures are structural, not intelligent.',
+        revisionTopic: 'Debugging', revisionLessonId: 'ai-108', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'ai-109', pathwayId: 'ai-automation', moduleId: 'ai-f1',
+    title: 'APIs and Webhooks Without Fear', summary: 'Pull versus push: how your system asks for data, and how another system tells yours that something happened.', durationMinutes: 8,
+    format: 'Video class',
+    creator: {
+      name: 'Going Headless with John', platform: 'YouTube', role: 'Web engineer',
+      url: 'https://www.youtube.com/watch?v=Mfzucn4f9Xk',
+      licenseNote: 'Official public YouTube upload · rights stay with Going Headless with John',
+      avatar: avatarDataUri('Going Headless with John'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'Mfzucn4f9Xk', title: 'What Is A Webhook - Why Is It Key To Headless Architecture', channel: 'Going Headless with John',
+      url: 'https://www.youtube.com/watch?v=Mfzucn4f9Xk',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'API call means you ask; webhook means they tell you.',
+      'A webhook needs a public address and a shared secret, or anyone can post to it.',
+      'Verify the payload before you trust it: signature, source, shape.',
+    ],
+    readingBody: [
+      'Automation connects systems, and systems connect in exactly two directions; knowing the direction tells you what can fail and who owns the retry.',
+      'A webhook endpoint without signature verification is an open door — someone can post a fake "payment received" into your workflow.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'You ask, or they tell you. API versus webhook, in one line.', es: 'Tú preguntas, o ellos avisan. API frente a webhook.', fr: 'Vous demandez, ou ils vous préviennent. API contre webhook.', yo: 'Ìwọ béèrè, tàbí wọ́n sọ fún ọ. API tàbí webhook.' },
+      },
+      {
+        id: 'c2', time: '05:40', seconds: 340,
+        text: { en: 'Verify the signature before you act on a webhook. Otherwise anyone can trigger you.', es: 'Verifica la firma antes de actuar. Si no, cualquiera puede activarte.', fr: 'Vérifiez la signature avant d’agir. Sinon, n’importe qui peut vous déclencher.', yo: 'Ṣàyẹ̀wò ìfọwọ́sí kí o tó ṣiṣẹ́. Bí bẹ́ẹ̀ kọ́, ẹnikẹ́ni lè dá a sílẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai109-q1', prompt: 'What is the difference?',
+        options: [
+          'Nothing',
+          'API is pull, webhook is push',
+          'API is free',
+          'Webhooks are insecure',
+        ],
+        correctIndex: 1, explanation: 'Direction determines failure and ownership.',
+        revisionTopic: 'Integration', revisionLessonId: 'ai-109', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai109-q2', prompt: 'What must a webhook receiver check first?',
+        options: [
+          'The sender’s logo',
+          'The signature and payload shape',
+          'The time zone',
+          'The font',
+        ],
+        correctIndex: 1, explanation: 'Unverified input is an attack path.',
+        revisionTopic: 'Security', revisionLessonId: 'ai-109', revisionTimestamp: '05:40',
+      },
+    ],
+  },
+  {
+    id: 'ai-110', pathwayId: 'ai-automation', moduleId: 'ai-t1',
+    title: 'Build Your First Automation in n8n', summary: 'A trigger, two steps and an output: the visual builder that turns a diagram into something that actually runs.', durationMinutes: 30,
+    format: 'Video class',
+    creator: {
+      name: 'Charlie Chang', platform: 'YouTube', role: 'Automation educator',
+      url: 'https://www.youtube.com/watch?v=Fy1UCBcgF2o',
+      licenseNote: 'Official public YouTube upload · rights stay with Charlie Chang',
+      avatar: avatarDataUri('Charlie Chang'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'Fy1UCBcgF2o', title: 'n8n Tutorial for Beginners: How to Build AI Automations', channel: 'Charlie Chang',
+      url: 'https://www.youtube.com/watch?v=Fy1UCBcgF2o',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Trigger first, then steps, then output — the same skeleton in every tool.',
+      'Build the smallest version that runs, then add one node at a time.',
+      'Test with real data, not the sample the tool provides.',
+    ],
+    readingBody: [
+      'n8n, Zapier and Make are the same idea with different scenery; learn one deeply and the others take an afternoon.',
+      'Incremental building separates working automations from demos: add a node, run it, inspect the output, repeat.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Trigger, steps, output. The skeleton is identical in every tool.', es: 'Disparador, pasos, salida. El esqueleto es idéntico en toda herramienta.', fr: 'Déclencheur, étapes, sortie. Le squelette est identique partout.', yo: 'Ìbẹ̀rẹ̀, ìgbésẹ̀, èsì. Egungun náà jẹ́ ọ̀kan náà ní gbogbo irinṣẹ́.' },
+      },
+      {
+        id: 'c2', time: '17:20', seconds: 1040,
+        text: { en: 'One node at a time, run it, inspect the output. Never build six then test.', es: 'Un nodo a la vez, ejecuta e inspecciona. Nunca seis y luego probar.', fr: 'Un nœud à la fois, exécutez et inspectez. Jamais six puis tester.', yo: 'Node kan ní ìgbà, ṣiṣẹ́ rẹ̀, wo èsì. Má ṣe mẹ́fà lẹ́ẹ̀kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai110-q1', prompt: 'What is the correct build order?',
+        options: [
+          'Six nodes then test',
+          'One node at a time with inspection',
+          'Copy a template and ship',
+          'Design the logo first',
+        ],
+        correctIndex: 1, explanation: 'Incremental runs localise failures.',
+        revisionTopic: 'Building', revisionLessonId: 'ai-110', revisionTimestamp: '17:20',
+      },
+      {
+        id: 'ai110-q2', prompt: 'What is the skeleton of every automation?',
+        options: [
+          'Model, prompt, answer',
+          'Trigger, steps, output',
+          'Input, button, email',
+          'Plan, test, deploy',
+        ],
+        correctIndex: 1, explanation: 'The vocabulary transfers between tools.',
+        revisionTopic: 'Structure', revisionLessonId: 'ai-110', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'ai-111', pathwayId: 'ai-automation', moduleId: 'ai-t1',
+    title: 'Error Handling, Retries and Idempotency', summary: 'What happens when step three fails at 2am: retries with backoff, dead-letter queues, and not double-charging anyone.', durationMinutes: 24,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Retry with backoff, cap the attempts, then park the job where a human can see it.',
+      'Idempotency: the same input must not produce a second payment or a second email.',
+      'Log the failure inputs, not just the error message.',
+    ],
+    readingBody: [
+      'Every automation will fail; the professional question is what state the job is left in and who finds out.',
+      'If your workflow retries, it will run "send invoice" twice unless each job carries a unique key and you check before acting.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Retry with backoff, cap it, then park it visibly. Silent failure is the enemy.', es: 'Reintenta con espera, limita y deja visible el fallo. El fallo silencioso es el enemigo.', fr: 'Réessayez avec attente, limitez, puis laissez visible. L’échec silencieux est l’ennemi.', yo: 'Tún gbìyànjú pẹ̀lú ìdúró, díwọ̀n, kí o sì fi í hàn. Ìkùnà ìdákẹ́ ni ọ̀tá.' },
+      },
+      {
+        id: 'c2', time: '12:10', seconds: 730,
+        text: { en: 'Give every job a unique key and check before acting, or retries will double-send.', es: 'Da a cada trabajo una clave única y verifica antes de actuar.', fr: 'Donnez une clé unique à chaque tâche et vérifiez avant d’agir.', yo: 'Fún iṣẹ́ kọ̀ọ̀kan ní kókó ọ̀tọ̀, kí o sì ṣàyẹ̀wò kí o tó ṣiṣẹ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai111-q1', prompt: 'What is idempotency?',
+        options: [
+          'Running faster',
+          'The same input never causes a second side effect',
+          'Encrypting data',
+          'Logging errors',
+        ],
+        correctIndex: 1, explanation: 'Retries must not duplicate actions.',
+        revisionTopic: 'Idempotency', revisionLessonId: 'ai-111', revisionTimestamp: '12:10',
+      },
+      {
+        id: 'ai111-q2', prompt: 'What should a failed job do after retries are exhausted?',
+        options: [
+          'Disappear',
+          'Be parked somewhere a human can see and act',
+          'Retry forever',
+          'Delete itself',
+        ],
+        correctIndex: 1, explanation: 'Visible failure is recoverable failure.',
+        revisionTopic: 'Failure design', revisionLessonId: 'ai-111', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'ai-112', pathwayId: 'ai-automation', moduleId: 'ai-t1',
+    title: 'Scheduling, Monitoring and Uptime', summary: 'Cron without pain: when to schedule, what to alert on, and the dashboard that shows a quietly broken automation.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Schedule by business rhythm, not convenience — nightly beats every five minutes.',
+      'Alert on absence as well as errors: no run is also a failure.',
+      'Track runs, successes, failures and duration per workflow.',
+    ],
+    readingBody: [
+      'A workflow that stops running produces no error at all, which is why monitoring must treat "did not run" as a first-class failure.',
+      'Keep the dashboard boring: one row per automation, last run time, seven-day success rate. Boring dashboards get checked.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'No run is also a failure. Alert on absence.', es: 'Sin ejecución también es fallo. Alerta sobre la ausencia.', fr: 'Pas d’exécution est aussi un échec. Alertez sur l’absence.', yo: 'Kò sí ìṣiṣẹ́ jẹ́ ìkùnà pẹ̀lú. Kìlọ̀ lórí àìsí.' },
+      },
+      {
+        id: 'c2', time: '09:20', seconds: 560,
+        text: { en: 'Last run time, success rate, duration. Three columns, checked daily.', es: 'Última ejecución, tasa de éxito, duración. Tres columnas, revisadas a diario.', fr: 'Dernière exécution, taux de succès, durée. Trois colonnes, vérifiées chaque jour.', yo: 'Àkókò ìkẹyìn, ìwọ̀n àṣeyọrí, ìgbà. Ẹ̀ka mẹ́ta, yẹ̀wò ojoojúmọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai112-q1', prompt: 'Why alert on absence?',
+        options: [
+          'To fill dashboards',
+          'A stopped workflow produces no error',
+          'To slow things down',
+          'Compliance requires it',
+        ],
+        correctIndex: 1, explanation: 'Silence is the most common failure mode.',
+        revisionTopic: 'Monitoring', revisionLessonId: 'ai-112', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai112-q2', prompt: 'What belongs on the automation dashboard?',
+        options: [
+          'Marketing metrics',
+          'Last run, success rate and duration per workflow',
+          'Server temperatures',
+          'Employee birthdays',
+        ],
+        correctIndex: 1, explanation: 'Three boring columns catch most outages.',
+        revisionTopic: 'Dashboards', revisionLessonId: 'ai-112', revisionTimestamp: '09:20',
+      },
+    ],
+  },
+  {
+    id: 'ai-113', pathwayId: 'ai-automation', moduleId: 'ai-t2',
+    title: 'Function Calling: Giving the Model Hands', summary: 'How a model asks your code to do something: tool schemas, arguments, and why the result returns as data.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'TechTrapture', platform: 'YouTube', role: 'AI developer educator',
+      url: 'https://www.youtube.com/watch?v=38MNPj2o37c',
+      licenseNote: 'Official public YouTube upload · rights stay with TechTrapture',
+      avatar: avatarDataUri('TechTrapture'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '38MNPj2o37c', title: 'OpenAI Function Calling Tutorial | Connect GPT to Custom Functions', channel: 'TechTrapture',
+      url: 'https://www.youtube.com/watch?v=38MNPj2o37c',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'The model never runs your function; it returns a request to call it.',
+      'Tool schemas are contracts — vague descriptions produce wrong arguments.',
+      'Validate arguments before executing; the model can hallucinate a parameter.',
+    ],
+    readingBody: [
+      'Function calling turns a text generator into something that can look up a price, check an order or write a row, while your code stays in control of which tools exist.',
+      'Write tool descriptions like API docs for a careless colleague — most failures are descriptions too vague about format or allowed values.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'The model does not run your code. It asks you to run it, and you can say no.', es: 'El modelo no ejecuta tu código. Te pide ejecutarlo, y puedes negarte.', fr: 'Le modèle n’exécute pas votre code. Il demande, et vous pouvez refuser.', yo: 'Àwòṣe kò ṣiṣẹ́ kóòdù rẹ. Ó béèrè, ìwọ sì lè kọ̀.' },
+      },
+      {
+        id: 'c2', time: '13:30', seconds: 810,
+        text: { en: 'Vague tool descriptions produce wrong arguments. Write them like API docs.', es: 'Descripciones vagas producen argumentos erróneos. Escríbelas como documentación de API.', fr: 'Des descriptions vagues donnent de mauvais arguments. Écrivez comme une doc d’API.', yo: 'Àpèjúwe tí kò yé ń mú àwọn àbá tí kò tọ́ wá. Kọ wọ́n bí ìwé API.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai113-q1', prompt: 'Who executes the function?',
+        options: [
+          'The model',
+          'Your code, after validating the request',
+          'The user',
+          'The API provider',
+        ],
+        correctIndex: 1, explanation: 'Control stays with your application.',
+        revisionTopic: 'Tool use', revisionLessonId: 'ai-113', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai113-q2', prompt: 'Why do tool descriptions matter so much?',
+        options: [
+          'They are read by humans',
+          'They are the contract the model uses to build arguments',
+          'They speed the model',
+          'They cost less',
+        ],
+        correctIndex: 1, explanation: 'Ambiguity becomes wrong parameters.',
+        revisionTopic: 'Schemas', revisionLessonId: 'ai-113', revisionTimestamp: '13:30',
+      },
+    ],
+  },
+  {
+    id: 'ai-114', pathwayId: 'ai-automation', moduleId: 'ai-t2',
+    title: 'RAG: Answering From Your Own Documents', summary: 'Retrieval-augmented generation in plain terms: chunk, embed, retrieve, generate — and the failure modes that make it lie.', durationMinutes: 12,
+    format: 'Video class',
+    creator: {
+      name: 'IBM Technology', platform: 'YouTube', role: 'Technology education channel',
+      url: 'https://www.youtube.com/watch?v=T-D1OfcDW1M',
+      licenseNote: 'Official public YouTube upload · rights stay with IBM Technology',
+      avatar: avatarDataUri('IBM Technology'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'T-D1OfcDW1M', title: 'What is Retrieval-Augmented Generation (RAG)?', channel: 'IBM Technology',
+      url: 'https://www.youtube.com/watch?v=T-D1OfcDW1M',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'RAG means search your documents, then let the model answer from what was found.',
+      'Chunking decides quality more than the model does.',
+      'Always show the source; an answer without a citation cannot be checked.',
+    ],
+    readingBody: [
+      'A model only knows what it was trained on; RAG adds your documents at question time, which is how an internal assistant answers "what is our refund policy" without retraining.',
+      'The classic failure is retrieving the wrong chunk and answering confidently from it, which is why citations and a real "not found" path are requirements.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Retrieve, then generate. Retrieval quality caps answer quality.', es: 'Recupera y luego genera. La calidad de la recuperación limita la respuesta.', fr: 'Récupérez, puis générez. La qualité de la récupération plafonne la réponse.', yo: 'Gba padà, lẹ́yìn náà dáhùn. Dídára ìgbapadà díwọ̀n èsì.' },
+      },
+      {
+        id: 'c2', time: '07:15', seconds: 435,
+        text: { en: 'No citation, no answer. Make "not found" a real path.', es: 'Sin cita no hay respuesta. Haz que "no encontrado" sea un camino real.', fr: 'Pas de citation, pas de réponse. Faites de « introuvable » un vrai chemin.', yo: 'Kò sí ìtọ́kasí, kò sí èsì. Jẹ́ kí "kò rí" jẹ́ ọ̀nà gidi.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai114-q1', prompt: 'What does RAG add to a model?',
+        options: [
+          'Speed',
+          'Access to your documents at answer time',
+          'A bigger context',
+          'Cheaper tokens',
+        ],
+        correctIndex: 1, explanation: 'Retrieval supplies grounded content.',
+        revisionTopic: 'RAG', revisionLessonId: 'ai-114', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai114-q2', prompt: 'What makes a RAG answer checkable?',
+        options: [
+          'A confidence score',
+          'A cited source',
+          'A longer answer',
+          'A friendly tone',
+        ],
+        correctIndex: 1, explanation: 'Citations let a human verify.',
+        revisionTopic: 'Grounding', revisionLessonId: 'ai-114', revisionTimestamp: '07:15',
+      },
+    ],
+  },
+  {
+    id: 'ai-115', pathwayId: 'ai-automation', moduleId: 'ai-t2',
+    title: 'Memory, Context and What to Forget', summary: 'What the model can actually see: the window, the summary, retrieved facts — and why long conversations drift.', durationMinutes: 18,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Context is finite; tokens spent on history are unavailable for the answer.',
+      'Summarise old turns and keep the facts that still matter.',
+      'Persistent memory needs a rule about what gets deleted.',
+    ],
+    readingBody: [
+      'Context windows are larger than they were but not free and not infinite; long chats degrade because key details get crowded out by chit-chat.',
+      'The engineering answer is a memory policy: recent turns verbatim, older ones summarised, durable facts stored in a database you query deliberately.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Context is a budget. Spend it on what the answer needs.', es: 'El contexto es un presupuesto. Gástalo en lo que la respuesta necesita.', fr: 'Le contexte est un budget. Dépensez-le sur ce qui sert la réponse.', yo: 'Àyíká jẹ́ ìnáwó. Ná a lórí ohun tí èsì nílò.' },
+      },
+      {
+        id: 'c2', time: '10:40', seconds: 640,
+        text: { en: 'Summarise old turns, store durable facts, and decide what gets deleted.', es: 'Resume turnos antiguos, guarda hechos duraderos y decide qué se borra.', fr: 'Résumez les anciens tours, stockez les faits durables, décidez ce qui se supprime.', yo: 'Ṣe àkópọ̀ ìyí àtijọ́, pa òtítọ́ mọ́, pinnu ohun tí yóò parẹ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai115-q1', prompt: 'Why do long conversations drift?',
+        options: [
+          'The model gets tired',
+          'Important details are crowded out of finite context',
+          'The internet is slow',
+          'Prompts expire',
+        ],
+        correctIndex: 1, explanation: 'Attention and budget are finite.',
+        revisionTopic: 'Context', revisionLessonId: 'ai-115', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai115-q2', prompt: 'What is a sensible memory policy?',
+        options: [
+          'Keep everything forever',
+          'Keep recent turns, summarise the rest, store durable facts',
+          'Delete everything',
+          'Only keep the first message',
+        ],
+        correctIndex: 1, explanation: 'Structure beats hoarding.',
+        revisionTopic: 'Memory', revisionLessonId: 'ai-115', revisionTimestamp: '10:40',
+      },
+    ],
+  },
+  {
+    id: 'ai-116', pathwayId: 'ai-automation', moduleId: 'ai-t3',
+    title: 'Evaluating Output Without Fooling Yourself', summary: 'How to know an AI feature works: a small real test set, a fixed rubric, and numbers you can compare week to week.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Write twenty real cases with expected answers before you tune anything.',
+      'Score with a rubric; "looks good" is not a measurement.',
+      'Re-run the same set after every change, or you are guessing.',
+    ],
+    readingBody: [
+      'Most AI projects fail in evaluation, not modelling: nobody defined what good looks like, so improvement became a matter of opinion.',
+      'Build the test set from real inputs — support tickets, your documents, past queries. Twenty honest cases expose more than a thousand synthetic ones.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Twenty real cases beat any intuition. Write them before you tune.', es: 'Veinte casos reales superan la intuición. Escríbelos antes de ajustar.', fr: 'Vingt cas réels valent mieux que l’intuition. Écrivez-les avant de régler.', yo: 'Ọ̀ràn gidi ogún ju ìmọ̀-ọkàn lọ. Kọ wọ́n kí o tó ṣàtúnṣe.' },
+      },
+      {
+        id: 'c2', time: '14:00', seconds: 840,
+        text: { en: 'Fixed rubric, same set, every change. Otherwise you guess confidently.', es: 'Rúbrica fija, mismo conjunto, cada cambio. Si no, adivinas con confianza.', fr: 'Grille fixe, même ensemble, à chaque changement. Sinon vous devinez avec assurance.', yo: 'Ìlànà dídúró, àkójọ kan náà, ní gbogbo àyípadà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai116-q1', prompt: 'What must exist before tuning?',
+        options: [
+          'A bigger model',
+          'A test set of real cases with expected answers',
+          'A landing page',
+          'A budget',
+        ],
+        correctIndex: 1, explanation: 'You cannot improve what you cannot measure.',
+        revisionTopic: 'Evaluation', revisionLessonId: 'ai-116', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai116-q2', prompt: 'Why a fixed rubric?',
+        options: [
+          'To look professional',
+          'So scores are comparable between runs',
+          'To reduce cost',
+          'To speed inference',
+        ],
+        correctIndex: 1, explanation: 'Comparability is the whole value.',
+        revisionTopic: 'Rubrics', revisionLessonId: 'ai-116', revisionTimestamp: '14:00',
+      },
+    ],
+  },
+  {
+    id: 'ai-117', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Prompt Injection: When Input Becomes Instruction', summary: 'The core vulnerability of LLM systems: untrusted text the model treats as a command, and the defences that actually help.', durationMinutes: 10,
+    format: 'Video class',
+    creator: {
+      name: 'IBM Technology', platform: 'YouTube', role: 'Technology education channel',
+      url: 'https://www.youtube.com/watch?v=jrHRe9lSqqA',
+      licenseNote: 'Official public YouTube upload · rights stay with IBM Technology',
+      avatar: avatarDataUri('IBM Technology'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'jrHRe9lSqqA', title: 'What Is a Prompt Injection Attack?', channel: 'IBM Technology',
+      url: 'https://www.youtube.com/watch?v=jrHRe9lSqqA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Any text the model reads can be interpreted as an instruction.',
+      'Never give a model more authority than the task needs.',
+      'Sanitise, isolate and require confirmation for consequential actions.',
+    ],
+    readingBody: [
+      'If an assistant reads a web page, an email or a PDF, that content is attacker-controlled; indirect injection hides instructions in a document it was asked to summarise.',
+      'No prompt wording fixes this alone — defence is architectural: least privilege on tools, human confirmation for money or deletion, and output validation before execution.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Any text the model reads is a potential instruction. Treat documents as untrusted code.', es: 'Todo texto que el modelo lee es una posible instrucción. Trata los documentos como código no confiable.', fr: 'Tout texte lu par le modèle est une instruction potentielle. Traitez les documents comme du code non fiable.', yo: 'Gbogbo ọ̀rọ̀ tí àwòṣe kà lè jẹ́ ìtọ́nisọ́nà. Ka àwọn ìwé bí kóòdù àìnígbẹ̀kẹ́.' },
+      },
+      {
+        id: 'c2', time: '06:20', seconds: 380,
+        text: { en: 'No prompt fixes injection. Least privilege and human confirmation do.', es: 'Ningún prompt arregla la inyección. El mínimo privilegio y la confirmación humana sí.', fr: 'Aucun prompt ne corrige l’injection. Le moindre privilège et la confirmation humaine, oui.', yo: 'Kò sí prompt tí ó máa tún injection ṣe. Ìyọ̀ǹda díẹ̀ àti ìfọwọ́sí ènìyàn ni.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai117-q1', prompt: 'What is indirect prompt injection?',
+        options: [
+          'Typing a bad prompt',
+          'Malicious instructions hidden in content the model reads',
+          'A broken API',
+          'A slow response',
+        ],
+        correctIndex: 1, explanation: 'Documents and pages are attacker-controlled input.',
+        revisionTopic: 'Injection', revisionLessonId: 'ai-117', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai117-q2', prompt: 'What actually reduces risk?',
+        options: [
+          'Better wording',
+          'Least privilege, confirmation and output validation',
+          'Longer prompts',
+          'A different model',
+        ],
+        correctIndex: 1, explanation: 'Architecture beats wording.',
+        revisionTopic: 'Defence', revisionLessonId: 'ai-117', revisionTimestamp: '06:20',
+      },
+    ],
+  },
+  {
+    id: 'ai-118', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Cost, Rate Limits and Token Budgets', summary: 'Why the bill surprises people — tokens in, tokens out, retries, retrieval — plus the four levers that cut spend.', durationMinutes: 16,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Cost equals input plus output plus retries plus retrieval, multiplied by runs.',
+      'Cache what is stable, summarise what is long, route simple work to smaller models.',
+      'Set a per-run budget and alert when a workflow exceeds it.',
+    ],
+    readingBody: [
+      'Automation multiplies cost: a prompt that costs a fraction of a cent is fine once and expensive ten thousand times a day.',
+      'The largest savings usually come from shrinking context — trimming retrieved chunks, caching the system prompt, sending easy classification to a cheaper model.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Multiply by runs. The cost that matters is per month, not per call.', es: 'Multiplica por ejecuciones. El costo que importa es mensual.', fr: 'Multipliez par les exécutions. Le coût qui compte est mensuel.', yo: 'Ìlọ́po pẹ̀lú iye ìṣiṣẹ́. Iye tí ó ṣe pàtàkì jẹ́ ti oṣù.' },
+      },
+      {
+        id: 'c2', time: '08:50', seconds: 530,
+        text: { en: 'Shrink context before you shrink the model: trim retrieval, cache prompts, then route.', es: 'Reduce el contexto antes que el modelo: recorta recuperación, cachea, luego enruta.', fr: 'Réduisez le contexte avant le modèle : tronquez, cachez, puis routez.', yo: 'Dín àyíká kù kí o tó dín àwòṣe kù. Ge àwọn àkójọ, tọ́jú prompt, lẹ́yìn náà yàn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai118-q1', prompt: 'What drives cost at scale?',
+        options: [
+          'Prompt length only',
+          'Runs times input, output, retries and retrieval',
+          'Model brand',
+          'Server country',
+        ],
+        correctIndex: 1, explanation: 'Everything multiplies by volume.',
+        revisionTopic: 'Cost', revisionLessonId: 'ai-118', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai118-q2', prompt: 'What is the first lever to try?',
+        options: [
+          'Change vendors',
+          'Shrink context and cache stable prompts',
+          'Remove logging',
+          'Use fewer features',
+        ],
+        correctIndex: 1, explanation: 'Context trimming is usually the largest saving.',
+        revisionTopic: 'Optimisation', revisionLessonId: 'ai-118', revisionTimestamp: '08:50',
+      },
+    ],
+  },
+  {
+    id: 'ai-119', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Human-in-the-Loop and Guardrails', summary: 'Where a person must stay in the automation — approvals, limits, audit trails — and how to design a system that fails safe.', durationMinutes: 18,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Put a human where the action is irreversible, expensive or legal.',
+      'Guardrails are limits in code: allowlists, caps, timeouts and dry-run mode.',
+      'Keep an audit trail of every automated decision and who approved it.',
+    ],
+    readingBody: [
+      'Full autonomy is the temptation; the professional design is graduated — automate the reversible, require approval for the rest, keep the trail.',
+      'Dry-run mode is the most useful guardrail while building: it shows what the automation would have done without doing it.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Human where it is irreversible, expensive or legal. Automate the rest.', es: 'Humano donde es irreversible, caro o legal. Automatiza el resto.', fr: 'Humain là où c’est irréversible, coûteux ou légal. Automatisez le reste.', yo: 'Ènìyàn níbi tí kò lè padà, tí ó wọ́n, tàbí tí ó jẹ́ òfin.' },
+      },
+      {
+        id: 'c2', time: '11:30', seconds: 690,
+        text: { en: 'Dry-run mode first: see what it would have done before it does it.', es: 'Modo simulación primero: mira qué habría hecho antes de hacerlo.', fr: 'Mode simulation d’abord : voyez ce qu’il aurait fait avant de le faire.', yo: 'Ipò àfihàn kọ́kọ́: wo ohun tí yóò ṣe kí ó tó ṣe é.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai119-q1', prompt: 'Where must a human stay?',
+        options: [
+          'Every step',
+          'Irreversible, expensive or regulated actions',
+          'Only at the start',
+          'Nowhere',
+        ],
+        correctIndex: 1, explanation: 'Graduated autonomy is the safe design.',
+        revisionTopic: 'Guardrails', revisionLessonId: 'ai-119', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai119-q2', prompt: 'What is dry-run mode for?',
+        options: [
+          'Faster runs',
+          'Seeing intended actions without side effects',
+          'Saving tokens only',
+          'Testing colour schemes',
+        ],
+        correctIndex: 1, explanation: 'It makes behaviour observable safely.',
+        revisionTopic: 'Safety', revisionLessonId: 'ai-119', revisionTimestamp: '11:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-138', pathwayId: 'cybersecurity', moduleId: 'cy-t9',
+    title: 'Level 1 · Application Security: The OWASP Top 10', summary: 'The ten categories that cause most web application breaches, in the order you will meet them in a review.', durationMinutes: 25,
+    format: 'Video class',
+    creator: {
+      name: 'Aikido Security', platform: 'YouTube', role: 'Application security company',
+      url: 'https://www.youtube.com/watch?v=Jzr0Jdnq_EI',
+      licenseNote: 'Official public YouTube upload · rights stay with Aikido Security',
+      avatar: avatarDataUri('Aikido Security'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'Jzr0Jdnq_EI', title: 'OWASP Top 10 2025: Your complete guide to securing your applications', channel: 'Aikido Security',
+      url: 'https://www.youtube.com/watch?v=Jzr0Jdnq_EI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Broken access control consistently ranks number one.',
+      'Most categories are design problems, not exotic exploits.',
+      'A review that asks "who is allowed to do this" catches half of them.',
+    ],
+    readingBody: [
+      'The Top 10 is a prioritisation document written by people who review real applications: it tells you where to look first, not what is complete.',
+      'Every category has the same shape — the application trusted something it should have verified.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Who is allowed to do this? Ask it on every request and half the list disappears.', es: '¿Quién puede hacer esto? Pregúntalo en cada petición.', fr: 'Qui peut faire cela ? Demandez-le à chaque requête.', yo: 'Ta ni ó lè ṣe èyí? Béèrè ní gbogbo ìbéèrè.' },
+      },
+      {
+        id: 'c2', time: '14:20', seconds: 860,
+        text: { en: 'Almost every category is the same bug: the server trusted the client.', es: 'Casi toda categoría es el mismo error: el servidor confió en el cliente.', fr: 'Presque chaque catégorie est le même bug : le serveur a fait confiance au client.', yo: 'Fẹ́rẹ̀ gbogbo ẹ̀ka ni àṣìṣe kan: server gbẹ́kẹ̀lé client.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy138-q1', prompt: 'Which risk tops the OWASP list?',
+        options: [
+          'Outdated fonts',
+          'Broken access control',
+          'Slow responses',
+          'Missing images',
+        ],
+        correctIndex: 1, explanation: 'Authorisation gaps expose other users’ data.',
+        revisionTopic: 'OWASP', revisionLessonId: 'cy-138', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy138-q2', prompt: 'What shape do most categories share?',
+        options: [
+          'They need malware',
+          'The application trusted something it should verify',
+          'They require admin access',
+          'They only affect mobile',
+        ],
+        correctIndex: 1, explanation: 'Verification failures are the theme.',
+        revisionTopic: 'Root cause', revisionLessonId: 'cy-138', revisionTimestamp: '14:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-139', pathwayId: 'cybersecurity', moduleId: 'cy-t9',
+    title: 'Level 2 · SQL Injection, End to End', summary: 'How a quote character becomes a database dump, and the two fixes that end it: parameterised queries and least privilege.', durationMinutes: 12,
+    format: 'Video class',
+    creator: {
+      name: 'Hacksplaining', platform: 'YouTube', role: 'Security training platform',
+      url: 'https://www.youtube.com/watch?v=wcaiKgQU6VE',
+      licenseNote: 'Official public YouTube upload · rights stay with Hacksplaining',
+      avatar: avatarDataUri('Hacksplaining'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'wcaiKgQU6VE', title: 'What Is SQL Injection?', channel: 'Hacksplaining',
+      url: 'https://www.youtube.com/watch?v=wcaiKgQU6VE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Injection happens when data is concatenated into a command.',
+      'Parameterised queries fix it structurally, not by filtering quotes.',
+      'Least privilege limits the damage when something slips through.',
+    ],
+    readingBody: [
+      'SQL injection is proof that input handling is architecture: the database cannot tell your string from the developer’s code once they are concatenated.',
+      'Escape functions are fragile because dialects differ; bound parameters send code and data separately, so the question stops existing.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Concatenation is the bug. Data and code must travel separately.', es: 'La concatenación es el error. Datos y código deben viajar separados.', fr: 'La concaténation est le bug. Données et code doivent voyager séparément.', yo: 'Ìsopọ̀ ni àṣìṣe. Dátà àti kóòdù gbọdọ̀ lọ lọ́tọ̀.' },
+      },
+      {
+        id: 'c2', time: '06:40', seconds: 400,
+        text: { en: 'Bound parameters end the class. Filtering quotes only ends today’s payload.', es: 'Los parámetros vinculados terminan la clase. Filtrar comillas solo frena el payload de hoy.', fr: 'Les paramètres liés closent la classe. Filtrer les guillemets ne bloque que la charge du jour.', yo: 'Pàràmítà tí a so máa parí ẹ̀ka. Yíyọ àmì àsọ̀ ń dá ìkọlù òní dúró.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy139-q1', prompt: 'What is the structural fix for SQL injection?',
+        options: [
+          'Escaping quotes',
+          'Parameterised queries',
+          'A WAF only',
+          'Longer passwords',
+        ],
+        correctIndex: 1, explanation: 'Separating code from data removes the class.',
+        revisionTopic: 'Injection', revisionLessonId: 'cy-139', revisionTimestamp: '06:40',
+      },
+      {
+        id: 'cy139-q2', prompt: 'Why does least privilege matter here?',
+        options: [
+          'It prevents injection',
+          'It limits how much data an injection can reach',
+          'It speeds queries',
+          'It fixes code',
+        ],
+        correctIndex: 1, explanation: 'Blast radius is a separate control from the bug.',
+        revisionTopic: 'Defence in depth', revisionLessonId: 'cy-139', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-140', pathwayId: 'cybersecurity', moduleId: 'cy-t9',
+    title: 'Level 2 · Cross-Site Scripting Explained', summary: 'How attacker JavaScript ends up running in someone else’s session — stored, reflected and DOM-based — and how encoding stops it.', durationMinutes: 14,
+    format: 'Video class',
+    creator: {
+      name: 'PwnFunction', platform: 'YouTube', role: 'Security educator',
+      url: 'https://www.youtube.com/watch?v=EoaDgUgS6QA',
+      licenseNote: 'Official public YouTube upload · rights stay with PwnFunction',
+      avatar: avatarDataUri('PwnFunction'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'EoaDgUgS6QA', title: 'Cross-Site Scripting (XSS) Explained', channel: 'PwnFunction',
+      url: 'https://www.youtube.com/watch?v=EoaDgUgS6QA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'XSS runs in the victim’s session and inherits their permissions.',
+      'Encoding must match the context: HTML, attribute, JavaScript, URL.',
+      'A Content Security Policy reduces impact but does not fix the bug.',
+    ],
+    readingBody: [
+      'The browser cannot distinguish your script from the attacker’s once it is on the page, which is why XSS can read the DOM and call APIs as the user.',
+      'Defence is contextual output encoding at render time plus a strict CSP as a second layer; input filtering alone fails because safety depends on context.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Context decides encoding: HTML, attribute, script and URL need different escaping.', es: 'El contexto decide la codificación: HTML, atributo, script y URL difieren.', fr: 'Le contexte décide de l’encodage : HTML, attribut, script et URL diffèrent.', yo: 'Àyíká pinnu ìṣètò: HTML, attribute, script àti URL yàtọ̀.' },
+      },
+      {
+        id: 'c2', time: '09:30', seconds: 570,
+        text: { en: 'CSP reduces the blast radius. It does not remove the vulnerability.', es: 'CSP reduce el daño. No elimina la vulnerabilidad.', fr: 'La CSP réduit les dégâts. Elle n’élimine pas la faille.', yo: 'CSP dín ìpalára kù. Kò mú àìlera kúrò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy140-q1', prompt: 'Why is XSS dangerous?',
+        options: [
+          'It crashes servers',
+          'It runs in the victim’s session with their permissions',
+          'It slows the page',
+          'It changes the CSS',
+        ],
+        correctIndex: 1, explanation: 'The script inherits the user’s authority.',
+        revisionTopic: 'XSS', revisionLessonId: 'cy-140', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy140-q2', prompt: 'What is the primary fix?',
+        options: [
+          'Input blacklists',
+          'Context-aware output encoding',
+          'Longer cookies',
+          'Rate limiting',
+        ],
+        correctIndex: 1, explanation: 'Encode at the point of rendering.',
+        revisionTopic: 'Defence', revisionLessonId: 'cy-140', revisionTimestamp: '09:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-141', pathwayId: 'cybersecurity', moduleId: 'cy-t9',
+    title: 'Level 3 · Secure Code Review in Practice', summary: 'Reading a pull request like an attacker: the eight questions that find most real issues before a scanner does.', durationMinutes: 30,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Review the diff, but read the surrounding authorisation and data flow.',
+      'Ask who can call this, what happens on failure, and what is logged.',
+      'Leave a comment with impact and a fix, not just "this is insecure".',
+    ],
+    readingBody: [
+      'Scanners find patterns; reviewers find intent. The most valuable question is not "is this escaped" but "should this user be able to do this at all".',
+      'A useful review comment has three parts: what the code does, why it is a problem here, and a concrete change.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Ask who can call this. Authorisation bugs hide in code that looks clean.', es: 'Pregunta quién puede llamar esto. Los fallos de autorización se esconden en código limpio.', fr: 'Demandez qui peut appeler ceci. Les failles d’autorisation se cachent dans du code propre.', yo: 'Bèèrè ta ni ó lè pè èyí. Àwọn àṣìṣe ìyọ̀ǹda ń farapamọ́ nínú kóòdù tó mọ́.' },
+      },
+      {
+        id: 'c2', time: '18:40', seconds: 1120,
+        text: { en: 'Impact, reason, fix. Three parts or the comment gets merged anyway.', es: 'Impacto, razón, solución. Tres partes o el comentario se ignora.', fr: 'Impact, raison, correctif. Trois parties ou le commentaire est ignoré.', yo: 'Ìpa, ìdí, àtúnṣe. Ẹ̀ka mẹ́ta tàbí a ó fojú fo àkíyèsí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy141-q1', prompt: 'What is the most valuable review question?',
+        options: [
+          'Is the code formatted',
+          'Should this user be able to do this at all',
+          'Are tests present',
+          'Is it fast',
+        ],
+        correctIndex: 1, explanation: 'Authorisation intent beats surface style.',
+        revisionTopic: 'Code review', revisionLessonId: 'cy-141', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy141-q2', prompt: 'What makes a review comment effective?',
+        options: [
+          'Being short',
+          'Impact, reason and a concrete fix',
+          'Tagging a manager',
+          'Using a scanner link',
+        ],
+        correctIndex: 1, explanation: 'Actionable comments get fixed.',
+        revisionTopic: 'Reviews', revisionLessonId: 'cy-141', revisionTimestamp: '18:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-142', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 1 · Forensics: Process and Chain of Custody', summary: 'Why order of operations matters more than tools: acquire, preserve, analyse, report — and the paperwork that makes evidence stand.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Acquire before you analyse; analysis on the original destroys evidence.',
+      'Hash everything you collect and record who handled it when.',
+      'A finding without a documented chain is an opinion.',
+    ],
+    readingBody: [
+      'Digital forensics is judged by process: two analysts can reach the same conclusion and the one with documented custody is the one who survives scrutiny.',
+      'Chain of custody is a simple contemporaneous log — what, from where, by whom, when, stored where, and every hand since.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Acquire first, analyse the copy. Never analyse the original.', es: 'Adquiere primero, analiza la copia. Nunca el original.', fr: 'Acquérez d’abord, analysez la copie. Jamais l’original.', yo: 'Gbà kọ́kọ́, ṣàyẹ̀wò ẹ̀dà. Má ṣe ṣàyẹ̀wò ìpilẹ̀.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'Hash, log, timestamp. Contemporaneous, not reconstructed.', es: 'Hash, registro, hora. Contemporáneo, no reconstruido.', fr: 'Empreinte, journal, horodatage. Contemporain, pas reconstruit.', yo: 'Hash, àkọsílẹ̀, àkókò. Ní àkókò náà, kì í ṣe àtúntò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy142-q1', prompt: 'What is the correct order?',
+        options: [
+          'Analyse then acquire',
+          'Acquire, preserve, analyse, report',
+          'Report then analyse',
+          'Delete then restore',
+        ],
+        correctIndex: 1, explanation: 'Preservation precedes examination.',
+        revisionTopic: 'Process', revisionLessonId: 'cy-142', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy142-q2', prompt: 'Why hash collected evidence?',
+        options: [
+          'To compress it',
+          'To prove it has not changed since collection',
+          'To encrypt it',
+          'To hide it',
+        ],
+        correctIndex: 1, explanation: 'Integrity proof is the point.',
+        revisionTopic: 'Integrity', revisionLessonId: 'cy-142', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-143', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 2 · Disk Forensics with Autopsy', summary: 'Image a drive, load it in Autopsy, and find what matters: deleted files, browser history, USB artefacts and a timeline.', durationMinutes: 60,
+    format: 'Video class',
+    creator: {
+      name: 'Motasem Hamdan', platform: 'YouTube', role: 'DFIR instructor',
+      url: 'https://www.youtube.com/watch?v=SUkWtar5PtI',
+      licenseNote: 'Official public YouTube upload · rights stay with Motasem Hamdan',
+      avatar: avatarDataUri('Motasem Hamdan'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'SUkWtar5PtI', title: 'Hard Disk Image Forensics and Analysis with Autopsy', channel: 'Motasem Hamdan',
+      url: 'https://www.youtube.com/watch?v=SUkWtar5PtI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Work on an image, never the physical disk.',
+      'Artefacts answer questions: history answers what, USB answers how, timeline answers when.',
+      'Export findings with paths and hashes so they can be verified.',
+    ],
+    readingBody: [
+      'Autopsy turns a raw image into a browsable case: it indexes files, carves deleted content and builds a timeline, while you decide what is relevant.',
+      'Start from the question the case asks; imaging everything and reading randomly burns hours.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Timeline first. When things happened organises everything else.', es: 'Cronología primero. Cuándo ocurrió organiza lo demás.', fr: 'Chronologie d’abord. Le quand organise le reste.', yo: 'Ìlà àkókò kọ́kọ́. Ìgbà tí ó ṣẹlẹ̀ ń tò ohun yòókù.' },
+      },
+      {
+        id: 'c2', time: '33:00', seconds: 1980,
+        text: { en: 'Export with path and hash. A finding someone else cannot verify is a claim.', es: 'Exporta con ruta y hash. Un hallazgo no verificable es una afirmación.', fr: 'Exportez avec chemin et empreinte. Un constat non vérifiable est une affirmation.', yo: 'Gbé jáde pẹ̀lú ọ̀nà àti hash. Àwárí tí a kò lè ṣàyẹ̀wò jẹ́ àsọ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy143-q1', prompt: 'What should you analyse?',
+        options: [
+          'The original disk',
+          'A forensic image with a recorded hash',
+          'A copy made by drag and drop',
+          'A screenshot',
+        ],
+        correctIndex: 1, explanation: 'Images preserve the original for repeat testing.',
+        revisionTopic: 'Acquisition', revisionLessonId: 'cy-143', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy143-q2', prompt: 'What makes an export verifiable?',
+        options: [
+          'A pretty report',
+          'File path and hash',
+          'A verbal summary',
+          'A screenshot only',
+        ],
+        correctIndex: 1, explanation: 'Others must be able to check the same bytes.',
+        revisionTopic: 'Evidence', revisionLessonId: 'cy-143', revisionTimestamp: '33:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-144', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 2 · Memory Forensics with Volatility', summary: 'What only lives in RAM: running processes, injected code, network connections and credentials that vanish on shutdown.', durationMinutes: 45,
+    format: 'Video class',
+    creator: {
+      name: 'DFIRScience', platform: 'YouTube', role: 'DFIR research channel',
+      url: 'https://www.youtube.com/watch?v=Uk3DEgY5Ue8',
+      licenseNote: 'Official public YouTube upload · rights stay with DFIRScience',
+      avatar: avatarDataUri('DFIRScience'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'Uk3DEgY5Ue8', title: 'Introduction to Memory Forensics with Volatility 3', channel: 'DFIRScience',
+      url: 'https://www.youtube.com/watch?v=Uk3DEgY5Ue8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Memory holds what disk never sees: processes, connections, injected code.',
+      'Capture memory before shutdown or the evidence is gone.',
+      'Compare process relationships to spot injection.',
+    ],
+    readingBody: [
+      'Modern malware often leaves no file on disk; it lives in memory, which makes a RAM capture the only record of the intrusion.',
+      'Analysis is comparative: a process with no parent, or a browser spawning PowerShell, is a signal.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Shutting down destroys the evidence. Capture memory first.', es: 'Apagar destruye la evidencia. Captura la memoria primero.', fr: 'Éteindre détruit les preuves. Capturez la mémoire d’abord.', yo: 'Pípa ẹ̀rọ pa ẹ̀rí run. Gba ìrántí kọ́kọ́.' },
+      },
+      {
+        id: 'c2', time: '21:10', seconds: 1270,
+        text: { en: 'A process with no parent, or a browser spawning PowerShell. That is the signal.', es: 'Un proceso sin padre, o un navegador lanzando PowerShell. Esa es la señal.', fr: 'Un processus sans parent, ou un navigateur lançant PowerShell. C’est le signal.', yo: 'Ìlànà tí kò ní bàbá, tàbí browser tí ń dá PowerShell. Àmì ni yẹn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy144-q1', prompt: 'Why capture memory before shutdown?',
+        options: [
+          'It is faster',
+          'RAM contents disappear when power is lost',
+          'It saves disk space',
+          'To avoid updates',
+        ],
+        correctIndex: 1, explanation: 'Volatile evidence must be collected live.',
+        revisionTopic: 'Volatility', revisionLessonId: 'cy-144', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy144-q2', prompt: 'What suggests process injection?',
+        options: [
+          'A signed system process',
+          'An unexpected parent-child relationship',
+          'Many browser tabs',
+          'A large page file',
+        ],
+        correctIndex: 1, explanation: 'Anomalies live in relationships, not names.',
+        revisionTopic: 'Analysis', revisionLessonId: 'cy-144', revisionTimestamp: '21:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-145', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 3 · Writing the Forensic Report', summary: 'Turning artefacts into a case file a decision maker can act on — findings, method, limitations and exhibits.', durationMinutes: 24,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'State findings first, then method, then exhibits with hashes.',
+      'Separate what the evidence shows from what you infer.',
+      'Name your limitations: unallocated space, time skew, missing logs.',
+    ],
+    readingBody: [
+      'A forensic report is read by people who will not open your tools; if page one does not say what happened and how confident you are, the work is wasted.',
+      'Keep certainty precise: "the log records", "consistent with", "we cannot determine". Overstating one finding discredits thirty others.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'What the evidence shows, then what you infer. Never blend the two.', es: 'Lo que muestra la evidencia, luego lo que infieres. Nunca mezcles.', fr: 'Ce que montre la preuve, puis ce que vous en déduisez. Ne mélangez jamais.', yo: 'Ohun tí ẹ̀rí fi hàn, lẹ́yìn náà ohun tí o rò. Má dà wọ́n pọ̀.' },
+      },
+      {
+        id: 'c2', time: '15:20', seconds: 920,
+        text: { en: 'Name your limitations. Confidence stated honestly is credibility.', es: 'Nombra tus limitaciones. La confianza honesta es credibilidad.', fr: 'Nommez vos limites. Une confiance honnête est une crédibilité.', yo: 'Sọ àwọn ààlà rẹ. Ìgbẹ́kẹ̀lé tí ó jẹ́ òtítọ́ jẹ́ ìgbọ́kànlé.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy145-q1', prompt: 'Why separate evidence from inference?',
+        options: [
+          'Style',
+          'Readers must see what is proven and what is judged',
+          'To shorten the report',
+          'Legal requirement only',
+        ],
+        correctIndex: 1, explanation: 'Blending them misleads decision makers.',
+        revisionTopic: 'Reporting', revisionLessonId: 'cy-145', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy145-q2', prompt: 'Why state limitations?',
+        options: [
+          'To seem humble',
+          'Honest confidence makes the other findings credible',
+          'To fill space',
+          'To avoid blame',
+        ],
+        correctIndex: 1, explanation: 'Precision of certainty is professional practice.',
+        revisionTopic: 'Credibility', revisionLessonId: 'cy-145', revisionTimestamp: '15:20',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -8014,8 +9189,8 @@ export const INITIAL_STATE: AppState = {
       difficulty: 'Beginner',
       summary: 'Understand how systems break, then defend one for real: audit a system you own, fix three findings and publish the report.',
       coverImage: MEDIA.studyRoomTwo,
-      estimatedWeeks: 22,
-      totalHours: 140,
+      estimatedWeeks: 27,
+      totalHours: 168,
       prerequisites: [
         'Comfort using a computer and its settings',
         'Willingness to work only on systems you own or have written permission to test',
@@ -8102,6 +9277,22 @@ export const INITIAL_STATE: AppState = {
           description: 'NIST, risk registers and vulnerability management as an assurance loop.',
           estimatedHours: 14,
           lessonIds: ['cy-123', 'cy-118'],
+        },
+        {
+          id: 'cy-t9',
+          title: 'Track · Application Security',
+          stageLabel: 'Track',
+          description: 'OWASP Top 10, SQL injection, XSS and secure code review.',
+          estimatedHours: 10,
+          lessonIds: ['cy-138', 'cy-139', 'cy-140', 'cy-141'],
+        },
+        {
+          id: 'cy-t10',
+          title: 'Track · Digital Forensics',
+          stageLabel: 'Track',
+          description: 'Process and custody, disk and memory analysis, and the case report.',
+          estimatedHours: 12,
+          lessonIds: ['cy-142', 'cy-143', 'cy-144', 'cy-145'],
         },
         {
           id: 'cy-m9',
@@ -8201,6 +9392,28 @@ export const INITIAL_STATE: AppState = {
           lessonId: 'cy-901',
           status: 'locked',
         },
+        {
+          id: 'cy-sn9',
+          label: 'App security',
+          stage: 'Systems',
+          level: 6,
+          x: 900,
+          y: 120,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-138',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn10',
+          label: 'Forensics',
+          stage: 'Systems',
+          level: 7,
+          x: 900,
+          y: 220,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-142',
+          status: 'locked',
+        },
       ],
     },
     {
@@ -8211,8 +9424,8 @@ export const INITIAL_STATE: AppState = {
       difficulty: 'Beginner',
       summary: 'Turn one repetitive job into a working automation, with logging, a failure path and a cost per run you can defend.',
       coverImage: MEDIA.frontendWarm,
-      estimatedWeeks: 9,
-      totalHours: 40,
+      estimatedWeeks: 15,
+      totalHours: 68,
       prerequisites: [
         'Comfort editing a file and following technical steps',
         'Willingness to start with a small task you genuinely repeat',
@@ -8227,45 +9440,61 @@ export const INITIAL_STATE: AppState = {
       lastLessonId: 'ai-101',
       modules: [
         {
-          id: 'ai-m1',
-          title: 'Module 1 · What Agentic AI Actually Is',
-          stageLabel: 'Level 1',
-          description: 'Models, tools, goals and loops — and the prerequisites that actually matter.',
-          estimatedHours: 9,
-          lessonIds: ['ai-101', 'ai-102'],
+          id: 'ai-f1',
+          title: 'Foundation · What Automation Really Is',
+          stageLabel: 'Foundation',
+          description: 'The vocabulary before any tool: agentic systems, JSON, APIs and webhooks.',
+          estimatedHours: 10,
+          lessonIds: ['ai-101', 'ai-102', 'ai-108', 'ai-109'],
         },
         {
-          id: 'ai-m2',
-          title: 'Module 2 · Build Your First Automation',
-          stageLabel: 'Level 2',
-          description: 'One repetitive task automated, then split into narrow, testable steps.',
+          id: 'ai-t1',
+          title: 'Track · Workflow Automation',
+          stageLabel: 'Track',
+          description: 'Build, harden and monitor a real workflow: n8n, retries, idempotency, scheduling.',
           estimatedHours: 16,
-          lessonIds: ['ai-103', 'ai-104'],
+          lessonIds: ['ai-110', 'ai-103', 'ai-111', 'ai-112'],
         },
         {
-          id: 'ai-m3',
-          title: 'Module 3 · Under the Hood',
-          stageLabel: 'Level 3',
-          description: 'What machine learning is, and the smallest real model you can read.',
-          estimatedHours: 9,
-          lessonIds: ['ai-105', 'ai-106'],
+          id: 'ai-t2',
+          title: 'Track · Agents, Tools and Retrieval',
+          stageLabel: 'Track',
+          description: 'Function calling, RAG and memory — how a model gets hands and knowledge.',
+          estimatedHours: 14,
+          lessonIds: ['ai-104', 'ai-113', 'ai-114', 'ai-115'],
+        },
+        {
+          id: 'ai-t3',
+          title: 'Track · Model Literacy and Evaluation',
+          stageLabel: 'Track',
+          description: 'What machine learning is, what a prediction means, and how to measure output honestly.',
+          estimatedHours: 10,
+          lessonIds: ['ai-105', 'ai-106', 'ai-116'],
+        },
+        {
+          id: 'ai-t4',
+          title: 'Track · Safety, Cost and Operations',
+          stageLabel: 'Track',
+          description: 'Prompt injection, token budgets, guardrails and human approval points.',
+          estimatedHours: 8,
+          lessonIds: ['ai-117', 'ai-118', 'ai-119'],
         },
         {
           id: 'ai-m9',
-          title: 'Module 4 · Capstone · Automate One Job End-to-End',
+          title: 'Capstone · Automate One Job End-to-End',
           stageLabel: 'Capstone',
           description: 'Trigger to output, with logging, failure path and a published cost per run.',
-          estimatedHours: 6,
+          estimatedHours: 8,
           lessonIds: ['ai-901'],
         },
       ],
       skillTree: [
         {
           id: 'ai-sn1',
-          label: 'Agent basics',
+          label: 'Automation basics',
           stage: 'Foundations',
           level: 1,
-          x: 100,
+          x: 60,
           y: 120,
           prerequisiteIds: [],
           lessonId: 'ai-101',
@@ -8273,34 +9502,56 @@ export const INITIAL_STATE: AppState = {
         },
         {
           id: 'ai-sn2',
-          label: 'First automation',
+          label: 'Workflows',
           stage: 'Craft',
           level: 2,
-          x: 310,
+          x: 230,
           y: 120,
           prerequisiteIds: ['ai-sn1'],
-          lessonId: 'ai-103',
+          lessonId: 'ai-110',
           status: 'locked',
         },
         {
           id: 'ai-sn3',
-          label: 'Model literacy',
+          label: 'Agents & RAG',
           stage: 'Practice',
           level: 3,
-          x: 520,
+          x: 400,
           y: 120,
           prerequisiteIds: ['ai-sn2'],
-          lessonId: 'ai-105',
+          lessonId: 'ai-113',
           status: 'locked',
         },
         {
           id: 'ai-sn4',
-          label: 'Automated job',
-          stage: 'Capstone',
+          label: 'Evaluation',
+          stage: 'Systems',
           level: 4,
-          x: 720,
+          x: 560,
           y: 120,
           prerequisiteIds: ['ai-sn3'],
+          lessonId: 'ai-116',
+          status: 'locked',
+        },
+        {
+          id: 'ai-sn5',
+          label: 'Safety & cost',
+          stage: 'Systems',
+          level: 5,
+          x: 710,
+          y: 120,
+          prerequisiteIds: ['ai-sn4'],
+          lessonId: 'ai-117',
+          status: 'locked',
+        },
+        {
+          id: 'ai-sn6',
+          label: 'Automated job',
+          stage: 'Capstone',
+          level: 6,
+          x: 860,
+          y: 120,
+          prerequisiteIds: ['ai-sn5'],
           lessonId: 'ai-901',
           status: 'locked',
         },

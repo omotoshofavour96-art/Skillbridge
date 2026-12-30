@@ -323,3 +323,21 @@ Skill nodes renamed cy-sn1..8 to stop module/node id collision.
 ### Remaining tracks to build (one wave at a time): Application Security · Digital Forensics · Threat Intelligence · Malware Analysis · Security Engineering · Security Architecture · Mobile · IoT · Industrial · Cryptography · Security Research · Cybersecurity Management — each with Levels 1-7 (absolute beginner → expert).
 
 ### AI Automation: same restructure still pending (currently 7 lessons).
+
+## Round 10 — AI Automation rebuilt as a full course + 2 more cyber tracks
+
+Build 1,141.88 kB. **115 lessons, 8 pathways.** Verified locally: 8/8 pathways, AI roadmap 6 modules · 15 wks / 68 h, iframe xOS0BhhdUbo, ERRORS none.
+
+**AI Automation & Agents: 7 → 19 lessons, 6 modules, 15 wks · 68 h**
+- Foundation (4): What Agentic AI Is (Krish Naik) · Prerequisites (Krish Naik) · JSON (Hostinger cj3h3Fb10QY) · APIs & webhooks (Mfzucn4f9Xk)
+- Track · Workflow Automation (4): n8n build (Charlie Chang Fy1UCBcgF2o) · automate one task (Sabrina) · retries & idempotency · scheduling & monitoring
+- Track · Agents, Tools & Retrieval (4): sub-agents (AI Jason) · function calling (38MNPj2o37c) · RAG (IBM T-D1OfcDW1M) · memory & context
+- Track · Model Literacy & Evaluation (3): what ML is (codebasics) · linear regression (codebasics) · evaluation with a rubric
+- Track · Safety, Cost & Ops (3): prompt injection (IBM jrHRe9lSqqA) · token budgets · human-in-the-loop
+- Capstone · Automate One Job End-to-End
+
+**Cybersecurity: 38 → 46 lessons, 12 modules, 27 wks · 168 h**
+- New Track · Application Security (4): OWASP Top 10 (Aikido Jzr0Jdnq_EI) · SQL injection (Hacksplaining wcaiKgQU6VE) · XSS (PwnFunction EoaDgUgS6QA) · secure code review
+- New Track · Digital Forensics (4): process & chain of custody · disk imaging with Autopsy (Motashem Hamdan SUkWtar5PtI) · memory with Volatility 3 (DFIRScience Uk3DEgY5Ue8) · the forensic report
+
+Remaining cyber tracks: Threat Intelligence · Malware Analysis · Security Engineering · Security Architecture · Mobile · IoT · Industrial · Cryptography · Security Research · Cybersecurity Management.
