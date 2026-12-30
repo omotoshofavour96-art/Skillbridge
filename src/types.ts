@@ -44,6 +44,17 @@ export interface QuizQuestion {
   revisionTimestamp: string;
 }
 
+/** An official, embeddable video supplied by the credited creator's own channel. */
+export interface LessonVideo {
+  provider: 'youtube' | 'vimeo';
+  id: string;
+  title: string;
+  channel: string;
+  url: string;
+  /** Views are counted by the host platform, on the creator's own channel. */
+  note?: string;
+}
+
 export interface Lesson {
   id: string;
   pathwayId: string;
@@ -57,6 +68,8 @@ export interface Lesson {
   keyTakeaways: string[];
   transcript: TranscriptCue[];
   captionsAvailable: boolean;
+  /** When present, the lesson plays inside SkillBridge via the creator's official player. */
+  video?: LessonVideo;
   quiz: QuizQuestion[];
   isExam?: boolean;
   examTitle?: string;

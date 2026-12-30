@@ -265,7 +265,27 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
           {/* Header & Creator Attribution */}
           <div className="card-surface rounded-2xl overflow-hidden">
             {/* Media stage OR Lightweight Text-First card */}
-            {!state.lowBandwidthMode && !lesson.isExam ? (
+            {!state.lowBandwidthMode && !lesson.isExam && lesson.video ? (
+              <div className="w-full bg-[#0F1E36]">
+                <div className="relative aspect-[16/9] max-h-[420px] w-full">
+                  <iframe
+                    className="absolute inset-0 h-full w-full"
+                    src={`https://www.${lesson.video.provider === 'youtube' ? 'youtube-nocookie' : 'vimeo'}.com/embed/${lesson.video.id}?rel=0&modestbranding=1`}
+                    title={`${lesson.video.title} — ${lesson.video.channel}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 bg-[#132D55] px-4 py-2 text-[11.5px] text-[#C9D7EA]">
+                  <Info className="h-3.5 w-3.5 shrink-0 text-[#23B5C4]" aria-hidden="true" />
+                  <span>
+                    Playing the creator&apos;s official upload. Views and any earnings count on{' '}
+                    <span className="font-semibold text-white">{lesson.video.channel}</span>&apos;s channel.
+                  </span>
+                </div>
+              </div>
+            ) : !state.lowBandwidthMode && !lesson.isExam ? (
               <div className="relative aspect-[16/9] max-h-[380px] w-full bg-[#172B4D] overflow-hidden">
                 <img
                   src={lesson.thumbnail}
@@ -367,8 +387,17 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                 <Info className="h-3.5 w-3.5 shrink-0 text-[#087F8C]" aria-hidden="true" />
                 <span className="font-semibold text-[#173B70]">Guided transcript preview.</span>
                 <span>
-                  The full class is hosted by {lesson.creator.platform} — use “Open source” below the credits to read or
-                  watch it there, under their terms.
+                  {lesson.video ? (
+                    <>
+                      The class above plays from {lesson.video.channel}&apos;s own upload — use “Open video” to watch it
+                      on YouTube, or “Open source” for the written material from {lesson.creator.platform}.
+                    </>
+                  ) : (
+                    <>
+                      The full class is hosted by {lesson.creator.platform} — use “Open source” below the credits to read
+                      or watch it there, under their terms.
+                    </>
+                  )}
                 </span>
               </div>
             )}
@@ -431,6 +460,17 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                     </div>
                   </div>
                 </div>
+                {lesson.video && (
+                  <a
+                    href={lesson.video.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#087F8C] hover:bg-[#F5F7FA]"
+                  >
+                    Open video
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
                 {lesson.creator.url.startsWith('http') && (
                   <a
                     href={lesson.creator.url}
