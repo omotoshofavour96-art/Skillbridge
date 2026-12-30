@@ -720,19 +720,25 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-[16px] font-bold text-[#172B4D]">
-                {seatName ? `Mentor desk · ${seatName}` : 'Mentor desk · every mentor'}
+                {seatName
+                  ? isAdmin
+                    ? `Mentor desk · ${seatName} + every mentor`
+                    : `Mentor desk · ${seatName}`
+                  : 'Mentor desk · every mentor'}
               </h2>
               <StatusBadge tone="teal" icon="shield" label={`${openCount} open`} />
               {seatName ? <StatusBadge tone="navy" icon="check" label="Your seat" /> : null}
             </div>
             <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-[#5F7087]">
-              {seatName
+              {seatName && !isAdmin
                 ? 'These are your own deals. When a learner records a transfer, check your bank account, then confirm and book the slot. Nobody else can see this money.'
+                : seatName && isAdmin
+                ? `You hold the ${seatName} seat and you are an administrator, so every mentor’s deals are listed here. The ones addressed to ${seatName} are yours to confirm.`
                 : 'Every mentor’s deals in one place, for oversight. A mentor only ever sees the deals where they hold the seat.'}
             </p>
           </div>
 
-          <MoneySummary rows={deskRows} combined={isAdmin && !seatMentorId} />
+          <MoneySummary rows={deskRows} combined={isAdmin} />
 
           {seatMentorId ? (
             <PayoutForm

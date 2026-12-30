@@ -576,7 +576,11 @@ Mentorship was a screen with no money in it. It now runs the whole loop: request
   - **Learner** → on their request card, their mentor's real bank details with one-tap copy, and a line saying plainly that the account belongs to the mentor, not SkillBridge.
 - While the migration is unapplied the page falls back to Round 22 behaviour (`my_mentor_seat` missing → probe `ready:false`), so nothing breaks in the meantime.
 
-**QA (`qa/round23-play.cjs`)** — placement + mentorship, 0 console errors. Screenshots `qa/screenshots/9Z-placement.png`, `10A-mentorship-payout.png`.
+**QA**
+- `qa/round23-play.cjs` — placement (panel, 3 shortcuts, lesson picker, jump inside the player) + learner mentorship request: all pass, 0 console errors. Screenshot `qa/screenshots/9Z-placement.png`.
+- `qa/round23c-mock.cjs` — the post-migration screens exercised with mocked REST replies, so they are proven before the database is touched: mentor desk with own deals and money tiles ✓, payout form saves and flips to *Learners can pay you* ✓, learner card shows the mentor's bank/name/number with 3 copy buttons and "belongs to your mentor, not to SkillBridge" ✓, admin seat directory lists 6 seats (5 open + 1 seated with email + payout badge) with 5 *Give seat* buttons ✓, 0 console errors. Screenshots `10B-mentor-own-desk.png`, `10C-learner-sees-mentor-account.png`, `10E-admin-seats.png`.
+- `qa/round23b-play.cjs` — the real end-to-end run (mentor signs up → admin gives seat → mentor saves bank details → learner pays → mentor confirms → learner sees the link). It reports "SEATS NOT ENABLED YET" and exits cleanly until the migration is applied, then runs the whole loop.
+- Screenshot `10A-mentorship-payout.png` — pre-migration learner state (honest "payout details not added yet" note).
 **Purge helper** — `qa/purge-qa.cjs` deletes QA accounts through the public API (`delete_my_account`), so QA leaves no rows behind even without database access.
 
 ### Choose where you start (placement, not a gate)
