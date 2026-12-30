@@ -386,3 +386,19 @@ export interface MentorshipRequest {
   created_at: string;
   updated_at: string;
 }
+
+
+export interface MentorPayout {
+  mentor_id: string;
+  bank_name: string;
+  account_name: string;
+  account_number: string;
+  payment_note: string;
+}
+
+export interface MentorSeat {
+  mentor_id: string;
+  claimed: boolean;
+  claimed_email: string | null;
+  payout_ready: boolean;
+}

@@ -16,13 +16,12 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
-import { AppState, MentorshipRequest } from '../../types';
+import { AppState, MentorshipRequest, MentorPayout, MentorSeat } from '../../types';
 import { StatusBadge } from '../StatusBadge';
 import {
   MENTORS,
   PACKAGES,
   PAYMENT,
-  paymentDetailsReady,
   MENTOR_BY_ID,
   PACKAGE_BY_ID,
 } from '../../data/mentorship';
@@ -30,11 +29,16 @@ import {
   STATUS_COPY,
   cancelMyRequest,
   createMentorshipRequest,
+  listMentorBook,
+  listMentorPayouts,
   listMentorshipQueue,
   listMyRequests,
   markPaymentSent,
+  mentorSeatDirectory,
+  myMentorSeat,
   staffUpdateRequest,
 } from '../../services/mentorship';
+import { MoneySummary, PayoutDetails, PayoutForm, SeatDirectory } from './MentorDesk';
 
 interface MentorshipViewProps {
   state: AppState;
@@ -80,10 +84,13 @@ function formatWhen(iso: string | null): string | null {
 
 const RequestCard: React.FC<{
   request: MentorshipRequest;
-  isStaff: boolean;
+  /** administrator, or the mentor who holds the seat this deal belongs to */
+  canManage: boolean;
+  /** the mentor's own bank details, visible only to that mentor, an admin, and this learner */
+  payout?: MentorPayout | null;
   onRefresh: () => void;
   onShowToast: (message: string) => void;
-}> = ({ request, isStaff, onRefresh, onShowToast }) => {
+}> = ({ request, canManage, payout, onRefresh, onShowToast }) => {
   const [reference, setReference] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -167,9 +174,19 @@ const RequestCard: React.FC<{
         </p>
       ) : null}
 
-      <p className="mt-3 text-[12.5px] text-[#5F7087]">
-        You asked for: <em>{request.preferred_window}</em>
-      </p>
+      {canManage ? (
+        <p className="mt-3 text-[12.5px] text-[#5F7087]">
+          <strong className="font-semibold text-[#33445C]">
+            {request.learner_name || request.learner_email || 'A learner'}
+          </strong>
+          {request.learner_email ? ` · ${request.learner_email}` : ''} asked for:{' '}
+          <em>{request.preferred_window}</em>
+        </p>
+      ) : (
+        <p className="mt-3 text-[12.5px] text-[#5F7087]">
+          You asked for: <em>{request.preferred_window}</em>
+        </p>
+      )}
 
       {/* Learner: record the transfer */}
       {request.status === 'awaiting_payment' && (
@@ -177,28 +194,12 @@ const RequestCard: React.FC<{
           <div className="flex items-center gap-2 text-[13px] font-bold text-[#734A00]">
             <Banknote className="h-4 w-4" aria-hidden="true" /> Pay {naira(request.amount_ng)} to confirm this slot
           </div>
-          {paymentDetailsReady ? (
-            <dl className="mt-2 grid gap-1 text-[13px] text-[#4A3A16]">
-              <div className="flex gap-2">
-                <dt className="font-semibold">Bank:</dt>
-                <dd>{PAYMENT.bankName}</dd>
-              </div>
-              <div className="flex gap-2">
-                <dt className="font-semibold">Account name:</dt>
-                <dd>{PAYMENT.accountName}</dd>
-              </div>
-              <div className="flex gap-2">
-                <dt className="font-semibold">Account number:</dt>
-                <dd className="tnum font-bold tracking-wide">{PAYMENT.accountNumber}</dd>
-              </div>
-            </dl>
-          ) : (
-            <p className="mt-2 text-[13px] leading-relaxed text-[#4A3A16]">
-              Transfer details are sent to <strong className="font-semibold">{request.learner_email}</strong> with
-              your request confirmation — usually within a few hours. Once you have paid, paste your reference
-              below so a mentor can match it.
-            </p>
-          )}
+          <PayoutDetails
+            payout={payout}
+            mentorName={request.mentor_name}
+            amountLabel={naira(request.amount_ng)}
+            onShowToast={onShowToast}
+          />
           <p className="mt-2 text-[12.5px] leading-relaxed text-[#4A3A16]">{PAYMENT.note}</p>
           <label
             htmlFor={`ref-${request.id}`}
@@ -233,17 +234,18 @@ const RequestCard: React.FC<{
         </div>
       )}
 
-      {request.status === 'payment_sent' && request.payment_reference ? (
+      {request.payment_reference ? (
         <p className="mt-3 text-[12.5px] text-[#475870]">
-          Reference recorded: <strong className="tnum font-semibold">{request.payment_reference}</strong>
+          {canManage ? 'Transfer reference given by the learner: ' : 'Reference recorded: '}
+          <strong className="tnum font-semibold">{request.payment_reference}</strong>
         </p>
       ) : null}
 
-      {/* Mentor / admin controls */}
-      {isStaff && request.status !== 'completed' && request.status !== 'cancelled' && (
+      {/* Mentor controls: only the mentor holding this seat, or an administrator */}
+      {canManage && request.status !== 'completed' && request.status !== 'cancelled' && (
         <div className="mt-4 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-4">
           <div className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-wide text-[#173B70]">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Mentor desk
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Check your bank, then confirm
           </div>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             <input
@@ -321,7 +323,7 @@ const RequestCard: React.FC<{
         </div>
       )}
 
-      {!isStaff && (request.status === 'awaiting_payment' || request.status === 'payment_sent') && (
+      {!canManage && (request.status === 'awaiting_payment' || request.status === 'payment_sent') && (
         <button
           type="button"
           disabled={busy !== null}
@@ -350,10 +352,18 @@ const RequestCard: React.FC<{
 export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToast }) => {
   const { account } = useAuth();
   const roles = account?.roles ?? ['learner'];
-  const isStaff = roles.includes('tutor') || roles.includes('admin');
+  const isAdmin = roles.includes('admin');
+  const legacyStaff = isAdmin || roles.includes('tutor');
 
   const [mine, setMine] = useState<MentorshipRequest[]>([]);
-  const [queue, setQueue] = useState<MentorshipRequest[]>([]);
+  /** deals the caller may act on: their own seat's deals as a mentor, or every deal as an admin */
+  const [book, setBook] = useState<MentorshipRequest[]>([]);
+  const [payouts, setPayouts] = useState<Record<string, MentorPayout>>({});
+  const [seats, setSeats] = useState<MentorSeat[]>([]);
+  /** the mentor seat this account holds, if any */
+  const [seatMentorId, setSeatMentorId] = useState<string | null>(null);
+  /** false until the mentor-seat migration has run on the database */
+  const [seatsEnabled, setSeatsEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -374,15 +384,35 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
     if (!account) return;
     setLoadError(null);
     try {
+      const probe = await myMentorSeat();
+      setSeatsEnabled(probe.ready);
+      setSeatMentorId(probe.seat);
+
       const mineRows = await listMyRequests(account.id);
       setMine(mineRows);
-      if (isStaff) setQueue(await listMentorshipQueue());
+
+      // Bank details: only for mentors this account may see — their own seat and
+      // any mentor they have a live request with. Row level security decides.
+      const mentorIds = mineRows.map((r) => r.mentor_id);
+      if (probe.seat) mentorIds.push(probe.seat);
+      setPayouts(probe.ready ? await listMentorPayouts(mentorIds) : {});
+
+      if (probe.ready && (probe.seat || isAdmin)) {
+        setBook(await listMentorBook());
+      } else if (!probe.ready && legacyStaff) {
+        // Older database without mentor seats: keep the previous behaviour.
+        setBook(await listMentorshipQueue());
+      } else {
+        setBook([]);
+      }
+
+      setSeats(probe.ready && isAdmin ? await mentorSeatDirectory() : []);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Could not load your mentorship requests.');
     } finally {
       setLoading(false);
     }
-  }, [account, isStaff]);
+  }, [account, isAdmin, legacyStaff]);
 
   useEffect(() => {
     void refresh();
@@ -390,6 +420,23 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
 
   const activeRequest = mine.find((r) => r.status !== 'cancelled');
   const pack = PACKAGE_BY_ID[packageId];
+
+  const canManage = (r: MentorshipRequest) =>
+    isAdmin || (seatsEnabled && Boolean(seatMentorId) && r.mentor_id === seatMentorId);
+  const canSeeDesk = seatsEnabled ? isAdmin || Boolean(seatMentorId) : legacyStaff;
+  const deskOrder: Record<string, number> = {
+    payment_sent: 0,
+    awaiting_payment: 1,
+    confirmed: 2,
+    completed: 3,
+    cancelled: 4,
+  };
+  const deskRows = book
+    .filter((r) => (seatsEnabled && !isAdmin ? r.mentor_id === seatMentorId : true))
+    .slice()
+    .sort((a, b) => (deskOrder[a.status] ?? 9) - (deskOrder[b.status] ?? 9));
+  const openCount = deskRows.filter((r) => r.status !== 'cancelled' && r.status !== 'completed').length;
+  const seatName = seatMentorId ? MENTOR_BY_ID[seatMentorId]?.name ?? seatMentorId : null;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -440,9 +487,9 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
             <div className="flex items-center gap-1.5 font-bold">
               <Lock className="h-4 w-4" aria-hidden="true" /> No card details here
             </div>
-            <p className="mt-1 max-w-[240px]">
-              You request a session, pay by bank transfer, then record the reference. A mentor confirms it. No
-              payment data is stored in this app.
+            <p className="mt-1 max-w-[250px]">
+              You request a session, pay by bank transfer straight to your mentor’s own account, then record the
+              reference. That mentor confirms it. No payment data is stored in this app.
             </p>
           </div>
         </div>
@@ -464,7 +511,8 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
           <h2 className="text-[16px] font-bold text-[#172B4D]">Your request</h2>
           <RequestCard
             request={activeRequest}
-            isStaff={isStaff}
+            canManage={canManage(activeRequest)}
+            payout={payouts[activeRequest.mentor_id] ?? null}
             onRefresh={() => void refresh()}
             onShowToast={onShowToast}
           />
@@ -666,27 +714,51 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
         </div>
       </section>
 
-      {/* Staff desk */}
-      {isStaff ? (
-        <section>
-          <div className="flex items-center gap-2">
-            <h2 className="text-[16px] font-bold text-[#172B4D]">Mentor desk</h2>
-            <StatusBadge tone="teal" icon="shield" label={`${queue.length} open`} />
+      {/* Mentor desk — the mentor whose deals these are, and administrators */}
+      {canSeeDesk ? (
+        <section className="space-y-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-[16px] font-bold text-[#172B4D]">
+                {seatName ? `Mentor desk · ${seatName}` : 'Mentor desk · every mentor'}
+              </h2>
+              <StatusBadge tone="teal" icon="shield" label={`${openCount} open`} />
+              {seatName ? <StatusBadge tone="navy" icon="check" label="Your seat" /> : null}
+            </div>
+            <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-[#5F7087]">
+              {seatName
+                ? 'These are your own deals. When a learner records a transfer, check your bank account, then confirm and book the slot. Nobody else can see this money.'
+                : 'Every mentor’s deals in one place, for oversight. A mentor only ever sees the deals where they hold the seat.'}
+            </p>
           </div>
-          <p className="mt-1 text-[12.5px] text-[#5F7087]">
-            Confirm a payment, book the slot and leave a note. Learners see the change the moment you save it.
-          </p>
-          <div className="mt-3 space-y-3">
-            {queue.length === 0 ? (
+
+          <MoneySummary rows={deskRows} combined={isAdmin && !seatMentorId} />
+
+          {seatMentorId ? (
+            <PayoutForm
+              mentorId={seatMentorId}
+              payout={payouts[seatMentorId] ?? null}
+              onSaved={(saved) => setPayouts((prev) => ({ ...prev, [saved.mentor_id]: saved }))}
+              onShowToast={onShowToast}
+            />
+          ) : null}
+
+          {isAdmin && seatsEnabled ? (
+            <SeatDirectory seats={seats} onChanged={() => void refresh()} onShowToast={onShowToast} />
+          ) : null}
+
+          <div className="space-y-3">
+            {deskRows.length === 0 ? (
               <p className="rounded-2xl border border-[#DFE6EF] bg-white p-4 text-[13px] text-[#5F7087]">
-                Nothing waiting right now.
+                Nothing here yet. New requests land on this desk the moment a learner books.
               </p>
             ) : (
-              queue.map((r) => (
+              deskRows.map((r) => (
                 <RequestCard
                   key={r.id}
                   request={r}
-                  isStaff
+                  canManage={canManage(r)}
+                  payout={null}
                   onRefresh={() => void refresh()}
                   onShowToast={onShowToast}
                 />

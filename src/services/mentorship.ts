@@ -1,5 +1,5 @@
 import { supabase, isBackendConfigured } from '../lib/supabase';
-import { MentorshipRequest, MentorshipStatus } from '../types';
+import { MentorshipRequest, MentorshipStatus, MentorPayout, MentorSeat } from '../types';
 import { PACKAGE_BY_ID, MENTOR_BY_ID } from '../data/mentorship';
 
 /**
@@ -168,3 +168,153 @@ export const STATUS_COPY: Record<MentorshipStatus, { label: string; help: string
     help: 'This request was cancelled and nothing further is owed.',
   },
 };
+
+/* ------------------------------------------------------------------ */
+/* Mentor seats and payout details                                     */
+/*                                                                     */
+/* One seat per mentor in public.mentor_profiles. An administrator     */
+/* gives a seat to the mentor's own account; that account fills in the */
+/* bank details learners pay into and sees the money for its own       */
+/* deals. Bank details are readable only by the seat holder, an        */
+/* administrator, and a learner who has a live request with that       */
+/* mentor — row level security decides, not this file.                 */
+/* ------------------------------------------------------------------ */
+
+function isMissingObject(error: { code?: string | null; message?: string | null } | null): boolean {
+  if (!error) return false;
+  const code = error.code ?? '';
+  const message = error.message ?? '';
+  return (
+    code === 'PGRST202' ||
+    code === 'PGRST205' ||
+    code === '42883' ||
+    code === '42P01' ||
+    /could not find the function|does not exist/i.test(message)
+  );
+}
+
+export interface SeatProbe {
+  /** false while the mentor-seat migration has not been applied to the database yet */
+  ready: boolean;
+  /** the seat this account holds, if any */
+  seat: string | null;
+}
+
+export async function myMentorSeat(): Promise<SeatProbe> {
+  if (!isBackendConfigured) return { ready: false, seat: null };
+  const { data, error } = await supabase.rpc('my_mentor_seat');
+  if (error) {
+    if (isMissingObject(error)) return { ready: false, seat: null };
+    throw new Error(error.message);
+  }
+  return { ready: true, seat: (data as string | null) ?? null };
+}
+
+/** Every request visible to the caller: their own deals as a mentor, or all of them as an admin. */
+export async function listMentorBook(): Promise<MentorshipRequest[]> {
+  if (!isBackendConfigured) return [];
+  const { data, error } = await supabase
+    .from(TABLE)
+    .select(SELECT)
+    .order('created_at', { ascending: false })
+    .limit(200);
+
+  if (error) throw new Error(error.message);
+  return (data ?? []) as MentorshipRequest[];
+}
+
+const PAYOUT_COLUMNS = 'mentor_id, bank_name, account_name, account_number, payment_note';
+
+/** Bank details for the mentors the caller is allowed to see (RLS filters the rest out). */
+export async function listMentorPayouts(mentorIds: string[]): Promise<Record<string, MentorPayout>> {
+  const unique = Array.from(new Set(mentorIds.filter(Boolean)));
+  if (!isBackendConfigured || unique.length === 0) return {};
+  const { data, error } = await supabase
+    .from('mentor_profiles')
+    .select(PAYOUT_COLUMNS)
+    .in('mentor_id', unique);
+
+  if (error) {
+    if (isMissingObject(error)) return {};
+    throw new Error(error.message);
+  }
+  const map: Record<string, MentorPayout> = {};
+  (data ?? []).forEach((row) => {
+    const payout = row as MentorPayout;
+    map[payout.mentor_id] = payout;
+  });
+  return map;
+}
+
+export interface PayoutInput {
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  paymentNote: string;
+}
+
+export function payoutIsUsable(payout: MentorPayout | null | undefined): boolean {
+  return Boolean(payout && payout.bank_name.trim() && payout.account_number.trim());
+}
+
+export async function saveMentorPayout(mentorId: string, input: PayoutInput): Promise<MentorPayout> {
+  require_backend();
+  const bankName = input.bankName.trim();
+  const accountName = input.accountName.trim();
+  const accountNumber = input.accountNumber.replace(/\s+/g, '');
+  const paymentNote = input.paymentNote.trim();
+
+  if (bankName.length < 2) throw new Error('Enter the name of your bank, e.g. Guaranty Trust Bank.');
+  if (accountName.length < 2) throw new Error('Enter the account name exactly as your bank shows it.');
+  if (!/^[0-9]{6,20}$/.test(accountNumber)) {
+    throw new Error('An account number is 6 to 20 digits with no letters or spaces.');
+  }
+  if (paymentNote.length > 200) throw new Error('Keep the payment note under 200 characters.');
+
+  const { data, error } = await supabase
+    .from('mentor_profiles')
+    .update({
+      bank_name: bankName,
+      account_name: accountName,
+      account_number: accountNumber,
+      payment_note: paymentNote,
+    })
+    .eq('mentor_id', mentorId)
+    .select(PAYOUT_COLUMNS)
+    .single();
+
+  if (error) {
+    if (isMissingObject(error)) throw new Error('Payout details are not switched on yet.');
+    if (error.code === 'PGRST116') {
+      throw new Error('This account does not hold that mentor seat, so it cannot save payout details.');
+    }
+    throw new Error(error.message);
+  }
+  return data as MentorPayout;
+}
+
+export async function mentorSeatDirectory(): Promise<MentorSeat[]> {
+  require_backend();
+  const { data, error } = await supabase.rpc('mentor_seat_directory');
+  if (error) {
+    if (isMissingObject(error)) throw new Error('Mentor seats are not switched on yet.');
+    throw new Error(error.message);
+  }
+  return (data ?? []) as MentorSeat[];
+}
+
+export async function assignMentorSeat(mentorId: string, email: string): Promise<void> {
+  require_backend();
+  if (!email.includes('@')) throw new Error('Enter the email the mentor signed up with.');
+  const { error } = await supabase.rpc('assign_mentor_seat', {
+    p_mentor_id: mentorId,
+    p_email: email.trim(),
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function releaseMentorSeat(mentorId: string): Promise<void> {
+  require_backend();
+  const { error } = await supabase.rpc('release_mentor_seat', { p_mentor_id: mentorId });
+  if (error) throw new Error(error.message);
+}

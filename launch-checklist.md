@@ -549,3 +549,40 @@ Mentorship was a screen with no money in it. It now runs the whole loop: request
 - QA accounts purged: `auth.users` back to 1, `mentorship_requests` 0.
 
 **To switch on real payments:** fill `PAYMENT` in `src/data/mentorship.ts` with the bank name, account name and account number. Until then the payment card tells the learner their transfer details arrive by email.
+
+## Round 23 — mentors own their money; experienced learners choose where they start (2026-12-30)
+
+**Two corrections from the founder, both built.**
+
+1. *"Who collected the deal should see the money that enters, and all mentors should be able to input their bank details in the app so the learner can see them and pay."*
+2. *"People who are experienced should not have to start at lesson one — they should be able to pick where they want to start."*
+
+### Mentor seats and per-mentor payout details
+
+**Database — `supabase/migrations/0006_mentor_seats.sql`**
+- `public.mentor_profiles`: one row (seat) per mentor — `chidi · hannah · nadia · lucas · amaka · wanjiru`. Columns: `user_id` (the mentor's own account), `bank_name`, `account_name`, `account_number` (6–20 digits, checked), `payment_note`.
+- Seats are handed out by an administrator only: `assign_mentor_seat(mentor_id, email)` / `release_mentor_seat(mentor_id)` / `mentor_seat_directory()`. A stranger cannot claim a seat, so nobody can redirect a learner's payment to their own account. One account, one seat.
+- A seated mentor can update **only** the four payout columns of **only** their own seat (column-level grants + RLS); `user_id` and `mentor_id` are not writable, so they cannot hand the seat on or move their bank details to another mentor.
+- Who can read payout details: the seat holder, a platform administrator, and a learner who has a live request with **that** mentor. Everyone else (stranger, plain tutor, learner with no request, anonymous) reads nothing.
+- `mentorship_requests` gained two policies: `mentorship_select_mentor` / `mentorship_update_mentor` via `is_mentor_seat(mentor_id)`. A plain `tutor` no longer sees the payment queue at all — `is_mentorship_staff()` is now **admin only**.
+- New trigger `protect_mentorship_amount()`: package, amount and learner on a request can never be edited after creation — not by the learner, not by the mentor.
+- Verified in a real Postgres engine (PGlite, migrations run verbatim, Supabase `auth` bits stubbed) — **36/36 checks pass**, including: mentor saves payout details ✓, mentor cannot edit another mentor's seat ✓, stranger/tutor/learner-without-request/anon read 0 rows ✓, learner sees only their own mentor's account ✓, learner cannot self-confirm ✓, mentor cannot confirm another mentor's deal ✓, amount cannot be raised ✓, one account cannot hold two seats ✓, releasing a seat removes access ✓.
+
+**App**
+- `src/components/views/MentorDesk.tsx` — `PayoutForm` (bank, account name, account number, note), `MoneySummary` (money in · transfers to check · not paid yet), `SeatDirectory` (admin: give a seat by email, release it, see who holds what), `PayoutDetails` (learner-facing card with copy buttons for bank, name and number).
+- `MentorshipView` now resolves the signed-in account's seat (`my_mentor_seat()`):
+  - **Mentor with a seat** → *Mentor desk · {name}*: their own deals only, their own money totals, their payout form. The learner's name, email and transfer reference are shown on each card.
+  - **Administrator** → *Mentor desk · every mentor*: all deals for oversight, the seat directory, and payouts visible for support.
+  - **Learner** → on their request card, their mentor's real bank details with one-tap copy, and a line saying plainly that the account belongs to the mentor, not SkillBridge.
+- While the migration is unapplied the page falls back to Round 22 behaviour (`my_mentor_seat` missing → probe `ready:false`), so nothing breaks in the meantime.
+
+**QA (`qa/round23-play.cjs`)** — placement + mentorship, 0 console errors. Screenshots `qa/screenshots/9Z-placement.png`, `10A-mentorship-payout.png`.
+**Purge helper** — `qa/purge-qa.cjs` deletes QA accounts through the public API (`delete_my_account`), so QA leaves no rows behind even without database access.
+
+### Choose where you start (placement, not a gate)
+
+- `PathwayDetailView`: a panel under the pathway hero — *"Already know some of this? Choose where you start."* Three shortcuts (lesson 1 · *I know the basics → Module 3* · *I already work in this → Module 5*, computed from that pathway's own modules) plus a grouped `<select>` of **every lesson by module**. Choosing one previews module, title, minutes and format, then opens that lesson.
+- `LessonPlayerView`: a **Jump to** select in the lesson header listing every lesson of the same pathway with ✓ on completed ones, and "Lesson 14 of 25 — nothing is locked, start wherever you need".
+- Nothing is marked complete unless the learner completes it; nothing is locked. Opening a lesson still updates "Continue pathway" to that point.
+
+**Pending to go live (needs a database run):** `supabase/migrations/0006_mentor_seats.sql` has not been applied to `dfjgmzoghykwlwandiie` yet — no database access in this session. Until it runs: the placement feature is live, and the mentorship page behaves exactly as in Round 22. Once applied, seats, payout details and per-mentor money work with no further code change.

@@ -91,6 +91,9 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   const [projSaved, setProjSaved] = useState(false);
 
   const totalSec = lesson.durationMinutes * 60;
+  // Placement: an experienced learner can jump to any lesson in this pathway.
+  const pathwayLessons = allLessons.filter((l) => l.pathwayId === lesson.pathwayId);
+  const lessonIndex = pathwayLessons.findIndex((l) => l.id === lesson.id);
   const isCompleted = state.completedLessonIds.includes(lesson.id);
   const isBookmarked = state.bookmarkedLessonIds.includes(lesson.id);
   const previousAttempt = state.quizAttempts[lesson.id];
@@ -410,6 +413,37 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                   <p className="text-[14px] text-[#475870] leading-relaxed max-w-2xl">
                     {lesson.summary}
                   </p>
+
+                  {pathwayLessons.length > 1 ? (
+                    <div className="flex flex-wrap items-center gap-2 pt-1.5">
+                      <label
+                        htmlFor="lesson-jump"
+                        className="text-[11.5px] font-bold uppercase tracking-wide text-[#5F7087]"
+                      >
+                        Jump to
+                      </label>
+                      <select
+                        id="lesson-jump"
+                        value={lesson.id}
+                        onChange={(e) => {
+                          if (e.target.value !== lesson.id) onSelectLesson(e.target.value);
+                        }}
+                        className="max-w-[280px] rounded-lg border border-[#D9DEE6] bg-white px-2.5 py-1.5 text-[12.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
+                      >
+                        {pathwayLessons.map((l, i) => (
+                          <option key={l.id} value={l.id}>
+                            {`${i + 1}. ${l.isExam ? 'Final assessment' : l.title}${
+                              state.completedLessonIds.includes(l.id) ? ' ✓' : ''
+                            }`}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="text-[11.5px] text-[#5F7087]">
+                        Lesson {lessonIndex >= 0 ? lessonIndex + 1 : 1} of {pathwayLessons.length} — nothing is
+                        locked, start wherever you need.
+                      </span>
+                    </div>
+                  ) : null}
                 </div>
 
                 {!lesson.isExam && (

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,8 +10,9 @@ import {
   Briefcase,
   BookOpen,
   ExternalLink,
+  Compass,
 } from 'lucide-react';
-import { AppState, Lesson, Pathway } from '../../types';
+import { AppState, Lesson, Module, Pathway } from '../../types';
 import { StatusBadge } from '../StatusBadge';
 
 interface PathwayDetailViewProps {
@@ -40,6 +41,39 @@ export const PathwayDetailView: React.FC<PathwayDetailViewProps> = ({
   const pct = Math.round((completedCount / Math.max(1, pathwayLessons.length)) * 100);
 
   const nodeMap = new Map(pathway.skillTree.map((n) => [n.id, n]));
+
+  /* Placement: an experienced learner picks where they start. Nothing is gated —
+     this is purely navigation, and nothing is marked done unless they do it. */
+  const [jumpTo, setJumpTo] = useState('');
+  const lessonById = new Map(lessons.map((l) => [l.id, l]));
+  const moduleEntries = pathway.modules
+    .map((mod, index) => ({ mod, index }))
+    .filter(({ mod }) => mod.lessonIds.some((id) => lessonById.has(id)));
+
+  const targetFrom = (entry: { mod: Module; index: number } | undefined) => {
+    if (!entry) return null;
+    const id = entry.mod.lessonIds.find((lid) => lessonById.has(lid));
+    if (!id) return null;
+    const lesson = lessonById.get(id)!;
+    return { lesson, id, label: `Module ${entry.index + 1}`, title: entry.mod.title };
+  };
+
+  const moduleCount = moduleEntries.length;
+  const firstLessonId =
+    moduleEntries[0]?.mod.lessonIds.find((id) => lessonById.has(id)) ?? pathwayLessons[0]?.id ?? '';
+  const basicsTarget =
+    moduleCount >= 2
+      ? targetFrom(moduleEntries[Math.min(moduleCount - 1, Math.max(1, Math.floor((moduleCount - 1) / 2)))])
+      : null;
+  const proIndex = Math.min(moduleCount - 1, Math.max((moduleCount >= 2 ? 1 : 0) + 1, moduleCount - 2));
+  const proTargetRaw = moduleCount >= 3 ? targetFrom(moduleEntries[proIndex]) : null;
+  const proTarget =
+    proTargetRaw && basicsTarget && proTargetRaw.id !== basicsTarget.id ? proTargetRaw : null;
+
+  const jumpLesson = jumpTo ? lessonById.get(jumpTo) : undefined;
+  const jumpModule = jumpLesson
+    ? moduleEntries.find(({ mod }) => mod.lessonIds.includes(jumpLesson.id))
+    : undefined;
 
   return (
     <div className="space-y-6 animate-view">
@@ -107,6 +141,117 @@ export const PathwayDetailView: React.FC<PathwayDetailViewProps> = ({
           </div>
         )}
       </section>
+
+      {/* Pick where to start — placement, not a gate */}
+      {moduleCount >= 2 && (
+        <section className="card-surface rounded-2xl p-6" id="placement">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-xl">
+              <h3 className="flex items-center gap-2 text-[16px] font-bold text-[#172B4D]">
+                <Compass className="h-4 w-4 shrink-0 text-[#087F8C]" aria-hidden="true" />
+                Already know some of this? Choose where you start.
+              </h3>
+              <p className="mt-1 text-[13px] leading-relaxed text-[#475870]">
+                You do not have to begin at lesson 1. If you already work in this field, jump straight to the part
+                you need. Everything before it stays open if you want to come back, and nothing counts as finished
+                unless you mark it complete yourself.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-placement="beginner"
+                  onClick={() => firstLessonId && onStartLesson(firstLessonId)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE5EE] bg-white px-3.5 py-2 text-[12.5px] font-semibold text-[#172B4D] hover:bg-[#F5F7FA]"
+                >
+                  New to this — start at lesson 1
+                </button>
+                {basicsTarget ? (
+                  <button
+                    type="button"
+                    data-placement="basics"
+                    onClick={() => onStartLesson(basicsTarget.id)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#B6DFE3] bg-[#E6F4F5] px-3.5 py-2 text-[12.5px] font-semibold text-[#06636D] hover:bg-[#D7EDEF]"
+                  >
+                    I know the basics → {basicsTarget.label}
+                  </button>
+                ) : null}
+                {proTarget ? (
+                  <button
+                    type="button"
+                    data-placement="pro"
+                    onClick={() => onStartLesson(proTarget.id)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#C9D8EC] bg-[#EBF1F8] px-3.5 py-2 text-[12.5px] font-semibold text-[#173B70] hover:bg-[#DFE9F5]"
+                  >
+                    I already work in this → {proTarget.label}
+                  </button>
+                ) : null}
+              </div>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-[#5F7087]">
+                {basicsTarget ? `${basicsTarget.label}: ${basicsTarget.title}. ` : ''}
+                {proTarget ? `${proTarget.label}: ${proTarget.title}. ` : ''}
+                {pathwayLessons.length} lessons · {pathway.modules.length} modules · nothing locked.
+              </p>
+            </div>
+
+            <div className="w-full shrink-0 rounded-xl border border-[#EDF1F6] bg-[#FAFBFD] p-4 lg:w-[340px]">
+              <label
+                htmlFor="placement-select"
+                className="block text-[12px] font-bold uppercase tracking-wide text-[#5F7087]"
+              >
+                Or pick the exact lesson
+              </label>
+              <select
+                id="placement-select"
+                value={jumpTo}
+                onChange={(e) => setJumpTo(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13px] text-[#172B4D] outline-none focus:border-[#173B70]"
+              >
+                <option value="">Choose a module or lesson…</option>
+                {pathway.modules.map((mod, i) => (
+                  <optgroup key={mod.id} label={`Module ${i + 1} · ${mod.title}`}>
+                    {mod.lessonIds.map((id, j) => {
+                      const l = lessonById.get(id);
+                      if (!l) return null;
+                      const done = state.completedLessonIds.includes(id);
+                      return (
+                        <option key={id} value={id}>
+                          {`${j + 1}. ${l.isExam ? 'Final assessment' : l.title}${done ? ' ✓' : ''}`}
+                        </option>
+                      );
+                    })}
+                  </optgroup>
+                ))}
+              </select>
+
+              {jumpLesson ? (
+                <p className="mt-2 text-[12px] leading-relaxed text-[#33445C]">
+                  You will open{' '}
+                  <strong className="font-bold text-[#172B4D]">
+                    {jumpLesson.isExam ? 'the final assessment' : jumpLesson.title}
+                  </strong>
+                  {jumpModule ? ` — Module ${jumpModule.index + 1} · ${jumpModule.mod.title}` : ''} ·{' '}
+                  {jumpLesson.durationMinutes} min · {jumpLesson.format}
+                </p>
+              ) : (
+                <p className="mt-2 text-[12px] leading-relaxed text-[#5F7087]">
+                  Every lesson in this pathway is open. Pick one, or use a shortcut on the left.
+                </p>
+              )}
+
+              <button
+                type="button"
+                data-placement="custom"
+                disabled={!jumpLesson}
+                onClick={() => jumpLesson && onStartLesson(jumpLesson.id)}
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#173B70] px-4 py-2.5 text-[13px] font-bold text-white hover:bg-[#112C56] disabled:opacity-50"
+              >
+                <PlayCircle className="h-4 w-4" />
+                Start at this lesson
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Prerequisites & Outcomes */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
