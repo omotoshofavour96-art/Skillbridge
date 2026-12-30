@@ -7486,6 +7486,677 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'cy-146', pathwayId: 'cybersecurity', moduleId: 'cy-t11',
+    title: 'Level 1 · What Threat Intelligence Actually Is', summary: 'Data, information, intelligence: the difference that decides whether your feed changes a decision or just fills a dashboard.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Tom Olzak', platform: 'YouTube', role: 'Cybersecurity author & educator',
+      url: 'https://www.youtube.com/watch?v=SLzryGPG-iI',
+      licenseNote: 'Official public YouTube upload · rights stay with Tom Olzak',
+      avatar: avatarDataUri('Tom Olzak'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'SLzryGPG-iI', title: 'Cyber Threat Intelligence Lifecycle', channel: 'Tom Olzak',
+      url: 'https://www.youtube.com/watch?v=SLzryGPG-iI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Data becomes intelligence only when it is relevant to your organisation and answers a question.',
+      'The lifecycle: direction, collection, processing, analysis, dissemination, feedback.',
+      'Intelligence nobody acted on is just expensive reading.',
+    ],
+    readingBody: [
+      'A feed of ten thousand IP addresses is data. "A group targeting logistics firms in West Africa is using invoice fraud" is intelligence, because it changes what you check on Monday.',
+      'The lifecycle starts with direction — the question the business actually asked — and ends with feedback, not publication.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Direction first: what question are we answering? A feed without a question is noise.', es: 'Dirección primero: ¿qué pregunta respondemos? Un feed sin pregunta es ruido.', fr: 'Orientation d’abord : quelle question ? Un flux sans question est du bruit.', yo: 'Ìtọ́sọ́nà kọ́kọ́: ìbéèrè wo ni a ń dáhùn? Ìsọ̀rọ̀ tí kò ní ìbéèrè jẹ́ ariwo.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: 'Intelligence that nobody acted on did not happen. Track the decision you changed.', es: 'La inteligencia que nadie usó no ocurrió. Registra la decisión que cambiaste.', fr: 'Le renseignement sans action n’a pas eu lieu. Suivez la décision changée.', yo: 'Ìmọ̀ tí ẹnìkan kò lò kò ṣẹlẹ̀. Ṣe àkọsílẹ̀ ìpinnu tí o yí padà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy146-q1', prompt: 'When does data become intelligence?',
+        options: [
+          'When it is encrypted',
+          'When it is relevant to your organisation and answers a question',
+          'When it is large',
+          'When it comes from a vendor',
+        ],
+        correctIndex: 1, explanation: 'Relevance plus a decision is the test.',
+        revisionTopic: 'TI basics', revisionLessonId: 'cy-146', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy146-q2', prompt: 'What is the first phase of the lifecycle?',
+        options: [
+          'Dissemination',
+          'Direction',
+          'Collection',
+          'Feedback',
+        ],
+        correctIndex: 1, explanation: 'The question comes before the collection.',
+        revisionTopic: 'Lifecycle', revisionLessonId: 'cy-146', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-147', pathwayId: 'cybersecurity', moduleId: 'cy-t11',
+    title: 'Level 2 · The Pyramid of Pain and STIX/TAXII', summary: 'Why blocking an IP buys you minutes while changing behaviour costs an adversary months — and how standards move intel between tools.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'THOR-HQ', platform: 'YouTube', role: 'Security engineering vendor',
+      url: 'https://www.youtube.com/watch?v=-OoULAKSpSI',
+      licenseNote: 'Official public YouTube upload · rights stay with THOR-HQ',
+      avatar: avatarDataUri('THOR-HQ'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '-OoULAKSpSI', title: 'The Pyramid of Pain + STIX/TAXII: threat intel that actually helps', channel: 'THOR-HQ',
+      url: 'https://www.youtube.com/watch?v=-OoULAKSpSI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Hashes and IPs are cheap for attackers to change; TTPs are expensive.',
+      'Aim detection higher up the pyramid than the indicators you receive.',
+      'STIX describes intel, TAXII moves it — so tools can exchange without bespoke scripts.',
+    ],
+    readingBody: [
+      'The pyramid ranks indicators by how much pain they cause an adversary when you block them: hash at the bottom, behaviour at the top.',
+      'Most feeds sell you the bottom of the pyramid. The analyst adds value by moving the same evidence upward into behaviour that is harder to abandon.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'An IP costs them seconds to change. A behaviour costs them their tooling.', es: 'Una IP les cuesta segundos cambiar. Una conducta les cuesta su herramienta.', fr: 'Une IP change en quelques secondes. Un comportement coûte l’outillage.', yo: 'IP máa yí padà ní ìṣẹ́jú àáyá. Ìwà máa ná wọ́n irinṣẹ́.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'Climb the pyramid: turn the indicator you received into a behaviour you can detect.', es: 'Sube la pirámide: convierte el indicador en una conducta detectable.', fr: 'Montez la pyramide : transformez l’indicateur en comportement détectable.', yo: 'Gòkè lórí pyramid: yí àmì padà sí ìwà tí a lè rí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy147-q1', prompt: 'Which indicator hurts an adversary most when blocked?',
+        options: [
+          'A file hash',
+          'An IP address',
+          'A TTP',
+          'A domain',
+        ],
+        correctIndex: 1, explanation: 'Behaviour change is expensive for them.',
+        revisionTopic: 'Pyramid', revisionLessonId: 'cy-147', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy147-q2', prompt: 'What does STIX do?',
+        options: [
+          'Moves intel between servers',
+          'Describes intel in a common format',
+          'Encrypts feeds',
+          'Scores risk',
+        ],
+        correctIndex: 1, explanation: 'STIX is the language; TAXII is transport.',
+        revisionTopic: 'Standards', revisionLessonId: 'cy-147', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-148', pathwayId: 'cybersecurity', moduleId: 'cy-t11',
+    title: 'Level 3 · OSINT Collection Done Properly', summary: 'Gathering from public sources without breaking the law or your own operational security: source hygiene, pivoting and recording.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Bright Core', platform: 'YouTube', role: 'OSINT educator',
+      url: 'https://www.youtube.com/watch?v=GQHD-iLLGe8',
+      licenseNote: 'Official public YouTube upload · rights stay with Bright Core',
+      avatar: avatarDataUri('Bright Core'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'GQHD-iLLGe8', title: 'OSINT Explained for Beginners | Introduction to Open-Source Intelligence', channel: 'Bright Core',
+      url: 'https://www.youtube.com/watch?v=GQHD-iLLGe8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Record the source and the collection time for every fact.',
+      'Pivot from one artefact to the next: email to domain, domain to certificate, certificate to infrastructure.',
+      'Never interact with a target from your own accounts.',
+    ],
+    readingBody: [
+      'OSINT is a discipline of sourcing, not a set of websites. The professional difference is that every claim carries where it came from and when.',
+      'Pivoting is the actual skill: one artefact leads to the next, and the chain is the finding.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Source, date, method. Every fact you keep needs all three.', es: 'Fuente, fecha, método. Cada dato necesita los tres.', fr: 'Source, date, méthode. Chaque fait exige les trois.', yo: 'Orísun, ọjọ́, ọ̀nà. Gbogbo òtítọ́ nílò àwọn mẹ́ta.' },
+      },
+      {
+        id: 'c2', time: '13:10', seconds: 790,
+        text: { en: 'Never touch the target with your own accounts. Collection must be passive.', es: 'Nunca toques al objetivo con tus cuentas. La recolección debe ser pasiva.', fr: 'Ne touchez jamais la cible avec vos comptes. La collecte doit être passive.', yo: 'Má fi àkọsílẹ̀ rẹ fọwọ́ kàn án. Ìkójọ gbọdọ̀ jẹ́ àìlọ́wọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy148-q1', prompt: 'What must every retained fact carry?',
+        options: [
+          'A screenshot',
+          'Source, date and method',
+          'An opinion',
+          'A hash',
+        ],
+        correctIndex: 1, explanation: 'Provenance makes OSINT usable.',
+        revisionTopic: 'Sourcing', revisionLessonId: 'cy-148', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy148-q2', prompt: 'What is pivoting?',
+        options: [
+          'Changing tools',
+          'Following one artefact to the next',
+          'Rotating proxies',
+          'Deleting data',
+        ],
+        correctIndex: 1, explanation: 'The chain of links is the intelligence.',
+        revisionTopic: 'Pivoting', revisionLessonId: 'cy-148', revisionTimestamp: '13:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-149', pathwayId: 'cybersecurity', moduleId: 'cy-t11',
+    title: 'Level 4 · Actor Monitoring and the Dark Web', summary: 'What criminal marketplaces and leak sites actually tell you, how to monitor them legally, and why most of it is noise.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'The Professional CISO', platform: 'YouTube', role: 'Security leadership channel',
+      url: 'https://www.youtube.com/watch?v=C1pDINC00c0',
+      licenseNote: 'Official public YouTube upload · rights stay with The Professional CISO',
+      avatar: avatarDataUri('The Professional CISO'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'C1pDINC00c0', title: 'Dark Web Threat Intelligence: Protecting Executives & Companies', channel: 'The Professional CISO',
+      url: 'https://www.youtube.com/watch?v=C1pDINC00c0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Most dark web "intel" is recycled, stale or fabricated — verify before you escalate.',
+      'What matters: your credentials, your brand, your executives, your suppliers.',
+      'Never log in or buy. Monitor through lawful services and record what you saw.',
+    ],
+    readingBody: [
+      'Leak sites are useful as a signal that a supplier or a credential set is exposed, not as a source of technical detail.',
+      'The highest-value monitoring is boring: breach corpus checks on your own domains, brand impersonation, and executive exposure.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Verify before you escalate. Most marketplace claims are recycled or fake.', es: 'Verifica antes de escalar. La mayoría de afirmaciones son recicladas o falsas.', fr: 'Vérifiez avant d’escalader. La plupart des annonces sont recyclées ou fausses.', yo: 'Ṣàyẹ̀wò kí o tó gbé e lọ. Ọ̀pọ̀ ìpolongo jẹ́ àtúnlò tàbí irọ́.' },
+      },
+      {
+        id: 'c2', time: '14:40', seconds: 880,
+        text: { en: 'Monitor your own domains, brand and executives. That is where the value is.', es: 'Monitorea tus dominios, marca y directivos. Ahí está el valor.', fr: 'Surveillez vos domaines, votre marque et vos dirigeants. Là est la valeur.', yo: 'Ṣọ́ àwọn àgàbá rẹ, àmì rẹ àti àwọn olórí rẹ. Níbẹ̀ ni iye wà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy149-q1', prompt: 'What should you do before escalating a dark web finding?',
+        options: [
+          'Post it internally',
+          'Verify it independently',
+          'Buy the data',
+          'Confront the actor',
+        ],
+        correctIndex: 1, explanation: 'Unverified claims destroy credibility.',
+        revisionTopic: 'Verification', revisionLessonId: 'cy-149', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy149-q2', prompt: 'Where is most monitoring value?',
+        options: [
+          'Random marketplace browsing',
+          'Your own domains, brand and executives',
+          'Chatter about competitors',
+          'Tool reviews',
+        ],
+        correctIndex: 1, explanation: 'Relevance to your assets is the filter.',
+        revisionTopic: 'Monitoring', revisionLessonId: 'cy-149', revisionTimestamp: '14:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-150', pathwayId: 'cybersecurity', moduleId: 'cy-t11',
+    title: 'Level 5 · Running a Threat Intelligence Platform', summary: 'MISP in practice: events, attributes, galaxies and sharing groups — plus the hygiene that stops a platform becoming a dump.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'MAXI', platform: 'YouTube', role: 'Threat intelligence platform trainer',
+      url: 'https://www.youtube.com/watch?v=CK6Z5R90oSU',
+      licenseNote: 'Official public YouTube upload · rights stay with MAXI',
+      avatar: avatarDataUri('MAXI'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'CK6Z5R90oSU', title: 'MISP Tutorial: Build a Threat Intelligence Investigation', channel: 'MAXI',
+      url: 'https://www.youtube.com/watch?v=CK6Z5R90oSU',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Structure beats volume: events with attributes and context, not pasted lists.',
+      'Tag everything with a source and a confidence level.',
+      'Sharing groups exist so you can collaborate without leaking your own incidents.',
+    ],
+    readingBody: [
+      'A TI platform is a database with a vocabulary. Without vocabulary it degrades into a folder of indicators nobody trusts.',
+      'Confidence and source are the two attributes that make an indicator actionable later; both are usually missing in shared feeds.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Event, attribute, context. A pasted list is not intelligence.', es: 'Evento, atributo, contexto. Una lista pegada no es inteligencia.', fr: 'Événement, attribut, contexte. Une liste collée n’est pas du renseignement.', yo: 'Ìṣẹ̀lẹ̀, àmì, àyíká. Àkójọ tí a lẹ̀ mọ́ kì í ṣe ìmọ̀.' },
+      },
+      {
+        id: 'c2', time: '16:20', seconds: 980,
+        text: { en: 'Source and confidence on every attribute, or it is unusable in three months.', es: 'Fuente y confianza en cada atributo, o será inútil en tres meses.', fr: 'Source et confiance sur chaque attribut, sinon inutilisable dans trois mois.', yo: 'Orísun àti ìgbẹ́kẹ̀lé lórí gbogbo àmì, tàbí kò níí wúlò lẹ́yìn oṣù mẹ́ta.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy150-q1', prompt: 'What makes a stored indicator usable later?',
+        options: [
+          'Length',
+          'Source and confidence attached',
+          'A screenshot',
+          'A tag colour',
+        ],
+        correctIndex: 1, explanation: 'Provenance and confidence drive decisions.',
+        revisionTopic: 'Platforms', revisionLessonId: 'cy-150', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy150-q2', prompt: 'Why do sharing groups exist?',
+        options: [
+          'To sell feeds',
+          'To share selectively without exposing your own incidents',
+          'To encrypt',
+          'To bypass law',
+        ],
+        correctIndex: 1, explanation: 'Controlled sharing protects sources.',
+        revisionTopic: 'Sharing', revisionLessonId: 'cy-150', revisionTimestamp: '16:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-151', pathwayId: 'cybersecurity', moduleId: 'cy-t11',
+    title: 'Level 6 · Writing the Intelligence Brief', summary: 'SANS-style discipline: the one-page brief that tells a decision maker what changed, why it matters here, and what to do next.', durationMinutes: 28,
+    format: 'Video class',
+    creator: {
+      name: 'SANS Digital Forensics and Incident Response', platform: 'YouTube', role: 'SANS Institute',
+      url: 'https://www.youtube.com/watch?v=gqsE2coucjg',
+      licenseNote: 'Official public YouTube upload · rights stay with SANS Digital Forensics and Incident Response',
+      avatar: avatarDataUri('SANS Digital Forensics and Incident Response'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'gqsE2coucjg', title: 'Threat Intel for Everyone: Writing Like A Journalist', channel: 'SANS Digital Forensics and Incident Response',
+      url: 'https://www.youtube.com/watch?v=gqsE2coucjg',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Lead with the judgement, then the evidence, then the source confidence.',
+      'Say what changed since the last brief — that is the value of repetition.',
+      'End with one recommendation the reader can approve today.',
+    ],
+    readingBody: [
+      'A brief is not a report of everything you read. It is a judgement with support, written so a busy reader can act.',
+      'The "so what" line is mandatory: what this means for our network, our people or our suppliers.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Judgement first. A brief that starts with background has already lost the reader.', es: 'Juicio primero. Un informe que empieza con antecedentes ya perdió al lector.', fr: 'Jugement d’abord. Un brief qui commence par le contexte a déjà perdu le lecteur.', yo: 'Ìdájọ́ kọ́kọ́. Ìròyìn tí ó bẹ̀rẹ̀ pẹ̀lú ìtàn ti padà sọnù.' },
+      },
+      {
+        id: 'c2', time: '18:50', seconds: 1130,
+        text: { en: 'Say what changed since last time, and end with one approvable recommendation.', es: 'Di qué cambió desde la última vez y termina con una recomendación aprobable.', fr: 'Dites ce qui a changé et finissez par une recommandation approuvable.', yo: 'Sọ ohun tí ó yí padà, kí o sì parí pẹ̀lú ìdábàá kan tí a lè fọwọ́ sí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy151-q1', prompt: 'What should a brief lead with?',
+        options: [
+          'Background',
+          'The judgement',
+          'A tool list',
+          'A glossary',
+        ],
+        correctIndex: 1, explanation: 'Decision makers read the first line only.',
+        revisionTopic: 'Briefing', revisionLessonId: 'cy-151', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy151-q2', prompt: 'What makes a recurring brief valuable?',
+        options: [
+          'Length',
+          'Saying what changed since the last one',
+          'More sources',
+          'Colour charts',
+        ],
+        correctIndex: 1, explanation: 'Delta is the product.',
+        revisionTopic: 'Delta', revisionLessonId: 'cy-151', revisionTimestamp: '18:50',
+      },
+    ],
+  },
+  {
+    id: 'cy-152', pathwayId: 'cybersecurity', moduleId: 'cy-t12',
+    title: 'Level 1 · Static Analysis: Strings, Hashes, Headers', summary: 'What you can learn without running the file: hash it, pull its strings, read its imports, and check what it claims to be.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'Bits Beneath', platform: 'YouTube', role: 'Reverse engineering educator',
+      url: 'https://www.youtube.com/watch?v=M8qPIK3OjS0',
+      licenseNote: 'Official public YouTube upload · rights stay with Bits Beneath',
+      avatar: avatarDataUri('Bits Beneath'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'M8qPIK3OjS0', title: 'Static Malware Analysis: Strings, Hashes, Packer basics', channel: 'Bits Beneath',
+      url: 'https://www.youtube.com/watch?v=M8qPIK3OjS0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Never run unknown samples outside an isolated lab.',
+      'Hash it first: the hash is the identity you will share with everyone else.',
+      'Strings and imports reveal intent before execution — URLs, keys, Windows APIs.',
+    ],
+    readingBody: [
+      'Static analysis is safe by definition: you inspect bytes without executing them. It answers what the file claims to be and what it is built to touch.',
+      'The first contradiction is usually the finding — a "PDF" that imports networking APIs, or a signed binary with a modified section.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Hash first. That hash is how the whole industry refers to this sample.', es: 'Hash primero. Ese hash es cómo la industria se refiere a la muestra.', fr: 'Empreinte d’abord. C’est ainsi que l’industrie désigne l’échantillon.', yo: 'Hash kọ́kọ́. Ìyẹn ni bí ilé-iṣẹ́ ṣe ń pe àpẹẹrẹ náà.' },
+      },
+      {
+        id: 'c2', time: '15:30', seconds: 930,
+        text: { en: 'Look for the contradiction: a document that imports networking calls.', es: 'Busca la contradicción: un documento que importa llamadas de red.', fr: 'Cherchez la contradiction : un document qui importe des appels réseau.', yo: 'Wá àtakò: ìwé tí ó ń pe àwọn ìpè nẹ́tíwọ́kì.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy152-q1', prompt: 'Why hash a sample first?',
+        options: [
+          'To compress it',
+          'It is the shared identity for that exact file',
+          'To run it',
+          'To sign it',
+        ],
+        correctIndex: 1, explanation: 'Hashes let others verify the same sample.',
+        revisionTopic: 'Identity', revisionLessonId: 'cy-152', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy152-q2', prompt: 'What does static analysis avoid?',
+        options: [
+          'Reading code',
+          'Executing the sample',
+          'Hashing',
+          'Reporting',
+        ],
+        correctIndex: 1, explanation: 'Inspection without execution keeps you safe.',
+        revisionTopic: 'Safety', revisionLessonId: 'cy-152', revisionTimestamp: '15:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-153', pathwayId: 'cybersecurity', moduleId: 'cy-t12',
+    title: 'Level 2 · Dynamic Analysis in a Sandbox', summary: 'Running the sample where it cannot hurt you: isolated networks, snapshots, and the behaviour report that shows what it did.', durationMinutes: 30,
+    format: 'Video class',
+    creator: {
+      name: 'ANY.RUN', platform: 'YouTube', role: 'Malware sandbox vendor',
+      url: 'https://www.youtube.com/watch?v=lyBmNALZO1w',
+      licenseNote: 'Official public YouTube upload · rights stay with ANY.RUN',
+      avatar: avatarDataUri('ANY.RUN'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'lyBmNALZO1w', title: 'How to use Interactive Malware Sandbox – ANY.RUN Tutorial', channel: 'ANY.RUN',
+      url: 'https://www.youtube.com/watch?v=lyBmNALZO1w',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Snapshot before you run anything; restore is your undo button.',
+      'Watch behaviour: file writes, registry keys, network calls, process spawns.',
+      'Sandboxes are detected — absence of behaviour is not proof of safety.',
+    ],
+    readingBody: [
+      'Dynamic analysis answers what the sample does, which static analysis cannot. The price is that you must run it, so isolation is non-negotiable.',
+      'Many families sleep or check for a virtual machine before acting. A quiet sandbox run tells you the sample is evasive, not that it is benign.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Snapshot first. Restore is the only undo you get.', es: 'Instantánea primero. Restaurar es tu único deshacer.', fr: 'Instantané d’abord. La restauration est votre seul retour arrière.', yo: 'Ya àwòrán kọ́kọ́. Ìmúpadà ni àtúnṣe kan ṣoṣo.' },
+      },
+      {
+        id: 'c2', time: '17:00', seconds: 1020,
+        text: { en: 'A quiet sandbox is evidence of evasion, not of safety.', es: 'Un sandbox silencioso es evidencia de evasión, no de seguridad.', fr: 'Un bac à sable silencieux prouve l’évasion, pas l’innocuité.', yo: 'Sandbox tí ó dákẹ́ jẹ́ ẹ̀rí ìyẹ̀sí, kì í ṣe ààbò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy153-q1', prompt: 'What must exist before running a sample?',
+        options: [
+          'A report',
+          'An isolated environment and a snapshot',
+          'A licence',
+          'A colleague watching',
+        ],
+        correctIndex: 1, explanation: 'Isolation is the precondition.',
+        revisionTopic: 'Isolation', revisionLessonId: 'cy-153', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy153-q2', prompt: 'What does a silent sandbox run suggest?',
+        options: [
+          'The sample is safe',
+          'The sample may be evading analysis',
+          'The sandbox is broken',
+          'Nothing',
+        ],
+        correctIndex: 1, explanation: 'Evasive malware detects sandboxes.',
+        revisionTopic: 'Evasion', revisionLessonId: 'cy-153', revisionTimestamp: '17:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-154', pathwayId: 'cybersecurity', moduleId: 'cy-t12',
+    title: 'Level 3 · Writing YARA Rules That Hold Up', summary: 'Turning what you learned into a detection: strings, conditions, and the testing that stops false positives flooding your queue.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Guided Hacking', platform: 'YouTube', role: 'Reverse engineering educator',
+      url: 'https://www.youtube.com/watch?v=zzpz3VYKzUw',
+      licenseNote: 'Official public YouTube upload · rights stay with Guided Hacking',
+      avatar: avatarDataUri('Guided Hacking'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'zzpz3VYKzUw', title: 'YARA: The Malware Detection Tool You Need to Know', channel: 'Guided Hacking',
+      url: 'https://www.youtube.com/watch?v=zzpz3VYKzUw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A rule is strings plus a condition plus a reason to exist.',
+      'Test against good files as well as bad, or you will ship noise.',
+      'Prefer combinations that survive small changes: family behaviour, not one URL.',
+    ],
+    readingBody: [
+      'YARA lets you describe a family in a way a scanner can apply at scale, which is how one analyst protects thousands of machines.',
+      'The failure mode is over-specific rules: they match one sample and nothing else. Breadth plus testing is the craft.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Strings, condition, purpose. A rule without a purpose becomes clutter.', es: 'Cadenas, condición, propósito. Una regla sin propósito es ruido.', fr: 'Chaînes, condition, objectif. Une règle sans objectif devient du bruit.', yo: 'Àwọn okun, ìpín, èrò. Òfin láìsí èrò di àdàkù.' },
+      },
+      {
+        id: 'c2', time: '13:20', seconds: 800,
+        text: { en: 'Test against clean files. A rule that matches everything protects nothing.', es: 'Prueba con archivos limpios. Una regla que coincide con todo no protege nada.', fr: 'Testez sur des fichiers sains. Une règle qui matche tout ne protège rien.', yo: 'Dán wò pẹ̀lú fáìlì mímọ́. Òfin tí ó bá gbogbo nnkan kò dáàbò bo nnkan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy154-q1', prompt: 'What three parts make a YARA rule?',
+        options: [
+          'Name, author, date',
+          'Strings, condition and a purpose',
+          'Hash, IP, domain',
+          'Model, prompt, output',
+        ],
+        correctIndex: 1, explanation: 'Purpose keeps the rule maintainable.',
+        revisionTopic: 'YARA', revisionLessonId: 'cy-154', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy154-q2', prompt: 'What stops a rule ship being harmful?',
+        options: [
+          'Testing against clean files',
+          'Making it longer',
+          'Adding more URLs',
+          'Sharing it publicly',
+        ],
+        correctIndex: 1, explanation: 'False positives bury the queue.',
+        revisionTopic: 'Testing', revisionLessonId: 'cy-154', revisionTimestamp: '13:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-155', pathwayId: 'cybersecurity', moduleId: 'cy-t12',
+    title: 'Level 4 · Reverse Engineering with Ghidra', summary: 'Opening a binary and reading its logic: functions, references and enough disassembly to answer "what is this checking?".', durationMinutes: 35,
+    format: 'Video class',
+    creator: {
+      name: 'Cyber Ryan', platform: 'YouTube', role: 'Reverse engineering educator',
+      url: 'https://www.youtube.com/watch?v=4DpV0zdJEk0',
+      licenseNote: 'Official public YouTube upload · rights stay with Cyber Ryan',
+      avatar: avatarDataUri('Cyber Ryan'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '4DpV0zdJEk0', title: 'Reverse Engineering Made EASY with Ghidra', channel: 'Cyber Ryan',
+      url: 'https://www.youtube.com/watch?v=4DpV0zdJEk0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Start from the behaviour you saw, not from the first instruction.',
+      'Rename and comment as you go; a disassembly you cannot re-read is wasted work.',
+      'You need to answer questions, not reconstruct the whole program.',
+    ],
+    readingBody: [
+      'Reverse engineering is investigation with a debugger: you already know the sample does something suspicious, and Ghidra tells you how.',
+      'The professional habit is annotation. Every renamed function is a finding you can share with the next analyst.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Start from the behaviour you observed. Do not read a binary from the top.', es: 'Empieza por la conducta observada. No leas el binario desde arriba.', fr: 'Partez du comportement observé. Ne lisez pas le binaire depuis le début.', yo: 'Bẹ̀rẹ̀ láti inú ìwà tí o rí. Má ka bínárì láti orí.' },
+      },
+      {
+        id: 'c2', time: '20:10', seconds: 1210,
+        text: { en: 'Rename and comment as you go. An unreadable disassembly is wasted work.', es: 'Renombra y comenta sobre la marcha. Un desensamblado ilegible es trabajo perdido.', fr: 'Renommez et commentez au fur et à mesure. Un désassemblage illisible est du travail perdu.', yo: 'Sọ orúkọ, kọ àkíyèsí bí o ṣe ń lọ. Àfihàn tí kò yé jẹ́ iṣẹ́ tí ó sọnù.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy155-q1', prompt: 'Where should analysis start?',
+        options: [
+          'The first instruction',
+          'The behaviour you already observed',
+          'The largest function',
+          'The strings',
+        ],
+        correctIndex: 1, explanation: 'Evidence-first reading saves hours.',
+        revisionTopic: 'RE', revisionLessonId: 'cy-155', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy155-q2', prompt: 'Why rename functions?',
+        options: [
+          'For style',
+          'So you and the next analyst can re-read the logic',
+          'To speed execution',
+          'To bypass obfuscation',
+        ],
+        correctIndex: 1, explanation: 'Annotation is the deliverable.',
+        revisionTopic: 'Annotation', revisionLessonId: 'cy-155', revisionTimestamp: '20:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-156', pathwayId: 'cybersecurity', moduleId: 'cy-t1',
+    title: 'Level 5 · Threat Hunting with Intelligence', summary: 'Turning a feed into a hunt: pick a relevant actor, hypothesise their technique, and look for the evidence in your own logs.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'IBM Technology', platform: 'YouTube', role: 'Technology education channel',
+      url: 'https://www.youtube.com/watch?v=VNp35Uw_bSM',
+      licenseNote: 'Official public YouTube upload · rights stay with IBM Technology',
+      avatar: avatarDataUri('IBM Technology'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'VNp35Uw_bSM', title: 'Cybersecurity Threat Hunting Explained', channel: 'IBM Technology',
+      url: 'https://www.youtube.com/watch?v=VNp35Uw_bSM',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Intel sets the hypothesis; your logs provide the answer.',
+      'Prioritise actors who target your sector, not whoever is trending.',
+      'Every hunt ends in a detection, a proven control or a documented dead end.',
+    ],
+    readingBody: [
+      'Threat hunting without intelligence is random browsing of logs; intelligence without hunting is unread articles.',
+      'The join is a question: this actor uses this technique against firms like ours, so what would that look like in our telemetry?',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Intel sets the hypothesis. Your logs answer it. Neither works alone.', es: 'La inteligencia plantea la hipótesis. Tus registros la responden.', fr: 'Le renseignement pose l’hypothèse. Vos journaux y répondent.', yo: 'Ìmọ̀ ń gbé ìrònú kalẹ̀. Àkọsílẹ̀ rẹ ń dáhùn.' },
+      },
+      {
+        id: 'c2', time: '11:00', seconds: 660,
+        text: { en: 'Hunt actors who target your sector, not whoever is trending this week.', es: 'Caza actores que atacan tu sector, no lo que está de moda.', fr: 'Chassez les acteurs de votre secteur, pas la tendance de la semaine.', yo: 'Ṣọdẹ àwọn tí ń kọlu ẹ̀ka rẹ, kì í ṣe èyí tí ó gbajúmọ̀ lọ́sẹ̀ yìí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy156-q1', prompt: 'What does intelligence contribute to a hunt?',
+        options: [
+          'The logs',
+          'The hypothesis',
+          'The tooling',
+          'The budget',
+        ],
+        correctIndex: 1, explanation: 'Intel narrows where to look.',
+        revisionTopic: 'Hunting', revisionLessonId: 'cy-156', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy156-q2', prompt: 'Which actors deserve priority?',
+        options: [
+          'The most famous',
+          'Those targeting your sector',
+          'Newest names',
+          'Any actor with a feed',
+        ],
+        correctIndex: 1, explanation: 'Relevance beats novelty.',
+        revisionTopic: 'Prioritisation', revisionLessonId: 'cy-156', revisionTimestamp: '11:00',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -9189,8 +9860,8 @@ export const INITIAL_STATE: AppState = {
       difficulty: 'Beginner',
       summary: 'Understand how systems break, then defend one for real: audit a system you own, fix three findings and publish the report.',
       coverImage: MEDIA.studyRoomTwo,
-      estimatedWeeks: 27,
-      totalHours: 168,
+      estimatedWeeks: 32,
+      totalHours: 200,
       prerequisites: [
         'Comfort using a computer and its settings',
         'Willingness to work only on systems you own or have written permission to test',
@@ -9220,7 +9891,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Track',
           description: 'Monitoring, triage, detection engineering, hunting and the metrics that prove the SOC works.',
           estimatedHours: 24,
-          lessonIds: ['cy-132', 'cy-122', 'cy-119', 'cy-121', 'cy-133', 'cy-134', 'cy-135'],
+          lessonIds: ['cy-132', 'cy-122', 'cy-119', 'cy-121', 'cy-133', 'cy-134', 'cy-135', 'cy-156'],
         },
         {
           id: 'cy-t2',
@@ -9240,11 +9911,11 @@ export const INITIAL_STATE: AppState = {
         },
         {
           id: 'cy-t4',
-          title: 'Track · Attacks & Malware',
+          title: 'Track · Attacks & Social Engineering',
           stageLabel: 'Track',
-          description: 'Phishing, social engineering and the malware families you will meet.',
-          estimatedHours: 14,
-          lessonIds: ['cy-113', 'cy-103', 'cy-114', 'cy-115'],
+          description: 'Phishing, pretexting and the attacker mindset behind both.',
+          estimatedHours: 8,
+          lessonIds: ['cy-113', 'cy-103'],
         },
         {
           id: 'cy-t5',
@@ -9293,6 +9964,22 @@ export const INITIAL_STATE: AppState = {
           description: 'Process and custody, disk and memory analysis, and the case report.',
           estimatedHours: 12,
           lessonIds: ['cy-142', 'cy-143', 'cy-144', 'cy-145'],
+        },
+        {
+          id: 'cy-t11',
+          title: 'Track · Threat Intelligence',
+          stageLabel: 'Track',
+          description: 'The lifecycle, the pyramid of pain, OSINT, actor monitoring, a TI platform and the written brief.',
+          estimatedHours: 22,
+          lessonIds: ['cy-146', 'cy-147', 'cy-148', 'cy-149', 'cy-150', 'cy-151'],
+        },
+        {
+          id: 'cy-t12',
+          title: 'Track · Malware Analysis',
+          stageLabel: 'Track',
+          description: 'Families and delivery, then static, dynamic, YARA and Ghidra analysis in a safe lab.',
+          estimatedHours: 26,
+          lessonIds: ['cy-114', 'cy-115', 'cy-152', 'cy-153', 'cy-154', 'cy-155'],
         },
         {
           id: 'cy-m9',
@@ -9412,6 +10099,28 @@ export const INITIAL_STATE: AppState = {
           y: 220,
           prerequisiteIds: ['cy-sn8'],
           lessonId: 'cy-142',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn11',
+          label: 'Threat intel',
+          stage: 'Systems',
+          level: 6,
+          x: 60,
+          y: 220,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-146',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn12',
+          label: 'Malware lab',
+          stage: 'Systems',
+          level: 7,
+          x: 230,
+          y: 220,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-152',
           status: 'locked',
         },
       ],

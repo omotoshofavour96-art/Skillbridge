@@ -341,3 +341,27 @@ Build 1,141.88 kB. **115 lessons, 8 pathways.** Verified locally: 8/8 pathways, 
 - New Track · Digital Forensics (4): process & chain of custody · disk imaging with Autopsy (Motashem Hamdan SUkWtar5PtI) · memory with Volatility 3 (DFIRScience Uk3DEgY5Ue8) · the forensic report
 
 Remaining cyber tracks: Threat Intelligence · Malware Analysis · Security Engineering · Security Architecture · Mobile · IoT · Industrial · Cryptography · Security Research · Cybersecurity Management.
+
+## Round 11 — Threat Intelligence and Malware Analysis tracks
+
+Build 1,172.20 kB. **126 lessons, 8 pathways.** Cybersecurity 46 → 57 lessons, 14 modules, 32 wks · 200 h.
+Local QA: cyber roadmap 14 modules · 32 wks / 200 h, TI present, iframe plays, ERRORS none.
+
+**New Track · Threat Intelligence** (6 lessons, Levels 1-6)
+- L1 What Threat Intelligence Is — Tom Olzak (SLzryGPG-iI)
+- L2 Pyramid of Pain + STIX/TAXII — THOR-HQ (-OoULAKSpSI)
+- L3 OSINT Collection Done Properly — Bright Core (GQHD-iLLGe8)
+- L4 Actor Monitoring & the Dark Web — The Professional CISO (C1pDINC00c0)
+- L5 Running a TI Platform (MISP) — MAXI (CK6Z5R90oSU)
+- L6 Writing the Intelligence Brief — SANS (gqsE2coucjg)
+
+**New Track · Malware Analysis** (6 lessons)
+- Malware overview + other families (Professor Messer, existing)
+- L1 Static Analysis — Bits Beneath (M8qPIK3OjS0)
+- L2 Sandbox Dynamic Analysis — ANY.RUN (lyBmNALZO1w)
+- L3 YARA Rules That Hold Up — Guided Hacking (zzpz3VYKzUw)
+- L4 Reverse Engineering with Ghidra — Cyber Ryan (4DpV0zdJEk0)
+
+Also: Level 5 Threat Hunting with Intelligence (IBM VNp35Uw_bSM) added to Security Operations; Attacks track narrowed to social engineering.
+
+Remaining cyber tracks: Security Engineering · Security Architecture · Mobile · IoT · Industrial · Cryptography · Security Research · Cybersecurity Management.
