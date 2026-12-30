@@ -1,0 +1,260 @@
+# SkillBridge — launch checklist
+
+**Live site:** https://skillbridge-sigma-three.vercel.app
+**Repo:** https://github.com/omotoshofavour96-art/Skillbridge (public, `main` = `e847a8a`)
+**Supabase project:** `dfjgmzoghykwlwandiie` (eu-west-2, free plan)
+**Vercel project:** `skillbridge` (`prj_qWGPsbWqFAEMTLeuRqO5wLAr8AWo`, team `vexa`)
+
+---
+
+## Done
+
+- [x] App built, QA suite green, 54 files pushed to GitHub
+- [x] Vercel production deploy, auto-deploys on every push to `main`
+- [x] Supabase auth wired: `site_url` + redirect allow-list on the live domain
+- [x] Live end-to-end test passed on the production URL (sign-up → onboarding → workspace → sync pill "Saved" → session survives reload, 0 console errors)
+- [x] Old GitHub token deleted and confirmed dead (401); Vercel keeps deploying via its own GitHub credential
+
+## Done — password policy (applied via Management API, token `sbp_fc44fa9f…`)
+
+- [x] **Minimum password length 10** at project level — verified `password_min_length: 10`
+- [x] Required characters lower + upper + digit — verified `password_required_characters: abc…:ABC…:0123…`
+- [x] Behavioural proof: 8-char and 9-char signups both rejected
+      `422 · "Password should be at least 10 characters."`;
+      14-char compliant password accepted (test account deleted afterwards, project back to 0 users)
+- [ ] HaveIBeenPwned breach check — **not possible on the free plan**
+      `402 entitlement_required · auth.leaked_password_protection ("available on Pro Plans and up")`.
+      Optional upgrade only; everything else works without it.
+
+## Pending — Brevo (deferred, returning later)
+
+User has an existing Brevo account, recovering access first. Then:
+
+1. **Senders, Domains & IPs → Senders → Add a sender** — the from-address, confirm the verification email
+2. **SMTP & API → SMTP tab** — copy the *Login*, click *Generate a new SMTP key*
+3. Values to hand over:
+
+| Field | Value |
+|---|---|
+| Host | `smtp-relay.brevo.com` |
+| Port | `587` |
+| Username | `9xxxxxx@smtp-brevo.com` |
+| Password | Brevo SMTP key |
+| Sender email | verified sender address |
+| Sender name | `SkillBridge` |
+
+Then, in this order:
+
+- [ ] Write the SMTP settings into Supabase auth config
+- [ ] Send one test message and confirm it lands
+- [ ] **Only after that** set `mailer_autoconfirm = false` (email confirmation on)
+- [ ] Raise email rate limit from 2/hour to 30/hour
+- [ ] Live sign-up test on the production URL, read the confirmation mail
+
+> Do not flip email confirmation on before SMTP works. The shared Supabase
+> mailer allows 2 emails/hour and silently drops the rest, so nobody could
+> finish signing up. The app already handles the confirmation link correctly:
+> `AuthContext.tsx` shows "Almost there. We sent a confirmation link to …".
+
+## Admin code — rotated in the database ✅, front-end patch awaiting a push ⏳
+
+- [x] Database hash rotated (done 2026-12-30). Proof from the live RPC:
+      `verify_admin_code('SKILLBRIDGE-TEAM')  → false` (the old public code is dead)
+      `verify_admin_code('<new code>')        → true`
+- [x] Source patched locally: `src/auth/types.ts`, `src/components/auth/AuthScreen.tsx`,
+      `src/components/AccountModal.tsx` no longer contain or display any code.
+      Rebuilt with `npm run build`; the new `dist/index.html` contains neither the old
+      nor the new string, and the smoke test shows 0 console errors.
+- [x] **Deployed.** Commit `61a77ae` pushed to `main` → `dpl_6HZXKXKzRcoXqNTLhWXaZRLiPpjg`
+      READY in 8.7 s, PROMOTED, alias `skillbridge-sigma-three.vercel.app` reassigned.
+      Live bundle re-scanned: `SKILLBRIDGE-TEAM`, `BRIDGE-KEEPER` and `ADMIN_ACCESS_CODE`
+      are all absent; the new copy ("issued by the workspace owner … never printed") is live.
+- [x] Live E2E re-run on the patched production build: sign-in, sign-up → onboarding,
+      workspace, sync pill "Saved", session persists after reload, 0 console errors.
+      Test account deleted — project back to `users 0 · profiles 0 · learner_state 0`.
+- The new code is **not written to any file in this workspace on purpose** — it lives in
+  the chat only. Put it in a password manager. Do not commit it, do not print it on screen.
+- [ ] Confirm the site opens on your own network. "The application is currently
+      unavailable" is not a SkillBridge or Vercel message — no such string exists in
+      the bundle. Test `https://vercel.com` in the same browser: if that fails too,
+      the block is on the network/ISP, not the app.
+
+## Credentials hygiene
+
+- The read-only token `sbp_fcdf1a37…` and any write token created afterwards should be
+- HaveIBeenPwned breach check — blocked on the free plan (`402 entitlement_required`), skip it
+- The read-only token `sbp_fcdf1a37…` and the write token `sbp_fc44fa9f…` should both be
+  deleted when this is finished: `supabase.com/dashboard/account/tokens` → **Delete**.
+  Keep the write one until Brevo is wired up if you'd like me to do that via API too.
+- Never commit a token, the `service_role` key, or `.env` to the public repo
+
+## Round: in-app video + deeper Graphic Design pathway — built & tested locally, **awaiting a push** ⏳
+
+Code (all in the working tree, not yet on `main`):
+- `src/types.ts` — new `LessonVideo` type; `Lesson.video` optional field
+- `src/components/views/LessonPlayerView.tsx` — real playback: an official
+  `youtube-nocookie.com` iframe when `lesson.video` exists, a credit strip under it
+  ("Views and any earnings count on <channel>'s channel"), plus an **Open video** link
+  beside **Open source**. Lessons without an embeddable source keep the reading view.
+- `src/data/seedData.ts` — videos wired to 4 existing lessons; **5 new lessons** authored
+  (`gd-102, gd-302, gd-402, gd-501, gd-502`), each with takeaways, reading body,
+  3-cue transcripts in EN/ES/FR/YO, and 2 explained quiz questions; new
+  **Module 6 · Accessibility & Presenting**; module hours and pathway totals updated
+  (8→10 weeks, 36→47 h).
+
+Verified videos (oEmbed 200, real titles/channels):
+```
+zwXNLDmh47k  Design with Canva         Hierarchy | Basic Principles of Graphic Design
+ZXItTIjC0Wk  Visme                     11 Visual Hierarchy Design Principles
+xLGy0XgSqF4  Technoyaan                Design Lab #2: Colour Theory for Beginners
+pbv78zGoVC8  Satori Graphics           Pair Fonts Like a Pro
+HI7_JtJVhA   Visually Impaired Designer The Anatomy of Typography For Beginners
+ipnqm6UQIEw  Royal Logos               Logo Design Process
+nZoiLyBoQFQ  Brand Master Academy      Brand Identity Design Process [11 Step Framework]
+wwNoD0Fj3KU  Instructional Design Tips The WCAG Code: Colour and Contrast
+mhUMNu7XeTE  GraphiqVibe               Complete Brand Identity Design from Zero to Mockups
+```
+
+Test result on the built bundle (`qa/video-check.cjs`):
+`IFRAME COUNT: 1 · src youtube-nocookie.com/embed/zwXNLDmh47k · VIEW-COUNT NOTICE: true · Open video: true · ERRORS: none`
+
+- [ ] **Push to `main`** so Vercel rebuilds — needs a fresh fine-grained token
+      (Contents: read/write on `omotoshofavour96-art/Skillbridge`) or your own `git push`.
+- [ ] After deploy: regenerate `skillbridge-tour.html` screenshots (the old ones predate
+      Module 6 and the in-app player).
+
+Graphic Design pathway now: **10 lessons over 6 modules** (was 5 over 5).
+
+## Still open
+
+- Brevo SMTP → email confirmation (six values listed above)
+- Any future deploy needs write access; the token from 2026-12-30 is deleted (401 confirmed)
+
+## Round 2 — new pathway: Backend Development (built & tested locally, awaiting push)
+
+- New pathway `backend-eng`: **5 lessons, 3 modules, 5-node skill tree**, 9 weeks / 34 h
+  - be-101 Your First Node.js Server — Traversy Media (32M1al-Y6Ag)
+  - be-102 Routing & REST APIs with Express — KadirMedia (A7xG4_BCE6M)
+  - be-201 Relational Data & SQL — Kevin Stratvert (h0nxCDiD-zg)
+  - be-202 APIs Over a Real Database — ScholarHat (gCNpcEIBq20)
+  - be-301 Authentication & JWTs — Code with Abel (fl-e4aYA9B8)
+- Every lesson: verified oEmbed 200 + real channel, 3 takeaways, 3 reading paragraphs,
+  3-cue transcript in EN/ES/FR/YO, 2 explained quiz questions, in-app playback.
+- Test results on the built bundle: `BACKEND PATHWAY LISTED: true`, `5 PATHWAYS ON SCREEN: true`,
+  video player verified (`youtube-nocookie.com/embed/…`, view-count notice), `ERRORS: none`.
+- Not yet deployed — needs a push to `main`.
+
+### Known item to eyeball after deploy
+Opening a lesson from a *preview* roadmap (a pathway the learner has not saved) keeps the
+player on the previously active pathway. Pre-existing behaviour, affects UX and Data pathways
+too. Fix in the next round alongside the PWA work.
+
+### Curation standard for every new pathway ("best in field")
+1. Prefer named, credible educators/channels over anonymous re-uploads.
+2. Verify the video is embeddable (oEmbed 200) before wiring it in — no dead players.
+3. Credit the channel, keep "Open video" + "Open source" links.
+4. Each lesson needs takeaways, reading body, transcript, and 2+ explained quiz questions.
+5. Never re-host or mirror a creator's file.
+
+## Round 3 — Data Analysis pathway + capstones (built & tested locally, awaiting push)
+
+- New pathway `data-analysis`: **5 lessons, 3 modules, 4-node skill tree**, 6 weeks / 26 h
+  - da-201 Spreadsheets That Hold Up — Kevin Stratvert (LgXzzu68j7M)
+  - da-202 Your First Real Analysis in pandas — Data Analytics.m (19Z9Bc8C-Ms)
+  - da-203 Dashboards People Actually Use — Kevin Stratvert (VaOhNqNtGGE)
+  - da-301 Capstone · One Chart That Changes a Decision — SkillBridge mentor (project, no video)
+- Backend pathway gains **Module 4 · Capstone · Ship It** (`be-401`): deploy, health check,
+  portfolio evidence. 10 weeks / 38 h.
+- Every pathway now ends in a **capstone** the learner can show: GD final exam + Solstice brief,
+  Backend ship-it, Data Analysis one-page recommendation.
+
+Verified on the built bundle (`qa/round3-check.cjs`):
+```
+PATHWAYS PRESENT: 6 (Graphic Design, Frontend, Backend, Data Analysis, Product & UX, Data Storytelling)
+BACKEND ROADMAP OPENED: true
+IFRAMES AFTER START: 1 → youtube-nocookie.com/embed/32M1al-Y6Ag
+ERRORS: none · build 884.30 kB
+```
+Note: the earlier "preview roadmap keeps the old lesson" suspicion was **my test harness**, not the app —
+with visibility-aware selectors the correct lesson opens. No bug to fix.
+
+### Still to build (in order)
+1. Deepen Frontend Web Engineering, Product & UX, Data Storytelling to capstone level
+2. Cybersecurity Fundamentals · Mobile App Development · AI Automation
+3. Video Editing · Creative Publishing (animation + e-book together)
+4. PWA: manifest, service worker, offline reading
+5. Push to `main` — every round so far is undeployed!
+
+## DEPLOYED 2026-12-30 — rounds 2–4 are live
+
+- `9d46675` in-app video + deeper Graphic Design + Backend + Data Analysis → `dpl_GhANV9zN…` READY/PROMOTED
+- `f0c67e1` capstones for Frontend, Product & UX, Data Storytelling → live (893,650 b)
+- Live verification: `HTTP 200`, `LIVE IFRAMES: 1 → youtube-nocookie.com/embed/zwXNLDmh47k`, `ERRORS: none`
+
+### Course inventory now (30 lessons, 6 pathways)
+| Pathway | Modules | Lessons | Ends with |
+|---|---|---|---|
+| Graphic Design & Brand Identity | 6 | 10 | Final assessment + Solstice capstone |
+| Backend Development | 4 | 6 | Ship It capstone (deploy + portfolio) |
+| Frontend Web Engineering | 4 | 4 | Accessible portfolio capstone |
+| Data Analysis & Dashboards | 3 | 4 | One-chart recommendation capstone |
+| Product & UX Design | 3 | 3 | Defensible case study capstone |
+| Data Storytelling & Analytics | 3 | 3 | Three-slide data story capstone |
+
+Integrity check: `ALL CONSISTENT: True` — no duplicate module ids, no orphan lessons.
+
+### Next round (content depth, in order)
+1. Frontend 4 → 12 lessons · UX 3 → 9 · Data Analysis 4 → 10 · Data Storytelling 3 → 8
+2. New pathways: Cybersecurity, Mobile Apps, AI Automation, Video Editing, Creative Publishing
+3. PWA + offline reading
+4. Brevo SMTP → email confirmation
+
+## Round 5 — Frontend and UX deepened (built & tested, NOT deployed)
+
+Local commit `e0d0fc8`, build 912,854 b, `ALL CONSISTENT: True`, 36 lessons total.
+
+Frontend Web Engineering 4 → 7 lessons (5 modules)
+- fe-104 Semantic Structure in Depth — tutor4u (1yvK6jRc1GE)
+- fe-105 Flexbox & Grid That Behave — Kevin Powell (JHregeIsjPQ)
+- fe-106 JavaScript for Interfaces — freeCodeCamp.org (PkZNo7MFNFg)
+- capstone moved to fe-m9 · Module 5 · Ship It
+
+Product & UX Design 3 → 6 lessons (4 modules)
+- ux-201 Research Before Pixels — Morgan UX (wHTmEqo3WMI)
+- ux-202 Running a Usability Session — NNgroup (ZkDafFDtJ1Y)
+- ux-203 Facilitating Without Leading — NNgroup (lYE8I311qG4)
+- capstone moved to ux-m9 · Module 4 · The Case Study
+
+**Not deployed:** the GitHub token was deleted mid-round (401 Bad credentials),
+so `git push` was refused and the live site still serves 893,650 b.
+
+### Still to deepen
+Data Analysis 4 → 10 · Data Storytelling 3 → 8, then the new pathways.
+
+## Round 6 — Data Analysis and Data Storytelling deepened (built & tested, NOT deployed)
+
+Local build 955.44 kB. 50 lessons, 6 pathways, `ALL CONSISTENT: True`, no duplicate module or skill-node ids.
+
+Data Analysis & Dashboards 4 → 13 lessons (5 modules)
+- da-204 Clean Before You Analyse — Alex The Analyst (_jmiEGZ6PIY)
+- da-205 Pivot Tables in Ten Minutes — Leila Gharani (UsdedFoTA68)
+- da-206 SQL for Analysts — Alex The Analyst (OT1RErkfLNQ)
+- da-207 Python as an Analyst — Luke Barousse (iNEwkaYmPqY)
+- da-208 Power BI: Your First Real Visual — Alex The Analyst (g0m5sEHPU-s)
+- da-209 Power Query: Automate the Cleanup — Alex The Analyst (gP-AxNi6uxo)
+- da-210 Tableau in an Afternoon — Alex The Analyst (6xv1KvCMF1Q)
+- da-211 Histograms & What They Hide — StatQuest (qBigTkBLU6g)
+- da-212 Distributions Before Averages — StatQuest (oI3hZJqXJuc)
+
+Data Storytelling & Analytics 3 → 8 lessons (4 modules)
+- ds-101 A Story Is a Decision — Cole Nussbaumer Knaflic, Talks at Google (8EMW7io4rSI)
+- ds-102 Telling Stories in Three Steps — Harvard Business Review (r5_34YnCmMY)
+- ds-103 Choose the Chart That Argues — Leila Gharani (DAU0qqh_I-A)
+- ds-104 Graphs That Lie — TED-Ed (E91bGT9BjYk)
+- ds-105 Structure of a Talk That Moves People — Nancy Duarte, TEDx (1nYFpuc2Umk)
+
+Fixed: data-storytelling skill nodes were reusing data-analysis ids (da-sn1…4) → now ds-sn1…4.
+
+Local QA: 6 pathways render; DA roadmap shows new lessons; in-app iframe plays (youtube-nocookie embed); ERRORS: none.
+
+**Still not deployed — needs a new GitHub token.**

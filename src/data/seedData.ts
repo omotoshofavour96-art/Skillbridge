@@ -1762,7 +1762,7 @@ export const LESSONS: Lesson[] = [
   {
     id: 'da-301',
     pathwayId: 'data-analysis',
-    moduleId: 'da-m3',
+    moduleId: 'da-m9',
     title: 'Capstone · One Chart That Changes a Decision',
     summary: 'Take a real question from a small organisation, do the analysis end to end, and present one clear recommendation with the evidence behind it.',
     durationMinutes: 60,
@@ -2098,7 +2098,7 @@ export const LESSONS: Lesson[] = [
   {
     id: 'ds-901',
     pathwayId: 'data-storytelling',
-    moduleId: 'ds-m3',
+    moduleId: 'ds-m9',
     title: 'Capstone · The Story Behind the Numbers',
     summary: 'Take one dataset, ask one question, and present the answer as a three-slide story a non-analyst can repeat out loud.',
     durationMinutes: 75,
@@ -2728,6 +2728,860 @@ export const LESSONS: Lesson[] = [
         revisionTopic: 'Debrief discipline',
         revisionLessonId: 'ux-203',
         revisionTimestamp: '12:40',
+      },
+    ],
+  },
+  {
+    id: 'da-204', pathwayId: 'data-analysis', moduleId: 'da-m1',
+    title: 'Clean Before You Analyse', summary: 'Trailing spaces, duplicated rows, mixed date formats: the five-minute cleanup that stops every number downstream from being wrong.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Alex The Analyst', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=_jmiEGZ6PIY',
+      licenseNote: 'Official public YouTube upload · rights stay with Alex The Analyst',
+      avatar: avatarDataUri('Alex The Analyst'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: '_jmiEGZ6PIY', title: 'Cleaning Data in Excel | Excel Tutorials for Beginners', channel: 'Alex The Analyst',
+      url: 'https://www.youtube.com/watch?v=_jmiEGZ6PIY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Most analysis time is spent cleaning, not charting — treat it as the work, not the delay.',
+      'Spot duplicates, blanks and outliers with conditional formatting before they distort totals.',
+      'Clean in a copy and document each change, so a colleague can re-run your work.',
+    ],
+    readingBody: [
+      'Real data arrives messy: merged headers, dates stored as text, trailing spaces that make the same customer count twice. Cleaning first is not bureaucracy — it is the difference between a report and a guess.',
+      'Do the work in a duplicate sheet and write down every transformation. When someone asks "where did this number come from", your note is the answer, and it is also what makes the analysis repeatable next month.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Conditional formatting finds duplicates and outliers faster than your eyes ever will.', es: 'El formato condicional encuentra duplicados y valores atípicos más rápido que tus ojos.', fr: 'La mise en forme conditionnelle trouve les doublons et les valeurs aberrantes plus vite que vos yeux.', yo: 'Ìṣètò àwọ̀ máa ń rí àwọn ẹ̀dà àti iye àrà kíákíá ju ojú rẹ lọ.' },
+      },
+      {
+        id: 'c2', time: '11:30', seconds: 690,
+        text: { en: 'Clean in a copy, log every change. That log is what makes the number defensible.', es: 'Limpia en una copia y registra cada cambio. Ese registro hace defendible el número.', fr: 'Nettoyez une copie et notez chaque changement. Cette note rend le chiffre défendable.', yo: 'Ṣe ìmọ́tótó nínú ẹ̀dà, kọ gbogbo àyípadà. Ìwé yẹn ni ó máa ń dáàbò bo iye náà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da204-q1', prompt: 'Where should cleaning be done?',
+        options: [
+          'On the original file',
+          'On a copy, with changes logged',
+          'In the chart',
+          'In an email',
+        ],
+        correctIndex: 1, explanation: 'The original stays intact so you can always verify against the source.',
+        revisionTopic: 'Data hygiene', revisionLessonId: 'da-204', revisionTimestamp: '11:30',
+      },
+      {
+        id: 'da204-q2', prompt: 'Why do trailing spaces matter?',
+        options: [
+          'They slow Excel down',
+          'The same value counts as two different values',
+          'They break printing',
+          'They change font size',
+        ],
+        correctIndex: 1, explanation: 'Hidden characters split identical names into separate groups.',
+        revisionTopic: 'Clean values', revisionLessonId: 'da-204', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'da-205', pathwayId: 'data-analysis', moduleId: 'da-m1',
+    title: 'Pivot Tables in Ten Minutes', summary: 'The single biggest productivity jump in a spreadsheet: summarise thousands of rows by dragging fields, and make it update itself.', durationMinutes: 14,
+    format: 'Video class',
+    creator: {
+      name: 'Leila Gharani', platform: 'YouTube', role: 'Excel educator',
+      url: 'https://www.youtube.com/watch?v=UsdedFoTA68',
+      licenseNote: 'Official public YouTube upload · rights stay with Leila Gharani',
+      avatar: avatarDataUri('Leila Gharani'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: 'UsdedFoTA68', title: 'Excel Pivot Table EXPLAINED in 10 Minutes (Productivity tips included!)', channel: 'Leila Gharani',
+      url: 'https://www.youtube.com/watch?v=UsdedFoTA68',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Convert the source range to an official table so new rows flow into the pivot automatically.',
+      'Rows, columns, values: three shelves, and a summary report exists without a single formula.',
+      'Show values as a percentage of total to reveal share — the number executives actually want.',
+    ],
+    readingBody: [
+      'A pivot table answers "what is the total by category by month" without formulas. The only precondition is discipline in the source: one header row, no merged cells, no blank rows in the middle.',
+      'The trick that saves the most time is formatting the source as a table. Then next month you paste new rows, refresh, and the report is done — instead of rebuilding the analysis from scratch each cycle.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Headers, no merged cells, no gaps. A messy source is the only reason pivots fail.', es: 'Encabezados, sin celdas combinadas, sin huecos. Una fuente desordenada es la única razón por la que falla una tabla dinámica.', fr: 'En-têtes, pas de cellules fusionnées, pas de trous. Une source en désordre est la seule raison d’échec.', yo: 'Àkọlé, kò sí àkójọpọ̀, kò sí àlàfo. Ìdàrú orísun nìkan ni ó máa ń mú èsì kùnà.' },
+      },
+      {
+        id: 'c2', time: '06:10', seconds: 370,
+        text: { en: 'Percent of total turns a count into a share — usually the decision-relevant number.', es: 'El porcentaje del total convierte un conteo en una proporción: el número relevante para decidir.', fr: 'Le pourcentage du total transforme un compte en part — le chiffre qui décide.', yo: 'Ìpín nínú àpapọ̀ yí ìkà sí ìpín — èyí ni iye tí ó kan ìpinnu.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da205-q1', prompt: 'What makes a pivot table refresh automatically with new rows?',
+        options: [
+          'Freezing panes',
+          'Formatting the source as an Excel table',
+          'Adding a chart',
+          'Sorting the data',
+        ],
+        correctIndex: 1, explanation: 'A defined table expands its range as rows are added.',
+        revisionTopic: 'Pivot sources', revisionLessonId: 'da-205', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da205-q2', prompt: 'What does "show values as percent of total" reveal?',
+        options: [
+          'The error rate',
+          'Each category’s share of the whole',
+          'The average',
+          'The row count',
+        ],
+        correctIndex: 1, explanation: 'Share is usually the decision-relevant framing.',
+        revisionTopic: 'Pivot values', revisionLessonId: 'da-205', revisionTimestamp: '06:10',
+      },
+    ],
+  },
+  {
+    id: 'da-206', pathwayId: 'data-analysis', moduleId: 'da-m2',
+    title: 'SQL for Analysts', summary: 'Four hours that cover the queries jobs actually ask for: filters, joins, GROUP BY, subqueries, CTEs and window functions.', durationMinutes: 245,
+    format: 'Video class',
+    creator: {
+      name: 'Alex The Analyst', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=OT1RErkfLNQ',
+      licenseNote: 'Official public YouTube upload · rights stay with Alex The Analyst',
+      avatar: avatarDataUri('Alex The Analyst'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: 'OT1RErkfLNQ', title: 'Learn SQL Beginner to Advanced in Under 4 Hours', channel: 'Alex The Analyst',
+      url: 'https://www.youtube.com/watch?v=OT1RErkfLNQ',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'SELECT, WHERE, GROUP BY and JOIN cover most real reporting questions.',
+      'CTEs turn a scary nested query into readable steps you can debug one at a time.',
+      'Window functions answer "rank within group" without collapsing your rows.',
+    ],
+    readingBody: [
+      'SQL is the skill that separates an analyst from a spreadsheet user, because the data lives in a database and only some questions can be asked in Excel. Start with the shape of a query: what rows, then what columns, then what groups.',
+      'When a query grows unreadable, wrap each stage in a CTE and name it. Six months later the names are the documentation, and someone else — including future you — can change one step without breaking the rest.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'FROM, WHERE, GROUP BY, SELECT. Write in that order and read it in that order.', es: 'FROM, WHERE, GROUP BY, SELECT. Escríbelo en ese orden y léelo en ese orden.', fr: 'FROM, WHERE, GROUP BY, SELECT. Écrivez et lisez dans cet ordre.', yo: 'FROM, WHERE, GROUP BY, SELECT. Kọ ní ìtò yẹn, kà ní ìtò yẹn.' },
+      },
+      {
+        id: 'c2', time: '2:05:00', seconds: 7500,
+        text: { en: 'A CTE per step. If you cannot name a step clearly, that step is doing too much.', es: 'Un CTE por paso. Si no puedes nombrar un paso, hace demasiado.', fr: 'Une CTE par étape. Si vous ne pouvez pas nommer une étape, elle en fait trop.', yo: 'CTE kan fún ìgbésẹ̀ kọ̀ọ̀kan. Bí o kò bá lè sọ orúkọ rẹ̀, ó ń ṣe iṣẹ́ púpọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da206-q1', prompt: 'What does GROUP BY do?',
+        options: [
+          'Sorts rows',
+          'Collapses rows into groups so aggregates can be computed',
+          'Deletes duplicates',
+          'Joins tables',
+        ],
+        correctIndex: 1, explanation: 'Aggregates like COUNT and SUM operate per group.',
+        revisionTopic: 'Aggregation', revisionLessonId: 'da-206', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da206-q2', prompt: 'Why use a CTE?',
+        options: [
+          'It is faster in every case',
+          'It makes multi-step logic readable and debuggable',
+          'It replaces JOINs',
+          'It stores results permanently',
+        ],
+        correctIndex: 1, explanation: 'Named steps beat nested subqueries for maintenance.',
+        revisionTopic: 'CTEs', revisionLessonId: 'da-206', revisionTimestamp: '2:05:00',
+      },
+    ],
+  },
+  {
+    id: 'da-207', pathwayId: 'data-analysis', moduleId: 'da-m2',
+    title: 'Python as an Analyst', summary: 'What analysts really use Python for: load once, clean reproducibly, and answer the next question without rebuilding the workbook.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Luke Barousse', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=iNEwkaYmPqY',
+      licenseNote: 'Official public YouTube upload · rights stay with Luke Barousse',
+      avatar: avatarDataUri('Luke Barousse'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: 'iNEwkaYmPqY', title: 'How I use Python as a Data Analyst', channel: 'Luke Barousse',
+      url: 'https://www.youtube.com/watch?v=iNEwkaYmPqY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Use Python when the same cleanup has to run again next month — not for a one-off chart.',
+      'pandas reads a CSV, filters, groups and exports in a handful of named steps.',
+      'Keep the notebook short and linear; a reviewer should be able to read it top to bottom.',
+    ],
+    readingBody: [
+      'Python is not a replacement for Excel or SQL. It earns its place when the work repeats, when the data is too big for a sheet, or when you need the same analysis to run weekly without clicking.',
+      'Write the notebook like a letter to a colleague: load, clean, transform, visualise, export. Restart and run all before you share it — a notebook that only works when run in one strange order is a trap for whoever inherits it.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Repeat the same analysis next month? That is the moment Python wins.', es: '¿Repites el mismo análisis el mes que viene? Ahí gana Python.', fr: 'Vous refaites la même analyse le mois prochain ? C’est là que Python gagne.', yo: 'Ṣé ìwọ yóò tún ìtúpalẹ̀ kan ṣe lóṣù tó ń bọ̀? Níbẹ̀ ni Python ti borí.' },
+      },
+      {
+        id: 'c2', time: '08:20', seconds: 500,
+        text: { en: 'Notebook rule: load, clean, transform, show, export. Restart and run all before sharing.', es: 'Regla del cuaderno: cargar, limpiar, transformar, mostrar, exportar. Reinicia antes de compartir.', fr: 'Règle du carnet : charger, nettoyer, transformer, montrer, exporter. Redémarrez avant de partager.', yo: 'Òfin ìwé: gbé wọlé, mọ́ tónítóní, yí padà, fi hàn, gbé jáde. Tún bẹ̀rẹ̀ kí o tó pín.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da207-q1', prompt: 'When does Python beat a spreadsheet?',
+        options: [
+          'For a single quick chart',
+          'When the analysis must repeat reproducibly',
+          'For anything under 100 rows',
+          'When you have no data',
+        ],
+        correctIndex: 1, explanation: 'Repetition and reproducibility are the reasons to script it.',
+        revisionTopic: 'Tool choice', revisionLessonId: 'da-207', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da207-q2', prompt: 'What should you always do before sharing a notebook?',
+        options: [
+          'Rename the file',
+          'Restart and run all cells in order',
+          'Delete the outputs',
+          'Convert to PDF first',
+        ],
+        correctIndex: 1, explanation: 'It proves the notebook runs cleanly from zero.',
+        revisionTopic: 'Reproducibility', revisionLessonId: 'da-207', revisionTimestamp: '08:20',
+      },
+    ],
+  },
+  {
+    id: 'da-208', pathwayId: 'data-analysis', moduleId: 'da-m3',
+    title: 'Power BI: Your First Real Visual', summary: 'Install, connect, and build a visual that answers a question — the ten minutes that make BI stop feeling like a mystery.', durationMinutes: 28,
+    format: 'Video class',
+    creator: {
+      name: 'Alex The Analyst', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=g0m5sEHPU-s',
+      licenseNote: 'Official public YouTube upload · rights stay with Alex The Analyst',
+      avatar: avatarDataUri('Alex The Analyst'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: 'g0m5sEHPU-s', title: 'How to Install Power BI | Building First Visualization | Microsoft Power BI for Beginners', channel: 'Alex The Analyst',
+      url: 'https://www.youtube.com/watch?v=g0m5sEHPU-s',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Start from a question, then load the least data that answers it.',
+      'A single clear visual with a title that states the finding beats a busy dashboard.',
+      'Free Power BI Desktop is enough to build and publish a portfolio piece.',
+    ],
+    readingBody: [
+      'Business intelligence tools are just a pipeline: connect, model, visualise, publish. Once you see the four stages, the menus stop being intimidating, because you always know which stage you are in.',
+      'Title your visual with the conclusion — "Mondays run 40% slower" — rather than "Response time by day". The viewer should not have to infer the point; that is your job.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Connect, model, visualise, publish. Four stages, always the same order.', es: 'Conectar, modelar, visualizar, publicar. Cuatro etapas, siempre el mismo orden.', fr: 'Connecter, modéliser, visualiser, publier. Quatre étapes, toujours dans cet ordre.', yo: 'So pọ̀, ṣe àwòrán-ìpò, fi hàn, tẹ̀ jáde. Ìgbésẹ̀ mẹ́rin, ní ìtò kan náà.' },
+      },
+      {
+        id: 'c2', time: '10:15', seconds: 615,
+        text: { en: 'Put the finding in the title, not the axis label. The viewer should not have to guess.', es: 'Pon el hallazgo en el título, no en la etiqueta del eje.', fr: 'Mettez la conclusion dans le titre, pas dans l’étiquette de l’axe.', yo: 'Fi àwárí náà sínú àkọlé, kì í ṣe orúkọ àkójọ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da208-q1', prompt: 'What should a BI visual title contain?',
+        options: [
+          'The tool name',
+          'The finding, stated plainly',
+          'The date only',
+          'Nothing',
+        ],
+        correctIndex: 1, explanation: 'The title carries the message; the chart carries the evidence.',
+        revisionTopic: 'Visual titles', revisionLessonId: 'da-208', revisionTimestamp: '10:15',
+      },
+      {
+        id: 'da208-q2', prompt: 'Which is the right first step?',
+        options: [
+          'Load every table you have',
+          'Define the question, then load the least data needed',
+          'Pick a chart type',
+          'Choose colours',
+        ],
+        correctIndex: 1, explanation: 'Question first prevents unusable sprawling models.',
+        revisionTopic: 'BI workflow', revisionLessonId: 'da-208', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'da-209', pathwayId: 'data-analysis', moduleId: 'da-m3',
+    title: 'Power Query: Automate the Cleanup', summary: 'Turn the cleanup you do every month into a repeatable step: split, unpivot, change types, and refresh in one click.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Alex The Analyst', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=gP-AxNi6uxo',
+      licenseNote: 'Official public YouTube upload · rights stay with Alex The Analyst',
+      avatar: avatarDataUri('Alex The Analyst'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: 'gP-AxNi6uxo', title: 'How to use Power Query in Power BI | Microsoft Power BI for Beginners', channel: 'Alex The Analyst',
+      url: 'https://www.youtube.com/watch?v=gP-AxNi6uxo',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Unpivot turns wide, human-friendly sheets into tidy rows a tool can analyse.',
+      'Every cleaning action is recorded as a step you can rename, reorder and audit.',
+      'One refresh replaces an afternoon of copy, paste and delete.',
+    ],
+    readingBody: [
+      'Power Query is the difference between cleaning data once and cleaning it every single month. It records your clicks as steps, so next month is a refresh rather than a repeat.',
+      'The most common real fix is unpivot: a sheet with a column per month is readable by humans and useless to a chart, and unpivot moves it to the two-column shape everything else expects.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Wide sheets are for people. Tidy rows are for tools. Unpivot converts one into the other.', es: 'Las hojas anchas son para personas. Las filas ordenadas son para herramientas. Unpivot convierte una en otra.', fr: 'Les feuilles larges sont pour les humains. Les lignes propres sont pour les outils. Unpivot fait le passage.', yo: 'Pẹlẹbẹ gbòòrò jẹ́ ti ènìyàn. Ìlà tó tọ́ jẹ́ ti irinṣẹ́. Unpivot yí ọ̀kan padà sí èkejì.' },
+      },
+      {
+        id: 'c2', time: '07:40', seconds: 460,
+        text: { en: 'Every click becomes a named step. Rename them — that list is your documentation.', es: 'Cada clic se vuelve un paso con nombre. Renómbralos: esa lista es tu documentación.', fr: 'Chaque clic devient une étape nommée. Renommez-les : cette liste est votre documentation.', yo: 'Gbogbo tẹ̀ di ìgbésẹ̀ alórúkọ. Sọ orúkọ wọn — àkójọ yẹn ni ìwé ìtọ́nisọ́nà rẹ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da209-q1', prompt: 'What does unpivot do?',
+        options: [
+          'Deletes blank rows',
+          'Turns columns into rows for tidy analysis',
+          'Merges tables',
+          'Sums a column',
+        ],
+        correctIndex: 1, explanation: 'It reshapes wide human layouts into machine-readable rows.',
+        revisionTopic: 'Data shaping', revisionLessonId: 'da-209', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da209-q2', prompt: 'Why rename query steps?',
+        options: [
+          'It looks tidy',
+          'The step list becomes the documentation of the transformation',
+          'It improves performance',
+          'It is required',
+        ],
+        correctIndex: 1, explanation: 'A named step chain explains itself to the next analyst.',
+        revisionTopic: 'Auditability', revisionLessonId: 'da-209', revisionTimestamp: '07:40',
+      },
+    ],
+  },
+  {
+    id: 'da-210', pathwayId: 'data-analysis', moduleId: 'da-m3',
+    title: 'Tableau in an Afternoon', summary: 'The same analysis in a second tool: connect, drag a dimension, drag a measure, and learn why some teams standardise on Tableau.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'Alex The Analyst', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=6xv1KvCMF1Q',
+      licenseNote: 'Official public YouTube upload · rights stay with Alex The Analyst',
+      avatar: avatarDataUri('Alex The Analyst'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: '6xv1KvCMF1Q', title: 'How to Install Tableau and Create First Visualization | Tableau Tutorials for Beginners', channel: 'Alex The Analyst',
+      url: 'https://www.youtube.com/watch?v=6xv1KvCMF1Q',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Dimensions split the data; measures are the numbers you aggregate. That is the whole mental model.',
+      'Tableau Public lets you publish a live portfolio piece for free.',
+      'Learn two BI tools shallowly before learning one deeply — job adverts differ by employer.',
+    ],
+    readingBody: [
+      'Tools differ less than they look. Once you can build the same chart in two of them, you have learned the concepts — dimensions, measures, filters, aggregations — rather than the menus.',
+      'For a portfolio, a published Tableau Public link with one honest chart and a stated question is worth more than a certificate, because a hiring manager can click it.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Dimension splits, measure aggregates. Everything else in Tableau follows from that.', es: 'La dimensión divide, la medida agrega. Todo lo demás en Tableau se deriva de eso.', fr: 'La dimension segmente, la mesure agrège. Tout le reste en découle.', yo: 'Dimension pín, measure kó jọ. Gbogbo nnkan yòókù látara èyí ni.' },
+      },
+      {
+        id: 'c2', time: '13:00', seconds: 780,
+        text: { en: 'A public link beats a certificate. Make the work clickable.', es: 'Un enlace público vale más que un certificado. Haz que el trabajo se pueda abrir.', fr: 'Un lien public vaut mieux qu’un certificat. Rendez le travail cliquable.', yo: 'Ìjápọ̀ gbangba ju ẹ̀rí lọ. Jẹ́ kí iṣẹ́ náà lè ṣí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da210-q1', prompt: 'What is a measure?',
+        options: [
+          'A category that splits data',
+          'A numeric field you aggregate',
+          'A filter',
+          'A colour',
+        ],
+        correctIndex: 1, explanation: 'Measures are the quantities being summarised.',
+        revisionTopic: 'Tableau basics', revisionLessonId: 'da-210', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da210-q2', prompt: 'What makes the strongest portfolio evidence?',
+        options: [
+          'A screenshot',
+          'A public link to the live workbook',
+          'A certificate',
+          'A verbal description',
+        ],
+        correctIndex: 1, explanation: 'A clickable artefact is verifiable by the reviewer.',
+        revisionTopic: 'Portfolio', revisionLessonId: 'da-210', revisionTimestamp: '13:00',
+      },
+    ],
+  },
+  {
+    id: 'da-211', pathwayId: 'data-analysis', moduleId: 'da-m4',
+    title: 'Histograms & What They Hide', summary: 'The chart that shows a distribution instead of an average — and the shapes that mean your analysis needs a different question.', durationMinutes: 12,
+    format: 'Video class',
+    creator: {
+      name: 'StatQuest, Josh Starmer', platform: 'YouTube', role: 'Statistics educator',
+      url: 'https://www.youtube.com/watch?v=qBigTkBLU6g',
+      licenseNote: 'Official public YouTube upload · rights stay with StatQuest, Josh Starmer',
+      avatar: avatarDataUri('StatQuest, Josh Starmer'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: 'qBigTkBLU6g', title: 'StatQuest: Histograms, Clearly Explained', channel: 'StatQuest, Josh Starmer',
+      url: 'https://www.youtube.com/watch?v=qBigTkBLU6g',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'An average hides the shape; a histogram reveals it.',
+      'Bins decide the story — change the bin width and the same data can look calm or catastrophic.',
+      'Always ask "is this one hump or two?" before reporting a single number.',
+    ],
+    readingBody: [
+      'A histogram is the fastest way to check whether your average is meaningful. Two customer groups, fast and slow, can average out to a comfortable middle that describes nobody.',
+      'Bin width is a choice, and it is yours, so state it. If the picture changes dramatically when you halve the bins, you have learned something about the data — and you must not report only the flattering version.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'The average is one number. The histogram is the story.', es: 'El promedio es un número. El histograma es la historia.', fr: 'La moyenne est un chiffre. L’histogramme est l’histoire.', yo: 'Ìdíwọ̀n jẹ́ nọ́mbà kan. Histogram ni ìtàn náà.' },
+      },
+      {
+        id: 'c2', time: '04:20', seconds: 260,
+        text: { en: 'Change the bin width and the same data tells a different story. Say which bins you used.', es: 'Cambia el ancho de los intervalos y los mismos datos cuentan otra historia.', fr: 'Changez la largeur des classes et les mêmes données racontent une autre histoire.', yo: 'Yí ìbú àpótí padà, dátà náà yóò sọ ìtàn mìíràn. Sọ ìbú tí o lò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da211-q1', prompt: 'Why plot a histogram before reporting an average?',
+        options: [
+          'It is prettier',
+          'It shows whether a single average describes the data at all',
+          'It is faster',
+          'It removes outliers',
+        ],
+        correctIndex: 1, explanation: 'Shape tells you whether the mean is honest.',
+        revisionTopic: 'Distributions', revisionLessonId: 'da-211', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da211-q2', prompt: 'What must you disclose about a histogram?',
+        options: [
+          'The colours',
+          'The bin width chosen',
+          'The font',
+          'The author',
+        ],
+        correctIndex: 1, explanation: 'Bin width changes the apparent story, so it belongs in the caption.',
+        revisionTopic: 'Chart honesty', revisionLessonId: 'da-211', revisionTimestamp: '04:20',
+      },
+    ],
+  },
+  {
+    id: 'da-212', pathwayId: 'data-analysis', moduleId: 'da-m4',
+    title: 'Distributions Before Averages', summary: 'Normal, skewed, bimodal: three shapes that decide which summary statistic you are allowed to use.', durationMinutes: 15,
+    format: 'Video class',
+    creator: {
+      name: 'StatQuest, Josh Starmer', platform: 'YouTube', role: 'Statistics educator',
+      url: 'https://www.youtube.com/watch?v=oI3hZJqXJuc',
+      licenseNote: 'Official public YouTube upload · rights stay with StatQuest, Josh Starmer',
+      avatar: avatarDataUri('StatQuest, Josh Starmer'),
+    },
+    thumbnail: MEDIA.dataCover,
+    video: {
+      provider: 'youtube', id: 'oI3hZJqXJuc', title: 'The Main Ideas behind Probability Distributions', channel: 'StatQuest, Josh Starmer',
+      url: 'https://www.youtube.com/watch?v=oI3hZJqXJuc',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Symmetric data tolerates a mean; skewed data needs a median.',
+      'Most real business data — income, session time, order value — is skewed, not normal.',
+      'State the shape before the number, so the number cannot mislead.',
+    ],
+    readingBody: [
+      'Statistics courses begin with the normal curve, then working life hands you salary data and page-view data that are nothing like it. Recognising skew early saves you from reporting a "typical" customer who does not exist.',
+      'The practical rule: report the median with an interquartile range for skewed data, and the mean with a standard deviation for symmetric data. One sentence of shape buys a lot of credibility.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Skewed? Report the median. Symmetric? The mean is fine.', es: '¿Asimétrico? Usa la mediana. ¿Simétrico? La media está bien.', fr: 'Asymétrique ? La médiane. Symétrique ? La moyenne suffit.', yo: 'Tí ó bá yà kè? Lo àárín. Tí ó bá dọ́gba? Ìdíwọ̀n dára.' },
+      },
+      {
+        id: 'c2', time: '06:45', seconds: 405,
+        text: { en: 'Say the shape before the number. Then the number cannot lie by omission.', es: 'Di la forma antes del número. Así el número no miente por omisión.', fr: 'Dites la forme avant le chiffre. Le chiffre ne mentira plus par omission.', yo: 'Sọ ìrísí rẹ̀ kí o tó sọ nọ́mbà. Nọ́mbà kò ní parọ́ nípa ìfarahàn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da212-q1', prompt: 'For skewed income data, which summary is honest?',
+        options: [
+          'Mean',
+          'Median with interquartile range',
+          'Maximum',
+          'Total',
+        ],
+        correctIndex: 1, explanation: 'The median resists the pull of a few extreme values.',
+        revisionTopic: 'Summary choice', revisionLessonId: 'da-212', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da212-q2', prompt: 'What is the cost of reporting only a mean for skewed data?',
+        options: [
+          'None',
+          'It describes a typical case that does not exist',
+          'It is slower',
+          'It breaks the chart',
+        ],
+        correctIndex: 1, explanation: 'The average can sit where no actual observation lives.',
+        revisionTopic: 'Skew', revisionLessonId: 'da-212', revisionTimestamp: '06:45',
+      },
+    ],
+  },
+  {
+    id: 'ds-101', pathwayId: 'data-storytelling', moduleId: 'ds-m1',
+    title: 'A Story Is a Decision', summary: 'The author of Storytelling with Data on context, clutter and the one thing your audience must do differently afterwards.', durationMinutes: 52,
+    format: 'Video class',
+    creator: {
+      name: 'Talks at Google', platform: 'YouTube', role: 'Data storytelling author',
+      url: 'https://www.youtube.com/watch?v=8EMW7io4rSI',
+      licenseNote: 'Official public YouTube upload · rights stay with Talks at Google',
+      avatar: avatarDataUri('Talks at Google'),
+    },
+    thumbnail: MEDIA.solsticeBoard,
+    video: {
+      provider: 'youtube', id: '8EMW7io4rSI', title: 'Storytelling with Data | Cole Nussbaumer Knaflic | Talks at Google', channel: 'Talks at Google',
+      url: 'https://www.youtube.com/watch?v=8EMW7io4rSI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Start with the decision, not the data: who is listening, and what should they do after?',
+      'Clutter competes with your message — every gridline, border and legend is a small tax on attention.',
+      'One takeaway per page; if everything is emphasised, nothing is.',
+    ],
+    readingBody: [
+      'A data story is not a tour of your analysis. It is an argument that ends in an action: renew, stop, fund, hire. Writing the action first tells you which of your forty charts actually belong.',
+      'Knaflic’s clutter test is brutal and useful: remove anything that does not add information, then see whether the page still makes the point. Usually it makes it faster.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Who is the audience, and what do you want them to do? Write that sentence before you open a chart.', es: '¿Quién es la audiencia y qué quieres que haga? Escribe esa frase antes de abrir un gráfico.', fr: 'Qui est l’audience, et que doit-elle faire ? Écrivez cette phrase avant tout graphique.', yo: 'Ta ni olùgbọ́, kí ni o fẹ́ kí wọ́n ṣe? Kọ gbólóhùn yẹn kí o tó ṣí àwòrán.' },
+      },
+      {
+        id: 'c2', time: '24:30', seconds: 1470,
+        text: { en: 'Remove anything that does not add information. If the point survives, the clutter was never needed.', es: 'Elimina lo que no aporta información. Si el mensaje sobrevive, ese ruido nunca fue necesario.', fr: 'Retirez ce qui n’apporte pas d’information. Si le message survit, l’encombrement était inutile.', yo: 'Yọ ohunkóhun tí kò fi àlàyé kún. Bí ọ̀rọ̀ bá yè, ìdàrú náà kò pọn dandan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds101-q1', prompt: 'What should you write before choosing charts?',
+        options: [
+          'The data source list',
+          'The audience and the action you want',
+          'The colour palette',
+          'The axis limits',
+        ],
+        correctIndex: 1, explanation: 'The decision defines which evidence is relevant.',
+        revisionTopic: 'Story first', revisionLessonId: 'ds-101', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds101-q2', prompt: 'What is the test for clutter?',
+        options: [
+          'Does it look modern',
+          'Does removing it damage the point',
+          'Is it aligned',
+          'Is it colourful',
+        ],
+        correctIndex: 1, explanation: 'If the message survives removal, the element was decoration.',
+        revisionTopic: 'Clutter', revisionLessonId: 'ds-101', revisionTimestamp: '24:30',
+      },
+    ],
+  },
+  {
+    id: 'ds-102', pathwayId: 'data-storytelling', moduleId: 'ds-m1',
+    title: 'Telling Stories in Three Steps', summary: 'Harvard Business Review’s compact method: establish the context, deliver the tension, and land the resolution.', durationMinutes: 6,
+    format: 'Video class',
+    creator: {
+      name: 'Harvard Business Review', platform: 'YouTube', role: 'Business publication',
+      url: 'https://www.youtube.com/watch?v=r5_34YnCmMY',
+      licenseNote: 'Official public YouTube upload · rights stay with Harvard Business Review',
+      avatar: avatarDataUri('Harvard Business Review'),
+    },
+    thumbnail: MEDIA.solsticeBoard,
+    video: {
+      provider: 'youtube', id: 'r5_34YnCmMY', title: 'Telling Stories with Data in 3 Steps (Quick Study)', channel: 'Harvard Business Review',
+      url: 'https://www.youtube.com/watch?v=r5_34YnCmMY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Context, tension, resolution — three beats, and a data point in each.',
+      'Tension is the gap between what people expected and what the data shows.',
+      'The resolution is a decision, phrased as a sentence someone can repeat.',
+    ],
+    readingBody: [
+      'Six minutes is enough to learn the skeleton of almost every good data presentation: here is the situation, here is what surprised us, here is what we should do. Charts fill the beats; they do not replace them.',
+      'The tension beat is the one people skip, and it is the one that makes an audience lean in. "We assumed Mondays were slow; they are the fastest day and the backlog comes from Tuesdays" is a story. "Here are twelve weeks of data" is not.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Context, tension, resolution. If you cannot find the tension, you do not have a story yet.', es: 'Contexto, tensión, resolución. Si no hay tensión, aún no hay historia.', fr: 'Contexte, tension, résolution. Sans tension, pas encore d’histoire.', yo: 'Àyíká, ìforígbá-tì, ìpinnu. Bí kò bá sí ìforígbá-tì, kò tíì sí ìtàn.' },
+      },
+      {
+        id: 'c2', time: '03:10', seconds: 190,
+        text: { en: 'The resolution is one sentence somebody else can repeat in a meeting you are not in.', es: 'La resolución es una frase que otro puede repetir en una reunión sin ti.', fr: 'La résolution est une phrase que d’autres répéteront dans une réunion sans vous.', yo: 'Ìpinnu jẹ́ gbólóhùn kan tí ẹlòmíràn lè sọ ní ìpàdé tí ìwọ kò sí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds102-q1', prompt: 'What creates tension in a data story?',
+        options: [
+          'A long methodology slide',
+          'The gap between expectation and the data',
+          'Many charts at once',
+          'Loud colours',
+        ],
+        correctIndex: 1, explanation: 'Surprise relative to belief is what holds attention.',
+        revisionTopic: 'Narrative arc', revisionLessonId: 'ds-102', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds102-q2', prompt: 'What makes a good resolution?',
+        options: [
+          'A list of further analysis',
+          'One repeatable sentence naming the decision',
+          'A 40-page appendix',
+          'A caveat slide',
+        ],
+        correctIndex: 1, explanation: 'If it cannot be repeated by others, it will not travel.',
+        revisionTopic: 'Resolution', revisionLessonId: 'ds-102', revisionTimestamp: '03:10',
+      },
+    ],
+  },
+  {
+    id: 'ds-103', pathwayId: 'data-storytelling', moduleId: 'ds-m2',
+    title: 'Choose the Chart That Argues', summary: 'Bar, line, pie or scatter: pick by the comparison you need to make, not by what looks impressive in a template.', durationMinutes: 45,
+    format: 'Video class',
+    creator: {
+      name: 'Leila Gharani', platform: 'YouTube', role: 'Excel educator',
+      url: 'https://www.youtube.com/watch?v=DAU0qqh_I-A',
+      licenseNote: 'Official public YouTube upload · rights stay with Leila Gharani',
+      avatar: avatarDataUri('Leila Gharani'),
+    },
+    thumbnail: MEDIA.solsticeBoard,
+    video: {
+      provider: 'youtube', id: 'DAU0qqh_I-A', title: 'Excel Charts & Graphs Tutorial for Beginners', channel: 'Leila Gharani',
+      url: 'https://www.youtube.com/watch?v=DAU0qqh_I-A',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Bar for comparison, line for change over time, scatter for relationship, pie only for two or three parts.',
+      'Sort bars by value; unsorted bars make the reader do the analysis.',
+      'Zero the axis on bars, and say so when you cannot.',
+    ],
+    readingBody: [
+      'Chart choice is an argument about what kind of question you are answering. Comparison wants bars, trend wants a line, correlation wants a scatter, and composition over time wants a stacked area or a small multiple — not a pie with eleven slices.',
+      'The fastest improvement most charts get is sorting. Alphabetical categories tell no story; a descending sort tells one immediately, and it costs one click.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Comparison, trend, relationship, composition. Name the question, then the chart follows.', es: 'Comparación, tendencia, relación, composición. Nombra la pregunta y el gráfico llega solo.', fr: 'Comparaison, tendance, relation, composition. Nommez la question, le graphique suit.', yo: 'Ìfiwéra, ìtẹ̀sí, ìbáṣepọ̀, àkópọ̀. Sọ ìbéèrè, àwòrán yóò tẹ̀lé.' },
+      },
+      {
+        id: 'c2', time: '21:15', seconds: 1275,
+        text: { en: 'Sort the bars. Alphabetical order hides the ranking that the chart exists to show.', es: 'Ordena las barras. El orden alfabético esconde la clasificación que el gráfico debe mostrar.', fr: 'Triez les barres. L’ordre alphabétique cache le classement que le graphique doit montrer.', yo: 'Tò àwọn ọ̀pá. Ìtò lẹ́búrẹ́dì ń fi ìpèsè tí àwòrán yẹ kí ó hàn pamọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds103-q1', prompt: 'Which chart shows change over time?',
+        options: [
+          'Pie',
+          'Line',
+          'Scatter',
+          'Table',
+        ],
+        correctIndex: 1, explanation: 'Lines encode ordered progression naturally.',
+        revisionTopic: 'Chart choice', revisionLessonId: 'ds-103', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds103-q2', prompt: 'Why sort a bar chart by value?',
+        options: [
+          'It is prettier',
+          'It shows ranking instantly instead of making the reader compare',
+          'It fixes axis errors',
+          'It allows more categories',
+        ],
+        correctIndex: 1, explanation: 'Ranking is the message; alphabetical order buries it.',
+        revisionTopic: 'Bar charts', revisionLessonId: 'ds-103', revisionTimestamp: '21:15',
+      },
+    ],
+  },
+  {
+    id: 'ds-104', pathwayId: 'data-storytelling', moduleId: 'ds-m2',
+    title: 'Graphs That Lie', summary: 'How truncated axes, cherry-picked ranges and inconsistent scales mislead well-meaning people — and the three checks that catch them.', durationMinutes: 6,
+    format: 'Video class',
+    creator: {
+      name: 'TED-Ed', platform: 'YouTube', role: 'Educational animation studio',
+      url: 'https://www.youtube.com/watch?v=E91bGT9BjYk',
+      licenseNote: 'Official public YouTube upload · rights stay with TED-Ed',
+      avatar: avatarDataUri('TED-Ed'),
+    },
+    thumbnail: MEDIA.solsticeBoard,
+    video: {
+      provider: 'youtube', id: 'E91bGT9BjYk', title: 'How to spot a misleading graph - Lea Gaslowitz', channel: 'TED-Ed',
+      url: 'https://www.youtube.com/watch?v=E91bGT9BjYk',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A truncated axis exaggerates a change that is tiny in absolute terms.',
+      'Cherry-picked windows hide the trend before or after the favourable period.',
+      'Run three checks: axis start, time window, sample size.',
+    ],
+    readingBody: [
+      'Most misleading charts are not malicious. Someone wanted to make the improvement visible, cut the y-axis to zoom in, and the 2% rise now looks like a doubling.',
+      'The defensive habit is quick: look at where the axis starts, how much history is shown, and how many observations are behind the line. Ten seconds, and you have caught the majority of charts that would mislead you.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Check the axis start. A bar chart not starting at zero is a warning, not a style choice.', es: 'Revisa el inicio del eje. Un gráfico de barras que no empieza en cero es una advertencia.', fr: 'Vérifiez le début de l’axe. Un graphique en barres qui ne part pas de zéro est un avertissement.', yo: 'Wo ìbẹ̀rẹ̀ àkójọ. Ọ̀pá tí kò bẹ̀rẹ̀ ní òdo jẹ́ ìkìlọ̀.' },
+      },
+      {
+        id: 'c2', time: '02:40', seconds: 160,
+        text: { en: 'Ask how much history and how many observations. A trend from three points is an anecdote.', es: 'Pregunta cuánta historia y cuántas observaciones. Una tendencia de tres puntos es una anécdota.', fr: 'Demandez combien d’historique et d’observations. Trois points ne font pas une tendance.', yo: 'Bèèrè ìtàn mélòó àti ìwòye mélòó. Ìtẹ̀sí láti orí kókò mẹ́ta jẹ́ ìtàn kékeré.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds104-q1', prompt: 'What does a truncated y-axis usually exaggerate?',
+        options: [
+          'Nothing',
+          'A small change, made to look large',
+          'The font size',
+          'The sample size',
+        ],
+        correctIndex: 1, explanation: 'Zooming the axis inflates the visual difference.',
+        revisionTopic: 'Axis honesty', revisionLessonId: 'ds-104', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds104-q2', prompt: 'Which three checks catch most misleading charts?',
+        options: [
+          'Colour, font, layout',
+          'Axis start, time window, sample size',
+          'Title, source, legend',
+          'Tool, author, date',
+        ],
+        correctIndex: 1, explanation: 'Those three reveal most distortions quickly.',
+        revisionTopic: 'Chart checks', revisionLessonId: 'ds-104', revisionTimestamp: '02:40',
+      },
+    ],
+  },
+  {
+    id: 'ds-105', pathwayId: 'data-storytelling', moduleId: 'ds-m5',
+    title: 'Structure of a Talk That Moves People', summary: 'What if your recommendation was shaped like a story: the ordinary world, the stakes, the turn, the new normal.', durationMinutes: 23,
+    format: 'Video class',
+    creator: {
+      name: 'TEDx Talks', platform: 'YouTube', role: 'Presentation strategist',
+      url: 'https://www.youtube.com/watch?v=1nYFpuc2Umk',
+      licenseNote: 'Official public YouTube upload · rights stay with TEDx Talks',
+      avatar: avatarDataUri('TEDx Talks'),
+    },
+    thumbnail: MEDIA.solsticeBoard,
+    video: {
+      provider: 'youtube', id: '1nYFpuc2Umk', title: 'TEDxEast - Nancy Duarte uncovers common structure of greatest communicators', channel: 'TEDx Talks',
+      url: 'https://www.youtube.com/watch?v=1nYFpuc2Umk',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Great talks alternate between "what is" and "what could be" several times.',
+      'Open with the stakes, not your methodology.',
+      'End on a picture of the new normal — the world after your recommendation.',
+    ],
+    readingBody: [
+      'Duarte’s analysis of hundreds of talks found the same skeleton: describe the current reality, show the better future, and keep travelling between the two until the audience is ready to commit.',
+      'For a data presentation this is the gap between "here is our churn" and "here is what churn looks like when onboarding is fixed". The chart stays the same; the sentence around it carries the movement.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'What is, what could be, and back again. The alternation is what makes people move.', es: 'Lo que es, lo que podría ser, y de nuevo. La alternancia es lo que mueve a la gente.', fr: 'Ce qui est, ce qui pourrait être, et retour. L’alternance fait bouger les gens.', yo: 'Ohun tí ó wà, ohun tí ó lè jẹ́, àti padà. Ìyípadà yẹn ni ó ń gbé ènìyàn lọ.' },
+      },
+      {
+        id: 'c2', time: '15:20', seconds: 920,
+        text: { en: 'End on the new normal, not on a thank-you slide. Leave them seeing the after.', es: 'Termina en la nueva normalidad, no en una diapositiva de gracias.', fr: 'Terminez sur le nouveau normal, pas sur une diapositive de remerciement.', yo: 'Pari ní ìwà tuntun, kì í ṣe ní ojú-ìwé ọpẹ́. Jẹ́ kí wọ́n rí ìgbà tó ń bọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds105-q1', prompt: 'What does the most effective structure alternate between?',
+        options: [
+          'Data and disclaimers',
+          'What is and what could be',
+          'Past and future tools',
+          'Pros and cons lists',
+        ],
+        correctIndex: 1, explanation: 'Repeated contrast creates momentum toward the decision.',
+        revisionTopic: 'Presentation structure', revisionLessonId: 'ds-105', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds105-q2', prompt: 'How should a data talk end?',
+        options: [
+          'With a thank-you slide',
+          'With the picture of the new normal after the recommendation',
+          'With raw data',
+          'With an apology for time',
+        ],
+        correctIndex: 1, explanation: 'Ending on the after makes the decision feel available.',
+        revisionTopic: 'Endings', revisionLessonId: 'ds-105', revisionTimestamp: '15:20',
       },
     ],
   },
@@ -4126,8 +4980,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Clean a real dataset, question it in code, and turn it into one honest dashboard and a one-page recommendation someone can act on.',
       coverImage: MEDIA.dataCover,
-      estimatedWeeks: 6,
-      totalHours: 26,
+      estimatedWeeks: 14,
+      totalHours: 60,
       prerequisites: [
         'Comfort with a spreadsheet and basic arithmetic',
         'A free Google or Microsoft account for sheets and dashboards',
@@ -4145,21 +4999,37 @@ export const INITIAL_STATE: AppState = {
           id: 'da-m1',
           title: 'Module 1 · Clean Data, Real Questions',
           stageLabel: 'Level 1',
-          description: 'Table shape, absolute references, pivots, then the same work reproducibly in pandas.',
-          estimatedHours: 12,
-          lessonIds: ['da-201', 'da-202'],
+          description: 'Table shape, pivots, duplicate hunting — the hygiene every later number depends on.',
+          estimatedHours: 14,
+          lessonIds: ['da-201', 'da-204', 'da-205'],
         },
         {
           id: 'da-m2',
-          title: 'Module 2 · Dashboards That Earn Trust',
+          title: 'Module 2 · Python & SQL',
           stageLabel: 'Level 2',
-          description: 'Scope two or three questions, wire the data, show the refresh time and stay honest.',
-          estimatedHours: 8,
-          lessonIds: ['da-203'],
+          description: 'Ask questions of real databases and script the analysis so it runs again next month.',
+          estimatedHours: 18,
+          lessonIds: ['da-202', 'da-206', 'da-207'],
         },
         {
           id: 'da-m3',
-          title: 'Module 3 · Capstone',
+          title: 'Module 3 · Dashboards That Earn Trust',
+          stageLabel: 'Level 3',
+          description: 'Power BI, Power Query automation and Tableau, each ending in a published visual.',
+          estimatedHours: 16,
+          lessonIds: ['da-203', 'da-208', 'da-209', 'da-210'],
+        },
+        {
+          id: 'da-m4',
+          title: 'Module 4 · Statistics You Actually Use',
+          stageLabel: 'Level 4',
+          description: 'Distributions, bins and skew — which summary statistic you are allowed to report.',
+          estimatedHours: 6,
+          lessonIds: ['da-211', 'da-212'],
+        },
+        {
+          id: 'da-m9',
+          title: 'Module 5 · Capstone',
           stageLabel: 'Capstone',
           description: 'A real question, end to end: one chart, one recommendation, one evidence note.',
           estimatedHours: 6,
@@ -4222,8 +5092,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Turn real human conversations into clear user flows, calm wireframes, usability tests, and evidence-backed product case studies.',
       coverImage: MEDIA.uxCover,
-      estimatedWeeks: 6,
-      totalHours: 26,
+      estimatedWeeks: 14,
+      totalHours: 60,
       prerequisites: ['No prior coding or design experience required'],
       outcomes: [
         'Run respectful, non-leading user interviews and synthesize notes clearly',
@@ -4321,8 +5191,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Clean messy spreadsheets, choose honest charts, ask sharp questions with SQL, and communicate clear recommendations to teams.',
       coverImage: MEDIA.dataCover,
-      estimatedWeeks: 5,
-      totalHours: 22,
+      estimatedWeeks: 9,
+      totalHours: 38,
       prerequisites: ['Basic familiarity with spreadsheets (tables, sums, filters)'],
       outcomes: [
         'Build clutter-free charts that maintain honest baselines and accessible labels',
@@ -4337,21 +5207,29 @@ export const INITIAL_STATE: AppState = {
           id: 'ds-m1',
           title: 'Module 1 · Visual Clarity',
           stageLabel: 'Level 1',
-          description: 'Select the right chart and remove distracting legend clutter.',
-          estimatedHours: 7,
-          lessonIds: ['da-101'],
+          description: 'Start from the decision, remove clutter, and shape context–tension–resolution.',
+          estimatedHours: 10,
+          lessonIds: ['da-101', 'ds-101', 'ds-102'],
         },
         {
           id: 'ds-m2',
-          title: 'Module 2 · Asking Questions with SQL',
+          title: 'Module 2 · Charts That Argue',
           stageLabel: 'Level 2',
-          description: 'Filtering, aggregation, honest joins and safe arithmetic.',
-          estimatedHours: 9,
-          lessonIds: ['da-102'],
+          description: 'Pick the visual by the comparison, and catch the graphs that mislead.',
+          estimatedHours: 10,
+          lessonIds: ['da-102', 'ds-103', 'ds-104'],
         },
         {
-          id: 'ds-m3',
-          title: 'Module 3 · Capstone · The Story',
+          id: 'ds-m5',
+          title: 'Module 3 · Delivery',
+          stageLabel: 'Level 3',
+          description: 'Structure a talk that moves a room from the current reality to the decision.',
+          estimatedHours: 6,
+          lessonIds: ['ds-105'],
+        },
+        {
+          id: 'ds-m9',
+          title: 'Module 4 · Capstone · The Story',
           stageLabel: 'Capstone',
           description: 'One conclusion, three visuals, and a deck a non-analyst can repeat.',
           estimatedHours: 6,
@@ -4360,7 +5238,7 @@ export const INITIAL_STATE: AppState = {
       ],
       skillTree: [
         {
-          id: 'da-sn1',
+          id: 'ds-sn1',
           label: 'Honest Charts',
           stage: 'Foundations',
           level: 1,
@@ -4371,7 +5249,7 @@ export const INITIAL_STATE: AppState = {
           status: 'available',
         },
         {
-          id: 'da-sn2',
+          id: 'ds-sn2',
           label: 'SQL Queries',
           stage: 'Craft',
           level: 2,
@@ -4382,7 +5260,7 @@ export const INITIAL_STATE: AppState = {
           status: 'locked',
         },
         {
-          id: 'da-sn3',
+          id: 'ds-sn3',
           label: 'SQL Queries',
           stage: 'Systems',
           level: 3,
@@ -4392,7 +5270,7 @@ export const INITIAL_STATE: AppState = {
           status: 'locked',
         },
         {
-          id: 'da-sn4',
+          id: 'ds-sn4',
           label: 'Insight Report',
           stage: 'Capstone',
           level: 4,
