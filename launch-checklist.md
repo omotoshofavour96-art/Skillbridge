@@ -416,3 +416,18 @@ Cyber now **103 lessons / 22 modules / 42 wks · 272 h**.
 - m9 Portfolio & Business (UCA wmgKzdx2cN0, NN/g YW7a9jdhPGw, contracts sE5LjANK01U)
 
 QA: GD roadmap renders 9 modules · 25 core units · 20 wks/96 h, all three new modules present. No duplicate or orphan lessons.
+
+## Round 15 — Frontend rebuilt into a full course (2026-12-30)
+
+Build 1,372.57 kB. **208 lessons, 8 pathways. Frontend 7 → 28 lessons, 5 → 8 modules, 11 wks/50h → 20 wks/120h.**
+
+- m1 How the Web Works & HTML (5): HTTP request/response (eesqK59rhGA) · semantic tags (Dave Gray) · accessible forms · plus existing structure lessons
+- m2 CSS Foundations (4): box model (rIO5326FgPE) · cascade & specificity (Kevin Powell) · design tokens (FuwQBWvscd0)
+- m3 Layout & Responsive (4): flexbox (wsTv9y931o8) · grid (EiNiSFIPIQE) · responsive units (n9yI6fjkrfE)
+- m4 JavaScript (5): fundamentals · arrays/objects (w9078dAjcrY) · DOM (y17RuWkWdn8) · async fetch (EL3PKEHggrE)
+- m5 Accessibility (3): WCAG · screen reader testing (yV_ENQZq3fs) · audit lab
+- m6 Performance (3): Core Web Vitals (cGiSr0MilsI) · 3G budget lab · images & fonts
+- m7 Tools (3): Git (mAFoROnOfHs) · deploy (0P53S34zm44) · code review & handoff
+- m8 Capstone
+
+QA: frontend roadmap renders 8 modules · 20 wks / 120 h, all new modules present, no orphans/dupes.

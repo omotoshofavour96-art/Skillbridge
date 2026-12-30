@@ -11,7 +11,7 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 | Data Analysis & Dashboards | 13 | 5 | **B** | Excel → pandas → SQL → BI → stats → capstone. Missing: data cleaning at scale, Excel modelling depth, more practice |
 | Data Storytelling | 8 | 4 | **B-** | Strong teachers (Knaflic, HBR, TED-Ed, Duarte). Missing: slide craft, executive briefing drills |
 | Graphic Design & Brand Identity | **25** | **9** | **A-** | **REBUILT as a full course:** fundamentals → colour systems → type scale & typesetting → logo process → vector craft → grids → print production → social/feed → decks → portfolio, case studies, contracts → capstone. 20 wks / 96 h |
-| Frontend Web Engineering | 7 | 5 | **C** | Missing: HTML depth, CSS architecture, accessibility audit, testing, deployment, project work |
+| Frontend Web Engineering | **28** | **8** | **A** | **REBUILT:** how the web works → semantic HTML → accessible forms → box model, cascade, tokens → flexbox, grid, responsive units → JS, arrays/objects, DOM, async fetch → screen reader testing + audit lab → Core Web Vitals + 3G budget → Git, deployment, code review → capstone. 20 wks / 120 h |
 | Product & UX Design | 6 | 4 | **C** | Missing: wireframing, prototyping, design systems, handoff, portfolio case study depth |
 | Backend Development | 6 | 4 | **C** | Missing: databases in depth, caching, queues, observability, security hardening, API design |
 
@@ -34,7 +34,7 @@ Each gets the same shape Cyber now has:
 - Track · Portfolio: three case studies and one live brand
 - Capstone: full brand identity for a real local business, delivered as a guideline PDF
 
-### Frontend (second)
+### Frontend — DONE (28 lessons, 8 modules)
 Foundation (HTML depth, CSS architecture, a11y, testing) → Tracks (Layout, Interactivity, Accessibility audit, Deployment) → Capstone already exists.
 
 ### Then: UX, Backend, Data Analysis, Data Storytelling depth passes.

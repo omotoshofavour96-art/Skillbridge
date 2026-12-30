@@ -11803,6 +11803,1262 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'fe-107', pathwayId: 'frontend-eng', moduleId: 'fe-m1',
+    title: 'Level 1 · How the Web Actually Works', summary: 'What happens between typing a URL and seeing a page: DNS, HTTP requests and responses, status codes and where the browser cache fits.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'The TechCave', platform: 'YouTube', role: 'Web engineering educator',
+      url: 'https://www.youtube.com/watch?v=eesqK59rhGA',
+      licenseNote: 'Official public YouTube upload · rights stay with The TechCave',
+      avatar: avatarDataUri('The TechCave'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'eesqK59rhGA', title: 'The HTTP and the Web — Request-Response Explained', channel: 'The TechCave',
+      url: 'https://www.youtube.com/watch?v=eesqK59rhGA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Every page is a request and a response; the status code is the answer in one number.',
+      '200 means OK, 301 moved, 404 missing, 500 the server broke.',
+      'Client asks, server answers. Nothing else happens without a request.',
+    ],
+    readingBody: [
+      'Understanding request-response turns debugging from guessing into reasoning: an empty page is usually a failed request, not a broken design.',
+      'DNS resolves the name, TCP and TLS open the connection, then HTTP carries the conversation. Each step can fail in a different way.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'The browser asks. The server answers. Every bug lives in that conversation.', es: 'El navegador pregunta, el servidor responde.', fr: 'Le navigateur demande, le serveur répond.', yo: 'Ẹ̀rọ ìwò ń béèrè, sẹ́fà ń dáhùn.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'Learn the status codes. 404 is not "broken" — it is "not found", and that is a different fix.', es: 'Aprende los códigos de estado.', fr: 'Apprenez les codes de statut.', yo: 'Kọ́ àwọn kóòdù ìpò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe107-q1', prompt: 'What does a 404 mean?',
+        options: [
+          'Server crashed',
+          'The resource was not found',
+          'Permission denied',
+          'Slow response',
+        ],
+        correctIndex: 1, explanation: 'Missing resource.',
+        revisionTopic: 'HTTP', revisionLessonId: 'fe-107', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe107-q2', prompt: 'What starts every page load?',
+        options: [
+          'A request from the client',
+          'The server pushing data',
+          'A database query',
+          'A cache refresh',
+        ],
+        correctIndex: 1, explanation: 'Client-driven.',
+        revisionTopic: 'Requests', revisionLessonId: 'fe-107', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 'fe-108', pathwayId: 'frontend-eng', moduleId: 'fe-m1',
+    title: 'Level 2 · Semantic HTML Tags', summary: 'header, nav, main, section, article, aside, footer: choosing tags by meaning so browsers, screen readers and search engines understand the page.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Dave Gray', platform: 'YouTube', role: 'Web development instructor',
+      url: 'https://www.youtube.com/watch?v=kX3TfdUqpuU',
+      licenseNote: 'Official public YouTube upload · rights stay with Dave Gray',
+      avatar: avatarDataUri('Dave Gray'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'kX3TfdUqpuU', title: 'Semantic HTML Tags — HTML5 Semantic Elements Tutorial', channel: 'Dave Gray',
+      url: 'https://www.youtube.com/watch?v=kX3TfdUqpuU',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'One main per page; landmarks replace most divs.',
+      'Headings form an outline: h1 once, then h2 and h3 in order, never for styling.',
+      'Divs are for grouping with no meaning. If a tag exists, use the tag.',
+    ],
+    readingBody: [
+      'Semantic HTML is free accessibility and free SEO: the structure you declare is the structure assistive technology navigates.',
+      'A page built from divs looks identical and is unnavigable to a keyboard or screen reader user.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Semantic tags are not decoration. They are the map a screen reader reads aloud.', es: 'Las etiquetas semánticas son el mapa que lee un lector de pantalla.', fr: 'Les balises sémantiques sont la carte lue par un lecteur d’écran.', yo: 'Àwọn àmì ìtumọ̀ ni maapu tí ẹ̀rọ ń kà.' },
+      },
+      {
+        id: 'c2', time: '13:20', seconds: 800,
+        text: { en: 'One h1, then h2 and h3 in order. Heading levels are not font sizes.', es: 'Un h1, luego h2 y h3 en orden.', fr: 'Un h1, puis h2 et h3 dans l’ordre.', yo: 'h1 kan, lẹ́yìn náà h2 àti h3 ní ìtòlẹ́sẹẹsẹ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe108-q1', prompt: 'How many main elements per page?',
+        options: [
+          'As many as needed',
+          'One',
+          'Two',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'One main landmark.',
+        revisionTopic: 'Semantics', revisionLessonId: 'fe-108', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe108-q2', prompt: 'What are heading levels for?',
+        options: [
+          'Font sizes',
+          'Document outline and navigation',
+          'SEO only',
+          'Styling',
+        ],
+        correctIndex: 1, explanation: 'Structure, not size.',
+        revisionTopic: 'Headings', revisionLessonId: 'fe-108', revisionTimestamp: '13:20',
+      },
+    ],
+  },
+  {
+    id: 'fe-109', pathwayId: 'frontend-eng', moduleId: 'fe-m1',
+    title: 'Level 2 · Accessible Forms', summary: 'Labels, fieldsets, error messages and required states: building a form that works with a keyboard, a screen reader and a shaky thumb.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'CodeLucky', platform: 'YouTube', role: 'Frontend instructor',
+      url: 'https://www.youtube.com/watch?v=bRZX9HqxSiE',
+      licenseNote: 'Official public YouTube upload · rights stay with CodeLucky',
+      avatar: avatarDataUri('CodeLucky'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'bRZX9HqxSiE', title: 'HTML Form Accessibility: Create Inclusive Forms', channel: 'CodeLucky',
+      url: 'https://www.youtube.com/watch?v=bRZX9HqxSiE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Every input needs a label tied by for/id — a placeholder is not a label.',
+      'Errors are text, announced near the field, not colour alone.',
+      'Group related inputs in fieldset with legend.',
+    ],
+    readingBody: [
+      'Forms are where users give you money, data or trust. An inaccessible form loses all three silently.',
+      'Required, invalid and described states exist in HTML; use them instead of inventing them with JavaScript.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Label first. A placeholder disappears the moment typing starts.', es: 'Primero la etiqueta. El marcador desaparece al escribir.', fr: 'L’étiquette d’abord. Le texte indicatif disparaît à la frappe.', yo: 'Àkọ́lé kọ́kọ́. Àmì ààyè ń parẹ́ nígbà tí a bá ń kọ.' },
+      },
+      {
+        id: 'c2', time: '14:10', seconds: 850,
+        text: { en: 'Errors must be text, not red borders. Colour alone excludes colour-blind users.', es: 'Los errores deben ser texto, no solo bordes rojos.', fr: 'Les erreurs doivent être du texte, pas une bordure rouge.', yo: 'Àṣìṣe gbọ́dọ̀ jẹ́ ọ̀rọ̀, kì í ṣe àwọ̀ nìkan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe109-q1', prompt: 'What can replace a label?',
+        options: [
+          'A placeholder',
+          'Nothing — a real label is required',
+          'A tooltip',
+          'An icon',
+        ],
+        correctIndex: 1, explanation: 'Placeholders vanish on input.',
+        revisionTopic: 'Forms', revisionLessonId: 'fe-109', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe109-q2', prompt: 'Why not signal errors with colour alone?',
+        options: [
+          'It is ugly',
+          'Colour-blind users cannot perceive it',
+          'It slows the page',
+          'It is deprecated',
+        ],
+        correctIndex: 1, explanation: 'Text carries meaning.',
+        revisionTopic: 'Errors', revisionLessonId: 'fe-109', revisionTimestamp: '14:10',
+      },
+    ],
+  },
+  {
+    id: 'fe-110', pathwayId: 'frontend-eng', moduleId: 'fe-m2',
+    title: 'Level 2 · The CSS Box Model', summary: 'Content, padding, border, margin and box-sizing: why your element is 20px wider than you asked for.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Web Dev Simplified', platform: 'YouTube', role: 'Frontend educator',
+      url: 'https://www.youtube.com/watch?v=rIO5326FgPE',
+      licenseNote: 'Official public YouTube upload · rights stay with Web Dev Simplified',
+      avatar: avatarDataUri('Web Dev Simplified'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'rIO5326FgPE', title: 'Learn CSS Box Model in 8 Minutes', channel: 'Web Dev Simplified',
+      url: 'https://www.youtube.com/watch?v=rIO5326FgPE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Every element is a box: content, padding, border, margin.',
+      'box-sizing: border-box makes width include padding and border — set it globally.',
+      'Margin collapses between siblings; padding does not.',
+    ],
+    readingBody: [
+      'Almost every "why is this element wider than its parent" bug is the box model, not the framework.',
+      'Border-box sizing is the single global rule that makes layout arithmetic predictable.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Set border-box globally. Then width means width.', es: 'Aplica border-box globalmente.', fr: 'Appliquez border-box globalement.', yo: 'Lo border-box kárí ayé. Width túmọ̀ sí width.' },
+      },
+      {
+        id: 'c2', time: '09:10', seconds: 550,
+        text: { en: 'Margins collapse between siblings. Padding never does.', es: 'Los márgenes se colapsan entre hermanos.', fr: 'Les marges fusionnent entre voisins.', yo: 'Àwọn margin ń ṣọ̀kan láàrin àwọn ẹ̀gbọ́n.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe110-q1', prompt: 'What does border-box change?',
+        options: [
+          'Border colour',
+          'Width includes padding and border',
+          'Margin collapsing',
+          'Font size',
+        ],
+        correctIndex: 1, explanation: 'Predictable box maths.',
+        revisionTopic: 'Box model', revisionLessonId: 'fe-110', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe110-q2', prompt: 'Which collapses?',
+        options: [
+          'Padding',
+          'Margin',
+          'Border',
+          'Width',
+        ],
+        correctIndex: 1, explanation: 'Vertical margins collapse.',
+        revisionTopic: 'Spacing', revisionLessonId: 'fe-110', revisionTimestamp: '09:10',
+      },
+    ],
+  },
+  {
+    id: 'fe-111', pathwayId: 'frontend-eng', moduleId: 'fe-m2',
+    title: 'Level 2 · The Cascade and Specificity', summary: 'Why your CSS is being ignored: the cascade order, specificity weights, !important and the flat, low-specificity style that scales.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Kevin Powell', platform: 'YouTube', role: 'CSS educator',
+      url: 'https://www.youtube.com/watch?v=c0kfcP_nD9E',
+      licenseNote: 'Official public YouTube upload · rights stay with Kevin Powell',
+      avatar: avatarDataUri('Kevin Powell'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'c0kfcP_nD9E', title: 'CSS Specificity Explained', channel: 'Kevin Powell',
+      url: 'https://www.youtube.com/watch?v=c0kfcP_nD9E',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Specificity order: inline, id, class/attribute/pseudo-class, element.',
+      'Later rules of equal weight win — source order is a real tool.',
+      'Keep specificity flat with single classes; avoid ids and !important in components.',
+    ],
+    readingBody: [
+      'The cascade is a feature: it lets general rules be overridden by specific ones without rewriting the file.',
+      'Most CSS pain comes from specificity arms races, not from the language.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'IDs beat classes beat elements. Learn the weights before you debug.', es: 'Los IDs vencen a las clases, las clases a los elementos.', fr: 'Les id battent les classes, les classes les éléments.', yo: 'ID ń ṣẹ́gun class, class ń ṣẹ́gun element.' },
+      },
+      {
+        id: 'c2', time: '11:00', seconds: 660,
+        text: { en: 'One class per component, no IDs. Specificity stays flat and overrides stay easy.', es: 'Una clase por componente, sin IDs.', fr: 'Une classe par composant, pas d’id.', yo: 'Kíláàsì kan fún ẹ̀yà kan, kò sí ID.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe111-q1', prompt: 'Which has highest specificity?',
+        options: [
+          'Element',
+          'Class',
+          'ID',
+          'Universal selector',
+        ],
+        correctIndex: 1, explanation: 'IDs weigh most (short of inline).',
+        revisionTopic: 'Cascade', revisionLessonId: 'fe-111', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe111-q2', prompt: 'Why keep specificity flat?',
+        options: [
+          'Performance',
+          'Overrides stay predictable',
+          'It is shorter',
+          'It is required',
+        ],
+        correctIndex: 1, explanation: 'Flat CSS is maintainable.',
+        revisionTopic: 'Architecture', revisionLessonId: 'fe-111', revisionTimestamp: '11:00',
+      },
+    ],
+  },
+  {
+    id: 'fe-112', pathwayId: 'frontend-eng', moduleId: 'fe-m3',
+    title: 'Level 3 · Flexbox in Depth', summary: 'Main axis, cross axis, growth and shrinking: the one-dimensional layout tool, explained without memorising a list.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Coding2GO', platform: 'YouTube', role: 'Frontend educator',
+      url: 'https://www.youtube.com/watch?v=wsTv9y931o8',
+      licenseNote: 'Official public YouTube upload · rights stay with Coding2GO',
+      avatar: avatarDataUri('Coding2GO'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'wsTv9y931o8', title: 'Learn CSS Flexbox in 20 Minutes', channel: 'Coding2GO',
+      url: 'https://www.youtube.com/watch?v=wsTv9y931o8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Flexbox is one dimension: a row or a column, never both.',
+      'justify-content works on the main axis; align-items on the cross axis.',
+      'flex: 1 grows to fill; gap replaces margin hacks.',
+    ],
+    readingBody: [
+      'Thinking in axes is the whole trick. Once you know which axis you are on, the property names become obvious.',
+      'For a page section with a row of cards, flexbox is right. For a page grid of rows and columns, use grid.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Which dimension? One = flexbox. Two = grid. Decide before you type.', es: '¿Una dimensión? Flexbox. ¿Dos? Grid.', fr: 'Une dimension ? Flexbox. Deux ? Grid.', yo: 'Ìwọ̀n kan? Flexbox. Ìwọ̀n méjì? Grid.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'Gap replaces the margin hacks you have been writing since 2015.', es: 'Gap reemplaza los trucos de márgenes.', fr: 'Gap remplace les astuces de marges.', yo: 'Gap rọ́pò àwọn ọ̀nà margin àtijọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe112-q1', prompt: 'Flexbox handles how many dimensions?',
+        options: [
+          'One',
+          'Two',
+          'Three',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'One axis at a time.',
+        revisionTopic: 'Flexbox', revisionLessonId: 'fe-112', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe112-q2', prompt: 'What does gap do?',
+        options: [
+          'Adds margin to one child',
+          'Spaces items without margin hacks',
+          'Sets padding',
+          'Aligns text',
+        ],
+        correctIndex: 1, explanation: 'Built-in spacing.',
+        revisionTopic: 'Spacing', revisionLessonId: 'fe-112', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 'fe-113', pathwayId: 'frontend-eng', moduleId: 'fe-m3',
+    title: 'Level 3 · CSS Grid Deep Dive', summary: 'Tracks, fractions, minmax, auto-fit and named areas: two-dimensional layout that replaces most media queries.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Slaying The Dragon', platform: 'YouTube', role: 'CSS educator',
+      url: 'https://www.youtube.com/watch?v=EiNiSFIPIQE',
+      licenseNote: 'Official public YouTube upload · rights stay with Slaying The Dragon',
+      avatar: avatarDataUri('Slaying The Dragon'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'EiNiSFIPIQE', title: 'Learn CSS Grid — A 13 Minute Deep Dive', channel: 'Slaying The Dragon',
+      url: 'https://www.youtube.com/watch?v=EiNiSFIPIQE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'grid-template-columns with repeat(auto-fit, minmax(220px, 1fr)) gives responsive cards with no media query.',
+      'grid-area names make complex layouts readable.',
+      'Grid is for the page; flexbox is for the inside of a card.',
+    ],
+    readingBody: [
+      'Intrinsic responsive grids respond to available space rather than to device breakpoints — fewer queries, fewer bugs.',
+      'Combining grid for structure with flexbox for content alignment is the standard modern approach.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'auto-fit with minmax gives you responsive cards and zero media queries.', es: 'auto-fit con minmax evita consultas de medios.', fr: 'auto-fit avec minmax supprime les media queries.', yo: 'auto-fit pẹ̀lú minmax kò nílò media query.' },
+      },
+      {
+        id: 'c2', time: '13:40', seconds: 820,
+        text: { en: 'Name your areas. A layout you can read in the code is a layout you can maintain.', es: 'Nombra las áreas de la cuadrícula.', fr: 'Nommez les zones de la grille.', yo: 'Sọ orúkọ àwọn àgbègbè.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe113-q1', prompt: 'What does auto-fit do?',
+        options: [
+          'Fixes column count',
+          'Fits as many tracks as space allows',
+          'Removes gaps',
+          'Centres content',
+        ],
+        correctIndex: 1, explanation: 'Space-driven columns.',
+        revisionTopic: 'Grid', revisionLessonId: 'fe-113', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe113-q2', prompt: 'When use grid over flexbox?',
+        options: [
+          'Two-dimensional layout',
+          'One row of items',
+          'Text alignment',
+          'Icons',
+        ],
+        correctIndex: 1, explanation: 'Rows and columns together.',
+        revisionTopic: 'Choice', revisionLessonId: 'fe-113', revisionTimestamp: '13:40',
+      },
+    ],
+  },
+  {
+    id: 'fe-114', pathwayId: 'frontend-eng', moduleId: 'fe-m3',
+    title: 'Level 3 · Responsive Units and Breakpoints', summary: 'rem, em, ch, dvh and clamp(): sizing that respects user font settings and real phone viewports.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Nova Designs', platform: 'YouTube', role: 'Frontend design channel',
+      url: 'https://www.youtube.com/watch?v=n9yI6fjkrfE',
+      licenseNote: 'Official public YouTube upload · rights stay with Nova Designs',
+      avatar: avatarDataUri('Nova Designs'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'n9yI6fjkrfE', title: 'Master Responsive CSS Media Queries', channel: 'Nova Designs',
+      url: 'https://www.youtube.com/watch?v=n9yI6fjkrfE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Use rem for type and spacing so browser font scaling works.',
+      'clamp() creates fluid type without breakpoints.',
+      'Breakpoints follow your content, not a device list.',
+    ],
+    readingBody: [
+      'px ignores the user who set their browser text to 24px because they need it. rem respects that choice.',
+      'Mobile-first means the base styles are the smallest screen and min-width queries add complexity upward.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'rem respects the user. px ignores them.', es: 'rem respeta al usuario, px lo ignora.', fr: 'rem respecte l’utilisateur, px l’ignore.', yo: 'rem ń bọ̀wọ̀ fún olùlò, px kò ṣe bẹ́ẹ̀.' },
+      },
+      {
+        id: 'c2', time: '10:20', seconds: 620,
+        text: { en: 'Break where the content breaks, not where the iPhone does.', es: 'Rompe donde el contenido se rompe.', fr: 'Cassez là où le contenu casse.', yo: 'Dá síbi tí àkóónú bá dá.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe114-q1', prompt: 'Why rem over px for text?',
+        options: [
+          'Smaller files',
+          'Respects user font scaling',
+          'Faster rendering',
+          'Better SEO',
+        ],
+        correctIndex: 1, explanation: 'Accessibility.',
+        revisionTopic: 'Units', revisionLessonId: 'fe-114', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe114-q2', prompt: 'Where should breakpoints come from?',
+        options: [
+          'Popular devices',
+          'Where the content starts to break',
+          'The design tool',
+          'Random values',
+        ],
+        correctIndex: 1, explanation: 'Content-driven.',
+        revisionTopic: 'Breakpoints', revisionLessonId: 'fe-114', revisionTimestamp: '10:20',
+      },
+    ],
+  },
+  {
+    id: 'fe-115', pathwayId: 'frontend-eng', moduleId: 'fe-m2',
+    title: 'Level 3 · Design Tokens with Custom Properties', summary: 'CSS variables for colour, spacing and radius: one place to change, and a theme that does not require a rewrite.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'DayByte', platform: 'YouTube', role: 'Frontend channel',
+      url: 'https://www.youtube.com/watch?v=FuwQBWvscd0',
+      licenseNote: 'Official public YouTube upload · rights stay with DayByte',
+      avatar: avatarDataUri('DayByte'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'FuwQBWvscd0', title: 'Why Devs Use Design Tokens (CSS Custom Properties)', channel: 'DayByte',
+      url: 'https://www.youtube.com/watch?v=FuwQBWvscd0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Define tokens on :root; use them everywhere instead of hard-coded values.',
+      'Tokens make dark mode a variable swap, not a second stylesheet.',
+      'Spacing scale in tokens keeps rhythm consistent.',
+    ],
+    readingBody: [
+      'Tokens are the bridge between design and code: a designer changes a value once and every component follows.',
+      'Naming tokens by role (--surface, --text-muted) survives rebrands; naming them by colour does not.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Tokens on :root. Change one value, the whole site follows.', es: 'Tokens en :root. Cambia un valor y todo sigue.', fr: 'Des jetons sur :root. Une valeur change, tout suit.', yo: 'Àwọn tọ́kẹ̀nì lórí :root. Yí iye kan padà, gbogbo rẹ̀ tẹ̀lé.' },
+      },
+      {
+        id: 'c2', time: '09:50', seconds: 590,
+        text: { en: 'Name by role: --surface, not --grey-200. Roles survive redesigns.', es: 'Nombra por rol, no por color.', fr: 'Nommez par rôle, pas par couleur.', yo: 'Sọ orúkọ nípa ipa, kì í ṣe àwọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe115-q1', prompt: 'Where do global tokens live?',
+        options: [
+          'body',
+          ':root',
+          'html only',
+          'In JS',
+        ],
+        correctIndex: 1, explanation: ':root is the convention.',
+        revisionTopic: 'Tokens', revisionLessonId: 'fe-115', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe115-q2', prompt: 'Why name tokens by role?',
+        options: [
+          'Shorter',
+          'Roles survive redesigns',
+          'Faster',
+          'Required',
+        ],
+        correctIndex: 1, explanation: 'Intent beats hue.',
+        revisionTopic: 'Naming', revisionLessonId: 'fe-115', revisionTimestamp: '09:50',
+      },
+    ],
+  },
+  {
+    id: 'fe-116', pathwayId: 'frontend-eng', moduleId: 'fe-m4',
+    title: 'Level 3 · JavaScript Fundamentals', summary: 'Variables, functions, conditions, loops and the mental model of a program that runs top to bottom and responds to events.', durationMinutes: 28,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Frontend engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'const by default, let only when reassigning, never var.',
+      'A function takes input, returns output; side effects go at the edge.',
+      'Read the console. Debugging starts with evidence.',
+    ],
+    readingBody: [
+      'JavaScript is a sequence of instructions plus a queue of events. Understanding that order removes most confusion for beginners.',
+      'You do not need the whole language to build interfaces; you need variables, functions, arrays, objects and events, well.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'const first. let only when you must reassign. Never var.', es: 'const primero, let solo si reasignas.', fr: 'const d’abord, let seulement si nécessaire.', yo: 'const kọ́kọ́. let nìkan tí ó bá yẹ.' },
+      },
+      {
+        id: 'c2', time: '15:30', seconds: 930,
+        text: { en: 'Console is not a toy. Print the value before you assume the value.', es: 'La consola no es un juguete.', fr: 'La console n’est pas un jouet.', yo: 'Console kì í ṣe ohun ìṣeré.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe116-q1', prompt: 'Which declaration by default?',
+        options: [
+          'var',
+          'let',
+          'const',
+          'function',
+        ],
+        correctIndex: 1, explanation: 'const prevents accidental reassignment.',
+        revisionTopic: 'JS', revisionLessonId: 'fe-116', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe116-q2', prompt: 'What does a function do?',
+        options: [
+          'Stores CSS',
+          'Takes input and returns output',
+          'Loads pages',
+          'Compiles HTML',
+        ],
+        correctIndex: 1, explanation: 'Input to output.',
+        revisionTopic: 'Functions', revisionLessonId: 'fe-116', revisionTimestamp: '15:30',
+      },
+    ],
+  },
+  {
+    id: 'fe-117', pathwayId: 'frontend-eng', moduleId: 'fe-m4',
+    title: 'Level 3 · Arrays and Objects', summary: 'map, filter, find, reduce and object destructuring: transforming data instead of writing loops by hand.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Bro Code', platform: 'YouTube', role: 'Programming educator',
+      url: 'https://www.youtube.com/watch?v=w9078dAjcrY',
+      licenseNote: 'Official public YouTube upload · rights stay with Bro Code',
+      avatar: avatarDataUri('Bro Code'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'w9078dAjcrY', title: 'JavaScript Arrays of Objects', channel: 'Bro Code',
+      url: 'https://www.youtube.com/watch?v=w9078dAjcrY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'map transforms, filter selects, find returns one, reduce accumulates.',
+      'Destructuring makes intent readable: const {name, price} = product.',
+      'Mutating shared arrays causes bugs; prefer methods that return new arrays.',
+    ],
+    readingBody: [
+      'Almost all interface work is: take a list of data, transform it, render it. Those four methods cover most of it.',
+      'Spread syntax copies shallowly — enough for UI data, not enough for deep structures.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'map, filter, find, reduce. Four methods, most of the work.', es: 'map, filter, find, reduce.', fr: 'map, filter, find, reduce.', yo: 'map, filter, find, reduce.' },
+      },
+      {
+        id: 'c2', time: '10:40', seconds: 640,
+        text: { en: 'Do not mutate. Return a new array and the bugs stay away.', es: 'No mutes el array original.', fr: 'Ne mutez pas le tableau.', yo: 'Má ṣe yí àkójọpọ̀ padà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe117-q1', prompt: 'Which method selects items?',
+        options: [
+          'map',
+          'filter',
+          'reduce',
+          'find',
+        ],
+        correctIndex: 1, explanation: 'filter returns a subset.',
+        revisionTopic: 'Arrays', revisionLessonId: 'fe-117', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe117-q2', prompt: 'Why avoid mutation?',
+        options: [
+          'Performance only',
+          'Shared state causes unexpected bugs',
+          'It is slower to type',
+          'Lint rules',
+        ],
+        correctIndex: 1, explanation: 'Immutability keeps data predictable.',
+        revisionTopic: 'Data', revisionLessonId: 'fe-117', revisionTimestamp: '10:40',
+      },
+    ],
+  },
+  {
+    id: 'fe-118', pathwayId: 'frontend-eng', moduleId: 'fe-m4',
+    title: 'Level 3 · The DOM and Events', summary: 'querySelector, addEventListener, creating elements safely and the difference between textContent and innerHTML.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Web Dev Simplified', platform: 'YouTube', role: 'Frontend educator',
+      url: 'https://www.youtube.com/watch?v=y17RuWkWdn8',
+      licenseNote: 'Official public YouTube upload · rights stay with Web Dev Simplified',
+      avatar: avatarDataUri('Web Dev Simplified'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'y17RuWkWdn8', title: 'Learn DOM Manipulation', channel: 'Web Dev Simplified',
+      url: 'https://www.youtube.com/watch?v=y17RuWkWdn8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Select, listen, update — the three-step DOM pattern.',
+      'textContent for text; innerHTML only for trusted content, or you have created an XSS hole.',
+      'Event delegation: one listener on a parent beats many on children.',
+    ],
+    readingBody: [
+      'The DOM is a live tree the browser draws from. Changing it changes what the user sees, immediately.',
+      'Inserting user input with innerHTML is the most common frontend security bug in the world.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'textContent for user input. innerHTML with user input is an XSS bug.', es: 'textContent para entrada del usuario.', fr: 'textContent pour les entrées utilisateur.', yo: 'textContent fún ohun tí olùlò kọ.' },
+      },
+      {
+        id: 'c2', time: '13:50', seconds: 830,
+        text: { en: 'One listener on the parent beats fifty on the children.', es: 'Un oyente en el padre vence a cincuenta en los hijos.', fr: 'Un écouteur sur le parent bat cinquante sur les enfants.', yo: 'Olùgbọ́ kan lórí obí ju àádọ́ta lórí ọmọ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe118-q1', prompt: 'Which is safe for user input?',
+        options: [
+          'innerHTML',
+          'textContent',
+          'document.write',
+          'eval',
+        ],
+        correctIndex: 1, explanation: 'textContent escapes.',
+        revisionTopic: 'DOM', revisionLessonId: 'fe-118', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe118-q2', prompt: 'What is event delegation?',
+        options: [
+          'Many listeners',
+          'One listener on a parent handling children events',
+          'Removing listeners',
+          'Async events',
+        ],
+        correctIndex: 1, explanation: 'Fewer listeners, same behaviour.',
+        revisionTopic: 'Events', revisionLessonId: 'fe-118', revisionTimestamp: '13:50',
+      },
+    ],
+  },
+  {
+    id: 'fe-119', pathwayId: 'frontend-eng', moduleId: 'fe-m4',
+    title: 'Level 4 · Async JavaScript and Fetch', summary: 'Promises, async/await, try/catch and the four states every data view needs: loading, empty, error, success.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'CodeHelp', platform: 'YouTube', role: 'Programming educator',
+      url: 'https://www.youtube.com/watch?v=EL3PKEHggrE',
+      licenseNote: 'Official public YouTube upload · rights stay with CodeHelp',
+      avatar: avatarDataUri('CodeHelp'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'EL3PKEHggrE', title: 'Async-await and Fetch API in JavaScript', channel: 'CodeHelp',
+      url: 'https://www.youtube.com/watch?v=EL3PKEHggrE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'async/await reads like synchronous code; it is still asynchronous.',
+      'Always handle the error path: networks fail and APIs return 500.',
+      'Every data view has four states: loading, empty, error, success.',
+    ],
+    readingBody: [
+      'A request that fails silently is worse than one that errors loudly, because nobody notices.',
+      'Setting a loading state is not polish; it is the difference between "slow" and "broken" in the user’s mind.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'try/catch around every await. The network is not reliable.', es: 'try/catch alrededor de cada await.', fr: 'try/catch autour de chaque await.', yo: 'try/catch yí gbogbo await ká.' },
+      },
+      {
+        id: 'c2', time: '12:20', seconds: 740,
+        text: { en: 'Loading, empty, error, success. Design all four, not just the pretty one.', es: 'Cargando, vacío, error, éxito.', fr: 'Chargement, vide, erreur, succès.', yo: 'Ìgbà ìdúró, òfìfo, àṣìṣe, àṣeyọrí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe119-q1', prompt: 'What does await do?',
+        options: [
+          'Blocks the browser',
+          'Pauses the function until the promise settles',
+          'Deletes the promise',
+          'Runs twice',
+        ],
+        correctIndex: 1, explanation: 'Only the function waits.',
+        revisionTopic: 'Async', revisionLessonId: 'fe-119', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe119-q2', prompt: 'How many states does a data view need?',
+        options: [
+          'One',
+          'Two',
+          'Four: loading, empty, error, success',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'All four are real.',
+        revisionTopic: 'UI state', revisionLessonId: 'fe-119', revisionTimestamp: '12:20',
+      },
+    ],
+  },
+  {
+    id: 'fe-120', pathwayId: 'frontend-eng', moduleId: 'fe-m5',
+    title: 'Level 4 · Testing with a Screen Reader', summary: 'What a screen reader actually announces, how to test keyboard-only, and the five failures that appear on almost every hand-built site.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'ExpandTheRoom', platform: 'YouTube', role: 'Accessibility agency',
+      url: 'https://www.youtube.com/watch?v=yV_ENQZq3fs',
+      licenseNote: 'Official public YouTube upload · rights stay with ExpandTheRoom',
+      avatar: avatarDataUri('ExpandTheRoom'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'yV_ENQZq3fs', title: 'How to Check Web Accessibility with a Screen Reader', channel: 'ExpandTheRoom',
+      url: 'https://www.youtube.com/watch?v=yV_ENQZq3fs',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Unplug the mouse: tab through the page and see if you can complete the task.',
+      'Focus must always be visible; removing outlines is an accessibility failure.',
+      'Test with NVDA (Windows), VoiceOver (Mac/iOS) or TalkBack (Android) — at least one.',
+    ],
+    readingBody: [
+      'Automated tools catch around a third of accessibility issues. The rest need a human with a keyboard and a screen reader.',
+      'The five common failures: missing labels, div buttons, invisible focus, unannounced errors, and heading level jumps.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Unplug the mouse. If you cannot finish the task with Tab and Enter, neither can they.', es: 'Desconecta el ratón y usa solo el teclado.', fr: 'Débranchez la souris et utilisez le clavier.', yo: 'Yọ asin kúrò. Lò keyboard nìkan.' },
+      },
+      {
+        id: 'c2', time: '11:50', seconds: 710,
+        text: { en: 'Never remove focus outlines without replacing them. Invisible focus is a broken site.', es: 'Nunca quites el contorno de foco sin reemplazarlo.', fr: 'Ne supprimez jamais le contour de focus sans le remplacer.', yo: 'Má ṣe yọ àmì focus kúrò láì rọ́pò rẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe120-q1', prompt: 'What fraction of issues do automated tools catch?',
+        options: [
+          'All',
+          'About a third',
+          'None',
+          'Most',
+        ],
+        correctIndex: 1, explanation: 'Human testing is required.',
+        revisionTopic: 'Testing', revisionLessonId: 'fe-120', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe120-q2', prompt: 'Why is removing focus outline harmful?',
+        options: [
+          'It is ugly',
+          'Keyboard users lose their position',
+          'It slows CSS',
+          'It breaks HTML',
+        ],
+        correctIndex: 1, explanation: 'Focus is navigation.',
+        revisionTopic: 'Focus', revisionLessonId: 'fe-120', revisionTimestamp: '11:50',
+      },
+    ],
+  },
+  {
+    id: 'fe-121', pathwayId: 'frontend-eng', moduleId: 'fe-m6',
+    title: 'Level 4 · Core Web Vitals and Real Performance', summary: 'LCP, INP and CLS in plain language: what they measure, how to find them, and the three fixes that move the needle most.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'I Code It', platform: 'YouTube', role: 'Frontend performance channel',
+      url: 'https://www.youtube.com/watch?v=cGiSr0MilsI',
+      licenseNote: 'Official public YouTube upload · rights stay with I Code It',
+      avatar: avatarDataUri('I Code It'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'cGiSr0MilsI', title: 'Core Web Vitals Explained: LCP, INP and CLS', channel: 'I Code It',
+      url: 'https://www.youtube.com/watch?v=cGiSr0MilsI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'LCP = how fast the main content appears; INP = how quickly it responds; CLS = how much it jumps.',
+      'Images and fonts are usually the LCP problem.',
+      'Measure on a throttled connection, not your fast laptop.',
+    ],
+    readingBody: [
+      'Performance is an accessibility feature: on a 3G connection in Lagos, a heavy page is an unusable page.',
+      'Reserving space for images with width and height prevents layout shift and is a one-line fix.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'LCP, INP, CLS. Fast to appear, fast to respond, not jumping.', es: 'LCP, INP, CLS: rápido al aparecer, al responder, sin saltos.', fr: 'LCP, INP, CLS : rapide à apparaître, à répondre, sans sauts.', yo: 'LCP, INP, CLS: yára láti farahàn, láti dáhùn, kò ní gbọ̀n.' },
+      },
+      {
+        id: 'c2', time: '11:30', seconds: 690,
+        text: { en: 'Reserve image space with width and height. Layout shift dies in one line.', es: 'Reserva el espacio de las imágenes.', fr: 'Réservez l’espace des images.', yo: 'Pa ààyè mọ́ fún àwòrán.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe121-q1', prompt: 'What does CLS measure?',
+        options: [
+          'Load speed',
+          'Unexpected layout shift',
+          'Server time',
+          'Bundle size',
+        ],
+        correctIndex: 1, explanation: 'Visual stability.',
+        revisionTopic: 'Vitals', revisionLessonId: 'fe-121', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe121-q2', prompt: 'What usually hurts LCP most?',
+        options: [
+          'CSS files',
+          'Large images and web fonts',
+          'Comments',
+          'Alt text',
+        ],
+        correctIndex: 1, explanation: 'Hero media.',
+        revisionTopic: 'LCP', revisionLessonId: 'fe-121', revisionTimestamp: '11:30',
+      },
+    ],
+  },
+  {
+    id: 'fe-122', pathwayId: 'frontend-eng', moduleId: 'fe-m6',
+    title: 'Level 4 · Performance Lab: A 3G Budget', summary: 'Studio: take a working page and make it usable on a slow phone — image formats, lazy loading, font strategy and a measured before/after.', durationMinutes: 26,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Frontend performance engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Set a budget: under 200kB of critical JS and CSS for a marketing page.',
+      'Modern formats (WebP/AVIF), lazy loading below the fold, and system fonts are the free wins.',
+      'Record before and after numbers, not impressions.',
+    ],
+    readingBody: [
+      'A performance budget is a constraint you check in CI, not a hope. Without a number, pages grow forever.',
+      'The cheapest performance work is deleting things — libraries, fonts, tracking scripts you never used.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Set the number before you optimise. A budget beats an opinion.', es: 'Define el presupuesto antes de optimizar.', fr: 'Fixez le budget avant d’optimiser.', yo: 'Ṣètò iye kí o tó ṣe àtúnṣe.' },
+      },
+      {
+        id: 'c2', time: '12:00', seconds: 720,
+        text: { en: 'Record before and after. "Feels faster" is not evidence.', es: 'Registra el antes y el después.', fr: 'Notez avant et après.', yo: 'Kọ àbájáde ṣáájú àti lẹ́yìn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe122-q1', prompt: 'What is a performance budget?',
+        options: [
+          'A wish',
+          'A measurable limit checked repeatedly',
+          'A tool',
+          'A CDN',
+        ],
+        correctIndex: 1, explanation: 'Numbers, enforced.',
+        revisionTopic: 'Budget', revisionLessonId: 'fe-122', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe122-q2', prompt: 'Cheapest performance win?',
+        options: [
+          'Buy a CDN',
+          'Delete unused libraries and fonts',
+          'Rewrite in a framework',
+          'More servers',
+        ],
+        correctIndex: 1, explanation: 'Removing beats optimising.',
+        revisionTopic: 'Optimising', revisionLessonId: 'fe-122', revisionTimestamp: '12:00',
+      },
+    ],
+  },
+  {
+    id: 'fe-123', pathwayId: 'frontend-eng', moduleId: 'fe-m7',
+    title: 'Level 4 · Git and GitHub for Real Work', summary: 'Commits, branches, pull requests and the three commands that recover you from a mistake.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'freeCodeCamp.org', platform: 'YouTube', role: 'freeCodeCamp',
+      url: 'https://www.youtube.com/watch?v=mAFoROnOfHs',
+      licenseNote: 'Official public YouTube upload · rights stay with freeCodeCamp.org',
+      avatar: avatarDataUri('freeCodeCamp.org'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'mAFoROnOfHs', title: 'Git & GitHub Crash Course for Beginners', channel: 'freeCodeCamp.org',
+      url: 'https://www.youtube.com/watch?v=mAFoROnOfHs',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Commit small and often with messages that explain why.',
+      'Work on a branch, open a pull request, review, then merge.',
+      'git status is your friend; git reflog saves you from most disasters.',
+    ],
+    readingBody: [
+      'Version control is how teams avoid overwriting each other and how you prove what you built.',
+      'A clean commit history is a portfolio item: recruiters read commit messages.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Commit small, explain why. "fix" is not a commit message.', es: 'Commits pequeños, explica por qué.', fr: 'Commits petits, expliquez pourquoi.', yo: 'Ṣe commit kékeré, ṣàlàyé ìdí.' },
+      },
+      {
+        id: 'c2', time: '14:20', seconds: 860,
+        text: { en: 'Branch, pull request, review, merge. That is the whole workflow.', es: 'Rama, pull request, revisión, fusión.', fr: 'Branche, pull request, revue, fusion.', yo: 'Ẹ̀ka, ìbéèrè ìdàpọ̀, àyẹ̀wò, ìdàpọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe123-q1', prompt: 'What does a pull request do?',
+        options: [
+          'Deletes code',
+          'Proposes changes for review before merging',
+          'Backs up the repo',
+          'Runs tests',
+        ],
+        correctIndex: 1, explanation: 'Review gate.',
+        revisionTopic: 'Git', revisionLessonId: 'fe-123', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe123-q2', prompt: 'Which command diagnoses most git confusion?',
+        options: [
+          'git reset --hard',
+          'git status',
+          'git clean',
+          'git rm',
+        ],
+        correctIndex: 1, explanation: 'Status first.',
+        revisionTopic: 'Git', revisionLessonId: 'fe-123', revisionTimestamp: '14:20',
+      },
+    ],
+  },
+  {
+    id: 'fe-124', pathwayId: 'frontend-eng', moduleId: 'fe-m7',
+    title: 'Level 4 · Deploying to the Web', summary: 'Getting a site from your laptop to a public URL: static hosting, build steps, custom domains and free-tier deployments.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Tiiny Tips', platform: 'YouTube', role: 'Web hosting channel',
+      url: 'https://www.youtube.com/watch?v=0P53S34zm44',
+      licenseNote: 'Official public YouTube upload · rights stay with Tiiny Tips',
+      avatar: avatarDataUri('Tiiny Tips'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '0P53S34zm44', title: 'How to Deploy a Website on Netlify', channel: 'Tiiny Tips',
+      url: 'https://www.youtube.com/watch?v=0P53S34zm44',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Static hosting (Netlify, Vercel, Cloudflare Pages) is free and fast for frontend work.',
+      'A deploy is a build plus an upload of the output folder.',
+      'Never commit secrets; use environment variables in the host’s dashboard.',
+    ],
+    readingBody: [
+      'The gap between "it works locally" and "it is live" is where most beginners stop. Closing it takes twenty minutes and changes how you are seen.',
+      'Continuous deployment from a Git branch means every push is a release, which is why commit hygiene matters.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Build, upload the output folder, done. That is what deployment is.', es: 'Compila, sube la carpeta de salida, listo.', fr: 'Compilez, téléversez le dossier de sortie, terminé.', yo: 'Kọ́, gbé fáìlì jáde, ó parí.' },
+      },
+      {
+        id: 'c2', time: '10:10', seconds: 610,
+        text: { en: 'Secrets go in the dashboard, never in the repo. A public repo is public.', es: 'Los secretos van en el panel, nunca en el repo.', fr: 'Les secrets vont dans le tableau de bord, jamais dans le dépôt.', yo: 'Àṣírí ń lọ sínú dashboard, kì í ṣe repo.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe124-q1', prompt: 'What is a deploy?',
+        options: [
+          'Writing code',
+          'A build plus an upload of the output',
+          'A domain purchase',
+          'A database',
+        ],
+        correctIndex: 1, explanation: 'Two steps.',
+        revisionTopic: 'Deploy', revisionLessonId: 'fe-124', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe124-q2', prompt: 'Where do secrets belong?',
+        options: [
+          'In the repo',
+          'In environment variables in the host dashboard',
+          'In HTML',
+          'In console logs',
+        ],
+        correctIndex: 1, explanation: 'Never in version control.',
+        revisionTopic: 'Secrets', revisionLessonId: 'fe-124', revisionTimestamp: '10:10',
+      },
+    ],
+  },
+  {
+    id: 'fe-125', pathwayId: 'frontend-eng', moduleId: 'fe-m7',
+    title: 'Level 4 · Working on a Team: Reviews and Handoff', summary: 'Studio: how to review code kindly, ask for review well, document a component, and hand a project over without a call.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Frontend lead',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Review the code, not the person; ask questions instead of issuing verdicts.',
+      'Small pull requests get reviewed fast; 800-line ones rot.',
+      'Document decisions and constraints, not just usage.',
+    ],
+    readingBody: [
+      'The social side of engineering is underrated: a team that reviews well ships faster than a team of brilliant individuals who do not.',
+      'Written handoff documentation is what lets a client or colleague continue without you — and what makes you look senior.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Ask a question in review, not just a correction. People change code faster than they change habits.', es: 'Pregunta en la revisión, no solo corrijas.', fr: 'Posez une question en revue, pas seulement une correction.', yo: 'Bèèrè ìbéèrè nínú àyẹ̀wò, kì í ṣe àtúnṣe nìkan.' },
+      },
+      {
+        id: 'c2', time: '09:30', seconds: 570,
+        text: { en: 'Small pull requests get reviewed. Big ones get postponed forever.', es: 'Las solicitudes pequeñas se revisan.', fr: 'Les petites pull requests sont relues.', yo: 'Pull request kékeré ni a ń yẹ̀wò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe125-q1', prompt: 'What makes review effective?',
+        options: [
+          'Verdicts',
+          'Questions and small scoped PRs',
+          'Long comments',
+          'Approval without reading',
+        ],
+        correctIndex: 1, explanation: 'Scope plus tone.',
+        revisionTopic: 'Review', revisionLessonId: 'fe-125', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe125-q2', prompt: 'What should handoff docs capture?',
+        options: [
+          'Usage only',
+          'Decisions and constraints',
+          'Screenshots',
+          'Marketing copy',
+        ],
+        correctIndex: 1, explanation: 'The why, not just the how.',
+        revisionTopic: 'Handoff', revisionLessonId: 'fe-125', revisionTimestamp: '09:30',
+      },
+    ],
+  },
+  {
+    id: 'fe-126', pathwayId: 'frontend-eng', moduleId: 'fe-m5',
+    title: 'Level 4 · Accessibility Audit Lab', summary: 'Studio: run a full audit on your own project — keyboard pass, screen reader pass, contrast check, automated scan — and log every finding.', durationMinutes: 24,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Accessibility specialist',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Audit in three passes: keyboard, screen reader, automated tool.',
+      'Log findings with severity, location and a fix — a list without fixes is not an audit.',
+      'Re-test after fixing; regressions are normal.',
+    ],
+    readingBody: [
+      'An audit is evidence. Screenshots, tool output and short videos of the failure make the report impossible to dismiss.',
+      'Accessibility work is billed professionally; a documented audit is a portfolio piece as well as a service.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Keyboard, screen reader, then the scanner. In that order — the tool is the smallest part.', es: 'Teclado, lector de pantalla y luego la herramienta.', fr: 'Clavier, lecteur d’écran, puis l’outil.', yo: 'Keyboard, ẹ̀rọ ìkàwé, lẹ́yìn náà irinṣẹ́.' },
+      },
+      {
+        id: 'c2', time: '12:40', seconds: 760,
+        text: { en: 'Every finding needs a fix and a severity. Otherwise it is just complaint.', es: 'Cada hallazgo necesita una solución y una severidad.', fr: 'Chaque constat exige un correctif et une gravité.', yo: 'Ìwárí kọ̀ọ̀kan nílò àtúnsẹ̀ àti ìwọ̀n.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe126-q1', prompt: 'What is the right audit order?',
+        options: [
+          'Tool first',
+          'Keyboard, screen reader, then tool',
+          'Design review',
+          'Client interview',
+        ],
+        correctIndex: 1, explanation: 'Human passes first.',
+        revisionTopic: 'Audit', revisionLessonId: 'fe-126', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe126-q2', prompt: 'What must each finding include?',
+        options: [
+          'A screenshot',
+          'Severity, location and a fix',
+          'An apology',
+          'A cost',
+        ],
+        correctIndex: 1, explanation: 'Actionable items.',
+        revisionTopic: 'Reporting', revisionLessonId: 'fe-126', revisionTimestamp: '12:40',
+      },
+    ],
+  },
+  {
+    id: 'fe-127', pathwayId: 'frontend-eng', moduleId: 'fe-m6',
+    title: 'Level 4 · Images, Fonts and the Weight of a Page', summary: 'Studio: choosing formats, sizing images, loading fonts without blocking render, and what 1MB actually costs a user on mobile data.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Frontend performance engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Serve WebP or AVIF with a fallback; a 2MB hero image is a design decision with a cost.',
+      'Self-host one font subset with font-display: swap, or use system fonts.',
+      'Data is not free: a 3MB page is money out of a user’s pocket in Nigeria.',
+    ],
+    readingBody: [
+      'Page weight is a moral as well as technical question when users pay per megabyte.',
+      'Serving correctly sized images with srcset is the single highest-value habit for image-heavy sites.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'A 2MB hero image is not a design choice. It is a bill the user pays.', es: 'Una imagen de 2 MB es una factura que paga el usuario.', fr: 'Une image de 2 Mo est une facture pour l’utilisateur.', yo: 'Àwòrán 2MB jẹ́ owó tí olùlò ń san.' },
+      },
+      {
+        id: 'c2', time: '10:50', seconds: 650,
+        text: { en: 'srcset and sizes. Serve the size the screen needs, not the size you exported.', es: 'srcset y sizes: sirve el tamaño que la pantalla necesita.', fr: 'srcset et sizes : servez la taille nécessaire.', yo: 'srcset àti sizes: fi ìwọ̀n tí ojú rẹ nílò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'fe127-q1', prompt: 'Which format for photos?',
+        options: [
+          'BMP',
+          'WebP or AVIF',
+          'TIFF',
+          'SVG',
+        ],
+        correctIndex: 1, explanation: 'Modern compressed formats.',
+        revisionTopic: 'Images', revisionLessonId: 'fe-127', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'fe127-q2', prompt: 'What does srcset do?',
+        options: [
+          'Deletes images',
+          'Offers multiple sizes so the browser picks',
+          'Adds alt text',
+          'Compresses on the fly',
+        ],
+        correctIndex: 1, explanation: 'Responsive images.',
+        revisionTopic: 'Images', revisionLessonId: 'fe-127', revisionTimestamp: '10:50',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -12988,8 +14244,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Master semantic HTML, responsive CSS, keyboard accessibility, and interactive JavaScript apps engineered for everyday devices and slower connections.',
       coverImage: MEDIA.frontendCover,
-      estimatedWeeks: 11,
-      totalHours: 50,
+      estimatedWeeks: 20,
+      totalHours: 120,
       prerequisites: ['Basic computer literacy and curiosity about how websites work'],
       outcomes: [
         'Write clean semantic HTML with strong keyboard and screen-reader support',
@@ -13002,42 +14258,66 @@ export const INITIAL_STATE: AppState = {
       modules: [
         {
           id: 'fe-m1',
-          title: 'Module 1 · Semantic Web Foundations',
+          title: 'Module 1 · How the Web Works & HTML',
           stageLabel: 'Level 1',
-          description: 'Landmarks, accessible controls, headings, and document structure.',
-          estimatedHours: 10,
-          lessonIds: ['fe-101', 'fe-104'],
+          description: 'Requests and responses, semantic landmarks, headings, accessible forms and document structure.',
+          estimatedHours: 20,
+          lessonIds: ['fe-101', 'fe-104', 'fe-107', 'fe-108', 'fe-109'],
         },
         {
           id: 'fe-m2',
-          title: 'Module 2 · Responsive & Accessible Layout',
+          title: 'Module 2 · CSS Foundations',
           stageLabel: 'Level 2',
-          description: 'Mobile-first CSS, relative units, intrinsic grids and 44px touch targets.',
-          estimatedHours: 12,
-          lessonIds: ['fe-102', 'fe-105'],
+          description: 'The box model, the cascade and specificity, design tokens with custom properties.',
+          estimatedHours: 14,
+          lessonIds: ['fe-102', 'fe-110', 'fe-111', 'fe-115'],
         },
         {
           id: 'fe-m3',
-          title: 'Module 3 · Accessibility in Practice',
-          stageLabel: 'Level 3',
-          description: 'WCAG 2.2 principles, alt text, focus order and reduced motion.',
-          estimatedHours: 8,
-          lessonIds: ['fe-103'],
+          title: 'Module 3 · Layout & Responsive Design',
+          stageLabel: 'Level 2',
+          description: 'Flexbox, CSS grid, responsive units and breakpoints driven by content.',
+          estimatedHours: 16,
+          lessonIds: ['fe-105', 'fe-112', 'fe-113', 'fe-114'],
         },
         {
           id: 'fe-m4',
-          title: 'Module 4 · Interactivity & Behaviour',
-          stageLabel: 'Level 4',
-          description: 'Events, state, one render path, and the empty, loading and error states.',
+          title: 'Module 4 · JavaScript for Interfaces',
+          stageLabel: 'Level 3',
+          description: 'Language fundamentals, arrays and objects, the DOM, events, async and fetch.',
+          estimatedHours: 22,
+          lessonIds: ['fe-106', 'fe-116', 'fe-117', 'fe-118', 'fe-119'],
+        },
+        {
+          id: 'fe-m5',
+          title: 'Module 5 · Accessibility in Practice',
+          stageLabel: 'Level 3',
+          description: 'WCAG 2.2, screen reader testing, keyboard-only passes and a full documented audit.',
           estimatedHours: 12,
-          lessonIds: ['fe-106'],
+          lessonIds: ['fe-103', 'fe-120', 'fe-126'],
+        },
+        {
+          id: 'fe-m6',
+          title: 'Module 6 · Performance & Core Web Vitals',
+          stageLabel: 'Level 4',
+          description: 'LCP, INP, CLS, a 3G performance budget, image and font strategy.',
+          estimatedHours: 12,
+          lessonIds: ['fe-121', 'fe-122', 'fe-127'],
+        },
+        {
+          id: 'fe-m7',
+          title: 'Module 7 · Tools, Git & Deployment',
+          stageLabel: 'Level 4',
+          description: 'Git workflow, pull requests, free static hosting, and handing a project over properly.',
+          estimatedHours: 12,
+          lessonIds: ['fe-123', 'fe-124', 'fe-125'],
         },
         {
           id: 'fe-m9',
-          title: 'Module 5 · Capstone · Ship It',
+          title: 'Module 8 · Capstone · Ship It',
           stageLabel: 'Capstone',
-          description: 'Publish an accessible portfolio, prove it with a report, and send the link.',
-          estimatedHours: 10,
+          description: 'Publish an accessible portfolio site, reviewed by peers and deployed to a public URL.',
+          estimatedHours: 12,
           lessonIds: ['fe-901'],
         },
       ],
