@@ -524,3 +524,28 @@ Build 1,682.05 kB. **12 pathways, 337 lessons.** Every original request now exis
 relate.json now covers all 337 lessons.
 
 QA: 12/12 pathway cards · Mobile 6 modules 20/100 · Animation 6 modules 18/92 · E-book 6 modules 16/80 · short notes + analogy cards render · no dupes, no bad refs, no orphans.
+
+## Round 22 — mentorship actually takes payment (2026-12-30)
+
+Mentorship was a screen with no money in it. It now runs the whole loop: request → transfer → reference → mentor confirms → session details. Learning stays free; nothing in the 337 lessons or 12 pathways is gated.
+
+**Database** — `supabase/migrations/0005_mentorship.sql`, applied live
+- `public.mentorship_requests`: learner, package, amount (naira), mentor, goal, preferred window, status (`awaiting_payment · payment_sent · confirmed · completed · cancelled`), payment reference, scheduled time, meeting link, mentor note.
+- `public.is_mentorship_staff()` — SECURITY DEFINER role check, so policies can read `profiles.roles` without exposing other people's rows.
+- 5 RLS policies: read own, read staff, insert own, update own (cannot self-confirm), update staff.
+- Verified: anonymous `select` returns `[]`, anonymous `insert` returns **401**. A learner can record a reference or cancel; only a mentor/admin can confirm.
+
+**App**
+- `src/data/mentorship.ts` — 6 mentors on a deliberately mixed roster (Lagos, Abuja, Nairobi, Casablanca, Stockholm, São Paulo) with honest time zones and languages; 4 packages: Portfolio & CV review ₦15,000 · 1:1 session ₦25,000 · Career sprint ₦45,000 · 6-week pack ₦90,000.
+- `src/services/mentorship.ts` — request/queue/payment/confirm calls.
+- `src/components/views/MentorshipView.tsx` — package + mentor pickers, goal form, payment card, live status tracker, history table, and a **Mentor desk** for tutor/admin accounts.
+- New `mentorship` view in the sidebar (HeartHandshake), permissions and TopBar copy.
+- Plain-language promises on the page: nothing hidden in naira, 24-hour rescheduling rule, no job guarantee, and paying is optional.
+
+**QA (`qa/round22-play.cjs`, `qa/round22b-play.cjs`)**
+- Learner: sign up → Mentorship → pick *Career sprint* + Nadia → submit → card shows ₦45,000 and the transfer step → reference recorded → status *Payment recorded*. 4/4 packages, 6/6 mentors, zero console errors.
+- Staff: admin account (code read from env, never written to the repo) → Mentor desk lists the paid request → confirm with date + link + note → learner card shows *Confirmed* with *Join the session*.
+- DB row confirmed: `Career sprint · 45000 · confirmed · TRF-QA-778129 · 2027-01-09`.
+- QA accounts purged: `auth.users` back to 1, `mentorship_requests` 0.
+
+**To switch on real payments:** fill `PAYMENT` in `src/data/mentorship.ts` with the bank name, account name and account number. Until then the payment card tells the learner their transfer details arrive by email.

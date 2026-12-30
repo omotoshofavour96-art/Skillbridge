@@ -74,6 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'lesson', label: 'Lesson Player', icon: PlayCircle },
     { id: 'practice', label: 'Practice & Pace', icon: Layers },
     { id: 'community', label: 'Study Rooms', icon: Users },
+    { id: 'mentorship', label: 'Mentorship', icon: HeartHandshake },
     {
       id: 'portfolio',
       label: 'Portfolio & Certs',

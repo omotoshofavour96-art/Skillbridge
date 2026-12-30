@@ -44,6 +44,7 @@ import { PracticeView } from './components/views/PracticeView';
 import { CommunityView } from './components/views/CommunityView';
 import { PortfolioView } from './components/views/PortfolioView';
 import { TutorView } from './components/views/TutorView';
+import { MentorshipView } from './components/views/MentorshipView';
 import { AdminView } from './components/views/AdminView';
 import { avatarDataUri } from './utils/avatar';
 import { isoDate, shortDate } from './utils/dates';
@@ -843,6 +844,10 @@ function Workspace() {
               onSubmitPeerReview={handleSubmitPeerReview}
               onFlagItem={(item) => setFlagTarget(item)}
             />
+          )}
+
+          {activeView === 'mentorship' && (
+            <MentorshipView state={state} onShowToast={showToast} />
           )}
 
           {activeView === 'portfolio' && (

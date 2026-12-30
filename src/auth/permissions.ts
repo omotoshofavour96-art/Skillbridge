@@ -10,6 +10,7 @@ export const LEARNING_VIEWS: ViewId[] = [
   'practice',
   'community',
   'portfolio',
+  'mentorship',
 ];
 
 const ROLE_VIEWS: Record<AccountRole, ViewId[]> = {

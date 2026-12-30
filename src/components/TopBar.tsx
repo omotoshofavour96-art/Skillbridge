@@ -55,6 +55,7 @@ const VIEW_TITLES: Record<ViewId, { title: string; subtitle: string }> = {
   practice: { title: 'Practice & Wellbeing', subtitle: 'Short drills, flashcards & gentle pacing' },
   community: { title: 'Study Rooms', subtitle: 'Quiet sprints & constructive peer feedback' },
   portfolio: { title: 'Portfolio & Certificates', subtitle: 'Approved work, evidence & attribution' },
+  mentorship: { title: 'Mentorship', subtitle: 'Optional paid time with a mentor — learning stays free' },
   tutor: { title: 'Tutor & Mentor Workspace', subtitle: 'Submit lessons & guide learner projects' },
   admin: { title: 'Admin & Safety Console', subtitle: 'Moderation, review queue & pass rules' },
 };

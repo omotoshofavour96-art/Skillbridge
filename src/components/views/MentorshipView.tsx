@@ -1,0 +1,749 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Banknote,
+  CalendarClock,
+  CheckCircle2,
+  Clock,
+  HeartHandshake,
+  Loader2,
+  Lock,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+  Video,
+  X,
+} from 'lucide-react';
+import { useAuth } from '../../auth/AuthContext';
+import { AppState, MentorshipRequest } from '../../types';
+import { StatusBadge } from '../StatusBadge';
+import {
+  MENTORS,
+  PACKAGES,
+  PAYMENT,
+  paymentDetailsReady,
+  MENTOR_BY_ID,
+  PACKAGE_BY_ID,
+} from '../../data/mentorship';
+import {
+  STATUS_COPY,
+  cancelMyRequest,
+  createMentorshipRequest,
+  listMentorshipQueue,
+  listMyRequests,
+  markPaymentSent,
+  staffUpdateRequest,
+} from '../../services/mentorship';
+
+interface MentorshipViewProps {
+  state: AppState;
+  onShowToast: (message: string) => void;
+}
+
+const statusTone = {
+  awaiting_payment: 'amber',
+  payment_sent: 'teal',
+  confirmed: 'success',
+  completed: 'navy',
+  cancelled: 'neutral',
+} as const;
+
+const statusIcon = {
+  awaiting_payment: 'clock',
+  payment_sent: 'edit',
+  confirmed: 'check',
+  completed: 'award',
+  cancelled: 'pause',
+} as const;
+
+function naira(value: number): string {
+  return `₦${value.toLocaleString('en-NG')}`;
+}
+
+function formatWhen(iso: string | null): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleString('en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* One request card: status, payment step, staff controls              */
+/* ------------------------------------------------------------------ */
+
+const RequestCard: React.FC<{
+  request: MentorshipRequest;
+  isStaff: boolean;
+  onRefresh: () => void;
+  onShowToast: (message: string) => void;
+}> = ({ request, isStaff, onRefresh, onShowToast }) => {
+  const [reference, setReference] = useState('');
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [when, setWhen] = useState('');
+  const [link, setLink] = useState('');
+  const [note, setNote] = useState('');
+
+  const mentor = MENTOR_BY_ID[request.mentor_id];
+  const copy = STATUS_COPY[request.status];
+
+  const run = async (label: string, fn: () => Promise<unknown>, done: string) => {
+    setBusy(label);
+    setError(null);
+    try {
+      await fn();
+      onShowToast(done);
+      onRefresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'That did not go through. Try again.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <div className="rounded-2xl border border-[#DFE6EF] bg-white p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge
+              tone={statusTone[request.status]}
+              icon={statusIcon[request.status]}
+              label={copy.label}
+            />
+            <span className="text-[12px] font-semibold text-[#5F7087]">
+              {request.package_title} · {naira(request.amount_ng)}
+            </span>
+          </div>
+          <h4 className="mt-2 text-[15px] font-bold text-[#172B4D]">
+            With {request.mentor_name}
+            {request.pathway_title ? (
+              <span className="font-semibold text-[#5F7087]"> · {request.pathway_title}</span>
+            ) : null}
+          </h4>
+          <p className="mt-1 text-[13px] leading-relaxed text-[#475870]">{copy.help}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          {mentor ? (
+            <img
+              src={mentor.avatar}
+              alt=""
+              className="h-10 w-10 rounded-full object-cover ring-2 ring-[#EBF1F8]"
+            />
+          ) : null}
+        </div>
+      </div>
+
+      {request.scheduled_for || request.meeting_link ? (
+        <div className="mt-4 rounded-xl border border-[#B9DFCA] bg-[#F2FAF6] p-4 text-[13px]">
+          <div className="flex items-center gap-2 font-bold text-[#115E38]">
+            <CalendarClock className="h-4 w-4" aria-hidden="true" />
+            {formatWhen(request.scheduled_for) ?? 'Time to be agreed'}
+          </div>
+          {request.meeting_link ? (
+            <a
+              href={request.meeting_link}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#06636D] underline underline-offset-2"
+            >
+              <Video className="h-4 w-4" aria-hidden="true" /> Join the session
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+
+      {request.mentor_note ? (
+        <p className="mt-3 rounded-xl bg-[#F5F7FA] p-3 text-[13px] leading-relaxed text-[#33445C]">
+          <strong className="font-bold">Mentor note: </strong>
+          {request.mentor_note}
+        </p>
+      ) : null}
+
+      <p className="mt-3 text-[12.5px] text-[#5F7087]">
+        You asked for: <em>{request.preferred_window}</em>
+      </p>
+
+      {/* Learner: record the transfer */}
+      {request.status === 'awaiting_payment' && (
+        <div className="mt-4 rounded-xl border border-[#F0D38C] bg-[#FEF9EC] p-4">
+          <div className="flex items-center gap-2 text-[13px] font-bold text-[#734A00]">
+            <Banknote className="h-4 w-4" aria-hidden="true" /> Pay {naira(request.amount_ng)} to confirm this slot
+          </div>
+          {paymentDetailsReady ? (
+            <dl className="mt-2 grid gap-1 text-[13px] text-[#4A3A16]">
+              <div className="flex gap-2">
+                <dt className="font-semibold">Bank:</dt>
+                <dd>{PAYMENT.bankName}</dd>
+              </div>
+              <div className="flex gap-2">
+                <dt className="font-semibold">Account name:</dt>
+                <dd>{PAYMENT.accountName}</dd>
+              </div>
+              <div className="flex gap-2">
+                <dt className="font-semibold">Account number:</dt>
+                <dd className="tnum font-bold tracking-wide">{PAYMENT.accountNumber}</dd>
+              </div>
+            </dl>
+          ) : (
+            <p className="mt-2 text-[13px] leading-relaxed text-[#4A3A16]">
+              Transfer details are sent to <strong className="font-semibold">{request.learner_email}</strong> with
+              your request confirmation — usually within a few hours. Once you have paid, paste your reference
+              below so a mentor can match it.
+            </p>
+          )}
+          <p className="mt-2 text-[12.5px] leading-relaxed text-[#4A3A16]">{PAYMENT.note}</p>
+          <label
+            htmlFor={`ref-${request.id}`}
+            className="mt-3 block text-[12px] font-bold uppercase tracking-wide text-[#734A00]"
+          >
+            Transfer reference
+          </label>
+          <div className="mt-1 flex flex-col gap-2 sm:flex-row">
+            <input
+              id={`ref-${request.id}`}
+              value={reference}
+              onChange={(e) => setReference(e.target.value)}
+              placeholder="e.g. 4021338871 or TRF-889201"
+              className="w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
+            />
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() =>
+                run(
+                  'ref',
+                  () => markPaymentSent(request.id, reference),
+                  'Payment reference recorded — a mentor will confirm it shortly.'
+                )
+              }
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#173B70] px-4 py-2 text-[13px] font-bold text-white disabled:opacity-60"
+            >
+              {busy === 'ref' ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
+              I have paid
+            </button>
+          </div>
+        </div>
+      )}
+
+      {request.status === 'payment_sent' && request.payment_reference ? (
+        <p className="mt-3 text-[12.5px] text-[#475870]">
+          Reference recorded: <strong className="tnum font-semibold">{request.payment_reference}</strong>
+        </p>
+      ) : null}
+
+      {/* Mentor / admin controls */}
+      {isStaff && request.status !== 'completed' && request.status !== 'cancelled' && (
+        <div className="mt-4 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-4">
+          <div className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-wide text-[#173B70]">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Mentor desk
+          </div>
+          <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            <input
+              value={when}
+              onChange={(e) => setWhen(e.target.value)}
+              placeholder="2027-01-08T17:00"
+              aria-label="Session date and time"
+              className="rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#173B70]"
+            />
+            <input
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
+              placeholder="Meeting link"
+              aria-label="Meeting link"
+              className="rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#173B70]"
+            />
+            <input
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="Note to the learner"
+              aria-label="Note to the learner"
+              className="rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13px] outline-none focus:border-[#173B70]"
+            />
+          </div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() =>
+                run(
+                  'confirm',
+                  () =>
+                    staffUpdateRequest(request.id, {
+                      status: 'confirmed',
+                      scheduledFor: when ? new Date(when).toISOString() : undefined,
+                      meetingLink: link,
+                      mentorNote: note,
+                    }),
+                  'Request confirmed and the learner can see the session details.'
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0E7C4A] px-3.5 py-2 text-[12.5px] font-bold text-white disabled:opacity-60"
+            >
+              Confirm & book
+            </button>
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() =>
+                run(
+                  'complete',
+                  () => staffUpdateRequest(request.id, { status: 'completed', mentorNote: note || undefined }),
+                  'Marked completed.'
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#C9D8EC] bg-white px-3.5 py-2 text-[12.5px] font-bold text-[#173B70] disabled:opacity-60"
+            >
+              Mark completed
+            </button>
+            <button
+              type="button"
+              disabled={busy !== null}
+              onClick={() =>
+                run(
+                  'cancel',
+                  () => staffUpdateRequest(request.id, { status: 'cancelled', mentorNote: note || undefined }),
+                  'Request cancelled.'
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#F3C7C3] bg-white px-3.5 py-2 text-[12.5px] font-bold text-[#9A1D13] disabled:opacity-60"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {!isStaff && (request.status === 'awaiting_payment' || request.status === 'payment_sent') && (
+        <button
+          type="button"
+          disabled={busy !== null}
+          onClick={() =>
+            run('cancel', () => cancelMyRequest(request.id), 'Request cancelled — nothing further is owed.')
+          }
+          className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#9A1D13] underline underline-offset-2"
+        >
+          <X className="h-3.5 w-3.5" aria-hidden="true" /> Cancel this request
+        </button>
+      )}
+
+      {error ? (
+        <p role="alert" className="mt-3 flex items-start gap-1.5 text-[12.5px] font-semibold text-[#9A1D13]">
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {error}
+        </p>
+      ) : null}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Main view                                                           */
+/* ------------------------------------------------------------------ */
+
+export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToast }) => {
+  const { account } = useAuth();
+  const roles = account?.roles ?? ['learner'];
+  const isStaff = roles.includes('tutor') || roles.includes('admin');
+
+  const [mine, setMine] = useState<MentorshipRequest[]>([]);
+  const [queue, setQueue] = useState<MentorshipRequest[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const [packageId, setPackageId] = useState<string>('session-60');
+  const [mentorId, setMentorId] = useState<string>(MENTORS[0].id);
+  const [goal, setGoal] = useState('');
+  const [preferred, setPreferred] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const enrolledTitles = useMemo(
+    () => state.pathways.filter((p) => p.enrolled).map((p) => p.title),
+    [state.pathways]
+  );
+  const [pathwayTitle, setPathwayTitle] = useState<string>('');
+
+  const refresh = useCallback(async () => {
+    if (!account) return;
+    setLoadError(null);
+    try {
+      const mineRows = await listMyRequests(account.id);
+      setMine(mineRows);
+      if (isStaff) setQueue(await listMentorshipQueue());
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Could not load your mentorship requests.');
+    } finally {
+      setLoading(false);
+    }
+  }, [account, isStaff]);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  const activeRequest = mine.find((r) => r.status !== 'cancelled');
+  const pack = PACKAGE_BY_ID[packageId];
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!account) return;
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      const created = await createMentorshipRequest({
+        learnerId: account.id,
+        learnerName: account.fullName,
+        learnerEmail: account.email,
+        packageId,
+        mentorId,
+        pathwayTitle,
+        goal,
+        preferredWindow: preferred.trim() || 'Flexible — suggest a time that works',
+      });
+      setMine((prev) => [created, ...prev]);
+      setGoal('');
+      setPreferred('');
+      onShowToast('Request sent. The next step is payment — it is on your request card.');
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'That did not go through. Try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <section className="rounded-2xl border border-[#DFE6EF] bg-white p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#06636D]">
+              <HeartHandshake className="h-4 w-4" aria-hidden="true" /> Mentorship
+            </div>
+            <h1 className="mt-2 text-[26px] font-bold leading-tight text-[#172B4D]">
+              A mentor beside you, when you want one
+            </h1>
+            <p className="mt-2 text-[14px] leading-relaxed text-[#475870]">
+              Mentorship is the only paid part of SkillBridge. Every lesson, video, project and certificate stays
+              free — you can finish a whole pathway without paying anything. Use this page when you want a
+              second pair of eyes, a decision checked, or help getting hired.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#B9DFCA] bg-[#F2FAF6] p-4 text-[12.5px] leading-relaxed text-[#115E38]">
+            <div className="flex items-center gap-1.5 font-bold">
+              <Lock className="h-4 w-4" aria-hidden="true" /> No card details here
+            </div>
+            <p className="mt-1 max-w-[240px]">
+              You request a session, pay by bank transfer, then record the reference. A mentor confirms it. No
+              payment data is stored in this app.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {loadError ? (
+        <p role="alert" className="rounded-xl border border-[#F3C7C3] bg-[#FDECEB] p-3 text-[13px] font-semibold text-[#9A1D13]">
+          {loadError}
+        </p>
+      ) : null}
+
+      {/* Active request */}
+      {loading ? (
+        <div className="flex items-center gap-2 rounded-2xl border border-[#DFE6EF] bg-white p-5 text-[13px] font-semibold text-[#5F7087]">
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Checking for your requests…
+        </div>
+      ) : activeRequest ? (
+        <section className="space-y-3">
+          <h2 className="text-[16px] font-bold text-[#172B4D]">Your request</h2>
+          <RequestCard
+            request={activeRequest}
+            isStaff={isStaff}
+            onRefresh={() => void refresh()}
+            onShowToast={onShowToast}
+          />
+        </section>
+      ) : null}
+
+      {/* Packages */}
+      <section>
+        <h2 className="text-[16px] font-bold text-[#172B4D]">1 · Choose what you need</h2>
+        <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          {PACKAGES.map((p) => {
+            const selected = p.id === packageId;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setPackageId(p.id)}
+                aria-pressed={selected}
+                className={`flex h-full flex-col rounded-2xl border p-4 text-left transition-colors ${
+                  selected
+                    ? 'border-[#173B70] bg-[#F7FAFE] ring-2 ring-[#173B70]/15'
+                    : 'border-[#DFE6EF] bg-white hover:border-[#C9D8EC]'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-[14.5px] font-bold text-[#172B4D]">{p.title}</h3>
+                  {p.recommended ? (
+                    <span className="rounded-full bg-[#F4B942] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-[#3A2B06]">
+                      Popular
+                    </span>
+                  ) : null}
+                </div>
+                <p className="tnum mt-1 text-[18px] font-bold text-[#173B70]">{p.priceLabel}</p>
+                <p className="text-[11.5px] font-semibold text-[#5F7087]">{p.duration}</p>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-[#475870]">{p.summary}</p>
+                <ul className="mt-2 space-y-1 text-[12px] text-[#33445C]">
+                  {p.includes.slice(0, 3).map((i) => (
+                    <li key={i} className="flex gap-1.5">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0E7C4A]" aria-hidden="true" />
+                      <span>{i}</span>
+                    </li>
+                  ))}
+                </ul>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Mentors */}
+      <section>
+        <h2 className="text-[16px] font-bold text-[#172B4D]">2 · Choose your mentor</h2>
+        <p className="mt-1 text-[12.5px] text-[#5F7087]">
+          Time zones are shown honestly — pick someone whose hours actually overlap yours.
+        </p>
+        <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {MENTORS.map((m) => {
+            const selected = m.id === mentorId;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setMentorId(m.id)}
+                aria-pressed={selected}
+                className={`flex h-full gap-3 rounded-2xl border p-4 text-left transition-colors ${
+                  selected
+                    ? 'border-[#173B70] bg-[#F7FAFE] ring-2 ring-[#173B70]/15'
+                    : 'border-[#DFE6EF] bg-white hover:border-[#C9D8EC]'
+                }`}
+              >
+                <img
+                  src={m.avatar}
+                  alt=""
+                  className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-[#EBF1F8]"
+                />
+                <div className="min-w-0">
+                  <h3 className="text-[14px] font-bold text-[#172B4D]">{m.name}</h3>
+                  <p className="text-[11.5px] font-semibold text-[#5F7087]">
+                    {m.city} · {m.timezone}
+                  </p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#33445C]">{m.focus}</p>
+                  <p className="mt-1.5 text-[11.5px] font-semibold text-[#06636D]">{m.availability}</p>
+                  <p className="mt-1 text-[11.5px] text-[#5F7087]">Speaks {m.languages.join(', ')}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Request form */}
+      <section className="rounded-2xl border border-[#DFE6EF] bg-white p-6">
+        <h2 className="text-[16px] font-bold text-[#172B4D]">3 · Tell {MENTOR_BY_ID[mentorId]?.name} what you need</h2>
+        <p className="mt-1 text-[12.5px] text-[#5F7087]">
+          {pack ? `${pack.title} · ${pack.priceLabel} · ${pack.duration}` : 'Choose a package above.'}
+        </p>
+
+        <form onSubmit={submit} className="mt-4 grid gap-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <label htmlFor="mentor-goal" className="block text-[12px] font-bold uppercase tracking-wide text-[#5F7087]">
+                What do you want from this?
+              </label>
+              <textarea
+                id="mentor-goal"
+                value={goal}
+                onChange={(e) => setGoal(e.target.value)}
+                rows={4}
+                placeholder="Be specific: “I have finished Module 3 and my portfolio has two pieces. I want help deciding whether to add a third or start applying.”"
+                className="mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] leading-relaxed text-[#172B4D] outline-none focus:border-[#173B70]"
+              />
+              <p className="mt-1 text-[11.5px] text-[#5F7087]">{goal.trim().length}/20 characters minimum</p>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <label htmlFor="mentor-pathway" className="block text-[12px] font-bold uppercase tracking-wide text-[#5F7087]">
+                  Pathway this is about (optional)
+                </label>
+                <select
+                  id="mentor-pathway"
+                  value={pathwayTitle}
+                  onChange={(e) => setPathwayTitle(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
+                >
+                  <option value="">Not pathway-specific</option>
+                  {(enrolledTitles.length ? enrolledTitles : state.pathways.map((p) => p.title)).map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="mentor-when" className="block text-[12px] font-bold uppercase tracking-wide text-[#5F7087]">
+                  When suits you?
+                </label>
+                <input
+                  id="mentor-when"
+                  value={preferred}
+                  onChange={(e) => setPreferred(e.target.value)}
+                  placeholder="e.g. weekday evenings after 18:00 WAT"
+                  className="mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#173B70] px-4 py-2.5 text-[13.5px] font-bold text-white disabled:opacity-60"
+            >
+              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+              Request this session
+            </button>
+            <p className="text-[12px] text-[#5F7087]">
+              Nothing is charged here. You get transfer details on your request card, and a mentor confirms
+              within 24 hours.
+            </p>
+          </div>
+
+          {formError ? (
+            <p role="alert" className="flex items-start gap-1.5 rounded-xl bg-[#FDECEB] p-3 text-[12.5px] font-semibold text-[#9A1D13]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {formError}
+            </p>
+          ) : null}
+        </form>
+      </section>
+
+      {/* The deal, in plain words */}
+      <section className="grid gap-3 md:grid-cols-3">
+        <div className="rounded-2xl border border-[#DFE6EF] bg-white p-4">
+          <div className="flex items-center gap-2 text-[13px] font-bold text-[#172B4D]">
+            <ShieldCheck className="h-4 w-4 text-[#0E7C4A]" aria-hidden="true" /> Nothing hidden
+          </div>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-[#475870]">
+            Prices are shown in naira before you request anything. You are never asked for card details inside
+            SkillBridge.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[#DFE6EF] bg-white p-4">
+          <div className="flex items-center gap-2 text-[13px] font-bold text-[#172B4D]">
+            <Clock className="h-4 w-4 text-[#087F8C]" aria-hidden="true" /> Rescheduling
+          </div>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-[#475870]">
+            Move a session with at least 24 hours notice and it carries over. A missed session without notice is
+            not refunded — mentors hold that hour for you.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[#DFE6EF] bg-white p-4">
+          <div className="flex items-center gap-2 text-[13px] font-bold text-[#172B4D]">
+            <MessageCircle className="h-4 w-4 text-[#173B70]" aria-hidden="true" /> Paying is optional
+          </div>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-[#475870]">
+            Free study rooms, peer critique and mentor feedback on projects stay exactly as they are. Mentorship
+            just buys someone’s focused time.
+          </p>
+        </div>
+      </section>
+
+      {/* Staff desk */}
+      {isStaff ? (
+        <section>
+          <div className="flex items-center gap-2">
+            <h2 className="text-[16px] font-bold text-[#172B4D]">Mentor desk</h2>
+            <StatusBadge tone="teal" icon="shield" label={`${queue.length} open`} />
+          </div>
+          <p className="mt-1 text-[12.5px] text-[#5F7087]">
+            Confirm a payment, book the slot and leave a note. Learners see the change the moment you save it.
+          </p>
+          <div className="mt-3 space-y-3">
+            {queue.length === 0 ? (
+              <p className="rounded-2xl border border-[#DFE6EF] bg-white p-4 text-[13px] text-[#5F7087]">
+                Nothing waiting right now.
+              </p>
+            ) : (
+              queue.map((r) => (
+                <RequestCard
+                  key={r.id}
+                  request={r}
+                  isStaff
+                  onRefresh={() => void refresh()}
+                  onShowToast={onShowToast}
+                />
+              ))
+            )}
+          </div>
+        </section>
+      ) : null}
+
+      {/* History */}
+      {mine.length > 0 ? (
+        <section>
+          <h2 className="text-[16px] font-bold text-[#172B4D]">Your mentorship history</h2>
+          <div className="mt-3 overflow-hidden rounded-2xl border border-[#DFE6EF] bg-white">
+            <table className="w-full text-left text-[12.5px]">
+              <thead className="bg-[#F5F7FA] text-[11px] uppercase tracking-wide text-[#5F7087]">
+                <tr>
+                  <th className="px-4 py-2 font-bold">Package</th>
+                  <th className="px-4 py-2 font-bold">Mentor</th>
+                  <th className="px-4 py-2 font-bold">Amount</th>
+                  <th className="px-4 py-2 font-bold">Status</th>
+                  <th className="px-4 py-2 font-bold">Requested</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mine.map((r) => (
+                  <tr key={r.id} className="border-t border-[#EEF2F7]">
+                    <td className="px-4 py-2 font-semibold text-[#172B4D]">{r.package_title}</td>
+                    <td className="px-4 py-2 text-[#33445C]">{r.mentor_name}</td>
+                    <td className="tnum px-4 py-2 text-[#33445C]">{naira(r.amount_ng)}</td>
+                    <td className="px-4 py-2">
+                      <StatusBadge
+                        tone={statusTone[r.status]}
+                        icon={statusIcon[r.status]}
+                        label={STATUS_COPY[r.status].label}
+                      />
+                    </td>
+                    <td className="px-4 py-2 text-[#5F7087]">
+                      {new Date(r.created_at).toLocaleDateString('en-GB', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      <p className="flex items-start gap-1.5 pb-2 text-[11.5px] leading-relaxed text-[#5F7087]">
+        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        Mentorship does not include a job guarantee, a certificate of employment or an accredited qualification.
+        What it includes is a professional’s time and an honest answer.
+      </p>
+    </div>
+  );
+};

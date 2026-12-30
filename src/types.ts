@@ -8,6 +8,7 @@ export type ViewId =
   | 'practice'
   | 'community'
   | 'portfolio'
+  | 'mentorship'
   | 'tutor'
   | 'admin';
 
@@ -350,4 +351,38 @@ export interface AppState {
   reports: ModerationReport[];
   rules: AssessmentRules;
   onboardingCompleted: boolean;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Mentorship (the only paid part of SkillBridge)                      */
+/* ------------------------------------------------------------------ */
+
+export type MentorshipStatus =
+  | 'awaiting_payment'
+  | 'payment_sent'
+  | 'confirmed'
+  | 'completed'
+  | 'cancelled';
+
+export interface MentorshipRequest {
+  id: string;
+  learner_id: string;
+  learner_name: string;
+  learner_email: string;
+  package_id: string;
+  package_title: string;
+  amount_ng: number;
+  mentor_id: string;
+  mentor_name: string;
+  pathway_title: string;
+  goal: string;
+  preferred_window: string;
+  status: MentorshipStatus;
+  payment_reference: string | null;
+  scheduled_for: string | null;
+  meeting_link: string | null;
+  mentor_note: string | null;
+  created_at: string;
+  updated_at: string;
 }
