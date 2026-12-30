@@ -9,9 +9,9 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 | Pathway | Lessons | Modules | Grade | Verdict |
 |---|---|---|---|---|
 | Cybersecurity & Ethical Hacking | **103** | 22 | **A** | **COMPLETE as a job-ready course.** Foundation (10 lessons) + 20 tracks (3-8 lessons, Levels 1-6) + capstone. No module under 3 lessons. Digital Forensics taken to 15 lessons (L1→L5). Only optional depth left: Levels 5-7 inside other single tracks |
-| AI Automation & Agents | 19 | 6 | **B+** | Full structure, foundation → 4 tracks → capstone. Depth still short of Cyber |
+| AI Automation & Agents | **26** | **6** | **A** | Added evaluation sets, model selection economics, webhook deployment, agent observability, prompting vs RAG vs fine-tuning, production guardrails, handover runbooks. 20 wks / 104 h |
 | Data Analysis & Dashboards | **23** | **7** | **A** | **REBUILT:** what an analyst does, Excel formulas (VLOOKUP/XLOOKUP, SUMIFS) → types & validation, cleaning text/dates, joining on a key → SQL GROUP BY/HAVING, window functions, pandas groupby/merge → Power BI, Power Query, Tableau → chart selection, histograms, distributions → correlation & confounding, sample size & A/B results, data quality handover lab → capstone. 22 wks / 134 h |
-| Data Storytelling | 8 | 4 | **B-** | Strong teachers (Knaflic, HBR, TED-Ed, Duarte). Missing: slide craft, executive briefing drills |
+| Data Storytelling | **20** | **6** | **A** | **REBUILT:** story foundations & finding the sentence → honest charts, chart choice, annotating, colour, misleading graphs (TED-Ed) → KPIs, executive one-pager, writing the recommendation → presenting to leadership, handling pushback → dashboard narrative, portfolio piece → capstone. 18 wks / 96 h |
 | Graphic Design & Brand Identity | **25** | **9** | **A-** | **REBUILT as a full course:** fundamentals → colour systems → type scale & typesetting → logo process → vector craft → grids → print production → social/feed → decks → portfolio, case studies, contracts → capstone. 20 wks / 96 h |
 | Frontend Web Engineering | **28** | **8** | **A** | **REBUILT:** how the web works → semantic HTML → accessible forms → box model, cascade, tokens → flexbox, grid, responsive units → JS, arrays/objects, DOM, async fetch → screen reader testing + audit lab → Core Web Vitals + 3G budget → Git, deployment, code review → capstone. 20 wks / 120 h |
 | Product & UX Design | **26** | **7** | **A-** | Rebuilt: foundations → research → synthesis → IA & wireframes → Figma & prototyping → testing, accessibility, handoff, writing → case study. 18 wks / 96 h |
@@ -20,9 +20,13 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 ## Pathways still to be BUILT (not yet in the app)
 From the original skills list: **Animation / Motion Graphics**, **E-book Writing & Publishing**, **Mobile App Development**. Also queued: **Animation, E-book, App Dev** — three new pathways, same shape as Video Editing (foundation → tracks → capstone).
 
-## Depth pass plan for the six C/B pathways (Cyber is finished — these are next)
+## Grade summary
 
-**Order agreed: finish one before starting the next. Graphic Design is first.**
+All nine pathways now read A: Cyber 103 · Frontend 28 · AI Automation 26 · Backend 25 · Graphic Design 25 · Product & UX 26 · Data Analysis 23 · Data Storytelling 20 · Video Editing 15.
+
+## Next wave: the three unbuilt pathways
+
+Animation / Motion Graphics · E-book Writing & Publishing · Mobile App Development.
 
 Each gets the same shape Cyber now has:
 

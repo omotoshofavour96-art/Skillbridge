@@ -484,3 +484,21 @@ Build 1,524.04 kB. **272 runtime lessons** (252 literal + 20 UX generated from u
 - m7 Capstone
 
 QA: DA roadmap 7 modules · 22 wks / 134 h · Short notes present · "Think of it like this" card present · optional deeper reading present · video iframe playing · no duplicate or orphan lessons.
+
+## Round 20 — Data Storytelling 8 -> 20 and AI Automation 19 -> 26 (2026-12-30)
+
+Build 1,569.91 kB. **291 lessons. Every pathway now reads A.**
+
+Data Storytelling (6 modules, 18 wks / 96 h):
+- m1 Foundations: a story is a decision · three steps · key skills (WLvdz6l59Vo) · finding the one-sentence finding
+- m2 Charts that argue: honest charts · chart choice · graphs that lie · annotating (storytelling with data oLvy5Erm23E) · colour (L-ya5-l9uRM) · misleading graphs (TED-Ed E91bGT9BjYk)
+- m3 Numbers into words: SQL for analysts · KPIs (72uv612UhM8) · executive one-pager (SE-wnHBtP1s) · writing the recommendation
+- m4 Delivery: talk structure · presenting to leadership (jizZKNnx9wA) · questions and uncertainty
+- m5 Products of insight: dashboard narrative · portfolio piece
+- m6 Capstone
+
+AI Automation (26 lessons, 20 wks / 104 h) added: evaluation sets (6W92_t9FveA) · model selection economics · webhook deployment · agent observability · prompting vs RAG vs fine-tuning (IBM zYGDpG-pTho) · guardrails in production · handover runbooks.
+
+Every one of the 291 lessons now carries a "Think of it like this" analogy (relate.json = 291 entries), short notes, optional deeper reading and a video or lab.
+
+QA: DS 6 modules · 18 wks/96 h · AI 20 wks/104 h · short notes + relate + video iframe verified · no dupes, no bad refs, no orphans.

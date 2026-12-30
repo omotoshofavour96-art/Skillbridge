@@ -15715,6 +15715,1134 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'ds-106', pathwayId: 'data-storytelling', moduleId: 'ds-m1',
+    title: 'Level 1 · Data Storytelling Foundations', summary: 'Why a number alone changes nothing, and the four moves that turn an analysis into a decision.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Asghar Dev', platform: 'YouTube', role: 'Data storytelling educator',
+      url: 'https://www.youtube.com/watch?v=WLvdz6l59Vo',
+      licenseNote: 'Official public YouTube upload · rights stay with Asghar Dev',
+      avatar: avatarDataUri('Asghar Dev'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'WLvdz6l59Vo', title: 'Data Storytelling Key Skills', channel: 'Asghar Dev',
+      url: 'https://www.youtube.com/watch?v=WLvdz6l59Vo',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A story names the decision, the evidence, and the cost of not deciding.',
+      'One main message per chart, one main message per report.',
+      'If your audience cannot repeat it the next day, it was not a story.',
+    ],
+    readingBody: [
+      'People act on meaning, not on digits. Storytelling is the translation layer between your analysis and someone else’s decision.',
+      'The four moves: context (what changed), tension (why it matters), evidence (the chart), resolution (the ask).',
+      'A report without a recommendation pushes the work back onto the reader, which is why so many reports are never acted on.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Decision, evidence, cost of not deciding. Three parts, every time.', es: 'Decisión, evidencia, coste de no decidir.', fr: 'Décision, preuve, coût de l’inaction.', yo: 'Ìpinnu, ẹ̀rí, iye owó àìpinnu.' },
+      },
+      {
+        id: 'c2', time: '09:30', seconds: 570,
+        text: { en: 'One message per chart. If the reader needs two, make two charts.', es: 'Un mensaje por gráfico.', fr: 'Un message par graphique.', yo: 'Ọ̀rọ̀ kan fún àwòrán kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds106-q1', prompt: 'What three parts does a data story have?',
+        options: [
+          'Intro, body, conclusion',
+          'Decision, evidence, cost of inaction',
+          'Chart, table, text',
+          'Problem, method, appendix',
+        ],
+        correctIndex: 1, explanation: 'Structure that drives action.',
+        revisionTopic: 'Storytelling', revisionLessonId: 'ds-106', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds106-q2', prompt: 'How many messages per chart?',
+        options: [
+          'Two',
+          'One',
+          'As many as fit',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'Clarity.',
+        revisionTopic: 'Charts', revisionLessonId: 'ds-106', revisionTimestamp: '09:30',
+      },
+    ],
+  },
+  {
+    id: 'ds-107', pathwayId: 'data-storytelling', moduleId: 'ds-m1',
+    title: 'Level 1 · Finding the Story in the Data', summary: 'Studio: from a finished analysis to a one-sentence finding — the sentence you will defend in the meeting.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Data storyteller',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Write the finding as one sentence with a number and a consequence.',
+      'Test the sentence on someone outside the project; if they ask "so what?", rewrite it.',
+      'Keep the sentence; everything else in the report supports it.',
+    ],
+    readingBody: [
+      'The finding sentence is the hardest writing in analysis. It forces you to commit to a claim publicly.',
+      'A good template: "X changed by N because Y, which means we should Z."',
+      'If you cannot say it in one sentence, you do not yet have a finding — you have a dataset.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One sentence, one number, one consequence. That is the finding.', es: 'Una frase, un número, una consecuencia.', fr: 'Une phrase, un chiffre, une conséquence.', yo: 'Gbólóhùn kan, nọ́mbà kan, àbájáde kan.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: 'If a colleague asks "so what?", the sentence is not finished.', es: 'Si preguntan «¿y qué?», la frase no está lista.', fr: 'Si on demande « et alors ? », la phrase n’est pas prête.', yo: 'Tí wọ́n bá béèrè "kí ni ó túmọ̀?", gbólóhùn kò tí ì parí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds107-q1', prompt: 'What must a finding sentence include?',
+        options: [
+          'A chart',
+          'A number and a consequence',
+          'A source',
+          'A caveat',
+        ],
+        correctIndex: 1, explanation: 'Commit to a claim.',
+        revisionTopic: 'Writing', revisionLessonId: 'ds-107', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds107-q2', prompt: 'What test reveals a weak finding?',
+        options: [
+          'A spellcheck',
+          '"So what?" from a colleague',
+          'A longer report',
+          'More charts',
+        ],
+        correctIndex: 1, explanation: 'Consequence test.',
+        revisionTopic: 'Writing', revisionLessonId: 'ds-107', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 'ds-108', pathwayId: 'data-storytelling', moduleId: 'ds-m2',
+    title: 'Level 2 · Annotating Charts So They Speak', summary: 'Titles that state the finding, annotation callouts, reference lines and removing everything that does not argue.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'storytelling with data', platform: 'YouTube', role: 'Data storytelling organisation',
+      url: 'https://www.youtube.com/watch?v=oLvy5Erm23E',
+      licenseNote: 'Official public YouTube upload · rights stay with storytelling with data',
+      avatar: avatarDataUri('storytelling with data'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'oLvy5Erm23E', title: '3 Easy Tips for Annotating Graphs', channel: 'storytelling with data',
+      url: 'https://www.youtube.com/watch?v=oLvy5Erm23E',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'The chart title should state the finding, not describe the axes.',
+      'Annotate the one point that matters instead of labelling everything.',
+      'Delete gridlines, borders and legends that repeat what the chart already shows.',
+    ],
+    readingBody: [
+      'Annotation is how a chart survives without you standing next to it. It is the cheapest way to make a visual self-explanatory.',
+      'Titles like "Revenue by month" waste the most valuable space on the page. "Revenue fell 18% after the price change" does the work.',
+      'Every element that is not arguing for the message is competing with it.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Title states the finding. Not "Revenue by month" but "Revenue fell 18%".', es: 'El título dice el hallazgo.', fr: 'Le titre énonce le constat.', yo: 'Àkọlé sọ ìwárí.' },
+      },
+      {
+        id: 'c2', time: '10:10', seconds: 610,
+        text: { en: 'Annotate the one point that matters. Everything else is noise.', es: 'Anota el punto que importa.', fr: 'Annotez le point qui compte.', yo: 'Ṣàlàyé kókó pàtàkì kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds108-q1', prompt: 'What should a chart title do?',
+        options: [
+          'Describe the axes',
+          'State the finding',
+          'Name the source',
+          'List units',
+        ],
+        correctIndex: 1, explanation: 'Say the message.',
+        revisionTopic: 'Charts', revisionLessonId: 'ds-108', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds108-q2', prompt: 'What should be removed?',
+        options: [
+          'Data',
+          'Elements that do not argue for the message',
+          'The source',
+          'The title',
+        ],
+        correctIndex: 1, explanation: 'Reduce clutter.',
+        revisionTopic: 'Charts', revisionLessonId: 'ds-108', revisionTimestamp: '10:10',
+      },
+    ],
+  },
+  {
+    id: 'ds-109', pathwayId: 'data-storytelling', moduleId: 'ds-m2',
+    title: 'Level 2 · Colour That Carries Meaning', summary: 'Using colour to highlight one thing, keeping palettes accessible, and why rainbow scales mislead.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'DATAcated', platform: 'YouTube', role: 'Data visualisation channel',
+      url: 'https://www.youtube.com/watch?v=L-ya5-l9uRM',
+      licenseNote: 'Official public YouTube upload · rights stay with DATAcated',
+      avatar: avatarDataUri('DATAcated'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'L-ya5-l9uRM', title: 'The Power of Intentional Color Choices in Data Visualisation', channel: 'DATAcated',
+      url: 'https://www.youtube.com/watch?v=L-ya5-l9uRM',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'One accent colour for the point, grey for everything else.',
+      'Sequential for magnitude, diverging for deviation from a midpoint, never rainbow for ordered data.',
+      'Check palettes for colour-blind safety; red/green is the classic failure.',
+    ],
+    readingBody: [
+      'Colour is the fastest way to direct attention and the fastest way to mislead. It should be a decision, not a default.',
+      'A single highlighted series against grey context is the most reliable pattern in business charts.',
+      'Roughly one in twelve men has some colour vision deficiency; encoding meaning in hue alone will lose them.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One accent colour. Grey for the rest. That is the whole technique.', es: 'Un color de acento, gris para el resto.', fr: 'Une couleur d’accent, du gris pour le reste.', yo: 'Àwọ̀ kan gbé sókè, eérú fún ìyókù.' },
+      },
+      {
+        id: 'c2', time: '09:20', seconds: 560,
+        text: { en: 'No rainbow for ordered data. Sequential palettes, always.', es: 'Nada de arcoíris para datos ordenados.', fr: 'Pas d’arc-en-ciel pour des données ordonnées.', yo: 'Má ṣe àwọ̀ ojú ọ̀run fún dátà tí ó wà létò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds109-q1', prompt: 'What palette for magnitude?',
+        options: [
+          'Rainbow',
+          'Sequential',
+          'Diverging',
+          'Random',
+        ],
+        correctIndex: 1, explanation: 'Order needs a ramp.',
+        revisionTopic: 'Colour', revisionLessonId: 'ds-109', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds109-q2', prompt: 'Why avoid red/green only encoding?',
+        options: [
+          'It is ugly',
+          'Colour-blind users miss the meaning',
+          'Print issues',
+          'Trendy',
+        ],
+        correctIndex: 1, explanation: 'Accessibility.',
+        revisionTopic: 'Colour', revisionLessonId: 'ds-109', revisionTimestamp: '09:20',
+      },
+    ],
+  },
+  {
+    id: 'ds-110', pathwayId: 'data-storytelling', moduleId: 'ds-m2',
+    title: 'Level 2 · Spotting Misleading Graphs', summary: 'Truncated axes, area exaggeration, cherry-picked windows and 3D charts — how to spot dishonesty and how not to commit it.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'TED-Ed', platform: 'YouTube', role: 'TED-Ed',
+      url: 'https://www.youtube.com/watch?v=E91bGT9BjYk',
+      licenseNote: 'Official public YouTube upload · rights stay with TED-Ed',
+      avatar: avatarDataUri('TED-Ed'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'E91bGT9BjYk', title: 'How to Spot a Misleading Graph', channel: 'TED-Ed',
+      url: 'https://www.youtube.com/watch?v=E91bGT9BjYk',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Check the axis start, the time window and the units before believing a chart.',
+      'Area and volume encode magnitude badly; bubbles exaggerate by their square.',
+      'If a chart would change meaning by extending the axis, it is already misleading.',
+    ],
+    readingBody: [
+      'Misleading charts are not always malicious; most come from defaults and from choosing the window that looked best.',
+      'Three questions catch most of them: where does the axis start, what period is shown, and what is the denominator?',
+      'Being able to spot a bad chart is a professional defence — in your own work first.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Axis start, time window, denominator. Three questions catch most lies.', es: 'Inicio del eje, ventana temporal, denominador.', fr: 'Début de l’axe, période, dénominateur.', yo: 'Ìbẹ̀rẹ̀ axis, àkókò, olùpín.' },
+      },
+      {
+        id: 'c2', time: '08:50', seconds: 530,
+        text: { en: 'If extending the axis changes the story, the chart was already lying.', es: 'Si extender el eje cambia la historia, ya mentía.', fr: 'Si étendre l’axe change l’histoire, elle mentait déjà.', yo: 'Tí àá gbé axis gùn tí ìtàn bá yí padà, ó ti ń parọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds110-q1', prompt: 'What should you check first?',
+        options: [
+          'Colour',
+          'Axis start and scale',
+          'Font',
+          'Legend position',
+        ],
+        correctIndex: 1, explanation: 'Scale honesty.',
+        revisionTopic: 'Charts', revisionLessonId: 'ds-110', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds110-q2', prompt: 'What do bubble sizes misrepresent?',
+        options: [
+          'Categories',
+          'Magnitude, by area',
+          'Time',
+          'Percentages',
+        ],
+        correctIndex: 1, explanation: 'Area encoding.',
+        revisionTopic: 'Charts', revisionLessonId: 'ds-110', revisionTimestamp: '08:50',
+      },
+    ],
+  },
+  {
+    id: 'ds-111', pathwayId: 'data-storytelling', moduleId: 'ds-m3',
+    title: 'Level 3 · Metrics and KPIs That Matter', summary: 'Choosing the one number that represents success, and the vanity metrics that feel good and change nothing.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Intellibridge', platform: 'YouTube', role: 'Business analytics channel',
+      url: 'https://www.youtube.com/watch?v=72uv612UhM8',
+      licenseNote: 'Official public YouTube upload · rights stay with Intellibridge',
+      avatar: avatarDataUri('Intellibridge'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '72uv612UhM8', title: 'What Is a KPI? What Is a Metric?', channel: 'Intellibridge',
+      url: 'https://www.youtube.com/watch?v=72uv612UhM8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A KPI is a metric tied to a decision and an owner.',
+      'Pair every KPI with a guardrail so improvements cannot be gamed.',
+      'If a metric has never changed a decision, stop reporting it.',
+    ],
+    readingBody: [
+      'The difference between a metric and a KPI is accountability: someone owns the number and acts on it.',
+      'Vanity metrics rise with activity and say nothing about value — page views, total users, impressions.',
+      'Ratios and per-unit figures are harder to game than totals.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'A KPI has an owner and a decision. Otherwise it is just a number.', es: 'Un KPI tiene dueño y decisión.', fr: 'Un KPI a un propriétaire et une décision.', yo: 'KPI ní olówó àti ìpinnu.' },
+      },
+      {
+        id: 'c2', time: '09:10', seconds: 550,
+        text: { en: 'Every KPI needs a guardrail, or it will be gamed.', es: 'Cada KPI necesita una salvaguarda.', fr: 'Chaque KPI exige une garde-fou.', yo: 'KPI kọ̀ọ̀kan nílò ààbò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds111-q1', prompt: 'What makes a metric a KPI?',
+        options: [
+          'Being famous',
+          'An owner and a decision attached',
+          'Being a percentage',
+          'Being monthly',
+        ],
+        correctIndex: 1, explanation: 'Accountability.',
+        revisionTopic: 'Metrics', revisionLessonId: 'ds-111', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds111-q2', prompt: 'Why pair a KPI with a guardrail?',
+        options: [
+          'For balance',
+          'To prevent gaming',
+          'To look thorough',
+          'For compliance',
+        ],
+        correctIndex: 1, explanation: 'Gaming risk.',
+        revisionTopic: 'Metrics', revisionLessonId: 'ds-111', revisionTimestamp: '09:10',
+      },
+    ],
+  },
+  {
+    id: 'ds-112', pathwayId: 'data-storytelling', moduleId: 'ds-m3',
+    title: 'Level 3 · The Executive One-Pager', summary: 'The document senior people actually read: finding, evidence, recommendation, risk, ask — on one page.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'HubSpot Marketing', platform: 'YouTube', role: 'Marketing education',
+      url: 'https://www.youtube.com/watch?v=SE-wnHBtP1s',
+      licenseNote: 'Official public YouTube upload · rights stay with HubSpot Marketing',
+      avatar: avatarDataUri('HubSpot Marketing'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'SE-wnHBtP1s', title: 'How to Write an Executive Summary', channel: 'HubSpot Marketing',
+      url: 'https://www.youtube.com/watch?v=SE-wnHBtP1s',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Lead with the recommendation, then the evidence, then the method.',
+      'One page. If it does not fit, the finding is not sharp enough.',
+      'Name the risk and the cost of the recommended option.',
+    ],
+    readingBody: [
+      'Executives read the first paragraph and the numbers. Write for that behaviour instead of resenting it.',
+      'Inverted pyramid: conclusion first, supporting detail after, methodology last or in an appendix.',
+      'A one-pager that states a clear ask gets a decision; a ten-page report gets a meeting.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Recommendation first. Evidence second. Method last or in an appendix.', es: 'Recomendación primero, evidencia después.', fr: 'Recommandation d’abord, preuves ensuite.', yo: 'Ìdámọ̀ràn kọ́kọ́, ẹ̀rí lẹ́yìn.' },
+      },
+      {
+        id: 'c2', time: '09:50', seconds: 590,
+        text: { en: 'One page. If it does not fit, sharpen the finding instead of adding pages.', es: 'Una página. Si no cabe, afina el hallazgo.', fr: 'Une page. Sinon, affinez le constat.', yo: 'Ojú-ìwé kan. Tí kò bá wọ̀, tún ìwárí ṣe.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds112-q1', prompt: 'What comes first?',
+        options: [
+          'Method',
+          'Recommendation',
+          'Appendix',
+          'Data dictionary',
+        ],
+        correctIndex: 1, explanation: 'Inverted pyramid.',
+        revisionTopic: 'Writing', revisionLessonId: 'ds-112', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds112-q2', prompt: 'What if the content does not fit one page?',
+        options: [
+          'Add pages',
+          'Sharpen the finding',
+          'Shrink the font',
+          'Move to slides',
+        ],
+        correctIndex: 1, explanation: 'Clarity over volume.',
+        revisionTopic: 'Writing', revisionLessonId: 'ds-112', revisionTimestamp: '09:50',
+      },
+    ],
+  },
+  {
+    id: 'ds-113', pathwayId: 'data-storytelling', moduleId: 'ds-m3',
+    title: 'Level 3 · Writing the Recommendation', summary: 'Studio: turning a finding into an option set with costs, and stating what you would do in the writer’s position.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Analytics lead',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Give two or three options, never one, and say which you would choose.',
+      'Attach a cost, an effort and a risk to each option.',
+      'State what evidence would change your mind.',
+    ],
+    readingBody: [
+      'A recommendation without alternatives reads as advocacy; a recommendation with alternatives reads as judgement.',
+      'Naming what would change your mind is the strongest signal of intellectual honesty in analytics.',
+      'Costs do not need to be exact; an order of magnitude with stated assumptions is enough for a decision.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Two or three options, and say which you would pick. One option is advocacy.', es: 'Dos o tres opciones y tu elección.', fr: 'Deux ou trois options et votre choix.', yo: 'Àṣàyàn méjì tàbí mẹ́ta, kí o sì sọ èyí tí ìwọ yàn.' },
+      },
+      {
+        id: 'c2', time: '09:20', seconds: 560,
+        text: { en: 'Say what would change your mind. It is the strongest honesty signal.', es: 'Di qué cambiaría tu opinión.', fr: 'Dites ce qui changerait votre avis.', yo: 'Sọ ohun tí yóò yí èrò rẹ padà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds113-q1', prompt: 'How many options should you present?',
+        options: [
+          'One',
+          'Two or three',
+          'Ten',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'Judgement, not advocacy.',
+        revisionTopic: 'Recommendation', revisionLessonId: 'ds-113', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds113-q2', prompt: 'What signals honesty?',
+        options: [
+          'Confidence',
+          'Stating what would change your mind',
+          'Long appendices',
+          'Averaging',
+        ],
+        correctIndex: 1, explanation: 'Falsifiability.',
+        revisionTopic: 'Recommendation', revisionLessonId: 'ds-113', revisionTimestamp: '09:20',
+      },
+    ],
+  },
+  {
+    id: 'ds-114', pathwayId: 'data-storytelling', moduleId: 'ds-m4',
+    title: 'Level 4 · Presenting to Leadership', summary: 'The first ninety seconds, one slide per decision, handling interruptions and ending with a clear ask.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Jeff Su', platform: 'YouTube', role: 'Productivity educator',
+      url: 'https://www.youtube.com/watch?v=jizZKNnx9wA',
+      licenseNote: 'Official public YouTube upload · rights stay with Jeff Su',
+      avatar: avatarDataUri('Jeff Su'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'jizZKNnx9wA', title: '7 Effective Tips for Presenting Data at Work', channel: 'Jeff Su',
+      url: 'https://www.youtube.com/watch?v=jizZKNnx9wA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Open with the conclusion and the ask; do not build up to it.',
+      'One slide per decision, not per chart.',
+      'Prepare a one-page backup for every question you fear.',
+    ],
+    readingBody: [
+      'Senior audiences interrupt. If your conclusion is at slide twelve, you will never reach it.',
+      'The best decks are short and the appendix is long; the appendix is where you win the argument you did not plan for.',
+      'Rehearse the first ninety seconds out loud three times. It sets the tone for everything after.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Conclusion and ask in the first ninety seconds. Nobody waits for slide twelve.', es: 'Conclusión y petición en los primeros noventa segundos.', fr: 'Conclusion et demande dans les quatre-vingt-dix premières secondes.', yo: 'Ìparí àti ìbéèrè ní àádọ́rùn-ún ààyá àkọ́kọ́.' },
+      },
+      {
+        id: 'c2', time: '10:30', seconds: 630,
+        text: { en: 'One slide per decision, and a backup page for every question you fear.', es: 'Una diapositiva por decisión.', fr: 'Une diapositive par décision.', yo: 'Ipele kan fún ìpinnu kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds114-q1', prompt: 'When do you state the conclusion?',
+        options: [
+          'At the end',
+          'In the first ninety seconds',
+          'On request',
+          'In the appendix',
+        ],
+        correctIndex: 1, explanation: 'Lead with it.',
+        revisionTopic: 'Presenting', revisionLessonId: 'ds-114', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds114-q2', prompt: 'What is the appendix for?',
+        options: [
+          'Padding',
+          'Answering the hard questions',
+          'Branding',
+          'References only',
+        ],
+        correctIndex: 1, explanation: 'Prepared defence.',
+        revisionTopic: 'Presenting', revisionLessonId: 'ds-114', revisionTimestamp: '10:30',
+      },
+    ],
+  },
+  {
+    id: 'ds-115', pathwayId: 'data-storytelling', moduleId: 'ds-m4',
+    title: 'Level 4 · Questions, Pushback and Uncertainty', summary: 'Studio: answering "are you sure?", disagreeing without retreating, and stating confidence honestly under pressure.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Analytics lead',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Answer with what you know, what you do not, and what would settle it.',
+      'Never invent precision under pressure; say "I will check and come back by 4pm".',
+      'Separate the data question from the decision question.',
+    ],
+    readingBody: [
+      'Confidence is not credibility. Analysts who state limits are trusted more, not less.',
+      'Most pushback is really a question about assumptions; naming them usually ends the disagreement.',
+      'Committing to a time to return with an answer protects both accuracy and your reputation.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Say what you know, what you do not, and what would settle it.', es: 'Di lo que sabes, lo que no y qué lo resolvería.', fr: 'Dites ce que vous savez, ce que vous ignorez, et ce qui trancherait.', yo: 'Sọ ohun tí o mọ̀, ohun tí o kò mọ̀, àti ohun tí yóò yanjú.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: '"I will check and come back by 4pm" beats a confident guess.', es: '«Lo comprobaré y te digo a las 4».', fr: '« Je vérifie et je reviens avant 16 h ».', yo: '"Mo máa ṣàyẹ̀wò, màá padà ní 4pm".' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds115-q1', prompt: 'What to do when you do not know?',
+        options: [
+          'Guess confidently',
+          'Say you will check and return by a time',
+          'Change the subject',
+          'Blame the data',
+        ],
+        correctIndex: 1, explanation: 'Honesty with a deadline.',
+        revisionTopic: 'Pressure', revisionLessonId: 'ds-115', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds115-q2', prompt: 'What is most pushback really about?',
+        options: [
+          'Your skill',
+          'Assumptions',
+          'Politics',
+          'Fonts',
+        ],
+        correctIndex: 1, explanation: 'Name assumptions.',
+        revisionTopic: 'Pushback', revisionLessonId: 'ds-115', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 'ds-116', pathwayId: 'data-storytelling', moduleId: 'ds-m5',
+    title: 'Level 4 · Dashboards That Tell a Story', summary: 'Studio: designing a dashboard as a sequence of questions — headline, drivers, detail — instead of a wall of charts.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Analytics lead',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Top row answers "how are we doing?", middle answers "why?", bottom holds detail.',
+      'Every tile needs a title that states a finding.',
+      'Design for the weekly meeting, not for completeness.',
+    ],
+    readingBody: [
+      'A dashboard is a product with a job: it should answer the questions asked every week in under a minute.',
+      'Completeness is the enemy of dashboards; every extra chart reduces attention on the important one.',
+      'Put the number people quote in the meeting at the top left, largest.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Top row: how are we doing. Middle: why. Bottom: the detail.', es: 'Arriba: cómo vamos. Medio: por qué. Abajo: el detalle.', fr: 'En haut : où en sommes-nous. Au milieu : pourquoi. En bas : le détail.', yo: 'Ní orí: báwo ni. Ní àárín: kí ló dé. Ní ìsàlẹ̀: àlàyé.' },
+      },
+      {
+        id: 'c2', time: '10:50', seconds: 650,
+        text: { en: 'Design for the weekly meeting, not for completeness.', es: 'Diseña para la reunión semanal.', fr: 'Concevez pour la réunion hebdomadaire.', yo: 'Ṣe fún ìpàdé ọ̀sẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds116-q1', prompt: 'What does the top row answer?',
+        options: [
+          'Detail',
+          'How are we doing',
+          'Who is responsible',
+          'Method',
+        ],
+        correctIndex: 1, explanation: 'Headline first.',
+        revisionTopic: 'Dashboards', revisionLessonId: 'ds-116', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds116-q2', prompt: 'What should determine dashboard content?',
+        options: [
+          'Everything available',
+          'The weekly questions asked',
+          'Colour palette',
+          'Data volume',
+        ],
+        correctIndex: 1, explanation: 'Job-driven.',
+        revisionTopic: 'Dashboards', revisionLessonId: 'ds-116', revisionTimestamp: '10:50',
+      },
+    ],
+  },
+  {
+    id: 'ds-117', pathwayId: 'data-storytelling', moduleId: 'ds-m5',
+    title: 'Level 5 · The Story Portfolio Piece', summary: 'Studio: packaging one real analysis as a portfolio piece — problem, data, method, finding, decision, outcome.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Data storyteller',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Show the question and the decision, not only the chart.',
+      'Include the dead end you abandoned; it proves judgement.',
+      'State what happened after the recommendation — even "nothing yet".',
+    ],
+    readingBody: [
+      'Hiring managers for analyst roles read for judgement and communication as much as for technical skill.',
+      'A portfolio piece with a real stakeholder decision is worth ten perfect Titanic analyses.',
+      'Credit your data source and anonymise anything sensitive.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Question, decision, outcome. The chart is the middle, not the whole.', es: 'Pregunta, decisión, resultado.', fr: 'Question, décision, résultat.', yo: 'Ìbéèrè, ìpinnu, àbájáde.' },
+      },
+      {
+        id: 'c2', time: '10:20', seconds: 620,
+        text: { en: 'Include the dead end. It proves you can judge and abandon an approach.', es: 'Incluye el callejón sin salida.', fr: 'Incluez l’impasse.', yo: 'Fi ọ̀nà tí kò já sí nǹkan kún.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ds117-q1', prompt: 'What should a portfolio piece lead with?',
+        options: [
+          'A dashboard screenshot',
+          'The question and the decision',
+          'Tool list',
+          'Dataset size',
+        ],
+        correctIndex: 1, explanation: 'Context and impact.',
+        revisionTopic: 'Portfolio', revisionLessonId: 'ds-117', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ds117-q2', prompt: 'Why include an abandoned approach?',
+        options: [
+          'To fill space',
+          'It demonstrates judgement',
+          'For honesty points',
+          'To look busy',
+        ],
+        correctIndex: 1, explanation: 'Decision quality.',
+        revisionTopic: 'Portfolio', revisionLessonId: 'ds-117', revisionTimestamp: '10:20',
+      },
+    ],
+  },
+  {
+    id: 'ai-120', pathwayId: 'ai-automation', moduleId: 'ai-t3',
+    title: 'Level 4 · Building an Evaluation Set', summary: 'Twenty real examples with expected outputs is worth more than any prompt trick — how to build and run a small eval set.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'CampusX', platform: 'YouTube', role: 'Machine learning educator',
+      url: 'https://www.youtube.com/watch?v=6W92_t9FveA',
+      licenseNote: 'Official public YouTube upload · rights stay with CampusX',
+      avatar: avatarDataUri('CampusX'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '6W92_t9FveA', title: 'Master LLM Evaluations: Step by Step', channel: 'CampusX',
+      url: 'https://www.youtube.com/watch?v=6W92_t9FveA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Start with 20 real inputs and the output you would accept for each.',
+      'Score pass/fail first; fancy metrics come later.',
+      'Re-run the eval set after every prompt or model change.',
+    ],
+    readingBody: [
+      'Most agent quality problems are invisible without an evaluation set, because the demo inputs are the easy ones.',
+      'A binary rubric written by the person who owns the outcome beats a leaderboard score nobody can interpret.',
+      'The eval set is a living artefact: add every production failure to it.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Twenty real examples, expected outputs, pass or fail. That is an eval.', es: 'Veinte ejemplos reales, salidas esperadas, pasa o falla.', fr: 'Vingt exemples réels, sorties attendues, réussi ou échoué.', yo: 'Àpẹẹrẹ gidi ogún, èsì tí a retí, àṣeyọrí tàbí ìkùnà.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'Add every production failure to the set. That is how it gets useful.', es: 'Añade cada fallo de producción al conjunto.', fr: 'Ajoutez chaque échec de production au jeu.', yo: 'Fi gbogbo ìkùnà pọ̀ mọ́ àkójọ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai120-q1', prompt: 'How big should the first eval set be?',
+        options: [
+          'A thousand',
+          'About twenty real examples',
+          'Two',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'Start small and real.',
+        revisionTopic: 'Evaluation', revisionLessonId: 'ai-120', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai120-q2', prompt: 'When do you re-run it?',
+        options: [
+          'Yearly',
+          'After every prompt or model change',
+          'Never',
+          'On launch only',
+        ],
+        correctIndex: 1, explanation: 'Regression protection.',
+        revisionTopic: 'Evaluation', revisionLessonId: 'ai-120', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 'ai-121', pathwayId: 'ai-automation', moduleId: 'ai-t3',
+    title: 'Level 4 · Choosing a Model: Cost, Latency, Quality', summary: 'The three-way trade-off nobody documents: which model, at what price, with what delay, for which task.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'AI engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Match the model to the task: classification needs cheap and fast, drafting needs quality.',
+      'Measure cost per successful run, not cost per token.',
+      'Keep a fallback model configured; provider outages are normal.',
+    ],
+    readingBody: [
+      'Model selection is an economics decision disguised as a technical one; the cheapest model that passes your eval wins.',
+      'Latency is a product feature: users notice three seconds, and they abandon at eight.',
+      'Documenting the choice with the numbers is what stops a team from arguing about it every month.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Cost per successful run, not per token. Failures are not free.', es: 'Coste por ejecución exitosa, no por token.', fr: 'Coût par exécution réussie, pas par jeton.', yo: 'Iye owó fún àṣeyọrí, kì í ṣe fún token.' },
+      },
+      {
+        id: 'c2', time: '09:50', seconds: 590,
+        text: { en: 'Always configure a fallback model. Providers go down.', es: 'Configura siempre un modelo de respaldo.', fr: 'Configurez toujours un modèle de secours.', yo: 'Ṣètò model ìrọ̀wọ́ ẹ̀yìn nígbà gbogbo.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai121-q1', prompt: 'What should you measure?',
+        options: [
+          'Cost per token',
+          'Cost per successful run',
+          'Tokens per second',
+          'Model size',
+        ],
+        correctIndex: 1, explanation: 'Include failures.',
+        revisionTopic: 'Cost', revisionLessonId: 'ai-121', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai121-q2', prompt: 'Why a fallback model?',
+        options: [
+          'Marketing',
+          'Provider outages are normal',
+          'Cheaper',
+          'Faster',
+        ],
+        correctIndex: 1, explanation: 'Resilience.',
+        revisionTopic: 'Reliability', revisionLessonId: 'ai-121', revisionTimestamp: '09:50',
+      },
+    ],
+  },
+  {
+    id: 'ai-122', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Level 4 · Deploying an Agent Behind a Webhook', summary: 'Studio: turning a working automation into a service with authentication, timeout, idempotency and a health check.', durationMinutes: 24,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Automation engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Authenticate the webhook; an open endpoint is an open wallet.',
+      'Every request needs an idempotency key so retries do not double-charge.',
+      'Set timeouts and return fast; do the slow work in a queue.',
+    ],
+    readingBody: [
+      'The gap between a working demo and a service is authentication, idempotency, timeouts and observability.',
+      'A public webhook that calls a paid model is the most expensive mistake in this course.',
+      'Returning 202 and processing asynchronously is the standard pattern for slow agent work.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Authenticate the webhook. An open endpoint that calls a paid model is an open wallet.', es: 'Autentica el webhook.', fr: 'Authentifiez le webhook.', yo: 'Ṣe ìjẹ́rìí webhook.' },
+      },
+      {
+        id: 'c2', time: '11:20', seconds: 680,
+        text: { en: 'Idempotency key, or a retry will charge the card twice.', es: 'Clave de idempotencia.', fr: 'Clé d’idempotence.', yo: 'Kókó ìdúrókan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai122-q1', prompt: 'Why authenticate a webhook?',
+        options: [
+          'Politeness',
+          'An open endpoint spends your money',
+          'Speed',
+          'Logging',
+        ],
+        correctIndex: 1, explanation: 'Abuse prevention.',
+        revisionTopic: 'Security', revisionLessonId: 'ai-122', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai122-q2', prompt: 'What prevents duplicate processing?',
+        options: [
+          'Timeouts',
+          'An idempotency key',
+          'A queue only',
+          'Retries',
+        ],
+        correctIndex: 1, explanation: 'Retries are inevitable.',
+        revisionTopic: 'Reliability', revisionLessonId: 'ai-122', revisionTimestamp: '11:20',
+      },
+    ],
+  },
+  {
+    id: 'ai-123', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Level 4 · Observability for Agents', summary: 'Studio: logging prompts, outputs, tokens and latency per run so failures can be diagnosed instead of guessed.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'AI engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Log input, output, model, tokens, latency, cost and outcome for every run.',
+      'Store a trace id that ties a user action to every model call it caused.',
+      'Alert on error rate and cost per hour, not on individual failures.',
+    ],
+    readingBody: [
+      'Without per-run logs, an agent failure is a mystery. With them, it is a query.',
+      'Cost visibility is operational safety: an agent loop can multiply spend faster than any human workflow.',
+      'Privacy matters in logs too: redact personal data before writing prompts to storage.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Log the prompt, the output, the tokens and the cost. Every single run.', es: 'Registra entrada, salida, tokens y coste.', fr: 'Journalisez entrée, sortie, jetons et coût.', yo: 'Kọ ìwọlé, ìjáde, token àti owó.' },
+      },
+      {
+        id: 'c2', time: '10:40', seconds: 640,
+        text: { en: 'Redact personal data before it reaches your logs.', es: 'Redacta datos personales en los registros.', fr: 'Masquez les données personnelles dans les journaux.', yo: 'Yọ dátà àdáni kúrò nínú àkọsílẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai123-q1', prompt: 'What must every run log include?',
+        options: [
+          'Only errors',
+          'Input, output, tokens, latency, cost, outcome',
+          'A screenshot',
+          'Comments',
+        ],
+        correctIndex: 1, explanation: 'Full trace.',
+        revisionTopic: 'Observability', revisionLessonId: 'ai-123', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai123-q2', prompt: 'What must be redacted?',
+        options: [
+          'Costs',
+          'Personal data',
+          'Model names',
+          'Latency',
+        ],
+        correctIndex: 1, explanation: 'Privacy.',
+        revisionTopic: 'Privacy', revisionLessonId: 'ai-123', revisionTimestamp: '10:40',
+      },
+    ],
+  },
+  {
+    id: 'ai-124', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Level 5 · Prompting vs RAG vs Fine-Tuning', summary: 'Choosing the cheapest technique that works, and the signals that tell you it is time to move up the ladder.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'IBM Technology', platform: 'YouTube', role: 'Enterprise AI channel',
+      url: 'https://www.youtube.com/watch?v=zYGDpG-pTho',
+      licenseNote: 'Official public YouTube upload · rights stay with IBM Technology',
+      avatar: avatarDataUri('IBM Technology'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'zYGDpG-pTho', title: 'RAG vs Fine-Tuning vs Prompt Engineering', channel: 'IBM Technology',
+      url: 'https://www.youtube.com/watch?v=zYGDpG-pTho',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Try prompting first, then retrieval, then fine-tuning — in that cost order.',
+      'RAG fixes missing knowledge; fine-tuning fixes style and format.',
+      'Fine-tuning is expensive to maintain; do it only with a measured gap.',
+    ],
+    readingBody: [
+      'Most teams fine-tune to solve a knowledge problem, which is the wrong tool and the most expensive one.',
+      'Retrieval keeps answers current without retraining, which is why it is the default for document Q&A.',
+      'The ladder is economic: each step costs more to build, evaluate and maintain.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Prompt, then retrieve, then fine-tune. Cheapest first, always.', es: 'Prompt, recuperar, ajustar. Lo más barato primero.', fr: 'Prompt, retrieval, fine-tuning. Le moins cher d’abord.', yo: 'Prompt, retrieval, fine-tune. Èyí tí ó pọ̀ jù kọ́kọ́.' },
+      },
+      {
+        id: 'c2', time: '12:10', seconds: 730,
+        text: { en: 'Fine-tuning fixes style. Retrieval fixes knowledge. Do not mix them up.', es: 'El ajuste fino corrige el estilo; la recuperación corrige el conocimiento.', fr: 'Le fine-tuning corrige le style ; le retrieval corrige la connaissance.', yo: 'Fine-tuning ń tún ìṣe ṣe; retrieval ń tún ìmọ̀ ṣe.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai124-q1', prompt: 'What does RAG fix?',
+        options: [
+          'Style',
+          'Missing or changing knowledge',
+          'Latency',
+          'Cost',
+        ],
+        correctIndex: 1, explanation: 'Knowledge.',
+        revisionTopic: 'RAG', revisionLessonId: 'ai-124', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai124-q2', prompt: 'Which is cheapest to maintain?',
+        options: [
+          'Fine-tuning',
+          'Prompting',
+          'Retrieval',
+          'All equal',
+        ],
+        correctIndex: 1, explanation: 'Ladder economics.',
+        revisionTopic: 'Cost', revisionLessonId: 'ai-124', revisionTimestamp: '12:10',
+      },
+    ],
+  },
+  {
+    id: 'ai-125', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Level 5 · Guardrails in Production', summary: 'Studio: input filters, output checks, tool permissions and the human approval step that stops a bad run from being a bad day.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'AI safety engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Least privilege for tools: an agent should only reach what its job requires.',
+      'Add an output check for the three failure modes you have actually seen.',
+      'Anything irreversible needs a human approval step.',
+    ],
+    readingBody: [
+      'Guardrails are cheap when designed into the tool boundary and expensive when retrofitted after an incident.',
+      'Prompt injection defence is mostly architecture: separate instructions from data, and never let retrieved text authorise an action.',
+      'The approval step is not a lack of trust in AI; it is how every high-value system has always worked.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Give the agent only the tools it needs. Least privilege applies to models too.', es: 'Solo las herramientas necesarias.', fr: 'Seulement les outils nécessaires.', yo: 'Àwọn irinṣẹ́ tí ó nílò nìkan.' },
+      },
+      {
+        id: 'c2', time: '11:00', seconds: 660,
+        text: { en: 'Anything irreversible gets a human approval step. No exceptions.', es: 'Todo lo irreversible requiere aprobación humana.', fr: 'Tout ce qui est irréversible exige une validation humaine.', yo: 'Ohunkóhun tí kò ṣeé yí padà nílò ìfọwọ́sí ènìyàn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai125-q1', prompt: 'What does least privilege mean for agents?',
+        options: [
+          'Fewer prompts',
+          'Only the tools the job requires',
+          'Smaller models',
+          'Shorter context',
+        ],
+        correctIndex: 1, explanation: 'Tool boundaries.',
+        revisionTopic: 'Safety', revisionLessonId: 'ai-125', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai125-q2', prompt: 'What needs human approval?',
+        options: [
+          'All outputs',
+          'Irreversible actions',
+          'Nothing',
+          'Only failures',
+        ],
+        correctIndex: 1, explanation: 'Risk gate.',
+        revisionTopic: 'Safety', revisionLessonId: 'ai-125', revisionTimestamp: '11:00',
+      },
+    ],
+  },
+  {
+    id: 'ai-126', pathwayId: 'ai-automation', moduleId: 'ai-t4',
+    title: 'Level 5 · Documenting and Handing Over an Automation', summary: 'Studio: runbooks, architecture notes, failure playbooks and the cost model — what makes an automation someone else can own.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Automation engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'One page: what it does, what it costs, what fails, who to call.',
+      'Document the failure playbook; the happy path documents itself.',
+      'Include the cost model and the eval results as part of the handover.',
+    ],
+    readingBody: [
+      'An automation nobody else can operate is a liability, not an asset — and it will not survive your promotion.',
+      'The runbook is read at 2am by someone tired; make it numbered steps, not prose.',
+      'Cost and evaluation data in the handover is what lets a manager decide to keep or kill the system.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'What it does, what it costs, what fails, who to call. One page.', es: 'Qué hace, cuánto cuesta, qué falla, a quién llamar.', fr: 'Ce qu’il fait, ce qu’il coûte, ce qui échoue, qui appeler.', yo: 'Ohun tí ó ṣe, iye owó, ohun tí ó kùnà, ẹni tí a pè.' },
+      },
+      {
+        id: 'c2', time: '09:50', seconds: 590,
+        text: { en: 'Write the failure playbook. The happy path documents itself.', es: 'Escribe el manual de fallos.', fr: 'Écrivez le manuel des pannes.', yo: 'Kọ ìwé ìtọ́sọ́nà ìkùnà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'ai126-q1', prompt: 'What belongs in the runbook?',
+        options: [
+          'Marketing copy',
+          'Numbered recovery steps and contacts',
+          'Screenshots only',
+          'Nothing',
+        ],
+        correctIndex: 1, explanation: 'Operability.',
+        revisionTopic: 'Documentation', revisionLessonId: 'ai-126', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'ai126-q2', prompt: 'Which part is most valuable?',
+        options: [
+          'Happy path',
+          'Failure playbook',
+          'Brand name',
+          'Logo',
+        ],
+        correctIndex: 1, explanation: 'Failure handling.',
+        revisionTopic: 'Documentation', revisionLessonId: 'ai-126', revisionTimestamp: '09:50',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -17386,8 +18514,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Clean messy spreadsheets, choose honest charts, ask sharp questions with SQL, and communicate clear recommendations to teams.',
       coverImage: MEDIA.dataCover,
-      estimatedWeeks: 9,
-      totalHours: 38,
+      estimatedWeeks: 18,
+      totalHours: 96,
       prerequisites: ['Basic familiarity with spreadsheets (tables, sums, filters)'],
       outcomes: [
         'Build clutter-free charts that maintain honest baselines and accessible labels',
@@ -17400,34 +18528,50 @@ export const INITIAL_STATE: AppState = {
       modules: [
         {
           id: 'ds-m1',
-          title: 'Module 1 · Visual Clarity',
+          title: 'Module 1 · Foundations of a Data Story',
           stageLabel: 'Level 1',
-          description: 'Start from the decision, remove clutter, and shape context–tension–resolution.',
-          estimatedHours: 10,
-          lessonIds: ['da-101', 'ds-101', 'ds-102'],
+          description: 'A story is a decision, the three-step structure, the key skills, and finding the one-sentence finding.',
+          estimatedHours: 14,
+          lessonIds: ['ds-101', 'ds-102', 'ds-106', 'ds-107'],
         },
         {
           id: 'ds-m2',
           title: 'Module 2 · Charts That Argue',
           stageLabel: 'Level 2',
-          description: 'Pick the visual by the comparison, and catch the graphs that mislead.',
-          estimatedHours: 10,
-          lessonIds: ['da-102', 'ds-103', 'ds-104'],
+          description: 'Honest charts over clutter, chart choice, graphs that lie, annotating charts, colour and misleading graphs.',
+          estimatedHours: 22,
+          lessonIds: ['da-101', 'ds-103', 'ds-104', 'ds-108', 'ds-109', 'ds-110'],
+        },
+        {
+          id: 'ds-m3',
+          title: 'Module 3 · Numbers Into Words',
+          stageLabel: 'Level 3',
+          description: 'SQL for honest analysis, metrics and KPIs that matter, the executive one-pager, writing the recommendation.',
+          estimatedHours: 18,
+          lessonIds: ['da-102', 'ds-111', 'ds-112', 'ds-113'],
+        },
+        {
+          id: 'ds-m4',
+          title: 'Module 4 · Delivery & Presence',
+          stageLabel: 'Level 4',
+          description: 'Structure of a talk, presenting to leadership, and handling questions and uncertainty.',
+          estimatedHours: 16,
+          lessonIds: ['ds-105', 'ds-114', 'ds-115'],
         },
         {
           id: 'ds-m5',
-          title: 'Module 3 · Delivery',
-          stageLabel: 'Level 3',
-          description: 'Structure a talk that moves a room from the current reality to the decision.',
-          estimatedHours: 6,
-          lessonIds: ['ds-105'],
+          title: 'Module 5 · Products of Insight',
+          stageLabel: 'Level 5',
+          description: 'Dashboards that tell a story, and packaging one real analysis as a portfolio piece.',
+          estimatedHours: 14,
+          lessonIds: ['ds-116', 'ds-117'],
         },
         {
           id: 'ds-m9',
-          title: 'Module 4 · Capstone · The Story',
+          title: 'Module 6 · Capstone · The Story',
           stageLabel: 'Capstone',
-          description: 'One conclusion, three visuals, and a deck a non-analyst can repeat.',
-          estimatedHours: 6,
+          description: 'The story behind the numbers, delivered to a real audience with a decision attached.',
+          estimatedHours: 12,
           lessonIds: ['ds-901'],
         },
       ],
@@ -18051,8 +19195,8 @@ export const INITIAL_STATE: AppState = {
       difficulty: 'Beginner',
       summary: 'Turn one repetitive job into a working automation, with logging, a failure path and a cost per run you can defend.',
       coverImage: MEDIA.frontendWarm,
-      estimatedWeeks: 15,
-      totalHours: 68,
+      estimatedWeeks: 20,
+      totalHours: 104,
       prerequisites: [
         'Comfort editing a file and following technical steps',
         'Willingness to start with a small task you genuinely repeat',
@@ -18096,7 +19240,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Track',
           description: 'What machine learning is, what a prediction means, and how to measure output honestly.',
           estimatedHours: 10,
-          lessonIds: ['ai-105', 'ai-106', 'ai-116'],
+          lessonIds: ['ai-105', 'ai-106', 'ai-116', 'ai-120', 'ai-121'],
         },
         {
           id: 'ai-t4',
@@ -18104,7 +19248,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Track',
           description: 'Prompt injection, token budgets, guardrails and human approval points.',
           estimatedHours: 8,
-          lessonIds: ['ai-117', 'ai-118', 'ai-119'],
+          lessonIds: ['ai-117', 'ai-118', 'ai-119', 'ai-122', 'ai-123', 'ai-124', 'ai-125', 'ai-126'],
         },
         {
           id: 'ai-m9',
