@@ -590,3 +590,24 @@ Mentorship was a screen with no money in it. It now runs the whole loop: request
 - Nothing is marked complete unless the learner completes it; nothing is locked. Opening a lesson still updates "Continue pathway" to that point.
 
 **Pending to go live (needs a database run):** `supabase/migrations/0006_mentor_seats.sql` has not been applied to `dfjgmzoghykwlwandiie` yet — no database access in this session. Until it runs: the placement feature is live, and the mentorship page behaves exactly as in Round 22. Once applied, seats, payout details and per-mentor money work with no further code change.
+
+## Round 24 — repairs after the two parallel round-23 branches collided (2026-12-30)
+
+A second round-23 branch had been pushed and deployed while another was being built locally. The deployed branch (mentor **seats**, admin assigns by email, no self-claim) is the better model, so it is the one kept. This round repairs what the collision left broken in the live database and fixes three real bugs found while testing it.
+
+**Database repaired**
+- `mentor_profiles` and its six seats **did not exist** in the live project, so the deployed seat UI had no table behind it. Applied `0006_mentor_seats.sql` for real (table, seats, helper functions, policies, amount-immutability trigger).
+- `is_mentorship_staff()` had been dropped by the other branch while the deployed code still calls it. Restored (admin-only).
+- Removed the duplicate objects from the discarded branch (`public.mentors`, `current_mentor_id`, `is_mentorship_admin`, `has_request_with_mentor`, `mentor_payment_details`, `claim_mentor_profile`, `release_mentor_profile`, two stray policies).
+- Added `admin_reset_mentor_seat()` — an admin can clear a retired seat's payout details and free it. Without it the last bank details sat on a seat forever, because only the seat holder may edit those columns.
+
+**Bugs fixed in the app**
+1. `mentor_seat_directory()` raised **42804** (`auth.users.email` is varchar(255), the function returns text) — an admin could never see who held a seat or free one up. Cast added; admin seat list now shows *Seated · email* and *Payout details added*.
+2. A new mentorship request did not re-read the mentor's payout details, so the payment card stayed empty until a reload. It now refreshes the moment the request exists.
+3. The payout form reset itself if the saved row arrived while a mentor was typing (the button stayed disabled). Syncing now happens only against a saved-value fingerprint and never over unsaved typing.
+4. Dashboard followed the first enrolled pathway regardless of where you were working. `activePathwayId` is recorded on every lesson open, so after using the placement picker in Backend the overview resumes there — not lesson one of Graphic Design.
+
+**QA — `qa/round23b-play.cjs`, now repeatable** (it resets the Lucas seat with the new admin helper before running, and its tile assertion is case-insensitive because the tiles are uppercase)
+`1` desk hidden before seat · `2` seat panel + seat given · `3` payout form + saved · `4` learner sees ZENITH/account/copy buttons, cannot confirm, reference recorded · `5` mentor sees the deal, ₦25,000, learner name, reference · `5` mentor confirms · `6` learner sees Confirmed + join link + note, still cannot see another mentor's details · `7` admin sees everything, seated + payout ready. **ERRORS: none.**
+`qa/round24-placement.cjs`: picker opens *Level 3 · Validation and Error Handling Patterns* and the dashboard continues there. **ERRORS: none.**
+Regressions: `smoke` clean, 337 lessons / 12 pathways / no duplicate ids. QA accounts purged; `auth.users` 1, `mentorship_requests` 0, seats released.

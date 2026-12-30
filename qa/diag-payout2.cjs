@@ -1,0 +1,25 @@
+const { chromium } = require('playwright');
+const vis = async (loc) => { for (let i=0;i<await loc.count();i++) if (await loc.nth(i).isVisible().catch(()=>false)) return loc.nth(i); return null; };
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1200 } });
+  const errs=[]; p.on('pageerror', e=>errs.push(String(e)));
+  await p.goto('http://127.0.0.1:8080/', { waitUntil: 'networkidle' });
+  const si = await vis(p.getByRole('button', { name: /^Sign in$/i })); await si.click(); await p.waitForTimeout(700);
+  await p.locator('#signin-email').fill(process.env.QA_EMAIL || '');
+  await p.locator('#signin-password').fill('Bridge2026learn');
+  await p.getByRole('button', { name: /^Sign in$/ }).last().click(); await p.waitForTimeout(6000);
+  const nav = await vis(p.getByRole('button', { name: /^Mentorship$/ })); await nav.click(); await p.waitForTimeout(3500);
+  const t = await p.locator('body').innerText();
+  console.log('DESK:', /Mentor desk/.test(t), '| FORM:', /Your payout details/.test(t));
+  const btnCount = await p.getByRole('button', { name: /Save payout details/i }).count();
+  console.log('INPUT COUNT:', await p.locator('#payout-bank').count(), '| BUTTONS:', btnCount);
+  await p.locator('#payout-bank').fill('Zenith Bank');
+  await p.locator('#payout-account-name').fill('Nadia Benali');
+  await p.locator('#payout-account-number').fill('1234567890');
+  await p.locator('#payout-note').fill('narration note');
+  await p.waitForTimeout(400);
+  console.log('VALUES:', await p.locator('#payout-bank').inputValue(), '|', await p.locator('#payout-account-number').inputValue());
+  console.log('DISABLED:', await p.getByRole('button', { name: /Save payout details/i }).first().isDisabled().catch(e => 'err:'+e.message));
+  console.log('ERRORS:', errs.slice(0,2));
+  await b.close();
+})();

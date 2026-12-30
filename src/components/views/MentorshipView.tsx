@@ -458,6 +458,9 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
       setGoal('');
       setPreferred('');
       onShowToast('Request sent. The next step is payment — it is on your request card.');
+      // The payout details only become readable once this request exists, so
+      // re-read them now instead of leaving the payment card empty until reload.
+      await refresh();
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'That did not go through. Try again.');
     } finally {

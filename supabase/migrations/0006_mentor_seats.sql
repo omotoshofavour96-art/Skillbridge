@@ -263,7 +263,7 @@ begin
   return query
     select m.mentor_id,
            m.user_id is not null as claimed,
-           (select u.email from auth.users u where u.id = m.user_id) as claimed_email,
+           (select u.email::text from auth.users u where u.id = m.user_id) as claimed_email,
            (m.bank_name <> '' and m.account_number <> '') as payout_ready
     from public.mentor_profiles m
     order by m.mentor_id;
@@ -322,3 +322,28 @@ drop trigger if exists mentorship_requests_protect_amount on public.mentorship_r
 create trigger mentorship_requests_protect_amount
   before update on public.mentorship_requests
   for each row execute function public.protect_mentorship_amount();
+
+-- ---------------------------------------------------------------------------
+-- Ops: clear a seat's payout details and free it. Without this a retired QA
+-- account leaves its bank details on the row forever, because only the seat
+-- holder may edit those columns.
+-- ---------------------------------------------------------------------------
+create or replace function public.admin_reset_mentor_seat(p_mentor_id text)
+returns void
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+begin
+  if auth.uid() is null or not public.is_platform_admin() then
+    raise exception 'Only a SkillBridge administrator can reset a mentor seat' using errcode = '42501';
+  end if;
+  update public.mentor_profiles
+     set user_id = null, bank_name = '', account_name = '', account_number = '', payment_note = ''
+   where mentor_id = p_mentor_id;
+  if not found then
+    raise exception 'There is no mentor seat called %', p_mentor_id using errcode = '22023';
+  end if;
+end;
+$$;
+
+revoke all on function public.admin_reset_mentor_seat(text) from public, anon;
+grant execute on function public.admin_reset_mentor_seat(text) to authenticated;

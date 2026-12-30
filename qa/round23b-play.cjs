@@ -12,6 +12,38 @@ const { execFileSync } = require('child_process');
 
 const vis = async (loc) => { for (let i=0;i<await loc.count();i++) if (await loc.nth(i).isVisible().catch(()=>false)) return loc.nth(i); return null; };
 
+
+/** Clears a seat's payout details + holder so the script can run again. */
+async function resetSeat(page, mentorId) {
+  const fs = require('fs');
+  const env = Object.fromEntries(
+    fs.readFileSync('.env', 'utf8').split('\n').filter((l) => l.includes('=') && !l.startsWith('#'))
+      .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()])
+  );
+  const token = await page.evaluate(() => {
+    for (const st of [localStorage, sessionStorage]) for (let i = 0; i < st.length; i++) {
+      const k = st.key(i);
+      if (!k || !k.toLowerCase().includes('auth')) continue;
+      try {
+        const v = JSON.parse(st.getItem(k));
+        const t = v.access_token || (v.currentSession && v.currentSession.access_token);
+        if (t) return t;
+      } catch { /* not json */ }
+    }
+    return null;
+  });
+  if (!token) return false;
+  const res = await page.evaluate(async ({ url, key, tok, id }) => {
+    const r = await fetch(`${url}/rest/v1/rpc/admin_reset_mentor_seat`, {
+      method: 'POST',
+      headers: { apikey: key, authorization: `Bearer ${tok}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ p_mentor_id: id }),
+    });
+    return { ok: r.ok, status: r.status, body: r.ok ? '' : await r.text() };
+  }, { url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_PUBLISHABLE_KEY, tok: token, id: mentorId });
+  return res;
+}
+
 async function signup(p, { name, email, role }) {
   await p.goto('http://127.0.0.1:8080/', { waitUntil: 'networkidle', timeout: 60000 });
   const ca = (await vis(p.getByRole('button', { name: /create account/i }))) || (await vis(p.getByText(/^Create account$/i)));
@@ -83,8 +115,12 @@ async function gotoMentorship(p) {
       console.log('ADMIN STILL SEES LEGACY DESK:', /Mentor desk/.test(t), '| ERRORS:', errs.length ? errs.slice(0, 2) : 'none');
       await b.close(); return;
     }
-    const lucasRow = admin.locator('li', { has: admin.locator('input[aria-label="Email for Lucas Ferreira"]') });
-    await lucasRow.locator('input').fill(mentorEmail);
+    const reset = await resetSeat(admin, 'lucas');
+    if (reset !== true && reset && !reset.ok) console.log('SEAT RESET WARNING:', reset.body);
+    await admin.reload({ waitUntil: 'networkidle' });
+    await gotoMentorship(admin);
+    const lucasRow = admin.locator('li').filter({ hasText: 'Lucas Ferreira' }).first();
+    await lucasRow.locator('input').first().fill(mentorEmail);
     await lucasRow.getByRole('button', { name: /Give seat/i }).click();
     await admin.waitForTimeout(3500);
     t = await admin.locator('body').innerText();
@@ -128,7 +164,7 @@ async function gotoMentorship(p) {
     await mentor.reload({ waitUntil: 'networkidle' });
     await gotoMentorship(mentor);
     t = await mentor.locator('body').innerText();
-    console.log('5 MENTOR SEES MONEY:', /Check the transfer/.test(t), '| ₦25,000:', /₦25,000/.test(t), '| LEARNER NAME:', t.includes('Seat Learner'), '| REF:', /TRF-R23-904118/.test(t));
+    console.log('5 MENTOR SEES MONEY:', /check the transfer/i.test(t), '| ₦25,000:', /₦25,000/.test(t), '| LEARNER NAME:', t.includes('Seat Learner'), '| REF:', /TRF-R23-904118/.test(t));
     await mentor.getByPlaceholder('2027-01-08T17:00').first().fill('2027-01-12T18:00');
     await mentor.getByPlaceholder('Meeting link').first().fill('https://meet.example.com/lucas-session');
     await mentor.getByPlaceholder('Note to the learner').first().fill('Confirmed — send your portfolio link a day before we meet.');

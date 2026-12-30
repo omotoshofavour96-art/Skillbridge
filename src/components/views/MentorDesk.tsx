@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   BadgeCheck,
@@ -44,18 +44,34 @@ export const PayoutForm: React.FC<{
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
-  useEffect(() => {
-    setBankName(payout?.bank_name ?? '');
-    setAccountName(payout?.account_name ?? '');
-    setAccountNumber(payout?.account_number ?? '');
-    setNote(payout?.payment_note ?? '');
-  }, [payout?.mentor_id, payout?.bank_name, payout?.account_name, payout?.account_number, payout?.payment_note]);
+  /** Fingerprint of the saved row, so a parent re-render alone never resets the form. */
+  const savedSignature = [
+    payout?.mentor_id ?? '',
+    payout?.bank_name ?? '',
+    payout?.account_name ?? '',
+    payout?.account_number ?? '',
+    payout?.payment_note ?? '',
+  ].join('\u0000');
 
   const dirty =
     bankName.trim() !== (payout?.bank_name ?? '') ||
     accountName.trim() !== (payout?.account_name ?? '') ||
     accountNumber.replace(/\s+/g, '') !== (payout?.account_number ?? '') ||
     note.trim() !== (payout?.payment_note ?? '');
+
+  // Never overwrite half-typed details with the saved values: a slow payout
+  // fetch used to land after the mentor started typing and empty the fields.
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
+
+  useEffect(() => {
+    if (dirtyRef.current) return;
+    setBankName(payout?.bank_name ?? '');
+    setAccountName(payout?.account_name ?? '');
+    setAccountNumber(payout?.account_number ?? '');
+    setNote(payout?.payment_note ?? '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedSignature]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

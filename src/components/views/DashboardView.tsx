@@ -42,7 +42,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenBreak,
 }) => {
   const firstName = state.learnerName.split(' ')[0];
-  const heroPathway = state.pathways.find((p) => p.enrolled) ?? state.pathways[0];
+  // Follow the pathway the learner actually opened. Without this, using the
+  // placement picker inside Frontend still leaves the dashboard pointing at
+  // lesson one of the first enrolled pathway.
+  const heroPathway =
+    (state.activePathwayId ? state.pathways.find((p) => p.id === state.activePathwayId) : undefined) ??
+    state.pathways.find((p) => p.enrolled) ??
+    state.pathways[0];
   const nextLessonId =
     heroPathway.lastLessonId ||
     heroPathway.modules.flatMap((m) => m.lessonIds).find(Boolean) ||

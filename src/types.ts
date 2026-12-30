@@ -350,6 +350,8 @@ export interface AppState {
   tutorSubmissions: TutorSubmission[];
   reports: ModerationReport[];
   rules: AssessmentRules;
+  /** The pathway the learner last touched — the dashboard follows this. */
+  activePathwayId?: string;
   onboardingCompleted: boolean;
 }
 

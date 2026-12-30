@@ -341,6 +341,7 @@ function Workspace() {
     setSelectedLessonId(lessonId);
     setState((prev) => ({
       ...prev,
+      activePathwayId: l?.pathwayId ?? prev.activePathwayId,
       pathways: prev.pathways.map((p) =>
         p.id === l?.pathwayId ? { ...p, lastLessonId: lessonId } : p
       ),
