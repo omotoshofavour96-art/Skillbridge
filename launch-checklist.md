@@ -258,3 +258,33 @@ Fixed: data-storytelling skill nodes were reusing data-analysis ids (da-sn1…4)
 Local QA: 6 pathways render; DA roadmap shows new lessons; in-app iframe plays (youtube-nocookie embed); ERRORS: none.
 
 **Still not deployed — needs a new GitHub token.**
+
+## Round 7 — Cybersecurity and AI Automation built (2026-12-30)
+
+Build 999.87 kB. **64 lessons, 8 pathways.** Integrity: no duplicate lesson, module or skill-node ids; every lesson in a module.
+
+Cybersecurity & Ethical Hacking (7 lessons, 4 modules, 10 wks · 38 h)
+- cy-101 What Security Really Is — Simplilearn (inWWhr5tnEA)
+- cy-102 Networks & Firewalls — Simplilearn (9GZlVOafYTg)
+- cy-103 Think Like an Attacker — Loi Liang Yang (Z068odTDKq0)
+- cy-104 Your First Authorised Test — Loi Liang Yang (B7tTQ272OHE)
+- cy-105 Fundamentals That Never Expire — InfoSec Pat (EM1llrHFSGo)
+- cy-106 A Career of Forever Learning — InfoSec Pat (-NbE6Q31fz4)
+- cy-901 Capstone · Audit One Real Thing (studio walkthrough)
+
+AI Automation & Agents (7 lessons, 4 modules, 9 wks · 40 h)
+- ai-101 What Agentic AI Actually Is — Krish Naik (xOS0BhhdUbo)
+- ai-102 Prerequisites Without the Panic — Krish Naik (Qs_j5wRbVr8)
+- ai-103 Automate One Repetitive Task — Sabrina Ramonov (M4cmrdoUKxI)
+- ai-104 Sub-agents & Multi-step Workflows — AI Jason (LCYBVpSB0Wo)
+- ai-105 What Machine Learning Is — codebasics (gmvvaobm7eQ)
+- ai-106 Predict With One Variable — codebasics (8jazNUpO3lQ)
+- ai-901 Capstone · Automate One Job End-to-End (studio walkthrough)
+
+Creator mix chosen deliberately: Indian, Singaporean, African-American and Asian educators alongside the existing set.
+
+Local QA: `PATHWAY CARDS ... 8 / 8`, cyber roadmap opens, `IFRAMES: 1 → inWWhr5tnEA`, ERRORS none.
+Bug fixed during QA: two capstone lessons had `title: None` written as a bare TS identifier (crashed the app); video block removed and format set to studio walkthrough.
+
+### Still missing
+Mobile App Development · Video Editing · Creative Publishing (animation + e-book) · PWA offline mode.
