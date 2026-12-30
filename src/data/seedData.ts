@@ -13059,6 +13059,896 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 've-101', pathwayId: 'video-editing', moduleId: 've-m1',
+    title: 'Level 1 · How Video Actually Works', summary: 'Frames, resolution, frame rate, codecs and containers — the vocabulary that stops you exporting a file nobody can open.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'ExplainingComputers', platform: 'YouTube', role: 'Technology educator',
+      url: 'https://www.youtube.com/watch?v=-4NXxY4maYc',
+      licenseNote: 'Official public YouTube upload · rights stay with ExplainingComputers',
+      avatar: avatarDataUri('ExplainingComputers'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '-4NXxY4maYc', title: 'Explaining Digital Video: Formats, Codecs & Containers', channel: 'ExplainingComputers',
+      url: 'https://www.youtube.com/watch?v=-4NXxY4maYc',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A container (MP4, MOV) holds video, audio and captions; a codec decides how they are compressed.',
+      '1080p at 25 or 30fps is enough for almost all client work; 4K costs storage and time.',
+      'Match the codec to the platform: H.264 for delivery, ProRes or DNxHR for editing.',
+    ],
+    readingBody: [
+      'Most beginner export disasters are a codec and container mismatch, not a creative failure.',
+      'Nigeria-specific reality: large files cost money in data and time in uploads, so choose the smallest file that still looks good.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Container is the box. Codec is how the contents are squeezed.', es: 'El contenedor es la caja; el códec comprime el contenido.', fr: 'Le conteneur est la boîte ; le codec compresse le contenu.', yo: 'Container ni àpótí. Codec ni bí a ṣe ń pọ̀ ọ́n kún.' },
+      },
+      {
+        id: 'c2', time: '11:20', seconds: 680,
+        text: { en: 'H.264 to deliver, ProRes to edit. Mixing them up costs you hours.', es: 'H.264 para entregar, ProRes para editar.', fr: 'H.264 pour livrer, ProRes pour monter.', yo: 'H.264 fún ìfúnni, ProRes fún ṣíṣe.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've101-q1', prompt: 'What does a container hold?',
+        options: [
+          'Only video',
+          'Video, audio, captions and metadata',
+          'Only audio',
+          'The codec license',
+        ],
+        correctIndex: 1, explanation: 'It is the wrapper.',
+        revisionTopic: 'Formats', revisionLessonId: 've-101', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've101-q2', prompt: 'Which codec for delivery?',
+        options: [
+          'ProRes',
+          'H.264',
+          'DNxHR',
+          'RAW',
+        ],
+        correctIndex: 1, explanation: 'H.264 plays everywhere.',
+        revisionTopic: 'Codecs', revisionLessonId: 've-101', revisionTimestamp: '11:20',
+      },
+    ],
+  },
+  {
+    id: 've-102', pathwayId: 'video-editing', moduleId: 've-m1',
+    title: 'Level 1 · The Timeline and the Language of Editing', summary: 'Clips, tracks, in and out points, ripple and roll: the vocabulary you need before touching any software.', durationMinutes: 18,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Video editor',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A cut is a decision; every cut either advances the story or wastes the viewer’s time.',
+      'Tracks stack: video on top, audio below, captions separate.',
+      'Learn four edit types: straight cut, J-cut, L-cut, and match cut.',
+    ],
+    readingBody: [
+      'Editing language is shared across CapCut, Premiere, Resolve and Final Cut. Learn it once and every tool becomes faster.',
+      'A J-cut brings the next scene’s audio early, which makes transitions feel natural rather than abrupt.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Every cut is a decision. If it does not move the story, it is a mistake.', es: 'Cada corte es una decisión.', fr: 'Chaque coupe est une décision.', yo: 'Gbogbo gébà jẹ́ ìpinnu.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: 'J-cut in, L-cut out. The audio leads and the picture follows.', es: 'J-cut entra, L-cut sale.', fr: 'J-cut à l’entrée, L-cut à la sortie.', yo: 'J-cut wọlé, L-cut jáde.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've102-q1', prompt: 'What is the purpose of a cut?',
+        options: [
+          'To look cool',
+          'To move the story forward',
+          'To hide errors',
+          'To add duration',
+        ],
+        correctIndex: 1, explanation: 'Story first.',
+        revisionTopic: 'Editing', revisionLessonId: 've-102', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've102-q2', prompt: 'What does a J-cut do?',
+        options: [
+          'Cuts picture only',
+          'Brings the next audio in early',
+          'Mutes audio',
+          'Adds a transition',
+        ],
+        correctIndex: 1, explanation: 'Audio leads.',
+        revisionTopic: 'Transitions', revisionLessonId: 've-102', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 've-103', pathwayId: 'video-editing', moduleId: 've-m1',
+    title: 'Level 1 · Story Structure for Editors', summary: 'Three-act structure, the hook, the turn and the payoff — and why a video that "looks nice" still gets abandoned at 8 seconds.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Documentary Film Academy', platform: 'YouTube', role: 'Film educator',
+      url: 'https://www.youtube.com/watch?v=7Y3DvzFSc4o',
+      licenseNote: 'Official public YouTube upload · rights stay with Documentary Film Academy',
+      avatar: avatarDataUri('Documentary Film Academy'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '7Y3DvzFSc4o', title: 'Documentary Storytelling: Master 3-Act Structure', channel: 'Documentary Film Academy',
+      url: 'https://www.youtube.com/watch?v=7Y3DvzFSc4o',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Hook in the first 3 seconds; state the promise of the video immediately.',
+      'Every scene answers "and then?" — if it does not, cut it.',
+      'End on the payoff you promised, not on a summary of what you showed.',
+    ],
+    readingBody: [
+      'Retention is structural, not cosmetic. Viewers leave when they stop being able to predict why they should stay.',
+      'An editor is the last writer: you decide what the audience learns and when.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Three seconds to earn the next thirty. That is the whole job of an opening.', es: 'Tres segundos para ganar los siguientes treinta.', fr: 'Trois secondes pour gagner les trente suivantes.', yo: 'Ìṣẹ́jú mẹ́ta láti jèrè ọgbọ̀n tó ń bọ̀.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'Every scene answers "and then?". If it cannot, it is not a scene, it is a clip.', es: 'Cada escena responde "¿y luego?".', fr: 'Chaque scène répond « et ensuite ? ».', yo: 'Gbogbo ìṣẹ̀lẹ̀ ń dáhùn "kí ni ó tẹ̀lé?"' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've103-q1', prompt: 'How long do you have to hook a viewer?',
+        options: [
+          '30 seconds',
+          'About 3 seconds',
+          'One minute',
+          'It does not matter',
+        ],
+        correctIndex: 1, explanation: 'The opening decides retention.',
+        revisionTopic: 'Story', revisionLessonId: 've-103', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've103-q2', prompt: 'What test does each scene need to pass?',
+        options: [
+          'Does it look good',
+          'Does it answer "and then?"',
+          'Is it long enough',
+          'Does it have music',
+        ],
+        correctIndex: 1, explanation: 'Story logic.',
+        revisionTopic: 'Structure', revisionLessonId: 've-103', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 've-104', pathwayId: 'video-editing', moduleId: 've-m1',
+    title: 'Level 2 · Audio: The Half of Video Nobody Sees', summary: 'Levels, loudness, room tone, noise reduction and why bad audio kills a video faster than bad picture.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Video editor',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Target about -14 LUFS for social platforms and -16 to -20 dB dialogue peaks.',
+      'Record 10 seconds of room tone; it makes cuts and fixes invisible.',
+      'Background music must duck under speech, not compete with it.',
+    ],
+    readingBody: [
+      'Viewers forgive soft focus and tolerate shaky footage. They do not forgive audio they cannot understand.',
+      'Most voice problems are recording problems: mic distance, reflective rooms and air conditioning. Fix at source where possible.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Bad picture is tolerated. Bad audio is not. Record sound properly.', es: 'La imagen mala se tolera; el audio malo no.', fr: 'Une mauvaise image se tolère ; un mauvais son non.', yo: 'Àwòrán búrú ni a ń forí gbà; ohùn búrú kò ṣe bẹ́ẹ̀.' },
+      },
+      {
+        id: 'c2', time: '10:50', seconds: 650,
+        text: { en: 'Duck the music under the voice. The words are the product.', es: 'Baja la música bajo la voz.', fr: 'Baissez la musique sous la voix.', yo: 'Rẹ ohùn orin sílẹ̀ lábẹ́ ọ̀rọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've104-q1', prompt: 'What do audiences forgive?',
+        options: [
+          'Bad audio',
+          'Imperfect picture',
+          'No story',
+          'Silence',
+        ],
+        correctIndex: 1, explanation: 'Audio is the hard line.',
+        revisionTopic: 'Audio', revisionLessonId: 've-104', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've104-q2', prompt: 'What should music do under speech?',
+        options: [
+          'Compete',
+          'Duck lower',
+          'Be removed',
+          'Loop loudly',
+        ],
+        correctIndex: 1, explanation: 'Speech is primary.',
+        revisionTopic: 'Mixing', revisionLessonId: 've-104', revisionTimestamp: '10:50',
+      },
+    ],
+  },
+  {
+    id: 've-105', pathwayId: 'video-editing', moduleId: 've-m2',
+    title: 'Level 2 · Pacing and Rhythm', summary: 'When to cut, when to hold, and how tempo controls how a viewer feels — with the practical rules editors actually use.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'AniThing', platform: 'YouTube', role: 'Video essayist',
+      url: 'https://www.youtube.com/watch?v=pvdhQnetu9o',
+      licenseNote: 'Official public YouTube upload · rights stay with AniThing',
+      avatar: avatarDataUri('AniThing'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'pvdhQnetu9o', title: 'How to Control Pacing in Your Videos', channel: 'AniThing',
+      url: 'https://www.youtube.com/watch?v=pvdhQnetu9o',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Cut on action and on audio beats; both hide the seam.',
+      'Hold longer on emotion, cut faster on information.',
+      'Try removing the first two seconds of every clip; most edits improve.',
+    ],
+    readingBody: [
+      'Pacing is the difference between a video that feels alive and one that feels like a slideshow.',
+      'Rhythm comes from contrast: fast sequence, then a long hold. Uniform tempo is exhausting.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Cut on action, cut on the beat. The seam disappears when the movement carries it.', es: 'Corta en la acción y en el ritmo.', fr: 'Coupez sur l’action et sur le rythme.', yo: 'Gé lórí ìṣe àti lórí ìlù.' },
+      },
+      {
+        id: 'c2', time: '11:00', seconds: 660,
+        text: { en: 'Contrast creates rhythm. Fast, fast, fast, then one long hold.', es: 'El contraste crea ritmo.', fr: 'Le contraste crée le rythme.', yo: 'Ìyàtọ̀ ń dá ìlù.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've105-q1', prompt: 'Where should you cut?',
+        options: [
+          'Anywhere',
+          'On action and audio beats',
+          'Every 5 seconds',
+          'Only on scene changes',
+        ],
+        correctIndex: 1, explanation: 'Motion hides the cut.',
+        revisionTopic: 'Pacing', revisionLessonId: 've-105', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've105-q2', prompt: 'What creates rhythm?',
+        options: [
+          'Constant speed',
+          'Contrast between fast and slow',
+          'Long clips',
+          'Music only',
+        ],
+        correctIndex: 1, explanation: 'Variation holds attention.',
+        revisionTopic: 'Rhythm', revisionLessonId: 've-105', revisionTimestamp: '11:00',
+      },
+    ],
+  },
+  {
+    id: 've-106', pathwayId: 'video-editing', moduleId: 've-m2',
+    title: 'Level 2 · CapCut: A Complete Edit Start to Finish', summary: 'The mobile-first editor most Nigerian creators use: import, cut, captions, transitions, export settings that do not destroy quality.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Metics Media', platform: 'YouTube', role: 'Video editing channel',
+      url: 'https://www.youtube.com/watch?v=j5_471mO14c',
+      licenseNote: 'Official public YouTube upload · rights stay with Metics Media',
+      avatar: avatarDataUri('Metics Media'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'j5_471mO14c', title: 'CapCut Tutorial for Beginners — Full Video Editing', channel: 'Metics Media',
+      url: 'https://www.youtube.com/watch?v=j5_471mO14c',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Set project frame rate to match your footage before you cut anything.',
+      'Use the auto-caption tool, then correct it — auto captions are wrong often enough to embarrass you.',
+      'Export at the highest quality your phone can handle, then downscale for the platform.',
+    ],
+    readingBody: [
+      'CapCut makes professional-looking edits reachable on a mid-range Android phone, which is why it dominates short-form in West Africa.',
+      'The risk is template dependency: learn to build from a blank timeline or you will never develop taste.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Match project frame rate to footage first. Wrong frame rate means judder forever.', es: 'Ajusta la tasa de fotogramas al inicio.', fr: 'Réglez la cadence d’image dès le départ.', yo: 'Ṣètò frame rate kí o tó bẹ̀rẹ̀.' },
+      },
+      {
+        id: 'c2', time: '13:20', seconds: 800,
+        text: { en: 'Auto-captions, then correct them by hand. Every single time.', es: 'Subtítulos automáticos y luego corrígelos.', fr: 'Sous-titres automatiques, puis corrigez-les.', yo: 'Àwọn àkọlé àdáṣe, kí o sì tún wọn ṣe.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've106-q1', prompt: 'What must match the footage?',
+        options: [
+          'Music tempo',
+          'Project frame rate',
+          'Font',
+          'Colour',
+        ],
+        correctIndex: 1, explanation: 'Prevents judder.',
+        revisionTopic: 'CapCut', revisionLessonId: 've-106', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've106-q2', prompt: 'What must you do to auto captions?',
+        options: [
+          'Trust them',
+          'Correct them manually',
+          'Delete them',
+          'Translate them',
+        ],
+        correctIndex: 1, explanation: 'They are frequently wrong.',
+        revisionTopic: 'Captions', revisionLessonId: 've-106', revisionTimestamp: '13:20',
+      },
+    ],
+  },
+  {
+    id: 've-107', pathwayId: 'video-editing', moduleId: 've-m2',
+    title: 'Level 3 · DaVinci Resolve: The Professional Workflow', summary: 'Media management, proxies, the edit page and a delivery preset: the free tool that studios actually use.', durationMinutes: 28,
+    format: 'Video class',
+    creator: {
+      name: 'Ben Claremont', platform: 'YouTube', role: 'DaVinci instructor',
+      url: 'https://www.youtube.com/watch?v=SrJOE2pEp7A',
+      licenseNote: 'Official public YouTube upload · rights stay with Ben Claremont',
+      avatar: avatarDataUri('Ben Claremont'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'SrJOE2pEp7A', title: 'DaVinci Resolve Beginners Tutorial: Edit Like a Pro', channel: 'Ben Claremont',
+      url: 'https://www.youtube.com/watch?v=SrJOE2pEp7A',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Organise media into bins before cutting; a messy project is a slow project.',
+      'Use proxies on a weak laptop — you edit small files and export from the originals.',
+      'Save delivery presets so every export is consistent.',
+    ],
+    readingBody: [
+      'Resolve is free at a professional level, which means the barrier to a real post-production workflow is now a download.',
+      'Proxy workflows make 4K editing possible on hardware that could never handle it, which is the practical answer to "my laptop is slow".',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Bins before cuts. Ten minutes of organisation saves ten hours of searching.', es: 'Organiza antes de cortar.', fr: 'Organisez avant de monter.', yo: 'Ṣètò kí o tó gé.' },
+      },
+      {
+        id: 'c2', time: '15:40', seconds: 940,
+        text: { en: 'Proxies make a weak laptop edit 4K. Small files to cut, originals to deliver.', es: 'Los proxies permiten editar 4K en un portátil débil.', fr: 'Les proxies permettent de monter en 4K sur un portable faible.', yo: 'Proxy ń jẹ́ kí laptop kéré ṣe 4K.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've107-q1', prompt: 'What are proxies for?',
+        options: [
+          'Backups',
+          'Lightweight copies for smooth editing',
+          'Colour correction',
+          'Audio',
+        ],
+        correctIndex: 1, explanation: 'Editing performance.',
+        revisionTopic: 'Workflow', revisionLessonId: 've-107', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've107-q2', prompt: 'Why organise bins first?',
+        options: [
+          'Required by the app',
+          'It saves hours of searching',
+          'It compresses files',
+          'It adds effects',
+        ],
+        correctIndex: 1, explanation: 'Organisation speed.',
+        revisionTopic: 'Media', revisionLessonId: 've-107', revisionTimestamp: '15:40',
+      },
+    ],
+  },
+  {
+    id: 've-108', pathwayId: 'video-editing', moduleId: 've-m3',
+    title: 'Level 3 · Sound Design', summary: 'Room tone, foley, risers, silence and layering: how a good edit sounds expensive long before it looks expensive.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Film Editing Pro', platform: 'YouTube', role: 'Editing education',
+      url: 'https://www.youtube.com/watch?v=Wcxw3BPSt3A',
+      licenseNote: 'Official public YouTube upload · rights stay with Film Editing Pro',
+      avatar: avatarDataUri('Film Editing Pro'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'Wcxw3BPSt3A', title: 'How to Sound Design a Video — Step by Step', channel: 'Film Editing Pro',
+      url: 'https://www.youtube.com/watch?v=Wcxw3BPSt3A',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Three layers: dialogue, ambience, punctuation (impacts and transitions).',
+      'Silence is an effect; use it before a big reveal.',
+      'Every cut can carry a subtle whoosh — but not every cut should.',
+    ],
+    readingBody: [
+      'Sound design is the cheapest way to raise perceived production value; it costs time rather than money.',
+      'Layer ambience under every scene so cuts do not drop into dead air.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Dialogue, ambience, punctuation. Three layers, in that priority.', es: 'Diálogo, ambiente, puntuación.', fr: 'Dialogue, ambiance, ponctuation.', yo: 'Ìfọ̀rọ̀wérọ̀, àyíká, àmì.' },
+      },
+      {
+        id: 'c2', time: '11:10', seconds: 670,
+        text: { en: 'Silence before the reveal is louder than any sound effect.', es: 'El silencio antes de la revelación es más fuerte.', fr: 'Le silence avant la révélation est plus fort.', yo: 'Ìdákẹ́ ṣáájú ìfihàn ń pariwo.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've108-q1', prompt: 'What are the three layers?',
+        options: [
+          'Music, voice, effects',
+          'Dialogue, ambience, punctuation',
+          'Bass, mid, treble',
+          'Intro, body, outro',
+        ],
+        correctIndex: 1, explanation: 'Priority order matters.',
+        revisionTopic: 'Sound', revisionLessonId: 've-108', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've108-q2', prompt: 'What can be more powerful than a sound effect?',
+        options: [
+          'Loud music',
+          'Silence',
+          'Reverb',
+          'A riser',
+        ],
+        correctIndex: 1, explanation: 'Contrast again.',
+        revisionTopic: 'Silence', revisionLessonId: 've-108', revisionTimestamp: '11:10',
+      },
+    ],
+  },
+  {
+    id: 've-109', pathwayId: 'video-editing', moduleId: 've-m3',
+    title: 'Level 3 · Colour Grading Fundamentals', summary: 'Correction before style: white balance, exposure, contrast, then a look — plus why skin tones are the reference.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Film Riot', platform: 'YouTube', role: 'Film production channel',
+      url: 'https://www.youtube.com/watch?v=pAh83khT1no',
+      licenseNote: 'Official public YouTube upload · rights stay with Film Riot',
+      avatar: avatarDataUri('Film Riot'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'pAh83khT1no', title: 'Color Grading 101 — Everything You Need to Know', channel: 'Film Riot',
+      url: 'https://www.youtube.com/watch?v=pAh83khT1no',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Correct first (balance and exposure), grade second (look).',
+      'Skin tones are the reference; if faces are wrong, nothing else matters.',
+      'Use scopes, not your eyes, on an uncalibrated screen.',
+    ],
+    readingBody: [
+      'Colour is emotional signalling: cool tension, warm nostalgia, desaturated grief.',
+      'Consistency across shots matters more than the beauty of any single shot.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Correct, then grade. Fix the exposure before you chase a mood.', es: 'Corrige y luego gradúa.', fr: 'Corrigez, puis étalonnez.', yo: 'Tún ṣe kí o tó ṣe àwọ̀.' },
+      },
+      {
+        id: 'c2', time: '12:50', seconds: 770,
+        text: { en: 'Check skin tones first. Faces tell you whether the grade is honest.', es: 'Revisa los tonos de piel primero.', fr: 'Vérifiez les tons de peau d’abord.', yo: 'Ṣàyẹ̀wò àwọ̀ awọ ara kọ́kọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've109-q1', prompt: 'What comes first?',
+        options: [
+          'The look',
+          'Correction: balance and exposure',
+          'Music',
+          'Titles',
+        ],
+        correctIndex: 1, explanation: 'Correction precedes grade.',
+        revisionTopic: 'Grading', revisionLessonId: 've-109', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've109-q2', prompt: 'Which reference matters most?',
+        options: [
+          'Sky',
+          'Skin tones',
+          'Grass',
+          'Logos',
+        ],
+        correctIndex: 1, explanation: 'Faces are the anchor.',
+        revisionTopic: 'Reference', revisionLessonId: 've-109', revisionTimestamp: '12:50',
+      },
+    ],
+  },
+  {
+    id: 've-110', pathwayId: 'video-editing', moduleId: 've-m3',
+    title: 'Level 3 · Titles, Captions and Motion Graphics', summary: 'Readable type on video, burned-in captions versus platform captions, and simple motion that looks intentional.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Motion designer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Captions must be burned in for social and delivered as a separate file for broadcast.',
+      'Type on video needs weight and a shadow or plate; thin light text over footage is unreadable.',
+      'Limit motion to three moves: fade, slide, scale. Anything else needs a reason.',
+    ],
+    readingBody: [
+      'Most social video is watched on mute, which makes captions a requirement rather than an accessibility bonus.',
+      'Consistency beats novelty: the same caption style across a series builds a recognisable channel.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Most people watch muted. Captions are not optional; they are the content.', es: 'La mayoría mira sin sonido. Los subtítulos son el contenido.', fr: 'La plupart regardent sans son. Les sous-titres sont le contenu.', yo: 'Ọ̀pọ̀ ń wò láì gbọ́. Àwọn àkọlé ni àkóónú.' },
+      },
+      {
+        id: 'c2', time: '09:30', seconds: 570,
+        text: { en: 'Three moves: fade, slide, scale. Anything more needs a reason.', es: 'Tres movimientos: fundido, desplazamiento, escala.', fr: 'Trois mouvements : fondu, glissement, échelle.', yo: 'Ìgbésẹ̀ mẹ́ta: ìparẹ́, ìsún, ìwọ̀n.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've110-q1', prompt: 'Why burn in captions?',
+        options: [
+          'Style',
+          'Most viewing is muted',
+          'File size',
+          'SEO',
+        ],
+        correctIndex: 1, explanation: 'Muted viewing is normal.',
+        revisionTopic: 'Captions', revisionLessonId: 've-110', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've110-q2', prompt: 'How many motion moves to keep to?',
+        options: [
+          'One',
+          'Three',
+          'Ten',
+          'Unlimited',
+        ],
+        correctIndex: 1, explanation: 'Restraint reads as intent.',
+        revisionTopic: 'Motion', revisionLessonId: 've-110', revisionTimestamp: '09:30',
+      },
+    ],
+  },
+  {
+    id: 've-111', pathwayId: 'video-editing', moduleId: 've-m4',
+    title: 'Level 4 · Vertical Video and Short-form', summary: 'Designing for a thumb: safe zones, hook frames, text placement and the 3-second contract that decides reach.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'VerticDesigns', platform: 'YouTube', role: 'Design/editing channel',
+      url: 'https://www.youtube.com/watch?v=eWavPkYQ06I',
+      licenseNote: 'Official public YouTube upload · rights stay with VerticDesigns',
+      avatar: avatarDataUri('VerticDesigns'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'eWavPkYQ06I', title: 'How to Edit Vertical Videos for TikTok and Shorts', channel: 'VerticDesigns',
+      url: 'https://www.youtube.com/watch?v=eWavPkYQ06I',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Keep text inside the middle 80% so UI overlays do not cover it.',
+      'The first frame is the thumbnail and the hook — design it deliberately.',
+      'Repurpose one shoot into many cuts: one long video, three verticals.',
+    ],
+    readingBody: [
+      'Vertical is not cropped landscape; it is a different composition with a different attention pattern.',
+      'Short-form rewards a single idea delivered fast, so each cutdown needs its own hook rather than a trimmed middle.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Vertical is not cropped horizontal. Recompose for the tall frame.', es: 'El vertical no es horizontal recortado.', fr: 'Le vertical n’est pas de l’horizontal recadré.', yo: 'Vertical kì í ṣe horizontal tí a gé.' },
+      },
+      {
+        id: 'c2', time: '10:20', seconds: 620,
+        text: { en: 'One shoot, many cuts. The long video funds the short ones.', es: 'Una grabación, muchos cortes.', fr: 'Un tournage, plusieurs montages.', yo: 'Ìgbà yíyà kan, ọ̀pọ̀ ìgé.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've111-q1', prompt: 'Where should text sit?',
+        options: [
+          'Edges',
+          'Inside the safe middle area',
+          'Top only',
+          'Bottom only',
+        ],
+        correctIndex: 1, explanation: 'Overlays cover edges.',
+        revisionTopic: 'Vertical', revisionLessonId: 've-111', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've111-q2', prompt: 'What is the efficient content model?',
+        options: [
+          'Shoot separate videos',
+          'One long shoot cut into short-forms',
+          'Buy stock',
+          'Only livestream',
+        ],
+        correctIndex: 1, explanation: 'Repurpose everything.',
+        revisionTopic: 'Repurposing', revisionLessonId: 've-111', revisionTimestamp: '10:20',
+      },
+    ],
+  },
+  {
+    id: 've-112', pathwayId: 'video-editing', moduleId: 've-m4',
+    title: 'Level 4 · YouTube Edits That Keep People Watching', summary: 'Long-form pacing, chapter structure, thumbnail and title as part of the edit, and end-screen decisions.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Kevin Stratvert', platform: 'YouTube', role: 'Productivity educator',
+      url: 'https://www.youtube.com/watch?v=zjpUhz8FMZ0',
+      licenseNote: 'Official public YouTube upload · rights stay with Kevin Stratvert',
+      avatar: avatarDataUri('Kevin Stratvert'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'zjpUhz8FMZ0', title: 'CapCut Essentials for YouTube', channel: 'Kevin Stratvert',
+      url: 'https://www.youtube.com/watch?v=zjpUhz8FMZ0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Edit the first 30 seconds three times; it decides whether the rest is seen.',
+      'Thumbnails and titles are part of the edit, not marketing afterwards.',
+      'Cut dead air ruthlessly; long-form does not mean slow.',
+    ],
+    readingBody: [
+      'YouTube rewards watch time and satisfaction, which come from structure rather than from length.',
+      'Chapters and clear section changes help viewers decide to stay.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Edit the first thirty seconds three times. It is the whole video’s gate.', es: 'Edita tres veces los primeros treinta segundos.', fr: 'Montez trois fois les trente premières secondes.', yo: 'Gé ọgbọ̀n àṣẹ́kù àkọ́kọ́ lẹ́ẹ̀mẹ́ta.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'Cut dead air. Long does not mean slow.', es: 'Corta el silencio muerto.', fr: 'Coupez les temps morts.', yo: 'Gé àkókò tí kò ṣe iṣẹ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've112-q1', prompt: 'What deserves the most editing effort?',
+        options: [
+          'The end',
+          'The first 30 seconds',
+          'The music',
+          'The credits',
+        ],
+        correctIndex: 1, explanation: 'The opening gate.',
+        revisionTopic: 'YouTube', revisionLessonId: 've-112', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've112-q2', prompt: 'What is dead air?',
+        options: [
+          'Silence in music',
+          'Empty time with no information',
+          'A black frame',
+          'End card',
+        ],
+        correctIndex: 1, explanation: 'Cut it.',
+        revisionTopic: 'Pacing', revisionLessonId: 've-112', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 've-113', pathwayId: 'video-editing', moduleId: 've-m5',
+    title: 'Level 5 · Pricing and Finding Editing Clients', summary: 'Day rates, per-project pricing, retainer packages and where to find clients in Nigeria and internationally.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Norman Zizoff', platform: 'YouTube', role: 'Freelance business educator',
+      url: 'https://www.youtube.com/watch?v=DwUpsOLPyIs',
+      licenseNote: 'Official public YouTube upload · rights stay with Norman Zizoff',
+      avatar: avatarDataUri('Norman Zizoff'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'DwUpsOLPyIs', title: 'How to Price Your Video Editing Services', channel: 'Norman Zizoff',
+      url: 'https://www.youtube.com/watch?v=DwUpsOLPyIs',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Price by deliverable or by day, never by "how long it feels".',
+      'A retainer (fixed monthly edits) beats hunting one-off jobs.',
+      'Quote revisions in the agreement: two rounds included, then billable.',
+    ],
+    readingBody: [
+      'Editing is judged on the outcome the client wants — views, sales, staff training — so price against that, not against hours.',
+      'Local clients pay in naira at local rates; international clients pay in dollars for the same work. Build a portfolio that speaks to both.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Price the deliverable, not your feelings about the timeline.', es: 'Cotiza el entregable, no tus sentimientos.', fr: 'Facturez le livrable, pas vos impressions.', yo: 'Ṣe owó fún ohun tí a fúnni, kì í ṣe ìmọ̀lára.' },
+      },
+      {
+        id: 'c2', time: '12:00', seconds: 720,
+        text: { en: 'Retainers beat one-offs. Predictable income changes how you work.', es: 'Los contratos mensuales superan los trabajos únicos.', fr: 'Les forfaits mensuels valent mieux que les missions uniques.', yo: 'Ìsanwó oṣù ṣe pàtàkì ju iṣẹ́ ẹyọ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've113-q1', prompt: 'What should you price?',
+        options: [
+          'Hours spent',
+          'The deliverable or the day',
+          'Software cost',
+          'Your mood',
+        ],
+        correctIndex: 1, explanation: 'Outcome-based pricing.',
+        revisionTopic: 'Pricing', revisionLessonId: 've-113', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've113-q2', prompt: 'Why are retainers valuable?',
+        options: [
+          'They are easier',
+          'Predictable recurring income',
+          'They need less work',
+          'Clients prefer free',
+        ],
+        correctIndex: 1, explanation: 'Stability.',
+        revisionTopic: 'Business', revisionLessonId: 've-113', revisionTimestamp: '12:00',
+      },
+    ],
+  },
+  {
+    id: 've-114', pathwayId: 'video-editing', moduleId: 've-m5',
+    title: 'Level 5 · Delivering a Project Properly', summary: 'Masters, versions, delivery specs, client review links and archiving: the last mile that decides whether you get called again.', durationMinutes: 18,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Post-production lead',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Deliver named files: Client_Project_Cutv3_1080p.mp4 — never "final_final".',
+      'Send review links with timecode comments instead of huge files on WhatsApp.',
+      'Archive the project file and media; clients return months later.',
+    ],
+    readingBody: [
+      'Professional delivery is mostly naming, versions and a written record of what was approved.',
+      'A calm handover turns a one-off job into a repeat client, which is the entire economics of freelancing.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Name the file so future-you knows what it is. final_final is a warning sign.', es: 'Nombra los archivos con criterio.', fr: 'Nommez les fichiers avec soin.', yo: 'Sọ orúkọ fáìlì dáadáa.' },
+      },
+      {
+        id: 'c2', time: '08:50', seconds: 530,
+        text: { en: 'Archive everything. Clients come back nine months later with "one small change".', es: 'Archiva todo. Los clientes vuelven.', fr: 'Archivez tout. Les clients reviennent.', yo: 'Pa gbogbo rẹ̀ mọ́. Oníbàárà yóò padà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've114-q1', prompt: 'How should files be named?',
+        options: [
+          'final_final',
+          'Client_Project_Cut_Version_Resolution',
+          'Untitled',
+          'Date only',
+        ],
+        correctIndex: 1, explanation: 'Versions are information.',
+        revisionTopic: 'Delivery', revisionLessonId: 've-114', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've114-q2', prompt: 'Why archive projects?',
+        options: [
+          'Disk space',
+          'Clients request changes later',
+          'It is required',
+          'To delete',
+        ],
+        correctIndex: 1, explanation: 'Return work is common.',
+        revisionTopic: 'Archiving', revisionLessonId: 've-114', revisionTimestamp: '08:50',
+      },
+    ],
+  },
+  {
+    id: 've-901', pathwayId: 'video-editing', moduleId: 've-m6',
+    title: 'Capstone · A 60-Second Brand Film and Three Cutdowns', summary: 'Studio capstone: deliver one 60-second brand film plus three vertical cutdowns, a caption file and a delivery note — to spec.', durationMinutes: 30,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Post-production lead',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Shoot for the verticals and the film in the same session; edit once, deliver four times.',
+      'Every deliverable gets a spec sheet: resolution, codec, loudness, length.',
+      'Publish at least one cutdown publicly and log the retention numbers.',
+    ],
+    readingBody: [
+      'The capstone proves you can run an entire post-production brief: structure, sound, colour, captions, formats and handover.',
+      'Grading it yourself against a written spec is what turns a hobby edit into professional work.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One shoot, four deliverables, one written spec. That is the brief.', es: 'Una grabación, cuatro entregables, una especificación.', fr: 'Un tournage, quatre livrables, une spécification.', yo: 'Ìgbà kan, ìfúnni mẹ́rin, àpèjúwe kan.' },
+      },
+      {
+        id: 'c2', time: '12:00', seconds: 720,
+        text: { en: 'Grade yourself against the spec, not against how you feel about it.', es: 'Califícate contra la especificación.', fr: 'Évaluez-vous selon la spécification.', yo: 'Ṣe àyẹ̀wò ara rẹ nípa àpèjúwe.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 've901-q1', prompt: 'What must accompany every deliverable?',
+        options: [
+          'A discount',
+          'A spec sheet and a delivery note',
+          'A selfie',
+          'Nothing',
+        ],
+        correctIndex: 1, explanation: 'Specifications are professional.',
+        revisionTopic: 'Delivery', revisionLessonId: 've-901', revisionTimestamp: '00:00',
+      },
+      {
+        id: 've901-q2', prompt: 'How do you grade your own work?',
+        options: [
+          'By feeling',
+          'Against a written spec',
+          'By client mood',
+          'Randomly',
+        ],
+        correctIndex: 1, explanation: 'Spec-driven.',
+        revisionTopic: 'Assessment', revisionLessonId: 've-901', revisionTimestamp: '12:00',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -15223,6 +16113,148 @@ export const INITIAL_STATE: AppState = {
           y: 320,
           prerequisiteIds: ['cy-sn8'],
           lessonId: 'cy-178',
+          status: 'locked',
+        },
+      ],
+    },
+    {
+      id: 'video-editing',
+      title: 'Video Editing & Post-Production',
+      category: 'Media & Story',
+      level: 'Beginner → Professional',
+      difficulty: 'Beginner',
+      summary:
+        'Cut, sound and colour footage into something people finish watching — then deliver it to a client in the right format, on time, every time.',
+      coverImage: MEDIA.frontendWarm,
+      estimatedWeeks: 12,
+      totalHours: 60,
+      prerequisites: [
+        'A phone or laptop that can run CapCut or DaVinci Resolve',
+        'Curiosity about why some videos hold attention and others do not',
+      ],
+      outcomes: [
+        'Structure a video so a viewer stays past the first three seconds',
+        'Edit a complete project end to end: cut, sound, colour, captions, export',
+        'Deliver client-ready files and price the work honestly',
+      ],
+      platforms: ['DaVinci Resolve', 'CapCut', 'YouTube Creator Academy', 'Film Riot'],
+      enrolled: false,
+      lastLessonId: 've-101',
+      modules: [
+        {
+          id: 've-m1',
+          title: 'Module 1 · How Video Works',
+          stageLabel: 'Level 1',
+          description: 'Frames, codecs and containers, the language of the timeline, story structure and audio basics.',
+          estimatedHours: 14,
+          lessonIds: ['ve-101', 've-102', 've-103', 've-104'],
+        },
+        {
+          id: 've-m2',
+          title: 'Module 2 · Cutting & Rhythm',
+          stageLabel: 'Level 2',
+          description: 'Pacing, a complete CapCut edit, and the professional DaVinci Resolve workflow with proxies.',
+          estimatedHours: 14,
+          lessonIds: ['ve-105', 've-106', 've-107'],
+        },
+        {
+          id: 've-m3',
+          title: 'Module 3 · Sound & Colour',
+          stageLabel: 'Level 3',
+          description: 'Sound design layering, colour correction before grading, and titles that stay readable.',
+          estimatedHours: 12,
+          lessonIds: ['ve-108', 've-109', 've-110'],
+        },
+        {
+          id: 've-m4',
+          title: 'Module 4 · Short-form & Long-form',
+          stageLabel: 'Level 3',
+          description: 'Vertical video for a thumb, and YouTube edits that hold attention.',
+          estimatedHours: 10,
+          lessonIds: ['ve-111', 've-112'],
+        },
+        {
+          id: 've-m5',
+          title: 'Module 5 · Client Work & Business',
+          stageLabel: 'Professional',
+          description: 'Pricing, retainers, delivery specs, review links and archiving.',
+          estimatedHours: 12,
+          lessonIds: ['ve-113', 've-114'],
+        },
+        {
+          id: 've-m6',
+          title: 'Module 6 · Capstone',
+          stageLabel: 'Capstone',
+          description: 'A 60-second brand film plus three vertical cutdowns, delivered to a written spec.',
+          estimatedHours: 8,
+          lessonIds: ['ve-901'],
+        },
+      ],
+      skillTree: [
+        {
+          id: 've-sn1',
+          label: 'Formats & timeline',
+          stage: 'Foundations',
+          level: 1,
+          x: 60,
+          y: 120,
+          prerequisiteIds: [],
+          lessonId: 've-101',
+          status: 'available',
+        },
+        {
+          id: 've-sn2',
+          label: 'Story structure',
+          stage: 'Foundations',
+          level: 2,
+          x: 230,
+          y: 120,
+          prerequisiteIds: ['ve-sn1'],
+          lessonId: 've-103',
+          status: 'locked',
+        },
+        {
+          id: 've-sn3',
+          label: 'Cutting & pacing',
+          stage: 'Craft',
+          level: 3,
+          x: 400,
+          y: 120,
+          prerequisiteIds: ['ve-sn2'],
+          lessonId: 've-105',
+          status: 'locked',
+        },
+        {
+          id: 've-sn4',
+          label: 'Sound & colour',
+          stage: 'Craft',
+          level: 4,
+          x: 570,
+          y: 120,
+          prerequisiteIds: ['ve-sn3'],
+          lessonId: 've-108',
+          status: 'locked',
+        },
+        {
+          id: 've-sn5',
+          label: 'Vertical & long-form',
+          stage: 'Practice',
+          level: 5,
+          x: 740,
+          y: 120,
+          prerequisiteIds: ['ve-sn4'],
+          lessonId: 've-111',
+          status: 'locked',
+        },
+        {
+          id: 've-sn6',
+          label: 'Client delivery',
+          stage: 'Professional',
+          level: 6,
+          x: 910,
+          y: 120,
+          prerequisiteIds: ['ve-sn5'],
+          lessonId: 've-113',
           status: 'locked',
         },
       ],

@@ -431,3 +431,19 @@ Build 1,372.57 kB. **208 lessons, 8 pathways. Frontend 7 → 28 lessons, 5 → 8
 - m8 Capstone
 
 QA: frontend roadmap renders 8 modules · 20 wks / 120 h, all new modules present, no orphans/dupes.
+
+## Round 16 — Video Editing pathway added (2026-12-30)
+
+Build 1,409.82 kB. **9 pathways, 223 lessons.**
+
+New pathway `video-editing` — 15 lessons, 6 modules, 12 wks / 60 h:
+- m1 How Video Works: codecs & containers (-4NXxY4maYc) · timeline language · 3-act structure (7Y3DvzFSc4o) · audio basics
+- m2 Cutting & Rhythm: pacing (pvdhQnetu9o) · CapCut full edit (j5_471mO14c) · DaVinci Resolve + proxies (SrJOE2pEp7A)
+- m3 Sound & Colour: sound design (Wcxw3BPSt3A) · colour grading 101 (pAh83khT1no) · titles & captions
+- m4 Short-form & Long-form: vertical video (eWavPkYQ06I) · YouTube edits (zjpUhz8FMZ0)
+- m5 Client Work: pricing (DwUpsOLPyIs) · delivery specs & archiving
+- m6 Capstone: 60s brand film + 3 vertical cutdowns to a written spec
+
+QA: video-editing card renders, roadmap opens 6 modules · 12 wks/60 h, all modules present. No dupes/orphans.
+
+Still to build: Animation / Motion Graphics, E-book Publishing, Mobile App Development.
