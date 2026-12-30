@@ -303,3 +303,23 @@ Order is now simple → complex:
 6. Capstone · Audit One Real Thing
 
 Local QA: 8/8 pathways, cyber roadmap 6 modules · 16 wks · 96 h, iframe plays inWWhr5tnEA, ERRORS none.
+
+## Round 9 — Cybersecurity restructured to the requested taxonomy (Foundation + tracks)
+
+Build 1,088.77 kB. **95 lessons, 8 pathways.** Cybersecurity 25 → 38 lessons, 10 modules, 22 wks · 140 h.
+
+**Foundation · Before Any Specialism** (10 lessons, the nine beginner topics + fundamentals):
+cy-101 Introduction · cy-125 Computer literacy (freeCodeCamp y2kg3MOk1sY) · cy-126 Digital safety & responsible use (TEDx _nVq7f26-Uo) · cy-127 Professional ethics (THINQ GQA1t7ZEPnw) · cy-128 Data privacy (Privacy Kitchen NcHSD3fWJiQ) · cy-129 Cybercrime awareness (studio: BEC, SIM swap, loan-app scams) · cy-106 Career exploration · cy-130 Communication & documentation (Anvilogic 15KnfTX2bKc) · cy-131 Organisational risk (studio) · cy-105 Fundamentals
+
+**Tracks now open (levels within each):**
+- Security Operations (7): triage (MyDFIR k9c1PBynVpA), SOC day (RJC), SIEM (Jon Good), ATT&CK (MITRE), detection engineering (Ryan Cox rld3HTqLuCo), threat hunting (N-able xQDVcXN7XXA), SOC metrics & handover (studio)
+- Network Security (4) · Identity & Access (4) · Attacks & Malware (4)
+- Penetration Testing (4): Nmap, methodology (Instructor Alton Sy_c-s5fkcc), Burp Suite (Netsec Explained QiNLNDSLuJY), first authorised test
+- Incident Response (1) · Cloud Security (1) · GRC & Audit (2)
+- Capstone · Audit One Real Thing
+
+Skill nodes renamed cy-sn1..8 to stop module/node id collision.
+
+### Remaining tracks to build (one wave at a time): Application Security · Digital Forensics · Threat Intelligence · Malware Analysis · Security Engineering · Security Architecture · Mobile · IoT · Industrial · Cryptography · Security Research · Cybersecurity Management — each with Levels 1-7 (absolute beginner → expert).
+
+### AI Automation: same restructure still pending (currently 7 lessons).

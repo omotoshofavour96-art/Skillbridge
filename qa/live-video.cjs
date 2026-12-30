@@ -9,7 +9,7 @@ const vis = async (loc) => { for (let i=0;i<await loc.count();i++) if (await loc
   console.log('HTTP:', res.status());
   await p.getByRole('tab', { name: /create account/i }).click(); await p.waitForTimeout(600);
   await p.locator('#signup-name').fill('Live Video');
-  await p.locator('#signup-email').fill('live-four@skillbridge.test');
+  await p.locator('#signup-email').fill('live-' + Date.now() + '@skillbridge.test');
   await p.locator('#signup-password').fill('Bridge2026learn');
   await (await vis(p.getByText(/I am here to learn/i)))?.click();
   const boxes = p.locator('input[type="checkbox"]');
