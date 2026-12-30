@@ -1,5 +1,5 @@
 import { supabase, isBackendConfigured } from '../lib/supabase';
-import { MentorshipRequest, MentorshipStatus, MentorPayout, MentorSeat } from '../types';
+import { MentorshipRequest, MentorshipStatus, MentorPayout, MentorSeat, MentorRecord } from '../types';
 import { PACKAGE_BY_ID, MENTOR_BY_ID } from '../data/mentorship';
 
 /**
@@ -271,26 +271,61 @@ export async function saveMentorPayout(mentorId: string, input: PayoutInput): Pr
   }
   if (paymentNote.length > 200) throw new Error('Keep the payment note under 200 characters.');
 
-  const { data, error } = await supabase
-    .from('mentor_profiles')
-    .update({
-      bank_name: bankName,
-      account_name: accountName,
-      account_number: accountNumber,
-      payment_note: paymentNote,
-    })
-    .eq('mentor_id', mentorId)
-    .select(PAYOUT_COLUMNS)
-    .single();
-
+  // Goes through the database, which checks that the account name is the
+  // mentor's own name and re-flags the seat for review if the account changes.
+  const { error } = await supabase.rpc('set_mentor_payout', {
+    p_mentor_id: mentorId,
+    p_bank_name: bankName,
+    p_account_name: accountName,
+    p_account_number: accountNumber,
+    p_payment_note: paymentNote,
+  });
   if (error) {
     if (isMissingObject(error)) throw new Error('Payout details are not switched on yet.');
-    if (error.code === 'PGRST116') {
-      throw new Error('This account does not hold that mentor seat, so it cannot save payout details.');
-    }
     throw new Error(error.message);
   }
+
+  const { data, error: readError } = await supabase
+    .from('mentor_profiles')
+    .select(PAYOUT_COLUMNS)
+    .eq('mentor_id', mentorId)
+    .single();
+  if (readError) throw new Error(readError.message);
   return data as MentorPayout;
+}
+
+export async function mentorPublicRecord(): Promise<Record<string, MentorRecord>> {
+  if (!isBackendConfigured) return {};
+  const { data, error } = await supabase.rpc('mentor_public_record');
+  if (error) {
+    if (isMissingObject(error)) return {};
+    throw new Error(error.message);
+  }
+  const map: Record<string, MentorRecord> = {};
+  (data ?? []).forEach((row: unknown) => {
+    const record = row as MentorRecord;
+    map[record.mentor_id] = record;
+  });
+  return map;
+}
+
+export async function submitMentorRating(
+  requestId: string,
+  score: number,
+  happened: boolean,
+  comment: string
+): Promise<void> {
+  require_backend();
+  const { error } = await supabase.rpc('submit_mentor_rating', {
+    p_request_id: requestId,
+    p_score: score,
+    p_happened: happened,
+    p_comment: comment,
+  });
+  if (error) {
+    if (isMissingObject(error)) throw new Error('Ratings are not switched on yet.');
+    throw new Error(error.message);
+  }
 }
 
 export async function mentorSeatDirectory(): Promise<MentorSeat[]> {
@@ -309,6 +344,20 @@ export async function assignMentorSeat(mentorId: string, email: string): Promise
   const { error } = await supabase.rpc('assign_mentor_seat', {
     p_mentor_id: mentorId,
     p_email: email.trim(),
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function reviewMentorSeat(
+  mentorId: string,
+  approve: boolean,
+  suspend: boolean
+): Promise<void> {
+  require_backend();
+  const { error } = await supabase.rpc('admin_review_mentor_seat', {
+    p_mentor_id: mentorId,
+    p_approve: approve,
+    p_suspend: suspend,
   });
   if (error) throw new Error(error.message);
 }

@@ -10,15 +10,15 @@ import {
   Save,
   UserCheck,
   UserMinus,
-} from 'lucide-react';
+  ShieldCheck,
+  PauseCircle,} from 'lucide-react';
 import { MentorPayout, MentorSeat } from '../../types';
 import { MENTOR_BY_ID, MENTORS } from '../../data/mentorship';
 import {
   assignMentorSeat,
   payoutIsUsable,
   releaseMentorSeat,
-  saveMentorPayout,
-} from '../../services/mentorship';
+  saveMentorPayout, reviewMentorSeat } from '../../services/mentorship';
 import { StatusBadge } from '../StatusBadge';
 
 function naira(value: number): string {
@@ -61,11 +61,14 @@ export const PayoutForm: React.FC<{
 
   // Never overwrite half-typed details with the saved values: a slow payout
   // fetch used to land after the mentor started typing and empty the fields.
-  const dirtyRef = useRef(dirty);
-  dirtyRef.current = dirty;
+  // `touched` flips the moment the mentor edits a field, so a late load of the
+  // saved row fills an untouched form but never overwrites real typing. It is
+  // deliberately not derived from `dirty`: on first load the saved row arrives
+  // after the empty state, which reads as "dirty" and blocked the prefill.
+  const touchedRef = useRef(false);
 
   useEffect(() => {
-    if (dirtyRef.current) return;
+    if (touchedRef.current) return;
     setBankName(payout?.bank_name ?? '');
     setAccountName(payout?.account_name ?? '');
     setAccountNumber(payout?.account_number ?? '');
@@ -86,6 +89,7 @@ export const PayoutForm: React.FC<{
         paymentNote: note,
       });
       onSaved(next);
+      touchedRef.current = false;
       setSaved(true);
       onShowToast('Payout details saved. Learners who book you see them on their request card.');
     } catch (err) {
@@ -108,6 +112,11 @@ export const PayoutForm: React.FC<{
             never holds it and takes no cut. Only the learner who books you, and a platform administrator, can
             see these details.
           </p>
+          <p className="mt-1.5 max-w-xl rounded-xl bg-[#F5F7FA] p-2.5 text-[11.5px] leading-relaxed text-[#33445C]">
+            The account name must be <strong className="font-bold">{mentor?.name ?? 'your own name'}</strong> — the
+            app rejects anyone else&rsquo;s account. If you change the account later it goes back to review, and
+            learners are not asked to pay until an administrator clears it. That protects you as much as them.
+          </p>
         </div>
         {payoutIsUsable(payout) ? (
           <StatusBadge tone="success" icon="check" label="Learners can pay you" />
@@ -124,7 +133,7 @@ export const PayoutForm: React.FC<{
           <input
             id="payout-bank"
             value={bankName}
-            onChange={(e) => setBankName(e.target.value)}
+            onChange={(e) => { touchedRef.current = true; setBankName(e.target.value); }}
             placeholder="e.g. Guaranty Trust Bank"
             className="mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
           />
@@ -136,7 +145,7 @@ export const PayoutForm: React.FC<{
           <input
             id="payout-account-name"
             value={accountName}
-            onChange={(e) => setAccountName(e.target.value)}
+            onChange={(e) => { touchedRef.current = true; setAccountName(e.target.value); }}
             placeholder="Exactly as your bank shows it"
             className="mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
           />
@@ -148,7 +157,7 @@ export const PayoutForm: React.FC<{
           <input
             id="payout-account-number"
             value={accountNumber}
-            onChange={(e) => setAccountNumber(e.target.value.replace(/[^0-9]/g, ''))}
+            onChange={(e) => { touchedRef.current = true; setAccountNumber(e.target.value.replace(/[^0-9]/g, '')); }}
             inputMode="numeric"
             placeholder="0123456789"
             className="tnum mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] tracking-wide text-[#172B4D] outline-none focus:border-[#173B70]"
@@ -161,7 +170,7 @@ export const PayoutForm: React.FC<{
           <input
             id="payout-note"
             value={note}
-            onChange={(e) => setNote(e.target.value)}
+            onChange={(e) => { touchedRef.current = true; setNote(e.target.value); }}
             maxLength={200}
             placeholder="e.g. Use your SkillBridge email as the transfer narration."
             className="mt-1 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
@@ -279,6 +288,24 @@ export const SeatDirectory: React.FC<{
     }
   };
 
+  const review = async (mentorId: string, approve: boolean, suspend: boolean) => {
+    setBusy(mentorId);
+    setError(null);
+    try {
+      await reviewMentorSeat(mentorId, approve, suspend);
+      onShowToast(
+        suspend
+          ? 'Seat paused. Learners can no longer be asked to pay this mentor.'
+          : 'Payout details cleared for payment.'
+      );
+      onChanged();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update that seat.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const release = async (mentorId: string) => {
     setBusy(mentorId);
     setError(null);
@@ -342,6 +369,7 @@ export const SeatDirectory: React.FC<{
 
               <div className="flex shrink-0 flex-wrap items-center gap-2">
                 {claimed ? (
+                  <>
                   <button
                     type="button"
                     disabled={busy !== null}
@@ -351,6 +379,23 @@ export const SeatDirectory: React.FC<{
                     {busy === m.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UserMinus className="h-3.5 w-3.5" />}
                     Release
                   </button>
+                  <button
+                    type="button"
+                    disabled={busy !== null}
+                    onClick={() => void review(m.id, true, false)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#B9DFCA] bg-[#F2FAF6] px-3 py-2 text-[12.5px] font-bold text-[#115E38] disabled:opacity-60"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Clear payout
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy !== null}
+                    onClick={() => void review(m.id, false, true)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#F0D38C] bg-[#FEF9EC] px-3 py-2 text-[12.5px] font-bold text-[#734A00] disabled:opacity-60"
+                  >
+                    <PauseCircle className="h-3.5 w-3.5" aria-hidden="true" /> Pause seat
+                  </button>
+                  </>
                 ) : (
                   <>
                     <input

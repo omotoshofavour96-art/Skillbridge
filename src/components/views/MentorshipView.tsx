@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
-import { AppState, MentorshipRequest, MentorPayout, MentorSeat } from '../../types';
+import { AppState, MentorshipRequest, MentorPayout, MentorSeat, MentorRecord } from '../../types';
 import { StatusBadge } from '../StatusBadge';
 import {
   MENTORS,
@@ -31,6 +31,8 @@ import {
   createMentorshipRequest,
   listMentorBook,
   listMentorPayouts,
+  mentorPublicRecord,
+  submitMentorRating,
   listMentorshipQueue,
   listMyRequests,
   markPaymentSent,
@@ -98,8 +100,14 @@ const RequestCard: React.FC<{
   const [link, setLink] = useState('');
   const [note, setNote] = useState('');
 
+  const [rated, setRated] = useState(false);
+  const [ratingScore, setRatingScore] = useState(5);
+  const [happened, setHappened] = useState(true);
+  const [ratingNote, setRatingNote] = useState('');
+
   const mentor = MENTOR_BY_ID[request.mentor_id];
   const copy = STATUS_COPY[request.status];
+  const canRate = !canManage && (request.status === 'confirmed' || request.status === 'completed');
 
   const run = async (label: string, fn: () => Promise<unknown>, done: string) => {
     setBusy(label);
@@ -164,6 +172,89 @@ const RequestCard: React.FC<{
               <Video className="h-4 w-4" aria-hidden="true" /> Join the session
             </a>
           ) : null}
+        </div>
+      ) : null}
+
+      {/* Did it actually happen? This is the learner's record of the mentor. */}
+      {canRate ? (
+        <div className="mt-4 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-4">
+          <div className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-wide text-[#173B70]">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Did this session happen?
+          </div>
+          <p className="mt-1 text-[12px] leading-relaxed text-[#475870]">
+            Your answer is public as a no-show count on {request.mentor_name}&rsquo;s card, but never with your name
+            attached. Two no-shows pause the mentor&rsquo;s seat until an admin reviews it.
+          </p>
+          {rated ? (
+            <p className="mt-2 flex items-center gap-1.5 text-[12.5px] font-semibold text-[#115E38]">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Thanks — recorded.
+            </p>
+          ) : (
+            <>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHappened(true)}
+                  aria-pressed={happened}
+                  className={`rounded-xl border px-3 py-1.5 text-[12px] font-bold ${
+                    happened ? 'border-[#0E7C4A] bg-[#E7F4ED] text-[#115E38]' : 'border-[#DFE5EE] bg-white text-[#475870]'
+                  }`}
+                >
+                  Yes, it happened
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHappened(false)}
+                  aria-pressed={!happened}
+                  className={`rounded-xl border px-3 py-1.5 text-[12px] font-bold ${
+                    !happened ? 'border-[#9A1D13] bg-[#FDECEB] text-[#9A1D13]' : 'border-[#DFE5EE] bg-white text-[#475870]'
+                  }`}
+                >
+                  No, it did not
+                </button>
+                <label className="flex items-center gap-1.5 text-[12px] font-semibold text-[#475870]">
+                  Score
+                  <select
+                    value={ratingScore}
+                    onChange={(e) => setRatingScore(Number(e.target.value))}
+                    aria-label="Score out of 5"
+                    className="rounded-lg border border-[#D9DEE6] bg-white px-2 py-1 text-[12px]"
+                  >
+                    {[5, 4, 3, 2, 1].map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <input
+                value={ratingNote}
+                onChange={(e) => setRatingNote(e.target.value)}
+                placeholder="Anything you want the workspace owner to know (optional)"
+                aria-label="Note about the session"
+                className="mt-2 w-full rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[12.5px] outline-none focus:border-[#173B70]"
+              />
+              <button
+                type="button"
+                disabled={busy !== null}
+                onClick={() =>
+                  run(
+                    'rate',
+                    async () => {
+                      await submitMentorRating(request.id, ratingScore, happened, ratingNote);
+                      setRated(true);
+                    },
+                    happened ? 'Rating recorded — thank you.' : 'Reported. An admin will look at this seat.'
+                  )
+                }
+                className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[#173B70] px-3.5 py-2 text-[12.5px] font-bold text-white disabled:opacity-60"
+              >
+                {busy === 'rate' ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
+                Submit
+              </button>
+            </>
+          )}
         </div>
       ) : null}
 
@@ -359,6 +450,8 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
   /** deals the caller may act on: their own seat's deals as a mentor, or every deal as an admin */
   const [book, setBook] = useState<MentorshipRequest[]>([]);
   const [payouts, setPayouts] = useState<Record<string, MentorPayout>>({});
+  /** Sessions delivered, average score, no-shows — shown before anybody pays. */
+  const [records, setRecords] = useState<Record<string, MentorRecord>>({});
   const [seats, setSeats] = useState<MentorSeat[]>([]);
   /** the mentor seat this account holds, if any */
   const [seatMentorId, setSeatMentorId] = useState<string | null>(null);
@@ -396,6 +489,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
       const mentorIds = mineRows.map((r) => r.mentor_id);
       if (probe.seat) mentorIds.push(probe.seat);
       setPayouts(probe.ready ? await listMentorPayouts(mentorIds) : {});
+      setRecords(await mentorPublicRecord().catch(() => ({})));
 
       if (probe.ready && (probe.seat || isAdmin)) {
         setBook(await listMentorBook());
@@ -599,6 +693,30 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
                   <p className="mt-1 text-[12.5px] leading-relaxed text-[#33445C]">{m.focus}</p>
                   <p className="mt-1.5 text-[11.5px] font-semibold text-[#06636D]">{m.availability}</p>
                   <p className="mt-1 text-[11.5px] text-[#5F7087]">Speaks {m.languages.join(', ')}</p>
+                  {(() => {
+                    const rec = records[m.id];
+                    if (!rec) return null;
+                    const delivered = rec.sessions_delivered ?? 0;
+                    const score = rec.average_score;
+                    return (
+                      <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                        <span className="rounded-full bg-[#EBF1F8] px-2 py-0.5 text-[#173B70]">
+                          {delivered === 0 ? 'New on SkillBridge' : `${delivered} session${delivered === 1 ? '' : 's'} delivered`}
+                        </span>
+                        {score !== null && score !== undefined ? (
+                          <span className="rounded-full bg-[#E7F4ED] px-2 py-0.5 text-[#115E38]">★ {score}/5</span>
+                        ) : null}
+                        {rec.no_shows > 0 ? (
+                          <span className="rounded-full bg-[#FDECEB] px-2 py-0.5 text-[#9A1D13]">
+                            {rec.no_shows} no-show{rec.no_shows === 1 ? '' : 's'}
+                          </span>
+                        ) : null}
+                        {rec.suspended ? (
+                          <span className="rounded-full bg-[#FDECEB] px-2 py-0.5 text-[#9A1D13]">Paused</span>
+                        ) : null}
+                      </p>
+                    );
+                  })()}
                 </div>
               </button>
             );
@@ -684,6 +802,28 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
             </p>
           ) : null}
         </form>
+      </section>
+
+      {/* Honest risk note: the money goes to a person, not to us */}
+      <section className="rounded-2xl border border-[#F0D38C] bg-[#FEF9EC] p-5">
+        <div className="flex items-center gap-2 text-[13.5px] font-bold text-[#734A00]">
+          <AlertCircle className="h-4 w-4" aria-hidden="true" /> Before you send anyone money, read this
+        </div>
+        <p className="mt-1.5 max-w-3xl text-[12.5px] leading-relaxed text-[#4A3A16]">
+          Your payment goes into the mentor&rsquo;s own bank account. SkillBridge never holds it, so we cannot reverse a
+          transfer — that is the honest trade-off of paying a mentor directly instead of through us. What we do
+          instead:
+        </p>
+        <ul className="mt-2 grid gap-1.5 text-[12.5px] leading-relaxed text-[#4A3A16] md:grid-cols-2">
+          <li>• The account name must be the mentor&rsquo;s own name. The app refuses anything else.</li>
+          <li>• Changing the account later puts the seat under review, and learners cannot pay until an admin clears it.</li>
+          <li>• You see their record first: sessions delivered, average score, and any no-shows.</li>
+          <li>• Two &ldquo;it did not happen&rdquo; reports pause that mentor&rsquo;s seat until an admin reviews it.</li>
+        </ul>
+        <p className="mt-2 text-[12px] font-semibold leading-relaxed text-[#734A00]">
+          Only ever pay the account printed inside your own request card. If anyone messages you with different bank
+          details, do not pay it — report it and we will release the seat.
+        </p>
       </section>
 
       {/* The deal, in plain words */}

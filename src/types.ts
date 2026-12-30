@@ -404,3 +404,16 @@ export interface MentorSeat {
   claimed_email: string | null;
   payout_ready: boolean;
 }
+
+/** What a learner is shown about a mentor before paying them anything. */
+export interface MentorRecord {
+  mentor_id: string;
+  sessions_delivered: number;
+  average_score: number | null;
+  ratings_count: number;
+  no_shows: number;
+  seated: boolean;
+  payout_ready: boolean;
+  under_review: boolean;
+  suspended: boolean;
+}

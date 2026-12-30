@@ -337,7 +337,11 @@ begin
     raise exception 'Only a SkillBridge administrator can reset a mentor seat' using errcode = '42501';
   end if;
   update public.mentor_profiles
-     set user_id = null, bank_name = '', account_name = '', account_number = '', payment_note = ''
+     set user_id = null,
+         bank_name = '', account_name = '', account_number = '', payment_note = '',
+         payout_verified_at = null,
+         payout_review_required = false,
+         suspended = false
    where mentor_id = p_mentor_id;
   if not found then
     raise exception 'There is no mentor seat called %', p_mentor_id using errcode = '22023';

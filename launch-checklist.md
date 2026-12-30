@@ -611,3 +611,24 @@ A second round-23 branch had been pushed and deployed while another was being bu
 `1` desk hidden before seat · `2` seat panel + seat given · `3` payout form + saved · `4` learner sees ZENITH/account/copy buttons, cannot confirm, reference recorded · `5` mentor sees the deal, ₦25,000, learner name, reference · `5` mentor confirms · `6` learner sees Confirmed + join link + note, still cannot see another mentor's details · `7` admin sees everything, seated + payout ready. **ERRORS: none.**
 `qa/round24-placement.cjs`: picker opens *Level 3 · Validation and Error Handling Patterns* and the dashboard continues there. **ERRORS: none.**
 Regressions: `smoke` clean, 337 lessons / 12 pathways / no duplicate ids. QA accounts purged; `auth.users` 1, `mentorship_requests` 0, seats released.
+
+## Round 25 — protection against a mentor taking the money and disappearing (2026-12-30)
+
+The owner asked the right question: if the money lands in the mentor's own account, what stops a scam? Honest answer: **SkillBridge cannot reverse a transfer it never held**, so the protection has to be in what the app permits *before* anyone pays. `supabase/migrations/0007_mentor_safeguards.sql`.
+
+**What is enforced now**
+1. **The account must be the mentor's own name.** `set_mentor_payout()` normalises the typed account name and requires every word of the roster name to appear. "Chinedu Okonkwo" on Lucas Ferreira's seat is refused with: *"Payments learners send must reach the mentor they booked."*
+2. **Changing the account sends the seat back to review.** A first-time account is fine; a *change* to an already-live account sets `payout_review_required`. The `mentor_profiles` select policy hides the row from learners while it is flagged, so a learner can never be asked to pay into an account nobody has checked. An admin clears it with **Clear payout**.
+3. **A trail of who was checked.** Giving a seat records `identity_verified_at` and `verified_by`: handing out a seat *is* the identity check.
+4. **The learner's record of what happened.** After a mentor confirms, the learner answers *Did this session happen?* plus a score. No-show counts are public on the mentor's card; two of them set `suspended`, which stops the seat from being paid until an admin reviews it (**Pause seat**).
+5. **A public track record before paying.** Every mentor card shows sessions delivered, average score and no-shows — "New on SkillBridge" honestly when there is no history yet.
+6. **Plain warnings.** A yellow block above the packages says the money goes to a person, that we cannot reverse it, and never to pay an account that arrives in a message.
+
+**Verified with real accounts** (`qa/round25-safeguards.cjs`, `qa/round25b-prefill.cjs`)
+`A` wrong account name refused · `A` own name accepted · `B` learner sees account · `B` changing the number sets `under_review` and `payout_ready:false` · `B` learner no longer sees the new number · `B` admin clears · `B` learner sees it again · `C` mentor confirms · `C` learner reports "it did not happen" · `C` no-show lands on the record. Plus: saved payout details prefill the mentor form, and Save stays disabled until something is actually edited. Regressions: `round23b` (full seat→pay→confirm flow) and `smoke` clean, zero console errors.
+
+**Bugs found and fixed while doing this**
+- `admin_reset_mentor_seat()` left `payout_verified_at` set, so the next first-time save looked like an account change and flipped a fresh seat into review.
+- My earlier "don't clobber typing" guard also blocked the saved payout from ever loading into the form. Replaced with an explicit `touched` flag.
+
+**What this does not do** — and needs the owner's decision: it does not give a refund. A mentor can still take one payment and vanish; what they cannot do is hide their real name behind somebody else's account, keep a live account nobody reviewed, or avoid a no-show count that suspends the seat. True protection means holding the money until the session is delivered, which needs a Paystack account and the owner's business details (escrow/split payments).
