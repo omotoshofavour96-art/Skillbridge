@@ -447,3 +447,17 @@ New pathway `video-editing` — 15 lessons, 6 modules, 12 wks / 60 h:
 QA: video-editing card renders, roadmap opens 6 modules · 12 wks/60 h, all modules present. No dupes/orphans.
 
 Still to build: Animation / Motion Graphics, E-book Publishing, Mobile App Development.
+
+## Round 17 — Backend rebuilt: 6 -> 25 lessons, 4 -> 6 modules, 22 wks / 140 h (2026-12-30)
+
+Build 1,455.16 kB. **242 lessons.**
+
+- m1 Foundations (5): terminal & env vars · HTTP/REST design (ByteByteGo _gQaygjm_hg) · Express routing/middleware/errors (CG-FJMU8rrk) · plus existing server + REST lessons
+- m2 Data (6): SQL joins (G3lJAxg1cy8) · normalisation (GFQaEYEc8_8) · indexes (lYh6LrSIDvY) · migrations (mMsZPZKNc4g)
+- m3 Auth & API Security (5): hashing (O6cmuiTBZVs) · JWT · BOLA/OWASP (nIWBp_nvzq4) · rate limiting (YXkOdWBwqaA) · checklist lab
+- m4 Testing & Debugging (4): Jest (9L1qUckHdr8) · error contracts · structured logging · integration testing lab
+- m5 Scale & Ops (4): Redis (z_NbVtbgBJw) · queues (NQ3fZtyXji0) · OpenTelemetry (iTRymaKNGLc) · Docker (DQdB7wFEygo)
+- m6 Capstone: deploy, monitor, runbook
+
+Depth rule from this round on: every new lesson carries 3 takeaways + **3 reading paragraphs** + 4-language transcript + 2 quizzes + a practical task.
+QA: backend roadmap 6 modules · 22 wks / 140 h, all modules present, no orphans.

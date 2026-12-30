@@ -13949,6 +13949,1159 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'be-103', pathwayId: 'backend-eng', moduleId: 'be-m1',
+    title: 'Level 1 · The Terminal and Your Environment', summary: 'Navigating files, running scripts, reading error output and setting environment variables: the workspace every backend engineer lives in.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Backend engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'cd, ls, mkdir, cat and grep cover most of daily terminal work.',
+      'Environment variables hold configuration; secrets never go in code or in Git.',
+      'Read the last five lines of an error first — the cause is usually there.',
+    ],
+    readingBody: [
+      'The terminal is not nostalgia. Servers have no windows, so everything you will ever deploy is run by a command.',
+      'Once you can navigate, run, read errors and set variables, the rest of backend work becomes far less intimidating.',
+      'A .env file holds local values; it is listed in .gitignore; production values live in the hosting dashboard instead.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Terminal first. Every server you deploy runs commands, not clicks.', es: 'Primero la terminal. Todo servidor ejecuta comandos.', fr: 'Le terminal d’abord. Tout serveur exécute des commandes.', yo: 'Terminal kọ́kọ́. Gbogbo sẹ́fà ń ṣiṣẹ́ nípa pàṣẹ.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: 'Secrets live in environment variables, never in the repository.', es: 'Los secretos viven en variables de entorno.', fr: 'Les secrets vivent dans des variables d’environnement.', yo: 'Àṣírí ń wà nínú environment variables.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be103-q1', prompt: 'Where do secrets belong?',
+        options: [
+          'In code',
+          'In environment variables',
+          'In Git',
+          'In comments',
+        ],
+        correctIndex: 1, explanation: 'Config, never code.',
+        revisionTopic: 'Config', revisionLessonId: 'be-103', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be103-q2', prompt: 'Where is the cause of an error usually?',
+        options: [
+          'First line',
+          'Last few lines of the stack',
+          'In the README',
+          'In the browser',
+        ],
+        correctIndex: 1, explanation: 'Read the tail first.',
+        revisionTopic: 'Debugging', revisionLessonId: 'be-103', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 'be-104', pathwayId: 'backend-eng', moduleId: 'be-m1',
+    title: 'Level 2 · HTTP, Methods and REST Design', summary: 'GET, POST, PUT, PATCH, DELETE, status codes, idempotency and what makes an API pleasant to use for another developer.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'ByteByteGo', platform: 'YouTube', role: 'Systems design channel',
+      url: 'https://www.youtube.com/watch?v=_gQaygjm_hg',
+      licenseNote: 'Official public YouTube upload · rights stay with ByteByteGo',
+      avatar: avatarDataUri('ByteByteGo'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '_gQaygjm_hg', title: 'Good APIs vs Bad APIs: 7 Tips for API Design', channel: 'ByteByteGo',
+      url: 'https://www.youtube.com/watch?v=_gQaygjm_hg',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Use the method for the verb and the path for the noun: POST /orders, never GET /createOrder.',
+      'Status codes are the API’s tone of voice; 201 created, 401 unauthenticated, 403 forbidden, 422 invalid input.',
+      'Return consistent shapes: an object with data and a stable error format.',
+    ],
+    readingBody: [
+      'An API is a contract with a stranger. Naming, consistency and error messages are the whole product from their side.',
+      'Idempotency matters because clients retry. A GET or PUT repeated should not create a second order; a POST can.',
+      'Version your API when you must break it: /v1/orders buys you time and trust.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Method is the verb, path is the noun. POST /orders. Never GET /deleteUser.', es: 'El método es el verbo, la ruta es el sustantivo.', fr: 'La méthode est le verbe, le chemin est le nom.', yo: 'Ọ̀nà ni ìṣe, ipa ni orúkọ.' },
+      },
+      {
+        id: 'c2', time: '11:30', seconds: 690,
+        text: { en: 'Design errors once, use them everywhere. Clients depend on the shape.', es: 'Diseña los errores una vez y úsalos en todas partes.', fr: 'Concevez les erreurs une fois, utilisez-les partout.', yo: 'Ṣe àwọn àṣìṣe lẹ́ẹ̀kan, lo wọ́n kárí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be104-q1', prompt: 'Which is good REST design?',
+        options: [
+          'GET /createUser',
+          'POST /users',
+          'GET /deleteUser',
+          'POST /users/delete/all',
+        ],
+        correctIndex: 1, explanation: 'Method plus noun.',
+        revisionTopic: 'REST', revisionLessonId: 'be-104', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be104-q2', prompt: 'What does 403 mean?',
+        options: [
+          'Not found',
+          'Unauthenticated',
+          'Authenticated but not allowed',
+          'Server error',
+        ],
+        correctIndex: 1, explanation: 'Authorisation failure.',
+        revisionTopic: 'Status codes', revisionLessonId: 'be-104', revisionTimestamp: '11:30',
+      },
+    ],
+  },
+  {
+    id: 'be-105', pathwayId: 'backend-eng', moduleId: 'be-m1',
+    title: 'Level 2 · Express in Depth: Routing, Middleware and Errors', summary: 'How a request travels through middleware, how to structure routes in files, and how error handling actually works in Express.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'DumbCoder', platform: 'YouTube', role: 'Backend instructor',
+      url: 'https://www.youtube.com/watch?v=CG-FJMU8rrk',
+      licenseNote: 'Official public YouTube upload · rights stay with DumbCoder',
+      avatar: avatarDataUri('DumbCoder'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'CG-FJMU8rrk', title: 'Express.js Tutorial: Routing, Middleware, REST APIs', channel: 'DumbCoder',
+      url: 'https://www.youtube.com/watch?v=CG-FJMU8rrk',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Middleware is a pipeline: each function either responds or passes control on.',
+      'One central error handler beats try/catch in every route.',
+      'Split routes into files by resource before the file passes 200 lines.',
+    ],
+    readingBody: [
+      'Express is small on purpose. Nearly everything you add is middleware, which means understanding the pipeline explains the entire framework.',
+      'Error handling middleware has four arguments; that signature is how Express recognises it, which is a common beginner trap.',
+      'Structure matters earlier than you think: routes, controllers and services separated is the pattern every team will expect.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Request in, middleware chain, response out. That is the whole framework.', es: 'Solicitud, cadena de middleware, respuesta.', fr: 'Requête, chaîne de middleware, réponse.', yo: 'Ìbéèrè, ìlà middleware, ìdáhùn.' },
+      },
+      {
+        id: 'c2', time: '13:10', seconds: 790,
+        text: { en: 'Four arguments means error handler. Three means normal middleware.', es: 'Cuatro argumentos significa manejador de errores.', fr: 'Quatre arguments : gestionnaire d’erreurs.', yo: 'Àwọn àríwísí mẹ́rin: olùtọ́jú àṣìṣe.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be105-q1', prompt: 'What does middleware do?',
+        options: [
+          'Renders HTML',
+          'Processes the request and passes control on',
+          'Stores data',
+          'Compiles code',
+        ],
+        correctIndex: 1, explanation: 'A pipeline.',
+        revisionTopic: 'Middleware', revisionLessonId: 'be-105', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be105-q2', prompt: 'How does Express recognise an error handler?',
+        options: [
+          'By name',
+          'By having four arguments',
+          'By file location',
+          'By decorator',
+        ],
+        correctIndex: 1, explanation: 'Arity is the signal.',
+        revisionTopic: 'Errors', revisionLessonId: 'be-105', revisionTimestamp: '13:10',
+      },
+    ],
+  },
+  {
+    id: 'be-203', pathwayId: 'backend-eng', moduleId: 'be-m2',
+    title: 'Level 2 · SQL Joins That Answer Real Questions', summary: 'INNER, LEFT, RIGHT and full joins explained through business questions: which customers never ordered, which orders have no payment.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Bro Code', platform: 'YouTube', role: 'Programming educator',
+      url: 'https://www.youtube.com/watch?v=G3lJAxg1cy8',
+      licenseNote: 'Official public YouTube upload · rights stay with Bro Code',
+      avatar: avatarDataUri('Bro Code'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'G3lJAxg1cy8', title: 'Learn MySQL Joins', channel: 'Bro Code',
+      url: 'https://www.youtube.com/watch?v=G3lJAxg1cy8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'INNER keeps matches; LEFT keeps everything on the left — that is how you find missing data.',
+      'Join on indexed keys; joining on text columns is slow and fragile.',
+      '"Which customers never ordered" is a LEFT JOIN with IS NULL.',
+    ],
+    readingBody: [
+      'Joins are how relational data becomes answers. Once you can turn a sentence into a join, you can query almost anything.',
+      'Most reporting bugs come from the join type, not from the filter: an INNER JOIN silently drops customers who never ordered.',
+      'Write the question in English first, then map it: subject, join type, filter, aggregation.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'LEFT JOIN plus IS NULL finds what is missing. That is how you find non-buyers.', es: 'LEFT JOIN con IS NULL encuentra lo que falta.', fr: 'LEFT JOIN avec IS NULL trouve ce qui manque.', yo: 'LEFT JOIN pẹ̀lú IS NULL ń wá ohun tí ó ṣeé kù.' },
+      },
+      {
+        id: 'c2', time: '10:50', seconds: 650,
+        text: { en: 'Ask the question in English first, then translate it into a join.', es: 'Formula la pregunta en inglés primero.', fr: 'Formulez la question en anglais d’abord.', yo: 'Sọ ìbéèrè náà ní èdè Gẹ̀ẹ́sì kọ́kọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be203-q1', prompt: 'Which join finds records with no match?',
+        options: [
+          'INNER',
+          'LEFT with IS NULL',
+          'RIGHT',
+          'CROSS',
+        ],
+        correctIndex: 1, explanation: 'Missing-data pattern.',
+        revisionTopic: 'Joins', revisionLessonId: 'be-203', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be203-q2', prompt: 'What does INNER JOIN drop?',
+        options: [
+          'Duplicates',
+          'Rows without a match',
+          'Columns',
+          'Indexes',
+        ],
+        correctIndex: 1, explanation: 'Non-matching rows vanish.',
+        revisionTopic: 'Joins', revisionLessonId: 'be-203', revisionTimestamp: '10:50',
+      },
+    ],
+  },
+  {
+    id: 'be-204', pathwayId: 'backend-eng', moduleId: 'be-m2',
+    title: 'Level 3 · Schema Design and Normalisation', summary: 'Tables, keys, relationships and the first three normal forms — designing so that the data cannot contradict itself.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'Decomplexify', platform: 'YouTube', role: 'Database educator',
+      url: 'https://www.youtube.com/watch?v=GFQaEYEc8_8',
+      licenseNote: 'Official public YouTube upload · rights stay with Decomplexify',
+      avatar: avatarDataUri('Decomplexify'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'GFQaEYEc8_8', title: 'Learn Database Normalization: 1NF, 2NF, 3NF', channel: 'Decomplexify',
+      url: 'https://www.youtube.com/watch?v=GFQaEYEc8_8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'One fact in one place: duplication is the source of contradictory data.',
+      'Every table needs a primary key; relationships use foreign keys with constraints.',
+      'Normalise first, denormalise deliberately and with measurements.',
+    ],
+    readingBody: [
+      'Normalisation is not academic tidiness; it is how you make it impossible for two rows to disagree about the same customer.',
+      'Third normal form is usually enough for application schemas. Going further is a decision, not a virtue.',
+      'Foreign keys with ON DELETE rules turn data integrity from a code convention into a guarantee the database enforces.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One fact, one place. Duplication is how two records start disagreeing.', es: 'Un hecho, un lugar.', fr: 'Un fait, un endroit.', yo: 'Òtítọ́ kan, ibi kan.' },
+      },
+      {
+        id: 'c2', time: '13:20', seconds: 800,
+        text: { en: 'Foreign keys turn integrity into a guarantee instead of a hope.', es: 'Las claves foráneas convierten la integridad en garantía.', fr: 'Les clés étrangères font de l’intégrité une garantie.', yo: 'Foreign keys ń sọ ìdúróṣinṣin di ìdánilójú.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be204-q1', prompt: 'Why normalise?',
+        options: [
+          'Smaller files',
+          'Prevent contradictory duplicate data',
+          'Faster queries always',
+          'Style',
+        ],
+        correctIndex: 1, explanation: 'Consistency.',
+        revisionTopic: 'Design', revisionLessonId: 'be-204', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be204-q2', prompt: 'What enforces relationships?',
+        options: [
+          'Comments',
+          'Foreign keys',
+          'Documentation',
+          'Triggers only',
+        ],
+        correctIndex: 1, explanation: 'Database-level guarantee.',
+        revisionTopic: 'Keys', revisionLessonId: 'be-204', revisionTimestamp: '13:20',
+      },
+    ],
+  },
+  {
+    id: 'be-205', pathwayId: 'backend-eng', moduleId: 'be-m2',
+    title: 'Level 3 · Indexes and Query Performance', summary: 'Why a query is slow, how indexes work, and the two habits that fix 90% of database performance problems.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Laiture', platform: 'YouTube', role: 'Backend educator',
+      url: 'https://www.youtube.com/watch?v=lYh6LrSIDvY',
+      licenseNote: 'Official public YouTube upload · rights stay with Laiture',
+      avatar: avatarDataUri('Laiture'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'lYh6LrSIDvY', title: 'Database Indexing Explained', channel: 'Laiture',
+      url: 'https://www.youtube.com/watch?v=lYh6LrSIDvY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'An index is a sorted structure; it speeds reads and slows writes.',
+      'Index the columns you filter and join on, not every column.',
+      'Read the query plan (EXPLAIN) instead of guessing.',
+    ],
+    readingBody: [
+      'Slow queries are usually a missing index, an unnecessary join, or a query returning 10,000 rows that the page displays 20 of.',
+      'Every index costs storage and write time, so indiscriminate indexing trades one problem for another.',
+      'EXPLAIN tells you what the database actually did. Guessing is how people optimise the wrong thing for a week.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Index what you filter and join on. That is the whole rule.', es: 'Indexa lo que filtras y unes.', fr: 'Indexez ce que vous filtrez et joignez.', yo: 'Ṣe index fún ohun tí o ń yàn àti so pọ̀.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'EXPLAIN before optimising. Data beats intuition.', es: 'EXPLAIN antes de optimizar.', fr: 'EXPLAIN avant d’optimiser.', yo: 'EXPLAIN ṣáájú àtúnṣe.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be205-q1', prompt: 'What does an index cost?',
+        options: [
+          'Nothing',
+          'Write speed and storage',
+          'Read speed',
+          'Correctness',
+        ],
+        correctIndex: 1, explanation: 'Trade-off.',
+        revisionTopic: 'Indexes', revisionLessonId: 'be-205', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be205-q2', prompt: 'What shows the query plan?',
+        options: [
+          'SELECT *',
+          'EXPLAIN',
+          'VACUUM',
+          'COMMIT',
+        ],
+        correctIndex: 1, explanation: 'Plan first.',
+        revisionTopic: 'Performance', revisionLessonId: 'be-205', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 'be-206', pathwayId: 'backend-eng', moduleId: 'be-m2',
+    title: 'Level 3 · Migrations and Schema Changes', summary: 'Changing a database without breaking production: versioned migrations, backwards-compatible steps and rollback thinking.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Software Developer Diaries', platform: 'YouTube', role: 'Backend channel',
+      url: 'https://www.youtube.com/watch?v=mMsZPZKNc4g',
+      licenseNote: 'Official public YouTube upload · rights stay with Software Developer Diaries',
+      avatar: avatarDataUri('Software Developer Diaries'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'mMsZPZKNc4g', title: 'Database Migrations Explained', channel: 'Software Developer Diaries',
+      url: 'https://www.youtube.com/watch?v=mMsZPZKNc4g',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Every schema change is a versioned, committed file — never a manual edit.',
+      'Deploy in compatible steps: add column, backfill, switch code, then remove the old one.',
+      'Assume rollback. If a migration cannot be reversed, it needs a plan.',
+    ],
+    readingBody: [
+      'Migrations are how a team agrees on the shape of the database over time, and how a new environment is created from nothing.',
+      'The dangerous migrations are the ones that drop or rename: run them after the code that stops using them has been live for a while.',
+      'A seed script for development data saves every new teammate an afternoon.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Migrations are code. Committed, reviewed, repeatable.', es: 'Las migraciones son código.', fr: 'Les migrations sont du code.', yo: 'Àwọn migration jẹ́ kóòdù.' },
+      },
+      {
+        id: 'c2', time: '10:30', seconds: 630,
+        text: { en: 'Add, backfill, switch, remove. Four steps, never one big rename.', es: 'Añadir, rellenar, cambiar, eliminar.', fr: 'Ajouter, remplir, basculer, supprimer.', yo: 'Fikún, kún, yí padà, yọ kúrò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be206-q1', prompt: 'How should schema changes happen?',
+        options: [
+          'Manual edits',
+          'Versioned migration files',
+          'In production by hand',
+          'Via spreadsheets',
+        ],
+        correctIndex: 1, explanation: 'Repeatable and reviewed.',
+        revisionTopic: 'Migrations', revisionLessonId: 'be-206', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be206-q2', prompt: 'Why split a rename into steps?',
+        options: [
+          'Style',
+          'Keeps the app working during deployment',
+          'Faster',
+          'Avoids indexes',
+        ],
+        correctIndex: 1, explanation: 'Backwards compatibility.',
+        revisionTopic: 'Deployment', revisionLessonId: 'be-206', revisionTimestamp: '10:30',
+      },
+    ],
+  },
+  {
+    id: 'be-302', pathwayId: 'backend-eng', moduleId: 'be-m3',
+    title: 'Level 2 · Password Hashing and Sessions', summary: 'Why you never store passwords, how bcrypt/argon2 work, and the difference between a session cookie and a token.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Galvanize', platform: 'YouTube', role: 'Security education',
+      url: 'https://www.youtube.com/watch?v=O6cmuiTBZVs',
+      licenseNote: 'Official public YouTube upload · rights stay with Galvanize',
+      avatar: avatarDataUri('Galvanize'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'O6cmuiTBZVs', title: 'Bcrypt and Password Security: An Introduction', channel: 'Galvanize',
+      url: 'https://www.youtube.com/watch?v=O6cmuiTBZVs',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Store only a slow hash with a per-user salt — bcrypt or argon2, never MD5 or SHA-1 alone.',
+      'Sessions live on the server; tokens carry claims the server verifies.',
+      'Rotate secrets, expire tokens, and log out means invalidate.',
+    ],
+    readingBody: [
+      'Hashing is one-way by design. If you can recover a user’s password, so can an attacker who gets your database.',
+      'Cost factors matter: a hash that takes 250ms is invisible to a login and ruinous to a brute-force attempt.',
+      'Session cookies need HttpOnly, Secure and SameSite; get those three wrong and your authentication is bypassable in a browser.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Never store the password. Store a slow hash with a salt, per user.', es: 'Nunca guardes la contraseña. Guarda un hash lento con sal.', fr: 'Ne stockez jamais le mot de passe. Stockez un hachage lent avec sel.', yo: 'Má ṣe pa ọ̀rọ̀ ìpamọ́ mọ́. Pa hash lọ́ra pẹ̀lú salt.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'HttpOnly, Secure, SameSite. Three flags between you and a session theft.', es: 'HttpOnly, Secure, SameSite.', fr: 'HttpOnly, Secure, SameSite.', yo: 'HttpOnly, Secure, SameSite.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be302-q1', prompt: 'What should be stored for a password?',
+        options: [
+          'Plain text',
+          'A slow salted hash',
+          'Encrypted password',
+          'A hint',
+        ],
+        correctIndex: 1, explanation: 'One-way by design.',
+        revisionTopic: 'Hashing', revisionLessonId: 'be-302', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be302-q2', prompt: 'Which flag stops JavaScript reading a cookie?',
+        options: [
+          'Secure',
+          'HttpOnly',
+          'SameSite',
+          'Domain',
+        ],
+        correctIndex: 1, explanation: 'HttpOnly.',
+        revisionTopic: 'Cookies', revisionLessonId: 'be-302', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 'be-303', pathwayId: 'backend-eng', moduleId: 'be-m3',
+    title: 'Level 3 · OWASP API Security: Broken Object Level Authorisation', summary: 'The number one API vulnerability in the world: a valid user requesting someone else’s record because nobody checked ownership.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'SmartBear', platform: 'YouTube', role: 'API security channel',
+      url: 'https://www.youtube.com/watch?v=nIWBp_nvzq4',
+      licenseNote: 'Official public YouTube upload · rights stay with SmartBear',
+      avatar: avatarDataUri('SmartBear'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'nIWBp_nvzq4', title: 'Broken Object Level Authorization — OWASP API Top 10', channel: 'SmartBear',
+      url: 'https://www.youtube.com/watch?v=nIWBp_nvzq4',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Authenticated is not authorised: every request must check the record belongs to the caller.',
+      'Never trust an ID from the client to decide access.',
+      'Test it deliberately: log in as user A, request user B’s resource, expect 403.',
+    ],
+    readingBody: [
+      'BOLA is not exotic. It is GET /invoices/1042 succeeding for a user whose invoices start at 2000.',
+      'The fix is centralised ownership checks in one place, not a conditional scattered through twelve routes.',
+      'Write a test for the denial path. The happy path is already tested by everyone.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Logged in is not allowed. Check ownership on every single request.', es: 'Estar autenticado no es estar autorizado.', fr: 'Être authentifié n’est pas être autorisé.', yo: 'Wíwọlé kì í ṣe ààyè.' },
+      },
+      {
+        id: 'c2', time: '10:20', seconds: 620,
+        text: { en: 'Test the denial path. Log in as A, request B, expect 403.', es: 'Prueba la ruta de denegación.', fr: 'Testez le chemin de refus.', yo: 'Dán ọ̀nà ìkọ̀ wò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be303-q1', prompt: 'What is BOLA?',
+        options: [
+          'Weak passwords',
+          'Accessing another user’s object with a valid session',
+          'Missing HTTPS',
+          'Slow API',
+        ],
+        correctIndex: 1, explanation: 'Ownership check missing.',
+        revisionTopic: 'OWASP', revisionLessonId: 'be-303', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be303-q2', prompt: 'How do you prove the fix works?',
+        options: [
+          'Manual review',
+          'A test expecting 403 for a foreign ID',
+          'A comment',
+          'Logging',
+        ],
+        correctIndex: 1, explanation: 'Denial-path test.',
+        revisionTopic: 'Testing', revisionLessonId: 'be-303', revisionTimestamp: '10:20',
+      },
+    ],
+  },
+  {
+    id: 'be-304', pathwayId: 'backend-eng', moduleId: 'be-m3',
+    title: 'Level 3 · Rate Limiting, Validation and Abuse Control', summary: 'Token buckets, input validation at the boundary, and the cheap controls that stop your API being used as a weapon or a bill.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'ByteByteGo', platform: 'YouTube', role: 'Systems design channel',
+      url: 'https://www.youtube.com/watch?v=YXkOdWBwqaA',
+      licenseNote: 'Official public YouTube upload · rights stay with ByteByteGo',
+      avatar: avatarDataUri('ByteByteGo'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'YXkOdWBwqaA', title: 'Rate Limiter System Design: Token Bucket, Leaky Bucket', channel: 'ByteByteGo',
+      url: 'https://www.youtube.com/watch?v=YXkOdWBwqaA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Validate every input at the boundary: type, length, range, allowed values.',
+      'Rate limit login and expensive endpoints first.',
+      'Reject unknown fields instead of silently ignoring them.',
+    ],
+    readingBody: [
+      'Rate limiting is both a security control and a cost control; an unprotected expensive endpoint is a bill waiting to happen.',
+      'Validation libraries (zod, Joi, pydantic) give you one schema that serves both validation and documentation.',
+      'Returning a generic error for authentication failures avoids telling an attacker which half of the credential was right.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Validate at the door. Everything upstream of your database should already be clean.', es: 'Valida en la entrada.', fr: 'Validez à l’entrée.', yo: 'Ṣàyẹ̀wò ní ẹnu ọ̀nà.' },
+      },
+      {
+        id: 'c2', time: '09:50', seconds: 590,
+        text: { en: 'Rate limit login first. That is where the attack lands.', es: 'Limita el inicio de sesión primero.', fr: 'Limitez la connexion d’abord.', yo: 'Dín ìwọlé kù kọ́kọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be304-q1', prompt: 'Where does validation belong?',
+        options: [
+          'In the database',
+          'At the API boundary',
+          'In the UI only',
+          'Nowhere',
+        ],
+        correctIndex: 1, explanation: 'Trust nothing external.',
+        revisionTopic: 'Validation', revisionLessonId: 'be-304', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be304-q2', prompt: 'What is a token bucket?',
+        options: [
+          'A database',
+          'A rate-limiting algorithm',
+          'A cache',
+          'A queue',
+        ],
+        correctIndex: 1, explanation: 'Burst control.',
+        revisionTopic: 'Rate limits', revisionLessonId: 'be-304', revisionTimestamp: '09:50',
+      },
+    ],
+  },
+  {
+    id: 'be-305', pathwayId: 'backend-eng', moduleId: 'be-m3',
+    title: 'Level 3 · API Security Checklist Lab', summary: 'Studio: audit your own API against twelve checks — auth, object ownership, rate limits, secrets, headers, logging — and fix what fails.', durationMinutes: 26,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Application security engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Walk the checklist on your own code, not on a sample project.',
+      'Log the fix for each finding; a checklist without evidence is a guess.',
+      'Re-run the checklist after every significant change.',
+    ],
+    readingBody: [
+      'Security reviews are most effective when they are small and frequent rather than annual and frightening.',
+      'The twelve checks cover the failures that actually appear in penetration tests of small APIs.',
+      'Documenting what you verified is what lets you say "we are reasonably safe" with a straight face.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Checklist, evidence, fix, repeat. Security is a habit, not a project.', es: 'Lista, evidencia, corrección, repite.', fr: 'Liste, preuve, correctif, répétez.', yo: 'Àkójọ, ẹ̀rí, àtúnṣe, tún ṣe.' },
+      },
+      {
+        id: 'c2', time: '12:20', seconds: 740,
+        text: { en: 'Every finding gets a test. If you cannot test it, you cannot claim it is fixed.', es: 'Cada hallazgo necesita una prueba.', fr: 'Chaque constat exige un test.', yo: 'Ìwárí kọ̀ọ̀kan nílò ìdánwò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be305-q1', prompt: 'What makes a security review credible?',
+        options: [
+          'A template',
+          'Evidence and tests for each item',
+          'A vendor tool',
+          'Long documents',
+        ],
+        correctIndex: 1, explanation: 'Proof over claims.',
+        revisionTopic: 'Review', revisionLessonId: 'be-305', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be305-q2', prompt: 'How often should the checklist run?',
+        options: [
+          'Once a year',
+          'After every significant change',
+          'Never',
+          'Only before launch',
+        ],
+        correctIndex: 1, explanation: 'Continuous habit.',
+        revisionTopic: 'Practice', revisionLessonId: 'be-305', revisionTimestamp: '12:20',
+      },
+    ],
+  },
+  {
+    id: 'be-501', pathwayId: 'backend-eng', moduleId: 'be-m5',
+    title: 'Level 3 · Unit and Integration Testing', summary: 'Testing a function, testing a route, and testing against a real database in a transaction that rolls back — with Jest.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'CodeLucky', platform: 'YouTube', role: 'Testing instructor',
+      url: 'https://www.youtube.com/watch?v=9L1qUckHdr8',
+      licenseNote: 'Official public YouTube upload · rights stay with CodeLucky',
+      avatar: avatarDataUri('CodeLucky'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '9L1qUckHdr8', title: 'Jest Unit Testing for Node.js', channel: 'CodeLucky',
+      url: 'https://www.youtube.com/watch?v=9L1qUckHdr8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Test behaviour, not implementation: assert on the response, not on internal calls.',
+      'Integration tests catch the bugs unit tests cannot see — wiring, SQL and serialisation.',
+      'Each test creates its own data and cleans up.',
+    ],
+    readingBody: [
+      'Tests are the only documentation that fails when it becomes untrue, which is why they outlive comments.',
+      'The pyramid still holds: many fast unit tests, fewer integration tests, a handful of end-to-end checks.',
+      'A flaky test is worse than no test; it teaches the team to ignore red builds.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Test behaviour. If refactoring breaks the test, the test was wrong.', es: 'Prueba el comportamiento.', fr: 'Testez le comportement.', yo: 'Dán ìhùwàsí wò.' },
+      },
+      {
+        id: 'c2', time: '12:40', seconds: 760,
+        text: { en: 'Integration tests catch the wiring. Unit tests cannot see it.', es: 'Las pruebas de integración detectan el cableado.', fr: 'Les tests d’intégration voient le câblage.', yo: 'Ìdánwò ìsopọ̀ ń rí ìsopọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be501-q1', prompt: 'What should tests assert?',
+        options: [
+          'Internal calls',
+          'Observable behaviour',
+          'Line count',
+          'Coverage percent',
+        ],
+        correctIndex: 1, explanation: 'Behaviour survives refactors.',
+        revisionTopic: 'Testing', revisionLessonId: 'be-501', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be501-q2', prompt: 'What do integration tests catch?',
+        options: [
+          'Syntax errors',
+          'Wiring, SQL and serialisation bugs',
+          'Typos',
+          'CSS',
+        ],
+        correctIndex: 1, explanation: 'Whole-path defects.',
+        revisionTopic: 'Integration', revisionLessonId: 'be-501', revisionTimestamp: '12:40',
+      },
+    ],
+  },
+  {
+    id: 'be-502', pathwayId: 'backend-eng', moduleId: 'be-m5',
+    title: 'Level 3 · Validation and Error Handling Patterns', summary: 'One error shape, one validation layer, and the difference between a 400, a 422 and a 500 — from the client’s point of view.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Backend engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Errors are data: code, message, and field-level details.',
+      'Never leak stack traces or SQL to clients; log them instead.',
+      'Distinguish "you sent something wrong" (4xx) from "we broke" (5xx).',
+    ],
+    readingBody: [
+      'Clients build against your error shape, so it deserves the same design attention as your success shape.',
+      'A central error mapper converts internal exceptions into a stable public contract, which is what lets you change internals safely.',
+      'Logs should contain a request id that also appears in the response, so support can trace one failure through the whole system.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One error shape, everywhere. Clients code against it.', es: 'Una forma de error, en todas partes.', fr: 'Une seule forme d’erreur, partout.', yo: 'Ìrísí àṣìṣe kan, kárí ayé.' },
+      },
+      {
+        id: 'c2', time: '10:40', seconds: 640,
+        text: { en: '4xx is their fault, 5xx is yours. Say which honestly.', es: '4xx es su culpa, 5xx es tuya.', fr: '4xx, c’est leur faute ; 5xx, la vôtre.', yo: '4xx tiwọn ni, 5xx tìrẹ ni.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be502-q1', prompt: 'What must never reach the client?',
+        options: [
+          'Status codes',
+          'Stack traces and SQL errors',
+          'Validation messages',
+          'Request ids',
+        ],
+        correctIndex: 1, explanation: 'Internal detail leaks.',
+        revisionTopic: 'Errors', revisionLessonId: 'be-502', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be502-q2', prompt: 'What does 5xx mean?',
+        options: [
+          'Bad input',
+          'The server failed',
+          'Not found',
+          'Unauthorised',
+        ],
+        correctIndex: 1, explanation: 'Our fault.',
+        revisionTopic: 'Status codes', revisionLessonId: 'be-502', revisionTimestamp: '10:40',
+      },
+    ],
+  },
+  {
+    id: 'be-503', pathwayId: 'backend-eng', moduleId: 'be-m5',
+    title: 'Level 3 · Debugging and Structured Logging', summary: 'Reproducing a bug, bisecting a change, reading a stack trace, and logging JSON with a request id instead of console.log everywhere.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Backend engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Reproduce before you fix; a bug you cannot reproduce is a bug you cannot prove fixed.',
+      'Log structured JSON with a request id, never unstructured text.',
+      'console.log is scaffolding; remove it before you ship.',
+    ],
+    readingBody: [
+      'Debugging is a discipline of narrowing: which request, which route, which line, which value.',
+      'Structured logs make searching possible, which is the difference between a five-minute diagnosis and an hour of scrolling.',
+      'A request id that appears in the response header and in every log line turns support tickets into timelines.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Reproduce first. Then narrow: request, route, line, value.', es: 'Reproduce primero, luego reduce.', fr: 'Reproduisez d’abord, puis réduisez.', yo: 'Ṣe àtúnyẹ̀wò kọ́kọ́, lẹ́yìn náà dín kù.' },
+      },
+      {
+        id: 'c2', time: '11:10', seconds: 670,
+        text: { en: 'Structured logs, one request id. Searchable beats verbose.', es: 'Registros estructurados con un id de solicitud.', fr: 'Journaux structurés avec un identifiant de requête.', yo: 'Àkọsílẹ̀ tí a ṣètò pẹ̀lú id ìbéèrè.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be503-q1', prompt: 'Why reproduce first?',
+        options: [
+          'It is fun',
+          'You cannot prove a fix without it',
+          'It is faster',
+          'It avoids logs',
+        ],
+        correctIndex: 1, explanation: 'Evidence first.',
+        revisionTopic: 'Debugging', revisionLessonId: 'be-503', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be503-q2', prompt: 'What makes logs useful?',
+        options: [
+          'Volume',
+          'Structure and a request id',
+          'Colours',
+          'Emojis',
+        ],
+        correctIndex: 1, explanation: 'Searchability.',
+        revisionTopic: 'Logging', revisionLessonId: 'be-503', revisionTimestamp: '11:10',
+      },
+    ],
+  },
+  {
+    id: 'be-504', pathwayId: 'backend-eng', moduleId: 'be-m5',
+    title: 'Level 3 · Integration Testing Lab', summary: 'Studio: test a real route against a real database in a rolled-back transaction, including the unauthorised path and the invalid input path.', durationMinutes: 24,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Backend engineer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Test the three paths: success, unauthorised, invalid input.',
+      'Roll back each test so the database returns to a known state.',
+      'Assert on status codes and body shape, not on message wording.',
+    ],
+    readingBody: [
+      'The unauthorised path is the one attackers use and the one nobody tests; making it a habit closes a whole category of bugs.',
+      'Testing against a real database catches type mismatches and constraint errors that mocks happily hide.',
+      'A test suite that runs in under ten seconds will actually be run.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Success, unauthorised, invalid. Three tests per route, minimum.', es: 'Éxito, no autorizado, inválido: tres pruebas por ruta.', fr: 'Succès, non autorisé, invalide : trois tests par route.', yo: 'Àṣeyọrí, àìlóye, àìtọ́: ìdánwò mẹ́ta fún ọ̀nà.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'Roll back every test. Shared state is how suites start lying.', es: 'Revierte cada prueba.', fr: 'Annulez chaque test.', yo: 'Yí ìdánwò kọ̀ọ̀kan padà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be504-q1', prompt: 'Which path is most often untested?',
+        options: [
+          'Success',
+          'Unauthorised',
+          'Any',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'Denial paths matter.',
+        revisionTopic: 'Testing', revisionLessonId: 'be-504', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be504-q2', prompt: 'Why roll back test data?',
+        options: [
+          'Speed only',
+          'Keeps a known state so tests do not interfere',
+          'Saves disk',
+          'Compliance',
+        ],
+        correctIndex: 1, explanation: 'Isolation.',
+        revisionTopic: 'Isolation', revisionLessonId: 'be-504', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 'be-601', pathwayId: 'backend-eng', moduleId: 'be-m6',
+    title: 'Level 4 · Caching with Redis', summary: 'What to cache, for how long, and how to invalidate it without serving stale lies to users.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'ByteByteGo', platform: 'YouTube', role: 'Systems design channel',
+      url: 'https://www.youtube.com/watch?v=z_NbVtbgBJw',
+      licenseNote: 'Official public YouTube upload · rights stay with ByteByteGo',
+      avatar: avatarDataUri('ByteByteGo'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'z_NbVtbgBJw', title: 'What Is Redis Really About?', channel: 'ByteByteGo',
+      url: 'https://www.youtube.com/watch?v=z_NbVtbgBJw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Cache reads that are expensive and tolerate slight staleness.',
+      'Every cache entry needs a TTL and an invalidation path.',
+      'Never cache a personalised response under a shared key.',
+    ],
+    readingBody: [
+      'Caching is easy to add and hard to get right: the risk is not slowness, it is confidently serving the wrong answer.',
+      'Cache-aside with a short TTL is the pattern to start with; anything more elaborate needs a measured reason.',
+      'Caching is also where privacy bugs appear: one user’s data shown to another because the key omitted the user id.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Expensive, forgiving, cacheable. Personalised, never shared.', es: 'Caro, tolerante, cacheable. Personalizado, nunca compartido.', fr: 'Coûteux, tolérant, cachable. Personnalisé, jamais partagé.', yo: 'Owó, faradà, ṣeé pa mọ́. Ti ara ẹni, kì í ṣe èyí tí a pín.' },
+      },
+      {
+        id: 'c2', time: '10:30', seconds: 630,
+        text: { en: 'Every key needs a TTL. A cache without expiry is a bug with a delay.', es: 'Cada clave necesita un TTL.', fr: 'Chaque clé exige un TTL.', yo: 'Kókó kọ̀ọ̀kan nílò TTL.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be601-q1', prompt: 'What must every cache entry have?',
+        options: [
+          'A colour',
+          'A TTL and invalidation path',
+          'A comment',
+          'An index',
+        ],
+        correctIndex: 1, explanation: 'Expiry matters.',
+        revisionTopic: 'Caching', revisionLessonId: 'be-601', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be601-q2', prompt: 'What should never be cached under a shared key?',
+        options: [
+          'Static pages',
+          'Personalised responses',
+          'Images',
+          'Config',
+        ],
+        correctIndex: 1, explanation: 'Privacy leak.',
+        revisionTopic: 'Privacy', revisionLessonId: 'be-601', revisionTimestamp: '10:30',
+      },
+    ],
+  },
+  {
+    id: 'be-602', pathwayId: 'backend-eng', moduleId: 'be-m6',
+    title: 'Level 4 · Background Jobs and Queues', summary: 'Moving slow work out of the request: emails, image processing and reports, with retries and a dead-letter queue.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Fireship', platform: 'YouTube', role: 'Developer education',
+      url: 'https://www.youtube.com/watch?v=NQ3fZtyXji0',
+      licenseNote: 'Official public YouTube upload · rights stay with Fireship',
+      avatar: avatarDataUri('Fireship'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'NQ3fZtyXji0', title: 'RabbitMQ in 100 Seconds', channel: 'Fireship',
+      url: 'https://www.youtube.com/watch?v=NQ3fZtyXji0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A request should not wait for work the user does not need to see.',
+      'Every job needs retries with backoff and a dead-letter destination.',
+      'Jobs must be idempotent: the same job may run twice.',
+    ],
+    readingBody: [
+      'Queues turn a slow request into a fast one plus a background process, which is usually the correct user experience.',
+      'Without a dead-letter queue, failed jobs disappear silently and nobody finds out until a customer complains.',
+      'Idempotency is not optional: networks retry, workers crash, and the same message arrives twice more often than you expect.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Out of the request, into the queue. The user gets an answer now.', es: 'Fuera de la solicitud, en la cola.', fr: 'Hors de la requête, dans la file.', yo: 'Jáde kúrò nínú ìbéèrè, wọ inú ìlà.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: 'Retries plus a dead-letter queue. Otherwise failures vanish.', es: 'Reintentos y una cola de mensajes muertos.', fr: 'Des reprises et une file de messages morts.', yo: 'Àtúnṣe àti ìlà ìkùnà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be602-q1', prompt: 'Why use a queue?',
+        options: [
+          'To slow requests',
+          'To do slow work outside the request',
+          'To store data',
+          'To cache',
+        ],
+        correctIndex: 1, explanation: 'User waits less.',
+        revisionTopic: 'Queues', revisionLessonId: 'be-602', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be602-q2', prompt: 'What catches permanently failed jobs?',
+        options: [
+          'Logs',
+          'A dead-letter queue',
+          'A cache',
+          'Retries only',
+        ],
+        correctIndex: 1, explanation: 'Nothing else surfaces them.',
+        revisionTopic: 'Reliability', revisionLessonId: 'be-602', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 'be-603', pathwayId: 'backend-eng', moduleId: 'be-m6',
+    title: 'Level 4 · Observability: Logs, Metrics and Traces', summary: 'Knowing your service is healthy before a user tells you: what to measure, what to log, and how OpenTelemetry ties it together.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'CodeLucky', platform: 'YouTube', role: 'Backend channel',
+      url: 'https://www.youtube.com/watch?v=iTRymaKNGLc',
+      licenseNote: 'Official public YouTube upload · rights stay with CodeLucky',
+      avatar: avatarDataUri('CodeLucky'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'iTRymaKNGLc', title: 'OpenTelemetry Explained: Observability Framework', channel: 'CodeLucky',
+      url: 'https://www.youtube.com/watch?v=iTRymaKNGLc',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Three pillars: logs tell you what happened, metrics how often, traces where the time went.',
+      'Alert on symptoms users feel — error rate and latency — not on CPU.',
+      'One trace id should follow a request across every service.',
+    ],
+    readingBody: [
+      'Observability is the difference between "it is broken" and "checkout is failing for one payment provider since 14:02".',
+      'Dashboards nobody reads are decoration; a small set of alerts tied to user-visible symptoms is what actually protects uptime.',
+      'Instrument first, then optimise: you cannot fix what you cannot see.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Logs, metrics, traces. What happened, how often, and where it went.', es: 'Registros, métricas y trazas.', fr: 'Journaux, métriques et traces.', yo: 'Àkọsílẹ̀, ìwọ̀n, ìtọ́pa.' },
+      },
+      {
+        id: 'c2', time: '12:10', seconds: 730,
+        text: { en: 'Alert on what users feel. CPU is not a symptom.', es: 'Alerta sobre lo que sienten los usuarios.', fr: 'Alertez sur ce que ressentent les utilisateurs.', yo: 'Ṣe ìkìlọ̀ lórí ohun tí olùlò ń ní.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be603-q1', prompt: 'What are the three pillars?',
+        options: [
+          'Logs, metrics, traces',
+          'Cache, queue, DB',
+          'Tests, CI, CD',
+          'Users, roles, teams',
+        ],
+        correctIndex: 1, explanation: 'Observability basics.',
+        revisionTopic: 'Observability', revisionLessonId: 'be-603', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be603-q2', prompt: 'What should alerts be based on?',
+        options: [
+          'CPU',
+          'User-visible symptoms',
+          'Disk',
+          'Memory',
+        ],
+        correctIndex: 1, explanation: 'Symptoms over resources.',
+        revisionTopic: 'Alerting', revisionLessonId: 'be-603', revisionTimestamp: '12:10',
+      },
+    ],
+  },
+  {
+    id: 'be-604', pathwayId: 'backend-eng', moduleId: 'be-m6',
+    title: 'Level 4 · Docker and Deploying a Service', summary: 'Images, containers, a Dockerfile you understand, and shipping a backend with environment variables and health checks.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'The Coding Sloth', platform: 'YouTube', role: 'Developer education',
+      url: 'https://www.youtube.com/watch?v=DQdB7wFEygo',
+      licenseNote: 'Official public YouTube upload · rights stay with The Coding Sloth',
+      avatar: avatarDataUri('The Coding Sloth'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'DQdB7wFEygo', title: 'The Only Docker Tutorial You Need to Get Started', channel: 'The Coding Sloth',
+      url: 'https://www.youtube.com/watch?v=DQdB7wFEygo',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'An image is a snapshot; a container is a running image.',
+      'Pin your base image version and keep the final image small.',
+      'Health checks and environment variables are what make a deploy repeatable.',
+    ],
+    readingBody: [
+      'Docker removes the "works on my machine" conversation by making the environment part of the artefact.',
+      'A backend deploy is: build image, push to registry, run with config injected, and verify health.',
+      'Free tiers (Render, Railway, Fly, Vercel) can host a small API; the skill is the same one enterprises pay for.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Image is the snapshot. Container is the running copy.', es: 'La imagen es la instantánea; el contenedor es la ejecución.', fr: 'L’image est l’instantané ; le conteneur est l’exécution.', yo: 'Image ni àwòrán. Container ni ìṣiṣẹ́ rẹ̀.' },
+      },
+      {
+        id: 'c2', time: '12:00', seconds: 720,
+        text: { en: 'Pin the base image. "latest" is how a build breaks next Tuesday.', es: 'Fija la imagen base.', fr: 'Épinglez l’image de base.', yo: 'So àwòrán ìpìlẹ̀ mọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'be604-q1', prompt: 'What is a container?',
+        options: [
+          'A VM',
+          'A running image',
+          'A repository',
+          'A network',
+        ],
+        correctIndex: 1, explanation: 'Runtime instance.',
+        revisionTopic: 'Docker', revisionLessonId: 'be-604', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'be604-q2', prompt: 'Why pin the base image?',
+        options: [
+          'Smaller',
+          'Reproducible builds',
+          'Faster',
+          'Required',
+        ],
+        correctIndex: 1, explanation: 'Avoid surprise breakage.',
+        revisionTopic: 'Reproducibility', revisionLessonId: 'be-604', revisionTimestamp: '12:00',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -15265,8 +16418,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Run JavaScript on a server, design an honest REST API, store data in a real database, and protect it with hashed passwords and signed tokens.',
       coverImage: MEDIA.frontendWarm,
-      estimatedWeeks: 10,
-      totalHours: 38,
+      estimatedWeeks: 22,
+      totalHours: 140,
       prerequisites: [
         'Comfort with JavaScript basics — variables, functions, arrays',
         'A computer that can install Node.js (free)',
@@ -15284,32 +16437,48 @@ export const INITIAL_STATE: AppState = {
           id: 'be-m1',
           title: 'Module 1 · Server-side Foundations',
           stageLabel: 'Level 1',
-          description: 'The event loop, npm, environment variables, routing and REST contracts.',
-          estimatedHours: 12,
-          lessonIds: ['be-101', 'be-102'],
+          description: 'The terminal, environment variables, HTTP methods and status codes, and Express routing, middleware and error handling.',
+          estimatedHours: 22,
+          lessonIds: ['be-101', 'be-102', 'be-103', 'be-104', 'be-105'],
         },
         {
           id: 'be-m2',
           title: 'Module 2 · Data & Real APIs',
           stageLabel: 'Level 2',
-          description: 'Relational tables, joins, models, async CRUD, error handling and pagination.',
-          estimatedHours: 14,
-          lessonIds: ['be-201', 'be-202'],
+          description: 'Relational modelling, SQL joins, normalisation, indexes, migrations and serving an API over a real database.',
+          estimatedHours: 32,
+          lessonIds: ['be-201', 'be-202', 'be-203', 'be-204', 'be-205', 'be-206'],
         },
         {
           id: 'be-m3',
-          title: 'Module 3 · Authentication',
+          title: 'Module 3 · Authentication & API Security',
           stageLabel: 'Level 3',
-          description: 'Password hashing, JWTs and per-route authorisation.',
-          estimatedHours: 8,
-          lessonIds: ['be-301'],
+          description: 'Hashing and sessions, JWTs, broken object level authorisation, rate limiting, validation and a checklist lab.',
+          estimatedHours: 28,
+          lessonIds: ['be-301', 'be-302', 'be-303', 'be-304', 'be-305'],
+        },
+        {
+          id: 'be-m5',
+          title: 'Module 4 · Testing & Debugging',
+          stageLabel: 'Level 3',
+          description: 'Unit and integration tests, one error contract, structured logging, and a testing lab against a real database.',
+          estimatedHours: 22,
+          lessonIds: ['be-501', 'be-502', 'be-503', 'be-504'],
+        },
+        {
+          id: 'be-m6',
+          title: 'Module 5 · Scale & Operations',
+          stageLabel: 'Level 4',
+          description: 'Caching with Redis, background jobs and queues, observability, Docker and deploying a service.',
+          estimatedHours: 24,
+          lessonIds: ['be-601', 'be-602', 'be-603', 'be-604'],
         },
         {
           id: 'be-m4',
-          title: 'Module 4 · Capstone · Ship It',
+          title: 'Module 6 · Capstone · Ship It',
           stageLabel: 'Capstone',
-          description: 'Deploy the API, prove it with a health check, and write the portfolio evidence.',
-          estimatedHours: 6,
+          description: 'Deploy, monitor and prove a real service with logs, metrics and a documented runbook.',
+          estimatedHours: 12,
           lessonIds: ['be-401'],
         },
       ],

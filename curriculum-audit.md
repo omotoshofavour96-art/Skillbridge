@@ -15,7 +15,7 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 | Graphic Design & Brand Identity | **25** | **9** | **A-** | **REBUILT as a full course:** fundamentals → colour systems → type scale & typesetting → logo process → vector craft → grids → print production → social/feed → decks → portfolio, case studies, contracts → capstone. 20 wks / 96 h |
 | Frontend Web Engineering | **28** | **8** | **A** | **REBUILT:** how the web works → semantic HTML → accessible forms → box model, cascade, tokens → flexbox, grid, responsive units → JS, arrays/objects, DOM, async fetch → screen reader testing + audit lab → Core Web Vitals + 3G budget → Git, deployment, code review → capstone. 20 wks / 120 h |
 | Product & UX Design | 6 | 4 | **C** | Missing: wireframing, prototyping, design systems, handoff, portfolio case study depth |
-| Backend Development | 6 | 4 | **C** | Missing: databases in depth, caching, queues, observability, security hardening, API design |
+| Backend Development | **25** | **6** | **A** | **REBUILT:** terminal & config → HTTP/REST design → Express middleware & errors → SQL joins, schema design, indexes, migrations → hashing/sessions, JWT, BOLA, rate limiting, security checklist lab → unit & integration testing, error contracts, structured logging → caching, queues, observability, Docker → capstone. 22 wks / 140 h |
 
 ## Pathways still to be BUILT (not yet in the app)
 From the original skills list: **Animation / Motion Graphics**, **E-book Writing & Publishing**, **Mobile App Development**. Also queued: **Animation, E-book, App Dev** — three new pathways, same shape as Video Editing (foundation → tracks → capstone).
@@ -45,7 +45,9 @@ Formats & codecs → timeline language → story structure → audio → pacing 
 ### Frontend — DONE (28 lessons, 8 modules)
 Foundation (HTML depth, CSS architecture, a11y, testing) → Tracks (Layout, Interactivity, Accessibility audit, Deployment) → Capstone already exists.
 
-### Then: UX, Backend, Data Analysis, Data Storytelling depth passes.
+### Backend — DONE (25 lessons, 6 modules)
+
+### Then: Product & UX, Data Analysis, Data Storytelling, AI Automation depth passes.
 
 ## Standing standards applied to every lesson
 Creator video embedded officially (views stay with them) · 3 specific takeaways · reading · transcript in en/es/fr/yo · 2 explained quizzes · practical task · revision link. Capstones are SkillBridge studio lessons with a concrete deliverable.
