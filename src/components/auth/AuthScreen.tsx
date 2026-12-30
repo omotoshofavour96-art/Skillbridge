@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '../BrandLogo';
 import { useAuth } from '../../auth/AuthContext';
-import { AccountRole, ADMIN_ACCESS_CODE, ROLE_LABELS } from '../../auth/types';
+import { AccountRole, ROLE_LABELS } from '../../auth/types';
 import {
   EMAIL_PATTERN,
   passwordMeetsPolicy,
@@ -591,11 +591,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
                         />
                       </div>
                       <p className="mt-1 text-[11.5px] text-[#5F7087]">
-                        This free build ships with the workspace code{' '}
-                        <code className="rounded bg-[#F5F7FA] border border-[#DFE5EE] px-1.5 py-0.5 font-mono text-[11px] text-[#173B70]">
-                          {ADMIN_ACCESS_CODE}
-                        </code>{' '}
-                        so you can review the moderation tools end to end.
+                        Administrator access is issued by the workspace owner. Ask them for the code — it is never
+                        printed on this page.
                       </p>
                     </div>
                   )}

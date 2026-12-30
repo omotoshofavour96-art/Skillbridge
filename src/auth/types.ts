@@ -48,5 +48,3 @@ export const ROLE_LABELS: Record<AccountRole, string> = {
   admin: 'Administrator',
 };
 
-/** Access code required to join the administrator workspace in this free build. */
-export const ADMIN_ACCESS_CODE = 'SKILLBRIDGE-TEAM';

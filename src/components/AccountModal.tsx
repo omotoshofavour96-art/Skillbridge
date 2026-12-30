@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
-import { AccountRole, ADMIN_ACCESS_CODE, ROLE_LABELS } from '../auth/types';
+import { AccountRole, ROLE_LABELS } from '../auth/types';
 import { avatarDataUri } from '../utils/avatar';
 import { shortDate } from '../utils/dates';
 import { PolicyKey } from './TrustModal';
@@ -487,11 +487,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                     </h4>
                     <p className="mt-1 text-[12px] leading-relaxed text-[#734A00]/90">
                       Administrator tools affect other people’s content and the platform’s pass rules, so they need a
-                      workspace code. This free build ships with{' '}
-                      <code className="rounded bg-white/70 border border-[#F0D38C] px-1.5 py-0.5 font-mono text-[11px]">
-                        {ADMIN_ACCESS_CODE}
-                      </code>
-                      .
+                      workspace code issued by the workspace owner. Ask them for it — it is never shown in the app.
                     </p>
                     <div className="mt-2.5 flex gap-2">
                       <input
