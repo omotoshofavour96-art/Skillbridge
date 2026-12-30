@@ -191,7 +191,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>Free &amp; human-centered</span>
           </div>
           <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#475870]">
-            No paywalls, no ads, no pressure. Learn at a gentle pace and keep the proof of what you build.
+            Every lesson, video and certificate is free — no ads, no pressure. Mentorship is the only paid extra, and only if you want it.
           </p>
         </div>
       </nav>
