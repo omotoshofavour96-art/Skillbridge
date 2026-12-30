@@ -502,3 +502,25 @@ AI Automation (26 lessons, 20 wks / 104 h) added: evaluation sets (6W92_t9FveA) 
 Every one of the 291 lessons now carries a "Think of it like this" analogy (relate.json = 291 entries), short notes, optional deeper reading and a video or lab.
 
 QA: DS 6 modules · 18 wks/96 h · AI 20 wks/104 h · short notes + relate + video iframe verified · no dupes, no bad refs, no orphans.
+
+## Round 21 — the last three pathways built (2026-12-30)
+
+Build 1,682.05 kB. **12 pathways, 337 lessons.** Every original request now exists as a course.
+
+**Mobile App Development** — 16 lessons, 6 modules, 20 wks / 100 h
+- m1 Foundations: how apps work (Code Hub -Uk9qH39S94) · choosing a stack · environment setup
+- m2 Screens: first app end to end (Mosh 0-S5a0eXPoc) · Flutter fundamentals (Net Ninja 1ukSR1GRtMU) · navigation & layout (wLJ40GV2XEc) · lists, forms, validation
+- m3 Data, state, offline: state without overkill · APIs, auth & secure storage · offline-first (Android Developers jaZ2gLMGUsM) · push notifications
+- m4 Quality: real-device testing · performance on low-end phones
+- m5 Store & release: listing, screenshots, privacy (John Kealy vCCECX3rGFc) · versioning & staged rollouts
+- m6 Capstone: an installable app with store assets
+
+**Animation & Motion Graphics** — 15 lessons, 6 modules, 18 wks / 92 h
+- 12 principles (Alan Becker uDqjIdI4bF4) · motion design overview (TipTut) · storyboarding (gD2gEZWCNmo) · keyframes & easing (2WDpC6LnzSw) · first AE project · logo animation (rEYXgyuWy4s) · Lottie export (ZCgmv80k6mI) · Blender basics (CBJp82tlR3M) · rigging · explainers · sound & sync · delivery specs · pricing · client revisions · capstone
+
+**E-book Writing & Publishing** — 15 lessons, 6 modules, 16 wks / 80 h
+- how e-books sell · topic & validation · outlining (XxXpMrnqiAQ) · drafting (Jerry B. Jenkins) · chapter craft · writing for screens · self-editing (QPkTBqj2A2g) · editors & beta readers · KDP formatting (decO68mL-tU) · cover design (Penguin) · metadata · KDP publishing (Reedsy lkn2FowfkJI) · pricing & royalties · selling direct with Paystack/Gumroad · capstone
+
+relate.json now covers all 337 lessons.
+
+QA: 12/12 pathway cards · Mobile 6 modules 20/100 · Animation 6 modules 18/92 · E-book 6 modules 16/80 · short notes + analogy cards render · no dupes, no bad refs, no orphans.

@@ -24,9 +24,15 @@ From the original skills list: **Animation / Motion Graphics**, **E-book Writing
 
 All nine pathways now read A: Cyber 103 · Frontend 28 · AI Automation 26 · Backend 25 · Graphic Design 25 · Product & UX 26 · Data Analysis 23 · Data Storytelling 20 · Video Editing 15.
 
-## Next wave: the three unbuilt pathways
+## The three remaining pathways are now BUILT (2026-12-30)
 
-Animation / Motion Graphics · E-book Writing & Publishing · Mobile App Development.
+| Pathway | Lessons | Modules | Weeks / Hours |
+|---|---|---|---|
+| Mobile App Development | 16 | 6 | 20 wks · 100 h |
+| Animation & Motion Graphics | 15 | 6 | 18 wks · 92 h |
+| E-book Writing & Publishing | 15 | 6 | 16 wks · 80 h |
+
+Nothing from the original skills list is missing now.
 
 Each gets the same shape Cyber now has:
 
