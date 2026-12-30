@@ -461,3 +461,12 @@ Build 1,455.16 kB. **242 lessons.**
 
 Depth rule from this round on: every new lesson carries 3 takeaways + **3 reading paragraphs** + 4-language transcript + 2 quizzes + a practical task.
 QA: backend roadmap 6 modules · 22 wks / 140 h, all modules present, no orphans.
+
+## Round 18 — Video on every lesson, short notes, Product & UX rebuilt (2026-12-30)
+
+- 262 lessons; 261 have an embedded video (the one without is the graphic design exam). All IDs checked with YouTube oEmbed (`scripts/check_all.mjs`).
+- Fixed: cy-135 had an empty player; cy-128 pointed to a removed video.
+- Notes are now short: an everyday comparison + 3 points; longer reading is optional and collapsed.
+- The language panel is labelled as SkillBridge notes, not a video transcript.
+- Product & UX: 6 -> 26 lessons, 7 modules.
+- Open: videos were chosen by title, channel and length, not watched end to end. A human spot-check per pathway is still needed.

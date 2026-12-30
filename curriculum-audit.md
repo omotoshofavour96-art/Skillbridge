@@ -14,7 +14,7 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 | Data Storytelling | 8 | 4 | **B-** | Strong teachers (Knaflic, HBR, TED-Ed, Duarte). Missing: slide craft, executive briefing drills |
 | Graphic Design & Brand Identity | **25** | **9** | **A-** | **REBUILT as a full course:** fundamentals → colour systems → type scale & typesetting → logo process → vector craft → grids → print production → social/feed → decks → portfolio, case studies, contracts → capstone. 20 wks / 96 h |
 | Frontend Web Engineering | **28** | **8** | **A** | **REBUILT:** how the web works → semantic HTML → accessible forms → box model, cascade, tokens → flexbox, grid, responsive units → JS, arrays/objects, DOM, async fetch → screen reader testing + audit lab → Core Web Vitals + 3G budget → Git, deployment, code review → capstone. 20 wks / 120 h |
-| Product & UX Design | 6 | 4 | **C** | Missing: wireframing, prototyping, design systems, handoff, portfolio case study depth |
+| Product & UX Design | **26** | **7** | **A-** | Rebuilt: foundations → research → synthesis → IA & wireframes → Figma & prototyping → testing, accessibility, handoff, writing → case study. 18 wks / 96 h |
 | Backend Development | **25** | **6** | **A** | **REBUILT:** terminal & config → HTTP/REST design → Express middleware & errors → SQL joins, schema design, indexes, migrations → hashing/sessions, JWT, BOLA, rate limiting, security checklist lab → unit & integration testing, error contracts, structured logging → caching, queues, observability, Docker → capstone. 22 wks / 140 h |
 
 ## Pathways still to be BUILT (not yet in the app)

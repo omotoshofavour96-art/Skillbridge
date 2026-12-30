@@ -75,6 +75,8 @@ export interface Lesson {
   examTitle?: string;
   examMinutes?: number;
   readingBody: string[];
+  /** Short everyday comparison shown above the notes. */
+  relate?: string;
 }
 
 export interface Module {
@@ -89,7 +91,7 @@ export interface Module {
 export interface SkillNode {
   id: string;
   label: string;
-  stage: 'Foundations' | 'Craft' | 'Systems' | 'Capstone';
+  stage: 'Foundations' | 'Craft' | 'Systems' | 'Capstone' | 'Practice' | 'Professional';
   level: number;
   x: number;
   y: number;

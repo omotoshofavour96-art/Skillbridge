@@ -382,22 +382,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
               </div>
             ) : null}
 
-            {!lesson.isExam && (
+            {!lesson.isExam && !lesson.video && (
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[#EDF1F6] bg-[#F7FAFD] px-6 py-2.5 text-[11.5px] text-[#5F7087]">
                 <Info className="h-3.5 w-3.5 shrink-0 text-[#087F8C]" aria-hidden="true" />
                 <span className="font-semibold text-[#173B70]">Guided transcript preview.</span>
                 <span>
-                  {lesson.video ? (
-                    <>
-                      The class above plays from {lesson.video.channel}&apos;s own upload — use “Open video” to watch it
-                      on YouTube, or “Open source” for the written material from {lesson.creator.platform}.
-                    </>
-                  ) : (
-                    <>
-                      The full class is hosted by {lesson.creator.platform} — use “Open source” below the credits to read
-                      or watch it there, under their terms.
-                    </>
-                  )}
+                  The full class is hosted by {lesson.creator.platform} — use “Open source” below the credits.
                 </span>
               </div>
             )}
@@ -527,25 +517,38 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
           {tab === 'lesson' && (
             <section className="card-surface rounded-2xl p-6 space-y-5">
               <div>
-                <h3 className="text-[16px] font-bold text-[#172B4D] mb-2">Key takeaways</h3>
-                <ul className="space-y-2">
-                  {lesson.keyTakeaways.map((kt) => (
-                    <li key={kt} className="flex items-start gap-2.5 text-[14px] text-[#172B4D]">
-                      <CheckCircle2 className="h-4 w-4 text-[#087F8C] shrink-0 mt-1" />
-                      <span className="leading-relaxed">{kt}</span>
-                    </li>
-                  ))}
-                </ul>
+                <h3 className="text-[16px] font-bold text-[#172B4D]">Short notes</h3>
+                <p className="text-[12.5px] text-[#5F7087]">Watch the video first, then keep these.</p>
               </div>
 
-              <div className="pt-4 border-t border-[#EDF1F6] space-y-3.5 max-w-[68ch]">
-                <h3 className="text-[16px] font-bold text-[#172B4D]">Reading notes</h3>
-                {lesson.readingBody.map((para, i) => (
-                  <p key={i} className="font-serif text-[16px] leading-[1.7] text-[#283B5C]">
-                    {para}
-                  </p>
+              {lesson.relate && (
+                <div className="rounded-xl border border-[#F0D38C] bg-[#FEF6E1] px-4 py-3">
+                  <div className="text-[12px] font-bold text-[#734A00]">Think of it like this</div>
+                  <p className="mt-0.5 text-[15px] leading-relaxed text-[#172B4D]">{lesson.relate}</p>
+                </div>
+              )}
+
+              <ul className="space-y-2">
+                {lesson.keyTakeaways.map((kt) => (
+                  <li key={kt} className="flex items-start gap-2.5 text-[14px] text-[#172B4D]">
+                    <CheckCircle2 className="h-4 w-4 text-[#087F8C] shrink-0 mt-1" />
+                    <span className="leading-relaxed">{kt}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
+
+              <details key={lesson.id} className="rounded-xl border border-[#EDF1F6] px-4 py-3">
+                <summary className="cursor-pointer text-[13.5px] font-semibold text-[#173B70]">
+                  Want a little more? (optional)
+                </summary>
+                <div className="mt-3 space-y-3 max-w-[68ch]">
+                  {lesson.readingBody.map((para, i) => (
+                    <p key={i} className="text-[14.5px] leading-relaxed text-[#283B5C]">
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </details>
 
               <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EDF1F6]">
                 <span className="text-[13px] text-[#5F7087]">
@@ -677,7 +680,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                               }}
                               className="mt-2 inline-flex items-center gap-1 font-semibold text-[#173B70] underline"
                             >
-                              Jump to lesson note ({q.revisionTimestamp})
+                              Go back to the lesson
                             </button>
                           )}
                         </div>
@@ -858,8 +861,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
           <section className="card-surface rounded-2xl p-5 space-y-4 sticky top-22">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-[15px] font-bold text-[#172B4D]">Transcript &amp; captions</h3>
-                <p className="text-[11.5px] text-[#5F7087]">Click any cue to jump there</p>
+                <h3 className="text-[15px] font-bold text-[#172B4D]">
+                  {lesson.video ? 'In your language' : 'Transcript & captions'}
+                </h3>
+                <p className="text-[11.5px] text-[#5F7087]">
+                  {lesson.video ? 'The main points in a few lines' : 'Click any cue to jump there'}
+                </p>
               </div>
               <div className="inline-flex items-center gap-1 rounded-lg border border-[#DFE5EE] bg-[#F5F7FA] px-2 py-1">
                 <Globe className="h-3.5 w-3.5 text-[#087F8C]" />
@@ -880,11 +887,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
 
             <ul className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
               {lesson.transcript.map((cue) => {
-                const isActive = activeCue?.id === cue.id;
+                const isActive = !lesson.video && activeCue?.id === cue.id;
                 return (
                   <li key={cue.id}>
                     <button
                       type="button"
+                      disabled={!!lesson.video}
                       onClick={() => setProgressSec(cue.seconds)}
                       className={`w-full text-left rounded-xl border p-3 transition-colors ${
                         isActive
@@ -892,9 +900,11 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                           : 'border-[#EDF1F6] bg-[#FAFBFD] hover:border-[#DFE5EE]'
                       }`}
                     >
-                      <span className="font-mono text-[11px] font-semibold text-[#087F8C] tnum">
-                        {cue.time}
-                      </span>
+                      {!lesson.video && (
+                        <span className="font-mono text-[11px] font-semibold text-[#087F8C] tnum">
+                          {cue.time}
+                        </span>
+                      )}
                       <p className="mt-1 text-[13px] leading-relaxed text-[#172B4D]">
                         {cue.text[state.preferredLanguage]}
                       </p>
@@ -905,7 +915,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
             </ul>
 
             <p className="text-[11px] text-[#5F7087] leading-relaxed border-t border-[#EDF1F6] pt-3">
-              Translations are provided where permitted by the original creator. Switch back to English at any time.
+              These are SkillBridge’s own short notes, not a transcript of the video. For video captions, use the CC button on the player.
             </p>
           </section>
         </aside>

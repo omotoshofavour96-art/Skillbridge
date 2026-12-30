@@ -1,0 +1,382 @@
+{
+ "ux-001": {
+  "v": "ODpB9-MCa5s",
+  "title": "UI/UX Explained In 8 Minutes | UI/UX Design For Beginners | UI/UX Design Basics | Simplilearn",
+  "channel": "Simplilearn"
+ },
+ "ux-002": {
+  "v": "McTh-xzxfRE",
+  "title": "The Design Thinking Process Broken Down Step-by-Step",
+  "channel": "IDEO U"
+ },
+ "ux-003": {
+  "v": "fYs2Mdyasuc",
+  "title": "The Laws of UX - 19 Psychological Design Principles",
+  "channel": "Joseph Todaro"
+ },
+ "ux-103": {
+  "v": "B856nYkrfhA",
+  "title": "How to Write PERFECT UX SURVEY QUESTIONS (Stop Making These Mistakes!) | UX DESIGN RESEARCH GUIDE",
+  "channel": "Rohan Mishra"
+ },
+ "ux-104": {
+  "v": "Rz_sgo4JBFo",
+  "title": "Competitive Reviews vs. Competitive Research",
+  "channel": "NNgroup"
+ },
+ "ux-105": {
+  "v": "C4nYxZxteJY",
+  "title": "Affinity Diagramming: Collaborate, Sort and Prioritize UX Ideas",
+  "channel": "NNgroup"
+ },
+ "ux-106": {
+  "v": "DvV7ZcRVQ4g",
+  "title": "How To Create A User Persona (Video Guide)",
+  "channel": "CareerFoundry"
+ },
+ "ux-107": {
+  "v": "L4E1yupkISI",
+  "title": "FigJam tutorial: User journey mapping",
+  "channel": "Figma"
+ },
+ "ux-108": {
+  "v": "kT0ZqwdPYRM",
+  "title": "User Need Statements in Design Thinking",
+  "channel": "NNgroup"
+ },
+ "ux-204": {
+  "v": "OJLfjgVlwDo",
+  "title": "What Is Information Architecture? (UX Design Guide)",
+  "channel": "CareerFoundry"
+ },
+ "ux-205": {
+  "v": "EXBitTp47rs",
+  "title": "Card Sorting for UX Research and Open vs. Closed Card Sorts",
+  "channel": "Matt Borchert"
+ },
+ "ux-206": {
+  "v": "cvYhuowazh0",
+  "title": "User Flow Diagram Basics",
+  "channel": "Jesse Showalter"
+ },
+ "ux-207": {
+  "v": "qpH7-KFWZRI",
+  "title": "How To Create Your First Wireframe (A UX Tutorial)",
+  "channel": "CareerFoundry"
+ },
+ "ux-301": {
+  "v": "jQ1sfKIl50E",
+  "title": "Figma Tutorial for Beginners (13-min crash course!)",
+  "channel": "Flux Academy"
+ },
+ "ux-302": {
+  "v": "WxSYc5afjDY",
+  "title": "Figma Auto Layout Tutorial for Beginners",
+  "channel": "Aliena Cai"
+ },
+ "ux-303": {
+  "v": "_uva2dQPlV8",
+  "title": "Your First Design System in Figma (Beginner Tutorial)",
+  "channel": "Tim Gabe"
+ },
+ "ux-304": {
+  "v": "1ucLq6JTxac",
+  "title": "Figma Prototype Tutorial for Beginners",
+  "channel": "Aliena Cai"
+ },
+ "ux-305": {
+  "v": "s8KsEv3KSWM",
+  "title": "World's Easiest WCAG Crash Course for UI/UX Designers in Just 8 Mins!",
+  "channel": "Veera Srivastava"
+ },
+ "ux-306": {
+  "v": "xCJsRuH7v9w",
+  "title": "Figma tutorial: Collaboration and handoff in Dev Mode",
+  "channel": "Figma"
+ },
+ "ux-307": {
+  "v": "iK4d7nL4VV0",
+  "title": "What is UX Writing? A Beginner's Guide",
+  "channel": "Sharmilee Sarkar | Content Designer"
+ },
+ "ux-101": {
+  "v": "5tVbFfGDQCk",
+  "title": "How To Conduct User Interviews Like A Pro (UX Design)",
+  "channel": "CareerFoundry"
+ },
+ "ux-901": {
+  "v": "044MI9uH1c4",
+  "title": "How to create your first UX case study (2026 beginner tutorial)",
+  "channel": "Aliena Cai"
+ },
+ "be-401": {
+  "v": "tNpoc86cHrQ",
+  "title": "How to Deploy a Node/Express App to Render | Node/Express Render Deployment",
+  "channel": "Arpan Neupane"
+ },
+ "be-103": {
+  "v": "5XgBd6rjuDQ",
+  "title": "How to use the Command Line | Terminal Basics for Beginners",
+  "channel": "Jesse Showalter"
+ },
+ "be-305": {
+  "v": "6WZ6S-qmtqY",
+  "title": "Top 12 Tips For API Security",
+  "channel": "ByteByteGo"
+ },
+ "be-502": {
+  "v": "i-TTyHspLUc",
+  "title": "Zod Input Validation & Error Handling Explained | Node.js + JavaScript",
+  "channel": "Semicolon Coders"
+ },
+ "be-503": {
+  "v": "fluDEkA1h6w",
+  "title": "Pino JS - Logging in JavaScript / Node.js applications",
+  "channel": "Better Stack"
+ },
+ "be-504": {
+  "v": "r5L1XRZaCR0",
+  "title": "Testing Express REST API With Jest & Supertest",
+  "channel": "TomDoesTech"
+ },
+ "da-301": {
+  "v": "r5_34YnCmMY",
+  "title": "Telling Stories with Data in 3 Steps (Quick Study)",
+  "channel": "Harvard Business Review"
+ },
+ "ds-901": {
+  "v": "8EMW7io4rSI",
+  "title": "Storytelling with Data | Cole Nussbaumer Knaflic | Talks at Google",
+  "channel": "Talks at Google"
+ },
+ "da-101": {
+  "v": "o7F-tbBl_hA",
+  "title": "How To Choose The Right Graph (Types of Graphs and When To Use Them)",
+  "channel": "UNDATABLE"
+ },
+ "da-102": {
+  "v": "l8DCPaHc5TQ",
+  "title": "Learn SQL for Data Analysis in one hour (with sample dataset + 50 queries)",
+  "channel": "Chandoo"
+ },
+ "gd-203": {
+  "v": "Co75kmQtbaA",
+  "title": "How To Select Colors: Step By Step",
+  "channel": "Flux Academy"
+ },
+ "ve-102": {
+  "v": "hvb4iL0rcGA",
+  "title": "The FASTEST Way to Edit Video (Three-Point Editing) | Premiere Pro Tutorial",
+  "channel": "tutvid"
+ },
+ "ve-104": {
+  "v": "6dkgdQOtt4Y",
+  "title": "EFFORTLESS Audio Editing for Beginners | Learn Premiere Pro 2021 in 15 minutes!",
+  "channel": "Lila"
+ },
+ "ve-110": {
+  "v": "-KrVdWPhMV8",
+  "title": "How To Master Text Animation In CapCut (Under 10 Minutes)",
+  "channel": "Patrik Key"
+ },
+ "ve-114": {
+  "v": "xuUHLHE8jTw",
+  "title": "Understanding Video Codecs",
+  "channel": "Envato Video"
+ },
+ "ve-901": {
+  "v": "Zm7J3KqqXPk",
+  "title": "How to Edit ANY Video Like You’ve Done it 1,000 Times",
+  "channel": "Herman Huang"
+ },
+ "fe-901": {
+  "v": "VksYOFAeIX0",
+  "title": "Build a Personal Portfolio | FreeCodeCamp",
+  "channel": "Landon Schlangen"
+ },
+ "fe-116": {
+  "v": "W6NZfCO5SIk",
+  "title": "JavaScript Course for Beginners – Your First Step to Web Development",
+  "channel": "Programming with Mosh"
+ },
+ "fe-122": {
+  "v": "0fONene3OIA",
+  "title": "The ultimate guide to web performance",
+  "channel": "Beyond Fireship"
+ },
+ "fe-125": {
+  "v": "lSnbOtw4izI",
+  "title": "How to Review a Pull Request in GitHub the RIGHT Way",
+  "channel": "CoderDave"
+ },
+ "fe-126": {
+  "v": "Vx1vSd5uYS8",
+  "title": "Accessibility Testing with the NVDA Screenreader",
+  "channel": "Deque Systems"
+ },
+ "fe-127": {
+  "v": "FbguhX3n3Uc",
+  "title": "Zach Leatherman | The Five Whys of Web Font Loading Performance | performance.now() 2018",
+  "channel": "Web Conferences Amsterdam"
+ },
+ "fe-101": {
+  "v": "VyWRmepESoQ",
+  "title": "Web Accessibility Tutorial (A11y) - Keyboard Navigation, Aria Tags, Contrast, Semantics and more!",
+  "channel": "RoadsideCoder"
+ },
+ "fe-102": {
+  "v": "bn-DQCifeQQ",
+  "title": "Responsive design made easy",
+  "channel": "Kevin Powell"
+ },
+ "fe-103": {
+  "v": "0kop2svhRs4",
+  "title": "WCAG 2.2 A and AA: How to Test Operable, Understandable and Robust",
+  "channel": "Skills Singh"
+ },
+ "cy-901": {
+  "v": "vPYJxj-8xF4",
+  "title": "The 5-Minute Security Audit Every Small Business Should Run Monthly (12 Minutes)",
+  "channel": "Secure In Plain English"
+ },
+ "cy-129": {
+  "v": "EHqXMxY4_Nk",
+  "title": "How to Protect Yourself Against Cybercrime",
+  "channel": "Kaspersky"
+ },
+ "cy-131": {
+  "v": "CSb0qUHfeLk",
+  "title": "Understanding Cybersecurity Risk Management in less than 5 Minutes",
+  "channel": "Aron Lange"
+ },
+ "cy-135": {
+  "v": "uOlD9jCcFMA",
+  "title": "SOC Metrics Explained: MTTD, MTTR, Dwell Time and What to Report to Leadership",
+  "channel": "Taistek"
+ },
+ "cy-141": {
+  "v": "A8CNysN-lOM",
+  "title": "How to Analyze Code for Vulnerabilities",
+  "channel": "OWASP DevSlop"
+ },
+ "cy-142": {
+  "v": "UtDWApdO8Zk",
+  "title": "Digital Forensics - CompTIA Security+ SY0-701 - 4.8",
+  "channel": "Professor Messer"
+ },
+ "cy-145": {
+  "v": "9P4UlI4cLJ4",
+  "title": "Digital Forensic Report Template | Expert Witness Report Template",
+  "channel": "CyDig Cyber Security Digital Forensics Education "
+ },
+ "cy-157": {
+  "v": "jhXCTbFnK8o",
+  "title": "Cryptography: Crash Course Computer Science #33",
+  "channel": "CrashCourse"
+ },
+ "cy-160": {
+  "v": "3l8GwLv2f3E",
+  "title": "10 Principles for Secure by Design: Baking Security into Your Systems",
+  "channel": "IBM Technology"
+ },
+ "cy-164": {
+  "v": "_ZyEthYDX_4",
+  "title": "Network Segmentation, Defense in Depth and Zero Trust (ISC2 CC)",
+  "channel": "BiteSizedCerts"
+ },
+ "cy-165": {
+  "v": "rEnJYNkUde0",
+  "title": "STRIDE Threat Modeling for Beginners - In 20 Minutes",
+  "channel": "Netsec Explained"
+ },
+ "cy-167": {
+  "v": "NhGi9M4JP7g",
+  "title": "Mobile Device Management - CompTIA A+ 220-1201 - 1.3",
+  "channel": "Professor Messer"
+ },
+ "cy-168": {
+  "v": "3DW14eEOvn0",
+  "title": "OWASP MASVS and MASTG Explained: Standards-Based Mobile App Testing",
+  "channel": "NowSecure"
+ },
+ "cy-170": {
+  "v": "7zWVxrjjIpE",
+  "title": "Securing Your IoT Devices",
+  "channel": "IBM Technology"
+ },
+ "cy-171": {
+  "v": "wXoC46Qr_9Q",
+  "title": "Hardening Techniques - CompTIA Security+ SY0-701 - 2.5",
+  "channel": "Professor Messer"
+ },
+ "cy-174": {
+  "v": "Xd7LAAG7I64",
+  "title": "ICS/OT Incident Response: Preparation﻿",
+  "channel": "SANS ICS Security"
+ },
+ "cy-176": {
+  "v": "dRqRX2EL5JU",
+  "title": "Responsible Disclosure Explained: security.txt, Reports and Deadlines",
+  "channel": "Ostorlab Academy"
+ },
+ "cy-177": {
+  "v": "oSyEGkX6sX0",
+  "title": "CVE and CVSS explained | Security Detail",
+  "channel": "Red Hat"
+ },
+ "cy-179": {
+  "v": "HeZY-5rfETQ",
+  "title": "The Business Case for Cybersecurity Workforce Resilience - Lynn Dohm",
+  "channel": "CyberRisk TV"
+ },
+ "cy-180": {
+  "v": "JnWrGN_NvE4",
+  "title": "How to Build a Security Awareness Programme that Actually Works",
+  "channel": "Goldphish Cybersecurity Awareness Training"
+ },
+ "cy-183": {
+  "v": "rV9H8SBBnb8",
+  "title": "#80 Dos and don'ts: cyber incident crisis communications",
+  "channel": "Cuttlefish"
+ },
+ "ai-901": {
+  "v": "e3OV3LnrS7o",
+  "title": "Master 80% of n8n in 36 Minutes",
+  "channel": "Futurepedia"
+ },
+ "ai-111": {
+  "v": "H46s12mhH2I",
+  "title": "How to Fix n8n Failures with State Tables (Stop Reruns & Duplicates)",
+  "channel": "AI Steven Robertson"
+ },
+ "ai-112": {
+  "v": "Y53ukzpqYgk",
+  "title": "Master n8n Triggers in 20 Minutes – Automate Anything",
+  "channel": "Ryan & Matt Data Science"
+ },
+ "ai-115": {
+  "v": "0P-ACuHyu-0",
+  "title": "Agent Memory Explained in 5 Minutes",
+  "channel": "KodeKloud"
+ },
+ "ai-116": {
+  "v": "a3SMraZWNNs",
+  "title": "How to Systematically Setup LLM Evals (Metrics, Unit Tests, LLM-as-a-Judge)",
+  "channel": "Dave Ebbelaar"
+ },
+ "ai-118": {
+  "v": "nKSk_TiR8YA",
+  "title": "Most devs don't understand how LLM tokens work",
+  "channel": "Matt Pocock"
+ },
+ "ai-119": {
+  "v": "9iS-YYLIXiw",
+  "title": "What is Human In The Loop with AI? How HITL Shapes AI Systems",
+  "channel": "IBM Technology"
+ },
+ "ux-102": {
+  "v": "LKaCtvvhbcg",
+  "title": "Usability Test Facilitation: 6 Mistakes to Avoid",
+  "channel": "NNgroup"
+ }
+}

@@ -8,6 +8,9 @@ import {
   StudyRoom,
 } from '../types';
 import { avatarDataUri } from '../utils/avatar';
+import videoMap from './videoMap.json';
+import relateMap from './relate.json';
+import uxContent from './uxContent.json';
 
 export const MEDIA = {
   amaraAvatar:
@@ -5715,15 +5718,15 @@ export const LESSONS: Lesson[] = [
     title: 'Data Privacy & Protection', summary: 'The principles behind data protection law, and the practical controls — minimisation, retention, consent, access — that keep an organisation lawful.', durationMinutes: 12,
     format: 'Video class',
     creator: {
-      name: 'Privacy Kitchen', platform: 'YouTube', role: 'Privacy educator',
-      url: 'https://www.youtube.com/watch?v=NcHSD3f3WiQ',
-      licenseNote: 'Official public YouTube upload · rights stay with Privacy Kitchen',
-      avatar: avatarDataUri('Privacy Kitchen'),
+      name: 'Cyber Rey', platform: 'YouTube', role: 'Cybersecurity educator',
+      url: 'https://www.youtube.com/watch?v=kPw3rqIqDJc',
+      licenseNote: 'Official public YouTube upload · rights stay with Cyber Rey',
+      avatar: avatarDataUri('Cyber Rey'),
     },
     thumbnail: MEDIA.studyRoomTwo,
     video: {
-      provider: 'youtube', id: 'NcHSD3f3WiQ', title: 'What are the 7 principles of GDPR?', channel: 'Privacy Kitchen',
-      url: 'https://www.youtube.com/watch?v=NcHSD3f3WiQ',
+      provider: 'youtube', id: 'kPw3rqIqDJc', title: 'Nigeria’s Data Protection Act (NDPA) Explained', channel: 'Cyber Rey',
+      url: 'https://www.youtube.com/watch?v=kPw3rqIqDJc',
       note: 'Official public upload — views and earnings stay with the creator.',
     },
     captionsAvailable: true,
@@ -16672,94 +16675,80 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Turn real human conversations into clear user flows, calm wireframes, usability tests, and evidence-backed product case studies.',
       coverImage: MEDIA.uxCover,
-      estimatedWeeks: 14,
-      totalHours: 60,
+      estimatedWeeks: 18,
+      totalHours: 96,
       prerequisites: ['No prior coding or design experience required'],
       outcomes: [
         'Run respectful, non-leading user interviews and synthesize notes clearly',
         'Prototype clear task flows and validate them with real people',
         'Present honest product decisions inside a shareable portfolio',
       ],
-      platforms: ['Interaction Design Foundation', 'Nielsen Norman Group'],
+      platforms: ['YouTube', 'Nielsen Norman Group', 'Figma'],
       enrolled: false,
-      lastLessonId: 'ux-101',
+      lastLessonId: 'ux-001',
       modules: [
         {
           id: 'ux-m1',
-          title: 'Module 1 · Discovery & Interviews',
+          title: 'Module 1 · UX Foundations',
           stageLabel: 'Level 1',
-          description: 'Ask open questions and capture context without bias.',
-          estimatedHours: 6,
-          lessonIds: ['ux-101'],
+          description: 'What UX is, the design process and the psychology behind it.',
+          estimatedHours: 8,
+          lessonIds: ['ux-001', 'ux-002', 'ux-003'],
         },
         {
           id: 'ux-m2',
-          title: 'Module 2 · Usability Testing',
+          title: 'Module 2 · User Research',
           stageLabel: 'Level 2',
-          description: 'Five-participant rounds, neutral moderation and severity ratings.',
-          estimatedHours: 8,
-          lessonIds: ['ux-102'],
+          description: 'Interviews, surveys, competitor study and research before pixels.',
+          estimatedHours: 14,
+          lessonIds: ['ux-201', 'ux-101', 'ux-103', 'ux-104'],
         },
         {
           id: 'ux-m3',
-          title: 'Module 3 · Research & Facilitation',
+          title: 'Module 3 · Making Sense of Research',
+          stageLabel: 'Level 2',
+          description: 'Affinity maps, personas, journey maps and problem statements.',
+          estimatedHours: 12,
+          lessonIds: ['ux-105', 'ux-106', 'ux-107', 'ux-108'],
+        },
+        {
+          id: 'ux-m4',
+          title: 'Module 4 · Structure & Wireframes',
           stageLabel: 'Level 3',
-          description: 'Lightweight research, remote sessions and neutral facilitation that produces evidence.',
-          estimatedHours: 10,
-          lessonIds: ['ux-201', 'ux-202', 'ux-203'],
+          description: 'Information architecture, card sorting, user flows and wireframes.',
+          estimatedHours: 14,
+          lessonIds: ['ux-204', 'ux-205', 'ux-206', 'ux-207'],
+        },
+        {
+          id: 'ux-m5',
+          title: 'Module 5 · Figma & Prototyping',
+          stageLabel: 'Level 4',
+          description: 'Figma, auto layout, components, design systems and prototypes.',
+          estimatedHours: 18,
+          lessonIds: ['ux-301', 'ux-302', 'ux-303', 'ux-304'],
+        },
+        {
+          id: 'ux-m6',
+          title: 'Module 6 · Test, Refine & Hand Off',
+          stageLabel: 'Level 5',
+          description: 'Usability testing, neutral facilitation, accessibility, handoff and UX writing.',
+          estimatedHours: 18,
+          lessonIds: ['ux-102', 'ux-202', 'ux-203', 'ux-305', 'ux-306', 'ux-307'],
         },
         {
           id: 'ux-m9',
-          title: 'Module 4 · Capstone · The Case Study',
+          title: 'Module 7 · Capstone · The Case Study',
           stageLabel: 'Capstone',
-          description: 'Turn the project into an argument a hiring team can follow and defend.',
-          estimatedHours: 8,
+          description: 'Turn your project into an argument a hiring team can follow.',
+          estimatedHours: 12,
           lessonIds: ['ux-901'],
         },
       ],
       skillTree: [
-        {
-          id: 'ux-sn1',
-          label: 'User Interviews',
-          stage: 'Foundations',
-          level: 1,
-          x: 110,
-          y: 120,
-          prerequisiteIds: [],
-          lessonId: 'ux-101',
-          status: 'available',
-        },
-        {
-          id: 'ux-sn2',
-          label: 'Usability Tests',
-          stage: 'Craft',
-          level: 2,
-          x: 330,
-          y: 120,
-          prerequisiteIds: ['ux-sn1'],
-          lessonId: 'ux-102',
-          status: 'locked',
-        },
-        {
-          id: 'ux-sn3',
-          label: 'Usability Tests',
-          stage: 'Systems',
-          level: 3,
-          x: 540,
-          y: 120,
-          prerequisiteIds: ['ux-sn2'],
-          status: 'locked',
-        },
-        {
-          id: 'ux-sn4',
-          label: 'Case Study',
-          stage: 'Capstone',
-          level: 4,
-          x: 720,
-          y: 120,
-          prerequisiteIds: ['ux-sn3'],
-          status: 'locked',
-        },
+        { id: 'ux-sn1', label: 'User Research', stage: 'Foundations', level: 1, x: 110, y: 120, prerequisiteIds: [], lessonId: 'ux-001', status: 'available' },
+        { id: 'ux-sn2', label: 'Insights & Structure', stage: 'Craft', level: 2, x: 330, y: 120, prerequisiteIds: ['ux-sn1'], lessonId: 'ux-105', status: 'locked' },
+        { id: 'ux-sn3', label: 'Figma & Prototyping', stage: 'Systems', level: 3, x: 540, y: 120, prerequisiteIds: ['ux-sn2'], lessonId: 'ux-301', status: 'locked' },
+        { id: 'ux-sn4', label: 'Case Study', stage: 'Capstone', level: 4, x: 750, y: 120, prerequisiteIds: ['ux-sn3'], lessonId: 'ux-901', status: 'locked' },
       ],
     },
     {
@@ -17810,3 +17799,75 @@ export const OPTIONAL_SKILL_CIRCLE = [
   { name: 'Tobi Adeyemi', track: 'Graphic Design', completed: 11, note: 'Shared 2 peer reviews' },
   { name: 'Samuel Mensah', track: 'Frontend Web', completed: 9, note: 'Completed HTML module' },
 ];
+
+/* ------------------------------------------------------------------ *
+ * Content assembly: UX lessons, verified videos and short notes.
+ * ------------------------------------------------------------------ */
+const uxLessons: Lesson[] = uxContent.map((u) => ({
+  id: u.id,
+  pathwayId: 'ux-design',
+  moduleId: u.m,
+  title: u.title,
+  summary: u.summary,
+  durationMinutes: u.mins,
+  format: 'Video class',
+  creator: LESSONS[0].creator,
+  thumbnail: MEDIA.uxCover,
+  captionsAvailable: true,
+  keyTakeaways: u.take,
+  readingBody: u.note,
+  transcript: [
+    { id: 'c1', time: '00:00', seconds: 0, text: { en: u.cue[0], es: u.cue[1], fr: u.cue[2], yo: u.cue[3] } },
+  ],
+  quiz: u.q.map((q, i) => {
+    // Rotate options so the right answer is not always in the same place.
+    const options = [q[1], q[2], q[3]];
+    const shift = (u.id.charCodeAt(u.id.length - 1) + i) % 3;
+    const rotated = [...options.slice(shift), ...options.slice(0, shift)];
+    return {
+      id: `${u.id}-q${i + 1}`,
+      prompt: q[0],
+      options: rotated,
+      correctIndex: rotated.indexOf(q[1]),
+      explanation: q[4],
+      revisionTopic: u.title.replace(/^Level \d · /, ''),
+      revisionLessonId: u.id,
+      revisionTimestamp: '00:00',
+    };
+  }),
+}));
+LESSONS.push(...uxLessons);
+
+const videos = videoMap as Record<string, { v: string; title: string; channel: string }>;
+const relate = relateMap as Record<string, string>;
+for (const lesson of LESSONS) {
+  lesson.relate = relate[lesson.id];
+  const pick = videos[lesson.id];
+  if (!pick || lesson.video?.id) continue;
+  const url = `https://www.youtube.com/watch?v=${pick.v}`;
+  lesson.video = {
+    provider: 'youtube',
+    id: pick.v,
+    title: pick.title,
+    channel: pick.channel,
+    url,
+    note: 'Official public upload — views and earnings stay with the creator.',
+  };
+  lesson.format = 'Video class';
+  lesson.creator = {
+    name: pick.channel,
+    platform: 'YouTube',
+    role: 'Video lesson',
+    url,
+    licenseNote: `Official public YouTube upload · rights stay with ${pick.channel}`,
+    avatar: avatarDataUri(pick.channel),
+  };
+}
+
+// Keep lesson numbering and "Next lesson" in the same order as the roadmap.
+const roadmapOrder = new Map(
+  INITIAL_STATE.pathways
+    .flatMap((p) => p.modules.flatMap((m) => m.lessonIds))
+    .map((id, index) => [id, index]),
+);
+LESSONS.sort((a, b) => (roadmapOrder.get(a.id) ?? 1e6) - (roadmapOrder.get(b.id) ?? 1e6));
