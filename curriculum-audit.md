@@ -6,11 +6,11 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 
 | Pathway | Lessons | Modules | Grade | Verdict |
 |---|---|---|---|---|
-| Cybersecurity & Ethical Hacking | **92** | 22 | **A** | **COMPLETE as a job-ready course.** Foundation (10 lessons) + 20 tracks (3-8 lessons, Levels 1-6) + capstone. No module under 3 lessons. Only optional depth left: Levels 5-7 specialisation inside single tracks |
+| Cybersecurity & Ethical Hacking | **103** | 22 | **A** | **COMPLETE as a job-ready course.** Foundation (10 lessons) + 20 tracks (3-8 lessons, Levels 1-6) + capstone. No module under 3 lessons. Digital Forensics taken to 15 lessons (L1→L5). Only optional depth left: Levels 5-7 inside other single tracks |
 | AI Automation & Agents | 19 | 6 | **B+** | Full structure, foundation → 4 tracks → capstone. Depth still short of Cyber |
 | Data Analysis & Dashboards | 13 | 5 | **B** | Excel → pandas → SQL → BI → stats → capstone. Missing: data cleaning at scale, Excel modelling depth, more practice |
 | Data Storytelling | 8 | 4 | **B-** | Strong teachers (Knaflic, HBR, TED-Ed, Duarte). Missing: slide craft, executive briefing drills |
-| Graphic Design & Brand Identity | 10 | 6 | **C+** | Good Canva/type/logo coverage. Missing: colour theory in depth, grids & layout systems, print production, portfolio craft |
+| Graphic Design & Brand Identity | **25** | **9** | **A-** | **REBUILT as a full course:** fundamentals → colour systems → type scale & typesetting → logo process → vector craft → grids → print production → social/feed → decks → portfolio, case studies, contracts → capstone. 20 wks / 96 h |
 | Frontend Web Engineering | 7 | 5 | **C** | Missing: HTML depth, CSS architecture, accessibility audit, testing, deployment, project work |
 | Product & UX Design | 6 | 4 | **C** | Missing: wireframing, prototyping, design systems, handoff, portfolio case study depth |
 | Backend Development | 6 | 4 | **C** | Missing: databases in depth, caching, queues, observability, security hardening, API design |
@@ -26,7 +26,7 @@ Each gets the same shape Cyber now has:
 3. **Lab in every lesson** — a real file, dataset or brief, not just reading
 4. **Capstone** that produces a shippable artefact
 
-### Graphic Design (first in queue)
+### Graphic Design — DONE (25 lessons, 9 modules)
 - Foundation: design vocabulary, colour theory, typography anatomy, grids, file formats and print vs screen
 - Track · Brand Identity: logo process, marks, colour systems, brand guidelines
 - Track · Layout & Print: grids, hierarchy, bleed/margins, press files

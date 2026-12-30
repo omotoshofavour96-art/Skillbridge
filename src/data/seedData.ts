@@ -10222,6 +10222,1587 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'cy-192', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 2 · Chain of Custody and Evidence Handling', summary: 'The paperwork that decides whether your technical work survives court: seizure, hashing, storage and the evidence log.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Cybersecurity & AI Insight', platform: 'YouTube', role: 'Forensics educator',
+      url: 'https://www.youtube.com/watch?v=vimQuaC3RYM',
+      licenseNote: 'Official public YouTube upload · rights stay with Cybersecurity & AI Insight',
+      avatar: avatarDataUri('Cybersecurity & AI Insight'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'vimQuaC3RYM', title: 'Understanding Chain of Custody in Digital Forensics', channel: 'Cybersecurity & AI Insight',
+      url: 'https://www.youtube.com/watch?v=vimQuaC3RYM',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Hash on seizure, hash again on receipt; both hashes go in the log.',
+      'A one-line gap in the custody log can void the evidence.',
+      'Store evidence write-protected and access-controlled, one copy for analysis.',
+    ],
+    readingBody: [
+      'Chain of custody is the unbroken record of who held an item, when, and why. It is boring until it is the reason a case collapses.',
+      'The working pattern: photograph, label, hash, seal, log. Analyse only from a verified copy.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Hash at seizure, hash at receipt. Both go in the log, signed and dated.', es: 'Hash al incautar, hash al recibir. Ambos en el registro.', fr: 'Hachage à la saisie, hachage à la réception. Les deux dans le registre.', yo: 'Hash ní àkókò ìgbàmú, hash ní àkókò gbígbà. Méjèèjì nínú ìwé àkọsílẹ̀.' },
+      },
+      {
+        id: 'c2', time: '11:30', seconds: 690,
+        text: { en: 'One gap in the log can end the case. Write every handover down.', es: 'Un hueco en el registro puede terminar el caso.', fr: 'Une lacune dans le registre peut faire échouer l’affaire.', yo: 'Àlàfo kan nínú ìwé àkọsílẹ̀ lè pa ẹjọ́ náà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy192-q1', prompt: 'What does chain of custody record?',
+        options: [
+          'Only the suspect',
+          'Who held the evidence, when, and why',
+          'The crime',
+          'The tool used',
+        ],
+        correctIndex: 1, explanation: 'It is the provenance of the item.',
+        revisionTopic: 'Custody', revisionLessonId: 'cy-192', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy192-q2', prompt: 'Why hash twice?',
+        options: [
+          'Speed',
+          'To prove the copy is identical to the original',
+          'For storage',
+          'For the report',
+        ],
+        correctIndex: 1, explanation: 'Matching hashes prove integrity.',
+        revisionTopic: 'Hashing', revisionLessonId: 'cy-192', revisionTimestamp: '11:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-193', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 2 · Disk Imaging', summary: 'Making a forensically sound copy with FTK Imager or dd: write blockers, verification and what to do when imaging fails.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'CyberForge Academy', platform: 'YouTube', role: 'Digital forensics instructor',
+      url: 'https://www.youtube.com/watch?v=IV56EzCeamQ',
+      licenseNote: 'Official public YouTube upload · rights stay with CyberForge Academy',
+      avatar: avatarDataUri('CyberForge Academy'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'IV56EzCeamQ', title: 'Creating a Disk Image with FTK Imager', channel: 'CyberForge Academy',
+      url: 'https://www.youtube.com/watch?v=IV56EzCeamQ',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Never analyse the original; image first, verify the hash, work on the copy.',
+      'Use a hardware write blocker when the source is physical.',
+      'Record the tool, version and settings in your notes.',
+    ],
+    readingBody: [
+      'An image is a bit-for-bit copy including slack space and deleted content — things a normal file copy loses.',
+      'Verification hashes (MD5 and SHA-256) are computed by the tool and must match the source hash.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Image first, verify the hash, then work only on the copy.', es: 'Imagen primero, verifica el hash, trabaja solo en la copia.', fr: 'Imagez d’abord, vérifiez le hachage, travaillez sur la copie.', yo: 'Ṣe àwòrán kọ́kọ́, ṣàyẹ̀wò hash, ṣiṣẹ́ lórí ẹ̀dà nìkan.' },
+      },
+      {
+        id: 'c2', time: '13:50', seconds: 830,
+        text: { en: 'Slack space and deleted content only exist in a full image, not a file copy.', es: 'El espacio slack solo existe en una imagen completa.', fr: 'L’espace résiduel n’existe que dans une image complète.', yo: 'Àyè àṣẹ́kù wà nínú àwòrán kíkún nìkan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy193-q1', prompt: 'What must you analyse?',
+        options: [
+          'The original disk',
+          'A verified image copy',
+          'A file copy',
+          'A screenshot',
+        ],
+        correctIndex: 1, explanation: 'Originals stay untouched.',
+        revisionTopic: 'Imaging', revisionLessonId: 'cy-193', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy193-q2', prompt: 'What does a file copy lose?',
+        options: [
+          'File names',
+          'Slack space and deleted content',
+          'Permissions only',
+          'Timestamps only',
+        ],
+        correctIndex: 1, explanation: 'Only a full image preserves those.',
+        revisionTopic: 'Evidence', revisionLessonId: 'cy-193', revisionTimestamp: '13:50',
+      },
+    ],
+  },
+  {
+    id: 'cy-194', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 3 · File Systems and NTFS Artifacts', summary: 'How NTFS records a file: the MFT, timestamps, alternate data streams, and what $UsnJrnl remembers.', durationMinutes: 28,
+    format: 'Video class',
+    creator: {
+      name: '13Cubed', platform: 'YouTube', role: 'Forensics researcher',
+      url: 'https://www.youtube.com/watch?v=l4IphrAjzeY',
+      licenseNote: 'Official public YouTube upload · rights stay with 13Cubed',
+      avatar: avatarDataUri('13Cubed'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'l4IphrAjzeY', title: 'Anatomy of an NTFS FILE Record', channel: '13Cubed',
+      url: 'https://www.youtube.com/watch?v=l4IphrAjzeY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Every file has an MFT record with timestamps that can survive deletion.',
+      'The $UsnJrnl is a change journal — a timeline of file activity in itself.',
+      'Alternate data streams hide data invisibly in Explorer.',
+    ],
+    readingBody: [
+      'NTFS stores metadata in the Master File Table: four timestamps, size, and the attributes of the file.',
+      'Because MFT records persist after a file is deleted, they often prove a file existed even when its contents are gone.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'The MFT is the index of every file. Read it and you read the disk’s memory.', es: 'La MFT es el índice de cada archivo.', fr: 'La MFT est l’index de chaque fichier.', yo: 'MFT ni àtẹ̀jáde gbogbo fáìlì.' },
+      },
+      {
+        id: 'c2', time: '15:20', seconds: 920,
+        text: { en: 'Deleted does not mean gone. The MFT entry often remains with timestamps intact.', es: 'Borrado no significa desaparecido.', fr: 'Supprimé ne veut pas dire effacé.', yo: 'Píparẹ́ kò túmọ̀ sí pípòórá.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy194-q1', prompt: 'What does the MFT hold?',
+        options: [
+          'File contents only',
+          'A record per file with metadata and timestamps',
+          'Passwords',
+          'Network logs',
+        ],
+        correctIndex: 1, explanation: 'Metadata is the value.',
+        revisionTopic: 'NTFS', revisionLessonId: 'cy-194', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy194-q2', prompt: 'What does $UsnJrnl record?',
+        options: [
+          'Emails',
+          'File system changes over time',
+          'Memory',
+          'Browser history',
+        ],
+        correctIndex: 1, explanation: 'It is a change journal.',
+        revisionTopic: 'Artifacts', revisionLessonId: 'cy-194', revisionTimestamp: '15:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-195', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 3 · Windows Registry and Program Execution', summary: 'Shellbags, UserAssist, Prefetch, ShimCache and Amcache: proving what ran and what was opened, even if deleted.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'HAWK EYE FORENSIC', platform: 'YouTube', role: 'Forensics instructor',
+      url: 'https://www.youtube.com/watch?v=oPRDygKBCO8',
+      licenseNote: 'Official public YouTube upload · rights stay with HAWK EYE FORENSIC',
+      avatar: avatarDataUri('HAWK EYE FORENSIC'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'oPRDygKBCO8', title: 'What Is a ShellBags Artifact? Registry forensics', channel: 'HAWK EYE FORENSIC',
+      url: 'https://www.youtube.com/watch?v=oPRDygKBCO8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Prefetch proves execution; Amcache and ShimCache support it.',
+      'Shellbags prove a folder was browsed — even on removed USB drives.',
+      'Corroborate two artifacts before you state a conclusion.',
+    ],
+    readingBody: [
+      'Windows leaves multiple execution trails because different subsystems record for their own reasons. That redundancy is a gift to investigators.',
+      'A single artifact is a hint. Two agreeing artifacts with consistent timestamps is a finding.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Prefetch proves it ran. Shellbags prove it was opened. Different questions.', es: 'Prefetch prueba que se ejecutó. Shellbags que se abrió.', fr: 'Prefetch prouve l’exécution. Shellbags prouvent l’ouverture.', yo: 'Prefetch ń fi hàn pé ó ṣiṣẹ́. Shellbags ń fi hàn pé wọ́n ṣí i.' },
+      },
+      {
+        id: 'c2', time: '14:40', seconds: 880,
+        text: { en: 'Never conclude from one artifact. Two agreeing sources is a finding.', es: 'Nunca concluyas con un solo artefacto.', fr: 'Ne concluez jamais sur un seul artefact.', yo: 'Má ṣe parí lórí ẹ̀rí kan ṣoṣo.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy195-q1', prompt: 'What does Prefetch indicate?',
+        options: [
+          'A file was downloaded',
+          'A program executed',
+          'A user logged in',
+          'A USB was inserted',
+        ],
+        correctIndex: 1, explanation: 'Execution evidence.',
+        revisionTopic: 'Prefetch', revisionLessonId: 'cy-195', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy195-q2', prompt: 'Why corroborate artifacts?',
+        options: [
+          'For speed',
+          'Single artifacts mislead; agreeing sources are reliable',
+          'For the report length',
+          'Because tools differ',
+        ],
+        correctIndex: 1, explanation: 'Corroboration is the standard.',
+        revisionTopic: 'Method', revisionLessonId: 'cy-195', revisionTimestamp: '14:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-196', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 3 · Browser and Web Activity Forensics', summary: 'History, downloads, autofill, cookies and cached pages: reconstructing what a user actually did online.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'DARK ARMY', platform: 'YouTube', role: 'Forensics tutorial channel',
+      url: 'https://www.youtube.com/watch?v=qVuK_T2UoPQ',
+      licenseNote: 'Official public YouTube upload · rights stay with DARK ARMY',
+      avatar: avatarDataUri('DARK ARMY'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'qVuK_T2UoPQ', title: 'Browser Forensics on Browsing History', channel: 'DARK ARMY',
+      url: 'https://www.youtube.com/watch?v=qVuK_T2UoPQ',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Browser databases are SQLite — copy them before opening, or they change.',
+      'Downloads, searches and form data each live in separate tables.',
+      'Incognito is not invisible; artifacts still exist on disk.',
+    ],
+    readingBody: [
+      'Browsers store an extraordinary amount of behavioural data in a handful of SQLite files per profile.',
+      'Opening a live database modifies it, so always copy the file plus its -wal and -shm companions.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Copy the SQLite database first. Opening it live changes the evidence.', es: 'Copia la base SQLite primero.', fr: 'Copiez d’abord la base SQLite.', yo: 'Da àkójọpọ̀ SQLite kọ́kọ́.' },
+      },
+      {
+        id: 'c2', time: '11:10', seconds: 670,
+        text: { en: 'Downloads, searches and autofill sit in separate tables. Query each.', es: 'Descargas, búsquedas y autocompletado en tablas separadas.', fr: 'Téléchargements, recherches et saisie auto dans des tables séparées.', yo: 'Àwọn ìgbàsílẹ̀, ìwádìí àti àdáṣe wà ní tabili ọ̀tọ̀ọ̀tọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy196-q1', prompt: 'Why copy the database before opening it?',
+        options: [
+          'Speed',
+          'Live opening alters the file',
+          'To save space',
+          'For the hash',
+        ],
+        correctIndex: 1, explanation: 'Forensic soundness.',
+        revisionTopic: 'Browsers', revisionLessonId: 'cy-196', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy196-q2', prompt: 'Where are downloads recorded?',
+        options: [
+          'History table',
+          'A separate downloads table',
+          'Cookies',
+          'Prefetch',
+        ],
+        correctIndex: 1, explanation: 'Each artefact has its own table.',
+        revisionTopic: 'Artifacts', revisionLessonId: 'cy-196', revisionTimestamp: '11:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-197', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 4 · Timeline Analysis', summary: 'Turning thousands of artifacts into one ordered story with Plaso/log2timeline, and filtering to the hour that matters.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: '13Cubed', platform: 'YouTube', role: 'Forensics researcher',
+      url: 'https://www.youtube.com/watch?v=sAvyRwOmE10',
+      licenseNote: 'Official public YouTube upload · rights stay with 13Cubed',
+      avatar: avatarDataUri('13Cubed'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'sAvyRwOmE10', title: 'Getting Started with Plaso and log2timeline', channel: '13Cubed',
+      url: 'https://www.youtube.com/watch?v=sAvyRwOmE10',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A supertimeline puts every artifact in one chronological table.',
+      'Filter by the window of interest; the whole timeline is unreadable.',
+      'The story is the sequence: what happened first, and what it caused.',
+    ],
+    readingBody: [
+      'Timeline analysis converts scattered artifacts into a narrative a non-technical reader can follow.',
+      'The most common mistake is analysing artifacts one by one and never seeing that the USB was inserted three minutes before the file was copied.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One timeline, every artifact, sorted. Then filter to the hour that matters.', es: 'Una línea de tiempo con todos los artefactos, luego filtra.', fr: 'Une chronologie de tous les artefacts, puis filtrez.', yo: 'Àkókò kan, gbogbo ẹ̀rí, lẹ́yìn náà yàn wákàtí pàtàkì.' },
+      },
+      {
+        id: 'c2', time: '13:30', seconds: 810,
+        text: { en: 'The finding is the order. USB in, then copy, then delete — that is the story.', es: 'El hallazgo es el orden.', fr: 'La découverte, c’est l’ordre.', yo: 'Ìwárí ni ìtòlẹ́sẹẹsẹ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy197-q1', prompt: 'What is a supertimeline?',
+        options: [
+          'A backup',
+          'All artifacts merged chronologically',
+          'A log file',
+          'A report',
+        ],
+        correctIndex: 1, explanation: 'One ordered table.',
+        revisionTopic: 'Timeline', revisionLessonId: 'cy-197', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy197-q2', prompt: 'Why filter the timeline?',
+        options: [
+          'To hide evidence',
+          'Full timelines are unreadable; narrow windows reveal sequence',
+          'To save disk',
+          'Because tools require it',
+        ],
+        correctIndex: 1, explanation: 'Focus reveals causality.',
+        revisionTopic: 'Analysis', revisionLessonId: 'cy-197', revisionTimestamp: '13:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-198', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 4 · Memory Forensics Deep Dive', summary: 'Working with memory captures: processes, injected code, network connections and credentials in RAM with Volatility.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'CyDig Cyber Security', platform: 'YouTube', role: 'DFIR educator',
+      url: 'https://www.youtube.com/watch?v=s-CdI4mn9B0',
+      licenseNote: 'Official public YouTube upload · rights stay with CyDig Cyber Security',
+      avatar: avatarDataUri('CyDig Cyber Security'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 's-CdI4mn9B0', title: 'Volatility 3 installation, plugins and symbol tables', channel: 'CyDig Cyber Security',
+      url: 'https://www.youtube.com/watch?v=s-CdI4mn9B0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Memory holds what disk never records: running processes, keys, live connections.',
+      'Match every finding to a hash, a process ID and a path.',
+      'Capture memory first on live systems — it disappears on shutdown.',
+    ],
+    readingBody: [
+      'Volatility plugins answer specific questions: pslist and pstree for processes, netscan for connections, malfind for injected code.',
+      'The order of volatility — memory before disk before logs — is the rule for live response.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Memory before disk. Powering off destroys the most valuable evidence.', es: 'Memoria antes que disco. Apagar destruye la evidencia.', fr: 'La mémoire avant le disque. Éteindre détruit la preuve.', yo: 'Ìrántí ṣáájú díísìkì. Pípa ẹ̀rọ pa ẹ̀rí run.' },
+      },
+      {
+        id: 'c2', time: '14:10', seconds: 850,
+        text: { en: 'malfind finds injected code: unbacked executable memory in a running process.', es: 'malfind encuentra código inyectado.', fr: 'malfind trouve le code injecté.', yo: 'malfind ń wá kóòdù tí wọ́n fi sínú ètò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy198-q1', prompt: 'What is the order of volatility?',
+        options: [
+          'Disk, logs, memory',
+          'Memory, disk, logs',
+          'Logs, disk, memory',
+          'Any order',
+        ],
+        correctIndex: 1, explanation: 'Most fragile first.',
+        revisionTopic: 'Memory', revisionLessonId: 'cy-198', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy198-q2', prompt: 'What does malfind detect?',
+        options: [
+          'Deleted files',
+          'Injected code in process memory',
+          'USB history',
+          'Registry keys',
+        ],
+        correctIndex: 1, explanation: 'Unbacked executable memory.',
+        revisionTopic: 'Plugins', revisionLessonId: 'cy-198', revisionTimestamp: '14:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-199', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 4 · Mobile Forensics', summary: 'Extracting and reading Android and iOS data: logical vs physical, ADB, backups, and the encryption wall.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Fresh Forensics', platform: 'YouTube', role: 'Mobile forensics practitioner',
+      url: 'https://www.youtube.com/watch?v=hICezC7mI68',
+      licenseNote: 'Official public YouTube upload · rights stay with Fresh Forensics',
+      avatar: avatarDataUri('Fresh Forensics'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'hICezC7mI68', title: 'Android Forensics: Using ADB to Dig into Your Phone', channel: 'Fresh Forensics',
+      url: 'https://www.youtube.com/watch?v=hICezC7mI68',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Logical extraction is the common case; physical extraction often needs specialist hardware.',
+      'ADB pull and app databases reveal messages, locations and app usage.',
+      'Modern devices are encrypted — lawful access usually means credentials or a backup.',
+    ],
+    readingBody: [
+      'Mobile devices hold more personal context than laptops: location, messages, health, and app-level activity.',
+      'Where physical extraction is blocked, investigators work with backups, cloud accounts, and app-specific databases.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Logical versus physical extraction. Know which one your tool can actually do.', es: 'Extracción lógica versus física.', fr: 'Extraction logique ou physique.', yo: 'Ìyọkúrò lọ́nà ọ̀rọ̀ tàbí ti ara.' },
+      },
+      {
+        id: 'c2', time: '12:20', seconds: 740,
+        text: { en: 'Backups and app databases are the practical route on encrypted phones.', es: 'Las copias de seguridad son la ruta práctica.', fr: 'Les sauvegardes sont la voie pratique.', yo: 'Àwọn àdàkọ ìpamọ́ ni ọ̀nà tí ó wúlò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy199-q1', prompt: 'Which extraction is most common?',
+        options: [
+          'Physical',
+          'Logical',
+          'Chip-off',
+          'Cloud only',
+        ],
+        correctIndex: 1, explanation: 'Logical covers most cases.',
+        revisionTopic: 'Mobile', revisionLessonId: 'cy-199', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy199-q2', prompt: 'What limits mobile extraction?',
+        options: [
+          'Screen size',
+          'Device encryption',
+          'Battery',
+          'Wi-Fi',
+        ],
+        correctIndex: 1, explanation: 'Encryption is the wall.',
+        revisionTopic: 'Encryption', revisionLessonId: 'cy-199', revisionTimestamp: '12:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-200', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 4 · Network Forensics', summary: 'Reading packet captures and flow logs to reconstruct an intrusion: what to filter, what to keep, what proves exfiltration.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Dr. K Cybersecurity', platform: 'YouTube', role: 'SOC and forensics instructor',
+      url: 'https://www.youtube.com/watch?v=xl56QIsMoTQ',
+      licenseNote: 'Official public YouTube upload · rights stay with Dr. K Cybersecurity',
+      avatar: avatarDataUri('Dr. K Cybersecurity'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'xl56QIsMoTQ', title: 'How SOC Analysts Investigate Network Traffic', channel: 'Dr. K Cybersecurity',
+      url: 'https://www.youtube.com/watch?v=xl56QIsMoTQ',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Filter by host and protocol, not by scrolling.',
+      'Follow the stream to reconstruct a session in readable text.',
+      'Bytes out to an unfamiliar host is the exfiltration question.',
+    ],
+    readingBody: [
+      'Network evidence shows the movement that endpoint logs miss: lateral connections, beaconing, and data leaving.',
+      'Flow records answer "who talked to whom, how much" cheaply; packet captures answer "what exactly was said".',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Filter by host and protocol. Scrolling a capture is not analysis.', es: 'Filtra por host y protocolo.', fr: 'Filtrez par hôte et protocole.', yo: 'Yàn nípa host àti protocol.' },
+      },
+      {
+        id: 'c2', time: '12:40', seconds: 760,
+        text: { en: 'Follow the stream. Readable text is what convinces a reader.', es: 'Sigue el flujo para leer la sesión.', fr: 'Suivez le flux pour lire la session.', yo: 'Tẹ̀lé ìṣàn náà kí o lè kà á.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy200-q1', prompt: 'What do flow records answer?',
+        options: [
+          'Packet contents',
+          'Who talked to whom and how much',
+          'Passwords',
+          'File names',
+        ],
+        correctIndex: 1, explanation: 'Flows are metadata.',
+        revisionTopic: 'Flows', revisionLessonId: 'cy-200', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy200-q2', prompt: 'Which question suggests exfiltration?',
+        options: [
+          'Who logged in',
+          'Large outbound bytes to an unfamiliar host',
+          'Which port is open',
+          'When was patched',
+        ],
+        correctIndex: 1, explanation: 'Volume out is the signal.',
+        revisionTopic: 'Exfiltration', revisionLessonId: 'cy-200', revisionTimestamp: '12:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-201', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 5 · Anti-Forensics and Data Recovery', summary: 'What attackers do to erase themselves — timestomping, wiping, log clearing — and how carving recovers what survived.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'WP Forensics', platform: 'YouTube', role: 'Forensics training',
+      url: 'https://www.youtube.com/watch?v=ekzbN5nb0h0',
+      licenseNote: 'Official public YouTube upload · rights stay with WP Forensics',
+      avatar: avatarDataUri('WP Forensics'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'ekzbN5nb0h0', title: 'Defeating Anti-Forensics Techniques', channel: 'WP Forensics',
+      url: 'https://www.youtube.com/watch?v=ekzbN5nb0h0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Absence of evidence is itself evidence: a cleared log is a finding.',
+      'Timestomping leaves inconsistencies between $STANDARD_INFORMATION and $FILE_NAME.',
+      'Carving recovers files from unallocated space by signature, not by index.',
+    ],
+    readingBody: [
+      'Anti-forensics raises cost and effort but rarely achieves silence: wipers miss slack space, and log clearing is logged.',
+      'File carving searches raw bytes for known headers and footers, which is why a deleted JPEG can be rebuilt from an image.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'A cleared log is a finding. Nobody deletes the security log by accident.', es: 'Un registro borrado es un hallazgo.', fr: 'Un journal effacé est une découverte.', yo: 'Àkọsílẹ̀ tí a pa ni ìwárí.' },
+      },
+      {
+        id: 'c2', time: '10:30', seconds: 630,
+        text: { en: 'Timestomping is detectable: two timestamp sets that disagree.', es: 'El timestomping se detecta: dos conjuntos de fechas que no coinciden.', fr: 'Le timestomping se détecte : deux jeux d’horodatages incohérents.', yo: 'Timestomping ń hàn: ọjọ́ méjì tí kò bá ara wọn mu.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy201-q1', prompt: 'How is a missing log treated?',
+        options: [
+          'As bad luck',
+          'As evidence of tampering',
+          'As a tool bug',
+          'As irrelevant',
+        ],
+        correctIndex: 1, explanation: 'Deliberate absence is a finding.',
+        revisionTopic: 'Anti-forensics', revisionLessonId: 'cy-201', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy201-q2', prompt: 'What does file carving use?',
+        options: [
+          'File index',
+          'Known signatures in raw bytes',
+          'Timestamps',
+          'Registry',
+        ],
+        correctIndex: 1, explanation: 'Signature-based recovery.',
+        revisionTopic: 'Carving', revisionLessonId: 'cy-201', revisionTimestamp: '10:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-202', pathwayId: 'cybersecurity', moduleId: 'cy-t10',
+    title: 'Level 5 · The Forensic Report and Testimony', summary: 'Writing findings a court and a client can both follow: methodology, findings, limitations, and defending your work under challenge.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Joseph H. Schuessler', platform: 'YouTube', role: 'Forensics academic',
+      url: 'https://www.youtube.com/watch?v=fc2HSR8gghI',
+      licenseNote: 'Official public YouTube upload · rights stay with Joseph H. Schuessler',
+      avatar: avatarDataUri('Joseph H. Schuessler'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'fc2HSR8gghI', title: 'Writing Digital Forensics Reports', channel: 'Joseph H. Schuessler',
+      url: 'https://www.youtube.com/watch?v=fc2HSR8gghI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Structure: scope, methodology, findings, limitations, conclusion.',
+      'State what you can prove, and state the limits of what you cannot.',
+      'Every finding cites the artifact and the tool version that produced it.',
+    ],
+    readingBody: [
+      'A report is the deliverable. Technical brilliance that cannot be read or defended is worth little.',
+      'Write for two readers at once: the client who needs the story, and the opposing expert who will attack your method.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Scope, method, findings, limitations, conclusion. In that order.', es: 'Alcance, método, hallazgos, limitaciones, conclusión.', fr: 'Périmètre, méthode, constats, limites, conclusion.', yo: 'Ìwọ̀n, ọ̀nà, ìwárí, ààlà, ìparí.' },
+      },
+      {
+        id: 'c2', time: '12:50', seconds: 770,
+        text: { en: 'State your limits. Admitting a gap protects the finding you do have.', es: 'Declara tus límites.', fr: 'Énoncez vos limites.', yo: 'Sọ àwọn ààlà rẹ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy202-q1', prompt: 'What structure does a report follow?',
+        options: [
+          'Tools, then logs',
+          'Scope, methodology, findings, limitations, conclusion',
+          'Only a conclusion',
+          'A summary',
+        ],
+        correctIndex: 1, explanation: 'Structure makes it defensible.',
+        revisionTopic: 'Reporting', revisionLessonId: 'cy-202', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy202-q2', prompt: 'Why state limitations?',
+        options: [
+          'To fill pages',
+          'It protects the credibility of the findings you do have',
+          'Because lawyers ask',
+          'For billing',
+        ],
+        correctIndex: 1, explanation: 'Candour survives cross-examination.',
+        revisionTopic: 'Testimony', revisionLessonId: 'cy-202', revisionTimestamp: '12:50',
+      },
+    ],
+  },
+  {
+    id: 'gd-103', pathwayId: 'graphic-design', moduleId: 'gd-m1',
+    title: 'Level 1 · The Core Design Principles', summary: 'Contrast, repetition, alignment, proximity and balance — the five rules that make a layout look intentional rather than accidental.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Gareth David Studio', platform: 'YouTube', role: 'Design educator',
+      url: 'https://www.youtube.com/watch?v=iQl8JLMzFBM',
+      licenseNote: 'Official public YouTube upload · rights stay with Gareth David Studio',
+      avatar: avatarDataUri('Gareth David Studio'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'iQl8JLMzFBM', title: 'The CORE Design Principles Every Designer Must Know', channel: 'Gareth David Studio',
+      url: 'https://www.youtube.com/watch?v=iQl8JLMzFBM',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Every layout decision should serve contrast, repetition, alignment, proximity or balance.',
+      'Proximity groups meaning: things that belong together sit together.',
+      'Balance can be symmetrical (formal) or asymmetrical (dynamic) — choose deliberately.',
+    ],
+    readingBody: [
+      'The principles are not decoration rules; they are how the eye decides what to read first, second and third.',
+      'When a design feels "off" and you cannot say why, one of the five principles is being broken.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Five principles: contrast, repetition, alignment, proximity, balance. Every choice serves one.', es: 'Cinco principios: contraste, repetición, alineación, proximidad, equilibrio.', fr: 'Cinq principes : contraste, répétition, alignement, proximité, équilibre.', yo: 'Ìlànà márùn-ún: ìyàtọ̀, àtúnṣe, ìlà-ìgbese, ìsúnmọ́, ìdọ́gba.' },
+      },
+      {
+        id: 'c2', time: '13:10', seconds: 790,
+        text: { en: 'Proximity creates meaning. Move two items apart and their relationship changes.', es: 'La proximidad crea significado.', fr: 'La proximité crée le sens.', yo: 'Ìsúnmọ́ ń dá ìtumọ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd103-q1', prompt: 'Which principle groups related items?',
+        options: [
+          'Contrast',
+          'Proximity',
+          'Repetition',
+          'Balance',
+        ],
+        correctIndex: 1, explanation: 'Grouping is proximity.',
+        revisionTopic: 'Principles', revisionLessonId: 'gd-103', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd103-q2', prompt: 'Asymmetrical balance feels…',
+        options: [
+          'Formal and static',
+          'Dynamic and modern',
+          'Unfinished',
+          'Accessible',
+        ],
+        correctIndex: 1, explanation: 'Weight off-centre creates energy.',
+        revisionTopic: 'Balance', revisionLessonId: 'gd-103', revisionTimestamp: '13:10',
+      },
+    ],
+  },
+  {
+    id: 'gd-104', pathwayId: 'graphic-design', moduleId: 'gd-m1',
+    title: 'Level 1 · Elements of Visual Design', summary: 'Line, shape, form, texture, space and colour as raw material — and how to choose between them on purpose.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'DQ Labs', platform: 'YouTube', role: 'Design instructor',
+      url: 'https://www.youtube.com/watch?v=SFF3SPE3BQI',
+      licenseNote: 'Official public YouTube upload · rights stay with DQ Labs',
+      avatar: avatarDataUri('DQ Labs'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'SFF3SPE3BQI', title: 'Design Principles: Visual Elements of Graphic Design', channel: 'DQ Labs',
+      url: 'https://www.youtube.com/watch?v=SFF3SPE3BQI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Line directs attention; shape creates identity; space creates emphasis.',
+      'White space is an element, not leftover room.',
+      'Fewer elements used well beats many elements used vaguely.',
+    ],
+    readingBody: [
+      'Elements are the vocabulary; principles are the grammar. Learn the vocabulary before composing sentences.',
+      'Negative space is what makes a logo memorable — the arrow in FedEx exists because of space, not because of a drawn arrow.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Line, shape, form, texture, space, colour. These are your raw materials.', es: 'Línea, forma, volumen, textura, espacio, color.', fr: 'Ligne, forme, volume, texture, espace, couleur.', yo: 'Ìlà, ìrísí, ìwọ̀n, ìfarahàn, àyè, àwọ̀.' },
+      },
+      {
+        id: 'c2', time: '10:20', seconds: 620,
+        text: { en: 'White space is not empty. It is what gives the other elements importance.', es: 'El espacio en blanco no está vacío.', fr: 'L’espace blanc n’est pas vide.', yo: 'Àyè funfun kò ṣófo.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd104-q1', prompt: 'What does negative space do?',
+        options: [
+          'Wastes room',
+          'Creates emphasis and memorability',
+          'Fills the page',
+          'Adds texture',
+        ],
+        correctIndex: 1, explanation: 'Space is an active element.',
+        revisionTopic: 'Space', revisionLessonId: 'gd-104', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd104-q2', prompt: 'What are the elements?',
+        options: [
+          'Rules',
+          'Raw materials of design',
+          'Software tools',
+          'Formats',
+        ],
+        correctIndex: 1, explanation: 'Principles are the grammar.',
+        revisionTopic: 'Elements', revisionLessonId: 'gd-104', revisionTimestamp: '10:20',
+      },
+    ],
+  },
+  {
+    id: 'gd-202', pathwayId: 'graphic-design', moduleId: 'gd-m2',
+    title: 'Level 2 · Colour Theory in Depth', summary: 'Hue, saturation, value, harmony schemes and the psychology that actually holds up — without the myths.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'pikat', platform: 'YouTube', role: 'Design educator',
+      url: 'https://www.youtube.com/watch?v=akVAWghc_KE',
+      licenseNote: 'Official public YouTube upload · rights stay with pikat',
+      avatar: avatarDataUri('pikat'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'akVAWghc_KE', title: 'Color theory explained', channel: 'pikat',
+      url: 'https://www.youtube.com/watch?v=akVAWghc_KE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Value (lightness) does more for readability than hue.',
+      'Harmony schemes: complementary, analogous, triadic, split-complementary.',
+      'Warm advances, cool recedes — useful for depth and focus.',
+    ],
+    readingBody: [
+      'Colour is relative: the same grey looks warm next to blue and cool next to orange.',
+      'Cultural meaning varies enormously; in Nigeria, for instance, colour associations differ sharply from Western conventions. Test with the actual audience.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Value first, hue second. A palette that fails on lightness fails on screen and in print.', es: 'Primero el valor, luego el tono.', fr: 'La valeur d’abord, la teinte ensuite.', yo: 'Ìwọ̀n kọ́kọ́, àwọ̀ lẹ́yìn.' },
+      },
+      {
+        id: 'c2', time: '14:30', seconds: 870,
+        text: { en: 'Complementary pairs shout, analogous families whisper. Match the scheme to the message.', es: 'Los complementarios gritan, los análogos susurran.', fr: 'Les complémentaires crient, les analogues chuchotent.', yo: 'Àwọn àwọ̀ ìtakora ń kígbe, àwọn ìsúnmọ́ ń sọ̀rọ̀ kẹ́lẹ́kẹ́lẹ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd202-q1', prompt: 'What matters most for readability?',
+        options: [
+          'Hue',
+          'Value and contrast',
+          'Saturation',
+          'Brand colour',
+        ],
+        correctIndex: 1, explanation: 'Lightness contrast drives legibility.',
+        revisionTopic: 'Colour', revisionLessonId: 'gd-202', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd202-q2', prompt: 'Which scheme uses neighbours on the wheel?',
+        options: [
+          'Complementary',
+          'Analogous',
+          'Triadic',
+          'Monochromatic',
+        ],
+        correctIndex: 1, explanation: 'Neighbours = analogous.',
+        revisionTopic: 'Harmony', revisionLessonId: 'gd-202', revisionTimestamp: '14:30',
+      },
+    ],
+  },
+  {
+    id: 'gd-203', pathwayId: 'graphic-design', moduleId: 'gd-m2',
+    title: 'Level 2 · Building a Colour System', summary: 'Studio: turning taste into a documented palette — primary, secondary, neutrals, semantic colours and the 60-30-10 rule.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Brand designer',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Define roles, not just colours: primary, secondary, accent, neutrals, success/warning/error.',
+      'Neutrals carry the interface; they need more shades than you think — usually 6-9.',
+      'Document hex, and check every pair at large and small sizes.',
+    ],
+    readingBody: [
+      'A colour system is a decision made once so it does not have to be made again on every screen or poster.',
+      'Contrast should be measured with a tool, not judged by eye. Anything under 4.5:1 fails body text.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Name the role, not the colour. "Primary action" survives a rebrand; "blue" does not.', es: 'Nombra el rol, no el color.', fr: 'Nommez le rôle, pas la couleur.', yo: 'Sọ ipa, kì í ṣe àwọ̀.' },
+      },
+      {
+        id: 'c2', time: '10:40', seconds: 640,
+        text: { en: 'Neutrals do 80% of the work. Build a ramp of six to nine steps.', es: 'Los neutros hacen el 80% del trabajo.', fr: 'Les neutres font 80 % du travail.', yo: 'Àwọn àwọ̀ àárín ń ṣe iṣẹ́ 80%.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd203-q1', prompt: 'Why name colours by role?',
+        options: [
+          'For fun',
+          'Roles survive rebrands and communicate intent',
+          'To save hex codes',
+          'Because clients ask',
+        ],
+        correctIndex: 1, explanation: 'Intent is the durable part.',
+        revisionTopic: 'Systems', revisionLessonId: 'gd-203', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd203-q2', prompt: 'What contrast ratio is the usual minimum for body text?',
+        options: [
+          '1.5:1',
+          '3:1',
+          '4.5:1',
+          '10:1',
+        ],
+        correctIndex: 1, explanation: '4.5:1 is the WCAG AA body-text threshold.',
+        revisionTopic: 'Accessibility', revisionLessonId: 'gd-203', revisionTimestamp: '10:40',
+      },
+    ],
+  },
+  {
+    id: 'gd-303', pathwayId: 'graphic-design', moduleId: 'gd-m3',
+    title: 'Level 2 · Building a Type Scale', summary: 'Choosing sizes that relate to each other — modular scales, line height, and why five sizes beat fifteen.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'DesignSpo', platform: 'YouTube', role: 'Design educator',
+      url: 'https://www.youtube.com/watch?v=AXpxZMRM1EY',
+      licenseNote: 'Official public YouTube upload · rights stay with DesignSpo',
+      avatar: avatarDataUri('DesignSpo'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'AXpxZMRM1EY', title: 'The Ultimate Guide to Typography for Beginners', channel: 'DesignSpo',
+      url: 'https://www.youtube.com/watch?v=AXpxZMRM1EY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Use a modular scale (1.25 or 1.333) so every size relates to the last.',
+      'Body text usually sits at 16-18px on screen with 1.5-1.6 line height.',
+      'Limit yourself to five or six sizes in one design.',
+    ],
+    readingBody: [
+      'A type scale is what stops a design from looking like fifteen unrelated decisions.',
+      'Line height shrinks as type grows: large headings need tighter leading, body text needs looser.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Pick one ratio — 1.25 — and multiply. The scale decides the sizes, not your mood.', es: 'Elige una proporción y multiplica.', fr: 'Choisissez un ratio et multipliez.', yo: 'Yan ìwọ̀n kan, kí o sì pọ̀ si.' },
+      },
+      {
+        id: 'c2', time: '11:50', seconds: 710,
+        text: { en: 'Big type needs tighter leading. Body text needs room to breathe.', es: 'La letra grande necesita interlineado más ajustado.', fr: 'Les grands caractères demandent une interligne serrée.', yo: 'Ọ̀rọ̀ ńlá nílò ààyè kékeré. Ọ̀rọ̀ kékeré nílò ààyè ńlá.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd303-q1', prompt: 'Why a modular scale?',
+        options: [
+          'It is trendy',
+          'Every size relates mathematically to the others',
+          'It saves time',
+          'It suits all fonts',
+        ],
+        correctIndex: 1, explanation: 'Relationships create rhythm.',
+        revisionTopic: 'Typography', revisionLessonId: 'gd-303', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd303-q2', prompt: 'What happens to line height as type grows?',
+        options: [
+          'It increases',
+          'It tightens',
+          'It stays the same',
+          'It disappears',
+        ],
+        correctIndex: 1, explanation: 'Large type needs proportionally less leading.',
+        revisionTopic: 'Leading', revisionLessonId: 'gd-303', revisionTimestamp: '11:50',
+      },
+    ],
+  },
+  {
+    id: 'gd-304', pathwayId: 'graphic-design', moduleId: 'gd-m3',
+    title: 'Level 2 · Kerning, Tracking and Leading', summary: 'The three spacing controls that separate amateur from professional typesetting, with the rules you can apply immediately.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Envato', platform: 'YouTube', role: 'Design education channel',
+      url: 'https://www.youtube.com/watch?v=wn4gBoAzTmA',
+      licenseNote: 'Official public YouTube upload · rights stay with Envato',
+      avatar: avatarDataUri('Envato'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'wn4gBoAzTmA', title: 'Typography: What is Kerning, Tracking and Leading?', channel: 'Envato',
+      url: 'https://www.youtube.com/watch?v=wn4gBoAzTmA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Kerning is space between two letters; tracking is space across a range; leading is space between lines.',
+      'Track out capitals and small text; never track out lowercase body text.',
+      'Always fix the pair between awkward letters: AV, To, WA, LT.',
+    ],
+    readingBody: [
+      'Spacing errors are the fastest tell of an untrained eye. Fixing them costs minutes and changes everything.',
+      'Trust the shapes over the numbers: optical spacing beats numerical spacing.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Kerning: two letters. Tracking: a whole range. Leading: the lines.', es: 'Kerning: dos letras. Tracking: un rango. Interlineado: las líneas.', fr: 'Crénage : deux lettres. Interlettrage : une plage. Interligne : les lignes.', yo: 'Kerning: lẹ́tà méjì. Tracking: gbogbo ìlà. Leading: àwọn ìlà.' },
+      },
+      {
+        id: 'c2', time: '08:40', seconds: 520,
+        text: { en: 'Fix AV, To, WA by eye. The computer does not see the shapes.', es: 'Corrige AV, To, WA a ojo.', fr: 'Corrigez AV, To, WA à l’œil.', yo: 'Tún AV, To, WA ṣe pẹ̀lú ojú.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd304-q1', prompt: 'What is tracking?',
+        options: [
+          'Space between two letters',
+          'Space across a range of text',
+          'Space between lines',
+          'Font weight',
+        ],
+        correctIndex: 1, explanation: 'Range-level spacing.',
+        revisionTopic: 'Spacing', revisionLessonId: 'gd-304', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd304-q2', prompt: 'When do you track out text?',
+        options: [
+          'Lowercase body copy',
+          'Capitals and small text',
+          'Never',
+          'Only in print',
+        ],
+        correctIndex: 1, explanation: 'All-caps needs air.',
+        revisionTopic: 'Practice', revisionLessonId: 'gd-304', revisionTimestamp: '08:40',
+      },
+    ],
+  },
+  {
+    id: 'gd-403', pathwayId: 'graphic-design', moduleId: 'gd-m4',
+    title: 'Level 3 · The Logo Design Process', summary: 'From brief to delivered mark: research, sketching, vector construction, presentation and the revisions clients actually ask for.', durationMinutes: 28,
+    format: 'Video class',
+    creator: {
+      name: 'Kayla · Brand Identity Coach', platform: 'YouTube', role: 'Brand identity designer',
+      url: 'https://www.youtube.com/watch?v=DxLR2CFFys0',
+      licenseNote: 'Official public YouTube upload · rights stay with Kayla · Brand Identity Coach',
+      avatar: avatarDataUri('Kayla · Brand Identity Coach'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'DxLR2CFFys0', title: 'Logo Masterclass — Full Design Process', channel: 'Kayla · Brand Identity Coach',
+      url: 'https://www.youtube.com/watch?v=DxLR2CFFys0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Sketch without a computer first; twenty rough ideas, then refine three.',
+      'A good mark works at 16px and on a billboard, in one colour, and embroidered.',
+      'Present in context (signage, app icon, packaging), not on a white page.',
+    ],
+    readingBody: [
+      'A logo is not the brand; it is the identifying mark of it. It should be simple because it is reproduced everywhere, from app icons to vehicle wraps.',
+      'Charging by outcome follows from this: research and sketches are the work, not the ten minutes in Illustrator.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Twenty sketches, three refined, one delivered. That is the process, not a treadmill.', es: 'Veinte bocetos, tres refinados, uno entregado.', fr: 'Vingt esquisses, trois raffinées, une livrée.', yo: 'Ogún àwòrán, mẹ́ta tí a tún ṣe, ọ̀kan tí a fúnni.' },
+      },
+      {
+        id: 'c2', time: '16:20', seconds: 980,
+        text: { en: 'Test the mark at 16 pixels, in one colour, embroidered. If it dies, it is not finished.', es: 'Prueba el logo a 16 píxeles y en un solo color.', fr: 'Testez le logo à 16 px, en une seule couleur.', yo: 'Dán àmì náà wò ní 16px, ní àwọ̀ kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd403-q1', prompt: 'How many rough sketches is reasonable?',
+        options: [
+          'One',
+          'Around twenty before refining',
+          'Fifty final logos',
+          'Two',
+        ],
+        correctIndex: 1, explanation: 'Volume first, then refinement.',
+        revisionTopic: 'Process', revisionLessonId: 'gd-403', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd403-q2', prompt: 'What must a mark survive?',
+        options: [
+          'Only print',
+          'Small sizes, one colour, embroidery',
+          'Social media',
+          'Only dark mode',
+        ],
+        correctIndex: 1, explanation: 'Versatility is the test.',
+        revisionTopic: 'Versatility', revisionLessonId: 'gd-403', revisionTimestamp: '16:20',
+      },
+    ],
+  },
+  {
+    id: 'gd-404', pathwayId: 'graphic-design', moduleId: 'gd-m4',
+    title: 'Level 3 · Sketch to Vector in Illustrator', summary: 'Turning a pencil sketch into a clean, editable vector file: pen tool, pathfinder, artboards and export settings.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'Flux Academy', platform: 'YouTube', role: 'Design school',
+      url: 'https://www.youtube.com/watch?v=n_-ygXZUq3U',
+      licenseNote: 'Official public YouTube upload · rights stay with Flux Academy',
+      avatar: avatarDataUri('Flux Academy'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'n_-ygXZUq3U', title: 'Adobe Illustrator Crash Course for Complete Beginners', channel: 'Flux Academy',
+      url: 'https://www.youtube.com/watch?v=n_-ygXZUq3U',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'The pen tool is the core skill; anchor points belong at curves, not in the middle of them.',
+      'Sketched photos go on a template layer at low opacity, then get traced.',
+      'Export: SVG for web, PDF for print, PNG with transparency for clients.',
+    ],
+    readingBody: [
+      'Vector files scale infinitely because they are maths, not pixels. This is why logos are always delivered as vector.',
+      'Clean files matter commercially: a client who receives a tidy, named, layered file will come back.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Anchor points at the extremes of a curve, not halfway along it. Your curves get smoother.', es: 'Los puntos de ancla en los extremos de la curva.', fr: 'Les points d’ancrage aux extrémités de la courbe.', yo: 'Àwọn aaye ìdúró wà ní ìparí ìtẹ̀.' },
+      },
+      {
+        id: 'c2', time: '14:00', seconds: 840,
+        text: { en: 'SVG for web, PDF for print, PNG for clients. Use the right container.', es: 'SVG para web, PDF para impresión, PNG para el cliente.', fr: 'SVG pour le web, PDF pour l’impression, PNG pour le client.', yo: 'SVG fún wẹ́ẹ̀bù, PDF fún títẹ̀, PNG fún oníbàárà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd404-q1', prompt: 'Why deliver logos as vector?',
+        options: [
+          'Smaller files',
+          'Infinite scaling without quality loss',
+          'Easier to edit in MS Paint',
+          'Required by law',
+        ],
+        correctIndex: 1, explanation: 'Vectors are resolution-independent.',
+        revisionTopic: 'Vector', revisionLessonId: 'gd-404', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd404-q2', prompt: 'Which format suits print?',
+        options: [
+          'SVG',
+          'PNG',
+          'PDF',
+          'GIF',
+        ],
+        correctIndex: 1, explanation: 'PDF carries print settings.',
+        revisionTopic: 'Export', revisionLessonId: 'gd-404', revisionTimestamp: '14:00',
+      },
+    ],
+  },
+  {
+    id: 'gd-601', pathwayId: 'graphic-design', moduleId: 'gd-m7',
+    title: 'Level 3 · Grid Systems and Layout', summary: 'Columns, gutters, baselines and modular grids: the invisible structure behind every layout that feels calm.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Satori Graphics', platform: 'YouTube', role: 'Design educator',
+      url: 'https://www.youtube.com/watch?v=gUzkRue28VI',
+      licenseNote: 'Official public YouTube upload · rights stay with Satori Graphics',
+      avatar: avatarDataUri('Satori Graphics'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'gUzkRue28VI', title: 'Learn Every Graphic Design Grid in 8 Minutes', channel: 'Satori Graphics',
+      url: 'https://www.youtube.com/watch?v=gUzkRue28VI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Pick a grid before you place anything; then break it deliberately, never accidentally.',
+      'Twelve columns divides into halves, thirds, quarters and sixths — that is why it is everywhere.',
+      'Baseline grids align text across columns.',
+    ],
+    readingBody: [
+      'A grid constrains the layout so the content can vary without the page feeling unstable.',
+      'Magazines, dashboards and websites all borrow the same idea: a repeating structure with gutters.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Grid first, content second. Design without a grid is guessing with confidence.', es: 'Primero la retícula, luego el contenido.', fr: 'La grille d’abord, le contenu ensuite.', yo: 'Grídì kọ́kọ́, àkóónú lẹ́yìn.' },
+      },
+      {
+        id: 'c2', time: '09:30', seconds: 570,
+        text: { en: 'Twelve columns split four ways evenly. That is why every layout uses it.', es: 'Doce columnas se dividen de cuatro formas.', fr: 'Douze colonnes se divisent de quatre façons.', yo: 'Ìlà méjìlá pín sí ọ̀nà mẹ́rin.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd601-q1', prompt: 'Why is a 12-column grid common?',
+        options: [
+          'Tradition',
+          'It divides evenly into halves, thirds, quarters and sixths',
+          'It is required',
+          'It is cheap',
+        ],
+        correctIndex: 1, explanation: 'Divisibility.',
+        revisionTopic: 'Grids', revisionLessonId: 'gd-601', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd601-q2', prompt: 'Breaking the grid should be…',
+        options: [
+          'Accidental',
+          'Deliberate and rare',
+          'Constant',
+          'Avoided always',
+        ],
+        correctIndex: 1, explanation: 'Tension is a tool, not an accident.',
+        revisionTopic: 'Layout', revisionLessonId: 'gd-601', revisionTimestamp: '09:30',
+      },
+    ],
+  },
+  {
+    id: 'gd-602', pathwayId: 'graphic-design', moduleId: 'gd-m7',
+    title: 'Level 3 · Print Production: Bleed, Margins and Press Files', summary: 'What the printer needs and why your file gets rejected: bleed, safe margins, CMYK, resolution and bleed marks.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'AlphaGraphics Franklin', platform: 'YouTube', role: 'Print production',
+      url: 'https://www.youtube.com/watch?v=qUvmF81du1o',
+      licenseNote: 'Official public YouTube upload · rights stay with AlphaGraphics Franklin',
+      avatar: avatarDataUri('AlphaGraphics Franklin'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'qUvmF81du1o', title: 'What Is Bleed? Understanding Bleed in Printing', channel: 'AlphaGraphics Franklin',
+      url: 'https://www.youtube.com/watch?v=qUvmF81du1o',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Add 3mm bleed and keep text 5mm inside the trim edge.',
+      'Print is CMYK at 300dpi; RGB at 72dpi will look wrong on paper.',
+      'Convert text to outlines only on the final copy — keep an editable version.',
+    ],
+    readingBody: [
+      'Bleed exists because paper moves under the blade. Without it, a red poster arrives with a white sliver down one side.',
+      'Every print rejection is usually one of four things: bleed, colour mode, resolution or missing fonts.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Three millimetres of bleed, five millimetres of safe margin. Printers will not fix it for you.', es: 'Tres milímetros de sangrado, cinco de margen de seguridad.', fr: 'Trois millimètres de fond perdu, cinq de marge de sécurité.', yo: 'Mílímítà mẹ́ta fún bleed, márùn-ún fún ààlà ààbò.' },
+      },
+      {
+        id: 'c2', time: '11:20', seconds: 680,
+        text: { en: 'CMYK at 300dpi. What looks vivid in RGB dulls on paper — expected, but plan for it.', es: 'CMYK a 300 ppp.', fr: 'CMJN à 300 dpi.', yo: 'CMYK ní 300dpi.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd602-q1', prompt: 'How much bleed is typical?',
+        options: [
+          'None',
+          '1mm',
+          '3mm',
+          '10cm',
+        ],
+        correctIndex: 1, explanation: '3mm is the common standard.',
+        revisionTopic: 'Print', revisionLessonId: 'gd-602', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd602-q2', prompt: 'Which colour mode for print?',
+        options: [
+          'RGB',
+          'CMYK',
+          'HSL',
+          'HEX',
+        ],
+        correctIndex: 1, explanation: 'Print uses CMYK inks.',
+        revisionTopic: 'Colour', revisionLessonId: 'gd-602', revisionTimestamp: '11:20',
+      },
+    ],
+  },
+  {
+    id: 'gd-701', pathwayId: 'graphic-design', moduleId: 'gd-m8',
+    title: 'Level 3 · Social Media and Ad Design', summary: 'Designing for a feed: the three-second rule, safe zones, templates that stay on-brand and thumb-stopping layouts.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Jacqui Naunton · White Lantern', platform: 'YouTube', role: 'Graphic designer',
+      url: 'https://www.youtube.com/watch?v=5DCgLWlQ5hA',
+      licenseNote: 'Official public YouTube upload · rights stay with Jacqui Naunton · White Lantern',
+      avatar: avatarDataUri('Jacqui Naunton · White Lantern'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '5DCgLWlQ5hA', title: '5 Tips to Creating Stand Out Social Media Graphics', channel: 'Jacqui Naunton · White Lantern',
+      url: 'https://www.youtube.com/watch?v=5DCgLWlQ5hA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'One message per post; the design exists to stop the scroll and deliver it.',
+      'Respect safe zones — profile overlays hide the corners.',
+      'Build templates so a client can post weekly without you.',
+    ],
+    readingBody: [
+      'Feed design is performance design: it is judged in a fraction of a second, on a small screen, next to competitors.',
+      'Templates are a business decision. They turn one project into a monthly retainer.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One message per post. Two messages is a poster nobody reads.', es: 'Un mensaje por publicación.', fr: 'Un message par publication.', yo: 'Ọ̀rọ̀ kan fún ìfiránṣẹ́ kan.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: 'Design to templates and the client keeps paying. Every post is not a new project.', es: 'Diseña con plantillas y el cliente sigue pagando.', fr: 'Concevez avec des modèles et le client continue de payer.', yo: 'Ṣe àwòrán pẹ̀lú àwòṣe kí oníbàárà máa sanwó.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd701-q1', prompt: 'How many messages per post?',
+        options: [
+          'Three',
+          'One',
+          'As many as fit',
+          'None',
+        ],
+        correctIndex: 1, explanation: 'One message performs.',
+        revisionTopic: 'Feed', revisionLessonId: 'gd-701', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd701-q2', prompt: 'Why build templates?',
+        options: [
+          'To look busy',
+          'They let the client post consistently and create recurring work',
+          'To save ink',
+          'Because platforms require it',
+        ],
+        correctIndex: 1, explanation: 'Consistency plus retainers.',
+        revisionTopic: 'Business', revisionLessonId: 'gd-701', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 'gd-702', pathwayId: 'graphic-design', moduleId: 'gd-m8',
+    title: 'Level 3 · Presentation and Deck Design', summary: 'Decks that persuade: one idea per slide, evidence placement, type size for a projector and the closing ask.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Effective Writing Center', platform: 'YouTube', role: 'Academic skills centre',
+      url: 'https://www.youtube.com/watch?v=BqnGOgwiKFw',
+      licenseNote: 'Official public YouTube upload · rights stay with Effective Writing Center',
+      avatar: avatarDataUri('Effective Writing Center'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'BqnGOgwiKFw', title: '5 Basic Principles of PowerPoint Design', channel: 'Effective Writing Center',
+      url: 'https://www.youtube.com/watch?v=BqnGOgwiKFw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'One idea per slide, stated as a sentence at the top.',
+      'Minimum 24pt on a projector; if it does not fit, the slide has too much.',
+      'End every deck with the decision you are asking for.',
+    ],
+    readingBody: [
+      'A deck is a support for a speaker, not a document. If the slides can be read alone, the speaker is redundant.',
+      'Contrast and repetition do most of the work; animation does very little.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One idea per slide, written as a sentence. The sentence is the slide.', es: 'Una idea por diapositiva.', fr: 'Une idée par diapositive.', yo: 'Èrò kan fún ìwé kan.' },
+      },
+      {
+        id: 'c2', time: '08:50', seconds: 530,
+        text: { en: 'Twenty-four point minimum. If it does not fit, cut the content, not the font.', es: 'Veinticuatro puntos mínimo.', fr: 'Vingt-quatre points minimum.', yo: '24pt kéré jù.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd702-q1', prompt: 'What should each slide carry?',
+        options: [
+          'A paragraph',
+          'One idea as a sentence',
+          'A logo',
+          'A chart',
+        ],
+        correctIndex: 1, explanation: 'One idea per slide.',
+        revisionTopic: 'Decks', revisionLessonId: 'gd-702', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd702-q2', prompt: 'What belongs at the end of a persuasive deck?',
+        options: [
+          'A thank you slide',
+          'The decision you are asking for',
+          'A bibliography',
+          'Contact details only',
+        ],
+        correctIndex: 1, explanation: 'Close with the ask.',
+        revisionTopic: 'Persuasion', revisionLessonId: 'gd-702', revisionTimestamp: '08:50',
+      },
+    ],
+  },
+  {
+    id: 'gd-801', pathwayId: 'graphic-design', moduleId: 'gd-m9',
+    title: 'Level 4 · A Portfolio That Gets Interviews', summary: 'What hiring managers scan for, how many projects to show, and how to present work you did for a difficult client.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'University for the Creative Arts', platform: 'YouTube', role: 'Art school careers',
+      url: 'https://www.youtube.com/watch?v=wmgKzdx2cN0',
+      licenseNote: 'Official public YouTube upload · rights stay with University for the Creative Arts',
+      avatar: avatarDataUri('University for the Creative Arts'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'wmgKzdx2cN0', title: 'Portfolio Advice: Graphic Design', channel: 'University for the Creative Arts',
+      url: 'https://www.youtube.com/watch?v=wmgKzdx2cN0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Three to five deep projects beat fifteen shallow ones.',
+      'Show process, not only the final image: brief, thinking, iterations, outcome.',
+      'Remove anything you would not want to be hired to repeat.',
+    ],
+    readingBody: [
+      'A portfolio is an argument about what you can be trusted with next, not a diary of everything you have made.',
+      'Hiring managers give a portfolio 30-90 seconds. The first screen decides whether there is a second.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Three deep projects beat fifteen shallow ones. Depth is the signal.', es: 'Tres proyectos profundos superan a quince superficiales.', fr: 'Trois projets approfondis valent mieux que quinze superficiels.', yo: 'Iṣẹ́ mẹ́ta tí ó jinlẹ̀ ju mẹ́ẹ̀dógún tí ó lójú.' },
+      },
+      {
+        id: 'c2', time: '11:30', seconds: 690,
+        text: { en: 'Show the process. The finished image proves taste; the process proves judgement.', es: 'Muestra el proceso.', fr: 'Montrez le processus.', yo: 'Fi ìlànà iṣẹ́ hàn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd801-q1', prompt: 'How many projects in a strong portfolio?',
+        options: [
+          'Fifteen',
+          'Three to five deep ones',
+          'One',
+          'Ten',
+        ],
+        correctIndex: 1, explanation: 'Depth over volume.',
+        revisionTopic: 'Portfolio', revisionLessonId: 'gd-801', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd801-q2', prompt: 'What proves judgement?',
+        options: [
+          'The final render',
+          'Process: brief, thinking, iterations',
+          'A testimonial',
+          'Software skills',
+        ],
+        correctIndex: 1, explanation: 'Process shows decisions.',
+        revisionTopic: 'Process', revisionLessonId: 'gd-801', revisionTimestamp: '11:30',
+      },
+    ],
+  },
+  {
+    id: 'gd-802', pathwayId: 'graphic-design', moduleId: 'gd-m9',
+    title: 'Level 4 · Presenting a Case Study in an Interview', summary: 'The four-part case study structure and how to answer "why did you do that?" without defensiveness.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'NN/g Nielsen Norman Group', platform: 'YouTube', role: 'UX research organisation',
+      url: 'https://www.youtube.com/watch?v=YW7a9jdhPGw',
+      licenseNote: 'Official public YouTube upload · rights stay with NN/g Nielsen Norman Group',
+      avatar: avatarDataUri('NN/g Nielsen Norman Group'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'YW7a9jdhPGw', title: 'Presenting Your Case Study in an Interview', channel: 'NN/g Nielsen Norman Group',
+      url: 'https://www.youtube.com/watch?v=YW7a9jdhPGw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Structure: problem, constraints, decisions, outcome — with evidence.',
+      'Name the trade-offs you rejected; that is what seniority sounds like.',
+      'Bring one project you can talk about for twenty minutes.',
+    ],
+    readingBody: [
+      'Interviewers are testing whether your reasoning transfers to their problems, not whether you can make something pretty.',
+      'Rehearse out loud. The story you can say in five minutes is the one you will be hired on.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Problem, constraints, decisions, outcome. Four beats, told in five minutes.', es: 'Problema, restricciones, decisiones, resultado.', fr: 'Problème, contraintes, décisions, résultat.', yo: 'Ìṣòro, ààlà, ìpinnu, èsì.' },
+      },
+      {
+        id: 'c2', time: '09:20', seconds: 560,
+        text: { en: 'Say what you rejected and why. Trade-offs are the sound of experience.', es: 'Di qué rechazaste y por qué.', fr: 'Dites ce que vous avez écarté et pourquoi.', yo: 'Sọ ohun tí o kọ̀ àti ìdí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd802-q1', prompt: 'What structure does a case study follow?',
+        options: [
+          'Tools, then output',
+          'Problem, constraints, decisions, outcome',
+          'Introduction, thanks',
+          'Only visuals',
+        ],
+        correctIndex: 1, explanation: 'That arc shows reasoning.',
+        revisionTopic: 'Case study', revisionLessonId: 'gd-802', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd802-q2', prompt: 'What do trade-offs demonstrate?',
+        options: [
+          'Weakness',
+          'Experience and judgement',
+          'Speed',
+          'Budget limits only',
+        ],
+        correctIndex: 1, explanation: 'Reasoned rejection is senior behaviour.',
+        revisionTopic: 'Interviews', revisionLessonId: 'gd-802', revisionTimestamp: '09:20',
+      },
+    ],
+  },
+  {
+    id: 'gd-803', pathwayId: 'graphic-design', moduleId: 'gd-m9',
+    title: 'Level 4 · Contracts, Invoicing and Getting Paid', summary: 'Deposits, scope, revision limits and written agreements — protecting yourself as a designer in a market that pays late.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Paola Kassa', platform: 'YouTube', role: 'Design business educator',
+      url: 'https://www.youtube.com/watch?v=sE5LjANK01U',
+      licenseNote: 'Official public YouTube upload · rights stay with Paola Kassa',
+      avatar: avatarDataUri('Paola Kassa'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'sE5LjANK01U', title: 'Contracts and Invoicing for Graphic Designers', channel: 'Paola Kassa',
+      url: 'https://www.youtube.com/watch?v=sE5LjANK01U',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      '50% deposit before work starts; it is the single best filter for bad clients.',
+      'Write revision rounds into the contract: two rounds included, then hourly.',
+      'Invoice with a due date, in writing, naming the deliverables actually delivered.',
+    ],
+    readingBody: [
+      'Most freelance pain is a scope problem dressed as a payment problem. Written scope with revision counts prevents both.',
+      'In many markets, a signed agreement plus a deposit converts a hobby into a business more reliably than any pricing trick.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Half up front. A client who will not pay a deposit will not pay the invoice either.', es: 'La mitad por adelantado.', fr: 'La moitié d’avance.', yo: 'Ìdajì ṣáájú.' },
+      },
+      {
+        id: 'c2', time: '12:10', seconds: 730,
+        text: { en: 'Two revision rounds, then hourly. Written down. Every single project.', es: 'Dos rondas de revisión y luego por hora.', fr: 'Deux séries de révisions, puis à l’heure.', yo: 'Ìyípadà méjì, lẹ́yìn náà ní wákàtí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'gd803-q1', prompt: 'What is the strongest client filter?',
+        options: [
+          'A portfolio',
+          'A 50% deposit before work starts',
+          'A long email',
+          'A discount',
+        ],
+        correctIndex: 1, explanation: 'Deposits separate serious clients.',
+        revisionTopic: 'Business', revisionLessonId: 'gd-803', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'gd803-q2', prompt: 'Why limit revision rounds in writing?',
+        options: [
+          'To be difficult',
+          'Unlimited revisions destroy margin',
+          'Because software limits it',
+          'Clients prefer it',
+        ],
+        correctIndex: 1, explanation: 'Scope control protects the fee.',
+        revisionTopic: 'Scope', revisionLessonId: 'gd-803', revisionTimestamp: '12:10',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -11231,8 +12812,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Progress step by step from visual fundamentals and colour theory to typography, logo craft, brand identity, a capstone client project, and final assessment.',
       coverImage: MEDIA.designCover,
-      estimatedWeeks: 10,
-      totalHours: 47,
+      estimatedWeeks: 20,
+      totalHours: 96,
       prerequisites: ['Curiosity and a notebook (no prior design software required)', 'Free browser tool like Penpot, Figma, or Inkscape'],
       outcomes: [
         'Build calm, readable layouts with strong visual hierarchy',
@@ -11251,7 +12832,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Level 1',
           description: 'Visual hierarchy, alignment, balance, and purposeful whitespace.',
           estimatedHours: 8,
-          lessonIds: ['gd-101', 'gd-102'],
+          lessonIds: ['gd-101', 'gd-102', 'gd-103', 'gd-104'],
         },
         {
           id: 'gd-m2',
@@ -11259,7 +12840,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Level 2',
           description: 'Harmony rules, 60-30-10 balance, and accessible contrast checks.',
           estimatedHours: 7,
-          lessonIds: ['gd-201'],
+          lessonIds: ['gd-201', 'gd-202', 'gd-203'],
         },
         {
           id: 'gd-m3',
@@ -11267,7 +12848,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Level 3',
           description: 'Pairing readable families, line length, spacing, and scale.',
           estimatedHours: 10,
-          lessonIds: ['gd-301', 'gd-302'],
+          lessonIds: ['gd-301', 'gd-302', 'gd-303', 'gd-304'],
         },
         {
           id: 'gd-m4',
@@ -11275,7 +12856,31 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Level 4',
           description: 'Monochrome mark testing, packaging context, and concise style sheets.',
           estimatedHours: 11,
-          lessonIds: ['gd-401', 'gd-402'],
+          lessonIds: ['gd-401', 'gd-402', 'gd-403', 'gd-404'],
+        },
+        {
+          id: 'gd-m7',
+          title: 'Module 7 · Layout & Print Production',
+          stageLabel: 'Intermediate',
+          description: 'Grid systems, then press-ready files: bleed, margins, CMYK and resolution.',
+          estimatedHours: 10,
+          lessonIds: ['gd-601', 'gd-602'],
+        },
+        {
+          id: 'gd-m8',
+          title: 'Module 8 · Digital & Social Design',
+          stageLabel: 'Intermediate',
+          description: 'Feed design that stops the scroll, and decks that persuade a room.',
+          estimatedHours: 8,
+          lessonIds: ['gd-701', 'gd-702'],
+        },
+        {
+          id: 'gd-m9',
+          title: 'Module 9 · Portfolio, Case Studies & Business',
+          stageLabel: 'Professional',
+          description: 'A portfolio that earns interviews, case studies that show judgement, and contracts that get you paid.',
+          estimatedHours: 10,
+          lessonIds: ['gd-801', 'gd-802', 'gd-803'],
         },
         {
           id: 'gd-m5',
@@ -11925,8 +13530,8 @@ export const INITIAL_STATE: AppState = {
       difficulty: 'Beginner',
       summary: 'Understand how systems break, then defend one for real: audit a system you own, fix three findings and publish the report.',
       coverImage: MEDIA.studyRoomTwo,
-      estimatedWeeks: 38,
-      totalHours: 244,
+      estimatedWeeks: 42,
+      totalHours: 272,
       prerequisites: [
         'Comfort using a computer and its settings',
         'Willingness to work only on systems you own or have written permission to test',
@@ -12026,9 +13631,9 @@ export const INITIAL_STATE: AppState = {
           id: 'cy-t10',
           title: 'Track · Digital Forensics',
           stageLabel: 'Track',
-          description: 'Process and custody, disk and memory analysis, and the case report.',
+          description: 'Fifteen lessons from Level 1 to Level 5: custody and imaging, NTFS and Windows artifacts, browsers, timelines, memory, mobile, network, anti-forensics and the court report.',
           estimatedHours: 12,
-          lessonIds: ['cy-142', 'cy-143', 'cy-144', 'cy-145'],
+          lessonIds: ['cy-142', 'cy-143', 'cy-144', 'cy-145', 'cy-192', 'cy-193', 'cy-194', 'cy-195', 'cy-196', 'cy-197', 'cy-198', 'cy-199', 'cy-200', 'cy-201', 'cy-202'],
         },
         {
           id: 'cy-t11',

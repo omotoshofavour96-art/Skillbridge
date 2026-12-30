@@ -398,3 +398,21 @@ QA: 22 modules · 38 wks / 244 h, iframe plays, ERRORS none, no orphans.
 ### Cybersecurity is now structurally complete
 Foundation (10) + 20 tracks (3-8 lessons each, Levels 1-6) + capstone = 92 lessons.
 Remaining cyber depth if ever requested: Levels 5-7 specialisation inside individual tracks.
+
+## Round 14 — Digital Forensics to 15 lessons + Graphic Design rebuilt to a full course (2026-12-30)
+
+Build 1,324.25 kB. **187 lessons, 8 pathways.**
+
+**Digital Forensics 4 → 15 (Levels 1-5):** custody & imaging · NTFS MFT (13Cubed l4IphrAjzeY) · FTK Imager (IV56EzCeamQ) · Windows registry artefacts · browser SQLite · Plaso timelines (13Cubed sAvyRwOmE10) · Volatility plugins · Android/ADB · network forensics · anti-forensics & carving · court report.
+Cyber now **103 lessons / 22 modules / 42 wks · 272 h**.
+
+**Graphic Design 10 → 25 lessons, 6 → 9 modules, 20 wks / 96 h:**
+- m1 Fundamentals 2→4 (Gareth David iQl8JLMzFBM, DQ Labs SFF3SPE3BQI)
+- m2 Colour 1→3 (pikat akVAWghc_KE + colour-system studio)
+- m3 Typography 2→4 (DesignSpo AXpxZMRM1EY, Envato wn4gBoAzTmA)
+- m4 Logo 2→4 (Kayla DxLR2CFFys0, Flux Academy n_-ygXZUq3U)
+- m7 Layout & Print (Satori Graphics gUzkRue28VI, bleed qUvmF81du1o)
+- m8 Digital & Social (Jacqui Naunton 5DCgLWlQ5hA, deck design BqnGOgwiKFw)
+- m9 Portfolio & Business (UCA wmgKzdx2cN0, NN/g YW7a9jdhPGw, contracts sE5LjANK01U)
+
+QA: GD roadmap renders 9 modules · 25 core units · 20 wks/96 h, all three new modules present. No duplicate or orphan lessons.
