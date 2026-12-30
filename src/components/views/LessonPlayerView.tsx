@@ -539,7 +539,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
               </div>
 
               <div className="pt-4 border-t border-[#EDF1F6] space-y-3.5 max-w-[68ch]">
-                <h3 className="text-[16px] font-bold text-[#172B4D]">Reading notes</h3>
+                <div>
+                  <h3 className="text-[16px] font-bold text-[#172B4D]">Short notes</h3>
+                  <p className="text-[13px] text-[#5F7087]">
+                    Quick notes to keep beside the video — the full lesson is the class itself.
+                  </p>
+                </div>
                 {lesson.readingBody.map((para, i) => (
                   <p key={i} className="font-serif text-[16px] leading-[1.7] text-[#283B5C]">
                     {para}

@@ -14,7 +14,7 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 | Data Storytelling | 8 | 4 | **B-** | Strong teachers (Knaflic, HBR, TED-Ed, Duarte). Missing: slide craft, executive briefing drills |
 | Graphic Design & Brand Identity | **25** | **9** | **A-** | **REBUILT as a full course:** fundamentals → colour systems → type scale & typesetting → logo process → vector craft → grids → print production → social/feed → decks → portfolio, case studies, contracts → capstone. 20 wks / 96 h |
 | Frontend Web Engineering | **28** | **8** | **A** | **REBUILT:** how the web works → semantic HTML → accessible forms → box model, cascade, tokens → flexbox, grid, responsive units → JS, arrays/objects, DOM, async fetch → screen reader testing + audit lab → Core Web Vitals + 3G budget → Git, deployment, code review → capstone. 20 wks / 120 h |
-| Product & UX Design | 6 | 4 | **C** | Missing: wireframing, prototyping, design systems, handoff, portfolio case study depth |
+| Product & UX Design | **24** | **7** | **A** | **REBUILT:** what UX is + double diamond → interviews, research plans, moderated tests, recruiting, surveys, synthesis → IA & card sorting, flows, wireframes, UX writing → Figma auto layout/components, tokens, type & colour, prototyping → test analysis, metrics & A/B, assistive-tech testing → handoff, case study → capstone. 16 wks / 88 h |
 | Backend Development | **25** | **6** | **A** | **REBUILT:** terminal & config → HTTP/REST design → Express middleware & errors → SQL joins, schema design, indexes, migrations → hashing/sessions, JWT, BOLA, rate limiting, security checklist lab → unit & integration testing, error contracts, structured logging → caching, queues, observability, Docker → capstone. 22 wks / 140 h |
 
 ## Pathways still to be BUILT (not yet in the app)
@@ -51,3 +51,12 @@ Foundation (HTML depth, CSS architecture, a11y, testing) → Tracks (Layout, Int
 
 ## Standing standards applied to every lesson
 Creator video embedded officially (views stay with them) · 3 specific takeaways · reading · transcript in en/es/fr/yo · 2 explained quizzes · practical task · revision link. Capstones are SkillBridge studio lessons with a concrete deliverable.
+
+## Video-first standard (round 18)
+
+Every lesson in every pathway is now a **watchable class** with **short notes** beside it — not a long reading.
+
+- 259 of 260 lessons carry a verified official YouTube embed (the 260th is the Graphic Design final assessment, which is an exam by design).
+- 258 distinct creator videos, no duplicates, all oEmbed-verified as embeddable; views and revenue stay with the creators.
+- Each lesson page: the video, 3 key takeaways, **Short notes** (a couple of short paragraphs, not a textbook), a 4-language transcript, a quick challenge with explanations, and a practical task.
+- Instructors are a mix of Nigerian/African and global practitioners (Taistek, Vince Opra, Jay Mayor, Farah Hawa, InsiderPhD, Aliena Cai, Justeen15, Rachel How …) alongside recognised Western experts (NN/g, Figma, IBM, Microsoft, CrashCourse, HBR).

@@ -461,3 +461,16 @@ Build 1,455.16 kB. **242 lessons.**
 
 Depth rule from this round on: every new lesson carries 3 takeaways + **3 reading paragraphs** + 4-language transcript + 2 quizzes + a practical task.
 QA: backend roadmap 6 modules · 22 wks / 140 h, all modules present, no orphans.
+
+## Round 18 — Product & UX rebuilt (6 -> 24 lessons) + every lesson is now a video (2026-12-30)
+
+Build 1,513.20 kB. **260 lessons, 258 distinct verified videos.**
+
+- **Product & UX: 6 -> 24 lessons, 4 -> 7 modules, 16 wks / 88 h (C -> A).**
+  m1 Foundations & Interviews (3) · m2 Research & Usability Testing (7) · m3 Structure, Flows & Words (4) · m4 Interface & Prototyping (4) · m5 Measure & Improve (3) · m6 Handoff & Career (2) · m7 Capstone.
+  New videos: Google UX (2QQQtiFwXjU), femke.design, NN/g, Mike Drop Videos, Sarah Doody, The Product Noobs, Figma x3, Jesse Showalter, What The *UX! Studio, Maria Fetiskina, Sajid, Aliena Cai, Aurelius, Design Pilot, Software Testing 101, Rachel How, Justeen15.
+- **Video-first pass:** 56 lessons that had no video (studio labs, guided readings, capstones) now each carry a verified official embed. Sources: YouTube search + oEmbed check on every ID.
+- Fixed an empty video id on `cy-135` (SOC Metrics) -> Taistek, uOlD9jCcFMA.
+- De-duplicated two reused video ids (ux-901 -> Justeen15 3EqIxaQybYs, ds-901 -> Christine Jiang kU2lOgrM0YQ).
+- Lesson page heading **"Reading notes" -> "Short notes"** with the line "Quick notes to keep beside the video — the full lesson is the class itself."
+- QA: UX roadmap 7 modules · 16 wks / 88 h, all new modules present; lesson page shows Short notes + Key takeaways + Transcript + Quick Challenge with 1 youtube-nocookie iframe; smoke ERRORS: []; integrity: no non-exam lesson without video, no duplicate video ids.
