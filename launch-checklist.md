@@ -470,3 +470,17 @@ QA: backend roadmap 6 modules · 22 wks / 140 h, all modules present, no orphans
 - The language panel is labelled as SkillBridge notes, not a video transcript.
 - Product & UX: 6 -> 26 lessons, 7 modules.
 - Open: videos were chosen by title, channel and length, not watched end to end. A human spot-check per pathway is still needed.
+
+## Round 19 — Data Analysis rebuilt 13 -> 23 lessons, 5 -> 7 modules, 22 wks / 134 h (2026-12-30)
+
+Build 1,524.04 kB. **272 runtime lessons** (252 literal + 20 UX generated from uxContent.json).
+
+- m1 Foundations (4): analyst role (ywZXpfdqg1o) · Excel VLOOKUP (xIynD1gFOLo) · spreadsheets that hold up · pivot tables
+- m2 Clean data (4): types & validation · cleaning text/dates (_jmiEGZ6PIY) · clean before analysing · joining on a key (y5H6Yi3V4cw)
+- m3 Python & SQL (6): pandas · SQL for analysts · GROUP BY/HAVING (nNrgRVIzeHg) · window functions (rIcB4zMYMas) · pandas groupby/merge (VRmXto2YA2I)
+- m4 Dashboards (4): Power BI · Power Query · Tableau · dashboards people use
+- m5 Visual storytelling (3): chart selection (o7F-tbBl_hA) · histograms · distributions
+- m6 Statistics (3): correlation & confounding (8VWNSLmIjAw) · sample size & A/B (qItpKVY2XTU) · data quality handover lab
+- m7 Capstone
+
+QA: DA roadmap 7 modules · 22 wks / 134 h · Short notes present · "Think of it like this" card present · optional deeper reading present · video iframe playing · no duplicate or orphan lessons.

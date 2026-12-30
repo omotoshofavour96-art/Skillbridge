@@ -15105,6 +15105,616 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'da-103', pathwayId: 'data-analysis', moduleId: 'da-m2',
+    title: 'Level 2 · Data Types and Validation', summary: 'Text that looks like a number, numbers stored as text, dates that are not dates: the three failures that break every analysis.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Data analyst',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Check types before any formula: number, text, date, boolean.',
+      'Validation rules prevent bad data; cleaning fixes it after the fact — prevention is cheaper.',
+      'A column with mixed types means your totals are quietly wrong.',
+    ],
+    readingBody: [
+      'Most "the numbers do not add up" problems are type problems, not arithmetic problems.',
+      'Setting a column format and a validation rule takes a minute and saves a week of reconciliation.',
+      'Dates are the worst offender: imported dates often arrive as text and sort alphabetically.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Check the type before the formula. Text that looks like a number is not one.', es: 'Revisa el tipo antes de la fórmula.', fr: 'Vérifiez le type avant la formule.', yo: 'Ṣàyẹ̀wò irú kí o tó ṣe fọ́múlà.' },
+      },
+      {
+        id: 'c2', time: '09:30', seconds: 570,
+        text: { en: 'Prevent with validation; do not only clean afterwards.', es: 'Previene con validación.', fr: 'Prévenez par la validation.', yo: 'Dènà pẹ̀lú ìjẹ́rìí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da103-q1', prompt: 'What causes many wrong totals?',
+        options: [
+          'Rounding',
+          'Mixed data types',
+          'Slow CPU',
+          'Filters',
+        ],
+        correctIndex: 1, explanation: 'Type errors.',
+        revisionTopic: 'Data quality', revisionLessonId: 'da-103', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da103-q2', prompt: 'What is cheaper than cleaning?',
+        options: [
+          'Prevention via validation',
+          'More cleaning',
+          'Bigger files',
+          'Manual checks',
+        ],
+        correctIndex: 1, explanation: 'Prevention.',
+        revisionTopic: 'Practice', revisionLessonId: 'da-103', revisionTimestamp: '09:30',
+      },
+    ],
+  },
+  {
+    id: 'da-104', pathwayId: 'data-analysis', moduleId: 'da-m2',
+    title: 'Level 2 · Cleaning Text and Dates', summary: 'TRIM, PROPER, TEXT functions, splitting columns, removing duplicates and standardising a messy column without breaking it.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Alex The Analyst', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=_jmiEGZ6PIY',
+      licenseNote: 'Official public YouTube upload · rights stay with Alex The Analyst',
+      avatar: avatarDataUri('Alex The Analyst'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '_jmiEGZ6PIY', title: 'Cleaning Data in Excel', channel: 'Alex The Analyst',
+      url: 'https://www.youtube.com/watch?v=_jmiEGZ6PIY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Trim, standardise case, split, deduplicate — in that order.',
+      'Duplicate customer names are usually trailing spaces, not different people.',
+      'Keep the raw column; clean into a new one so you can prove what changed.',
+    ],
+    readingBody: [
+      'Cleaning is destructive, so always preserve the source column and document what you changed.',
+      'Most duplicate counts collapse once you trim and normalise case.',
+      'Joining two tables fails silently when one side has trailing spaces — a classic and expensive beginner bug.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Trim, case, split, deduplicate. In that order, every time.', es: 'Recortar, estandarizar, dividir, deduplicar.', fr: 'Rogner, normaliser, séparer, dédupliquer.', yo: 'Gé, tún ṣe, pín, yọ àtúnṣe.' },
+      },
+      {
+        id: 'c2', time: '11:10', seconds: 670,
+        text: { en: 'Keep the raw column. Never clean in place and forget what changed.', es: 'Conserva la columna original.', fr: 'Gardez la colonne d’origine.', yo: 'Pa ọ̀wọ̀n àkọ́kọ́ mọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da104-q1', prompt: 'What is the first cleaning step for names?',
+        options: [
+          'Deduplicate',
+          'Trim and normalise case',
+          'Delete rows',
+          'Sort',
+        ],
+        correctIndex: 1, explanation: 'Spaces cause false duplicates.',
+        revisionTopic: 'Cleaning', revisionLessonId: 'da-104', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da104-q2', prompt: 'Why keep the raw column?',
+        options: [
+          'File size',
+          'To prove and audit the change',
+          'Speed',
+          'Formatting',
+        ],
+        correctIndex: 1, explanation: 'Traceability.',
+        revisionTopic: 'Method', revisionLessonId: 'da-104', revisionTimestamp: '11:10',
+      },
+    ],
+  },
+  {
+    id: 'da-105', pathwayId: 'data-analysis', moduleId: 'da-m2',
+    title: 'Level 2 · Joining Tables: XLOOKUP and Power Query Merge', summary: 'Combining two sources on a key, handling unmatched rows, and knowing which side is missing before you trust the result.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Kevin Stratvert', platform: 'YouTube', role: 'Productivity educator',
+      url: 'https://www.youtube.com/watch?v=y5H6Yi3V4cw',
+      licenseNote: 'Official public YouTube upload · rights stay with Kevin Stratvert',
+      avatar: avatarDataUri('Kevin Stratvert'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'y5H6Yi3V4cw', title: 'How to Use XLOOKUP in Excel', channel: 'Kevin Stratvert',
+      url: 'https://www.youtube.com/watch?v=y5H6Yi3V4cw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A join needs a unique key on at least one side; check for duplicates first.',
+      'Count unmatched rows after every join — that number is your data quality signal.',
+      'Power Query Merge keeps a repeatable step list instead of a one-off formula.',
+    ],
+    readingBody: [
+      'Joins are where analyses go wrong quietly: an inner join drops customers who never bought, and nobody notices until the report is questioned.',
+      'Counting matches and non-matches takes ten seconds and prevents most reporting errors.',
+      'Power Query records steps, so a monthly report becomes a refresh instead of a rebuild.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Check the key for duplicates before joining. Two matches double your totals.', es: 'Revisa la clave por duplicados antes de unir.', fr: 'Vérifiez la clé avant la jointure.', yo: 'Ṣàyẹ̀wò kókó kí o tó so wọ́n pọ̀.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'Count the unmatched rows. That count is the honest state of your data.', es: 'Cuenta las filas no coincidentes.', fr: 'Comptez les lignes non appariées.', yo: 'Ka àwọn ìlà tí kò bára mu.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da105-q1', prompt: 'What happens if the key has duplicates?',
+        options: [
+          'Nothing',
+          'Totals double',
+          'Rows vanish',
+          'Excel crashes',
+        ],
+        correctIndex: 1, explanation: 'Fan-out inflation.',
+        revisionTopic: 'Joins', revisionLessonId: 'da-105', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da105-q2', prompt: 'Why use Power Query?',
+        options: [
+          'Prettier',
+          'Repeatable refreshable steps',
+          'Smaller files',
+          'Faster typing',
+        ],
+        correctIndex: 1, explanation: 'Repeatability.',
+        revisionTopic: 'Tools', revisionLessonId: 'da-105', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 'da-213', pathwayId: 'data-analysis', moduleId: 'da-m3',
+    title: 'Level 3 · SQL Grouping: GROUP BY and HAVING', summary: 'Aggregating to the level the question needs, and the difference between filtering rows and filtering groups.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Becoming a Data Scientist', platform: 'YouTube', role: 'Data science channel',
+      url: 'https://www.youtube.com/watch?v=nNrgRVIzeHg',
+      licenseNote: 'Official public YouTube upload · rights stay with Becoming a Data Scientist',
+      avatar: avatarDataUri('Becoming a Data Scientist'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'nNrgRVIzeHg', title: 'Advanced Aggregate Functions in SQL: GROUP BY, HAVING', channel: 'Becoming a Data Scientist',
+      url: 'https://www.youtube.com/watch?v=nNrgRVIzeHg',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'GROUP BY sets the level of the answer; every non-aggregated column must appear in it.',
+      'WHERE filters rows before grouping; HAVING filters groups after.',
+      'COUNT(*) counts rows; COUNT(column) ignores NULLs — that difference is a finding.',
+    ],
+    readingBody: [
+      'Most reporting bugs are a grouping-level mistake: the question asks per customer, the query answers per order.',
+      'HAVING exists because you cannot filter on an aggregate in WHERE.',
+      'The gap between COUNT(*) and COUNT(email) tells you how many records are missing that field, which is often the story.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'GROUP BY sets the level of the answer. Ask per customer, group per customer.', es: 'GROUP BY define el nivel de la respuesta.', fr: 'GROUP BY définit le niveau de la réponse.', yo: 'GROUP BY ń pinnu ìpele èsì.' },
+      },
+      {
+        id: 'c2', time: '10:50', seconds: 650,
+        text: { en: 'WHERE before grouping. HAVING after. That is the whole rule.', es: 'WHERE antes; HAVING después.', fr: 'WHERE avant ; HAVING après.', yo: 'WHERE ṣáájú; HAVING lẹ́yìn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da213-q1', prompt: 'What does HAVING filter?',
+        options: [
+          'Rows',
+          'Groups after aggregation',
+          'Columns',
+          'Tables',
+        ],
+        correctIndex: 1, explanation: 'Post-aggregation.',
+        revisionTopic: 'SQL', revisionLessonId: 'da-213', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da213-q2', prompt: 'Why do COUNT(*) and COUNT(col) differ?',
+        options: [
+          'Different tables',
+          'NULLs are skipped by COUNT(col)',
+          'Permissions',
+          'Collation',
+        ],
+        correctIndex: 1, explanation: 'Missing values.',
+        revisionTopic: 'SQL', revisionLessonId: 'da-213', revisionTimestamp: '10:50',
+      },
+    ],
+  },
+  {
+    id: 'da-214', pathwayId: 'data-analysis', moduleId: 'da-m3',
+    title: 'Level 3 · SQL Window Functions', summary: 'Running totals, previous-period comparison and ranking within a group — without collapsing the rows.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Maven Analytics', platform: 'YouTube', role: 'Analytics educator',
+      url: 'https://www.youtube.com/watch?v=rIcB4zMYMas',
+      licenseNote: 'Official public YouTube upload · rights stay with Maven Analytics',
+      avatar: avatarDataUri('Maven Analytics'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'rIcB4zMYMas', title: 'SQL Window Functions Clearly Explained', channel: 'Maven Analytics',
+      url: 'https://www.youtube.com/watch?v=rIcB4zMYMas',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'OVER (PARTITION BY … ORDER BY …) computes across a group while keeping every row.',
+      'LAG and LEAD give you previous and next values — how you do month-on-month growth.',
+      'ROW_NUMBER is how you deduplicate and keep the latest record per customer.',
+    ],
+    readingBody: [
+      'Window functions are the difference between an analyst who can answer "growth since when" and one who exports to Excel.',
+      'The most valuable use is an earliest/latest record per entity, which converts messy event data into a clean customer table.',
+      'They are evaluated after grouping, which is why they can see aggregated values.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'PARTITION BY keeps the rows. GROUP BY collapses them. That is the difference.', es: 'PARTITION BY conserva las filas.', fr: 'PARTITION BY garde les lignes.', yo: 'PARTITION BY ń pa àwọn ìlà mọ́.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'LAG gives you last month. That is how growth is actually calculated.', es: 'LAG te da el mes anterior.', fr: 'LAG donne le mois précédent.', yo: 'LAG ń fún ọ ní oṣù tí ó kọjá.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da214-q1', prompt: 'What do window functions preserve?',
+        options: [
+          'Groups',
+          'Individual rows',
+          'Indexes',
+          'Transactions',
+        ],
+        correctIndex: 1, explanation: 'Rows stay.',
+        revisionTopic: 'SQL', revisionLessonId: 'da-214', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da214-q2', prompt: 'What does LAG return?',
+        options: [
+          'Next row',
+          'Previous row value',
+          'Average',
+          'Rank',
+        ],
+        correctIndex: 1, explanation: 'Previous period.',
+        revisionTopic: 'SQL', revisionLessonId: 'da-214', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 'da-215', pathwayId: 'data-analysis', moduleId: 'da-m3',
+    title: 'Level 3 · pandas: groupby, merge and time', summary: 'Doing joins, aggregation and monthly trends in pandas with the five methods that cover most analysis.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Alex The Analyst', platform: 'YouTube', role: 'Data analyst educator',
+      url: 'https://www.youtube.com/watch?v=VRmXto2YA2I',
+      licenseNote: 'Official public YouTube upload · rights stay with Alex The Analyst',
+      avatar: avatarDataUri('Alex The Analyst'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'VRmXto2YA2I', title: 'Group By and Aggregate Functions in Pandas', channel: 'Alex The Analyst',
+      url: 'https://www.youtube.com/watch?v=VRmXto2YA2I',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'groupby().agg() is the pandas equivalent of GROUP BY.',
+      'merge() with how="left" plus an indicator column tells you what failed to match.',
+      'Convert dates with pd.to_datetime early, then resample for monthly trends.',
+    ],
+    readingBody: [
+      'pandas rewards the same discipline as SQL: know your grain before you aggregate.',
+      'The indicator column from merge is the fastest way to find unmatched records.',
+      'Reproducibility is the reason to use code: the same script produces the same answer next month in seconds.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Know the grain first. One row per what? Then aggregate.', es: 'Conoce el grano primero.', fr: 'Connaissez le grain d’abord.', yo: 'Mọ ìpele ìlà kọ́kọ́.' },
+      },
+      {
+        id: 'c2', time: '12:10', seconds: 730,
+        text: { en: 'merge with indicator. It tells you which rows did not match.', es: 'merge con indicador.', fr: 'merge avec indicateur.', yo: 'merge pẹ̀lú indicator.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da215-q1', prompt: 'What is the pandas GROUP BY?',
+        options: [
+          'merge',
+          'groupby().agg()',
+          'concat',
+          'apply',
+        ],
+        correctIndex: 1, explanation: 'Aggregation.',
+        revisionTopic: 'pandas', revisionLessonId: 'da-215', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da215-q2', prompt: 'What does indicator reveal?',
+        options: [
+          'Speed',
+          'Unmatched rows',
+          'Types',
+          'Index',
+        ],
+        correctIndex: 1, explanation: 'Join quality.',
+        revisionTopic: 'pandas', revisionLessonId: 'da-215', revisionTimestamp: '12:10',
+      },
+    ],
+  },
+  {
+    id: 'da-216', pathwayId: 'data-analysis', moduleId: 'da-m5',
+    title: 'Level 3 · Choosing the Right Chart', summary: 'Bar, line, scatter, histogram, table: matching the visual to the question, and the six charts that mislead.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'UNDATABLE', platform: 'YouTube', role: 'Data visualisation channel',
+      url: 'https://www.youtube.com/watch?v=o7F-tbBl_hA',
+      licenseNote: 'Official public YouTube upload · rights stay with UNDATABLE',
+      avatar: avatarDataUri('UNDATABLE'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'o7F-tbBl_hA', title: 'How to Choose the Right Graph', channel: 'UNDATABLE',
+      url: 'https://www.youtube.com/watch?v=o7F-tbBl_hA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Comparison: bar. Trend over time: line. Relationship: scatter. Distribution: histogram. Exact values: table.',
+      'Truncated bar axes and pie charts with many slices mislead; both are avoidable.',
+      'Sort bars by value; unsorted bars hide the ranking the reader cares about.',
+    ],
+    readingBody: [
+      'Chart choice is a decision about the question, not about taste. A line chart of categories is a lie about time.',
+      'Axis truncation exaggerates differences and is the most common dishonest chart in business decks.',
+      'When in doubt, a sorted bar chart or a clean table communicates more than an elaborate diagram.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Comparison bar, trend line, relationship scatter, distribution histogram.', es: 'Comparación barras, tendencia línea, relación dispersión.', fr: 'Comparaison barres, tendance ligne, relation dispersion.', yo: 'Àfiwé bar, ìtẹ̀síwájú line, ìbáṣepọ̀ scatter.' },
+      },
+      {
+        id: 'c2', time: '09:20', seconds: 560,
+        text: { en: 'Never truncate a bar axis. It manufactures a difference that is not there.', es: 'Nunca trunques el eje de barras.', fr: 'Ne tronquez jamais l’axe des barres.', yo: 'Má ṣe gé axis bar.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da216-q1', prompt: 'Best chart for a trend over time?',
+        options: [
+          'Pie',
+          'Line',
+          'Bar',
+          'Histogram',
+        ],
+        correctIndex: 1, explanation: 'Line for time.',
+        revisionTopic: 'Charts', revisionLessonId: 'da-216', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da216-q2', prompt: 'Why is a truncated axis harmful?',
+        options: [
+          'It is ugly',
+          'It exaggerates small differences',
+          'It slows the file',
+          'It breaks legends',
+        ],
+        correctIndex: 1, explanation: 'Misleading scale.',
+        revisionTopic: 'Charts', revisionLessonId: 'da-216', revisionTimestamp: '09:20',
+      },
+    ],
+  },
+  {
+    id: 'da-217', pathwayId: 'data-analysis', moduleId: 'da-m6',
+    title: 'Level 4 · Correlation, Causation and Confounding', summary: 'Why two numbers moving together is not a cause, and how to say what your data can and cannot support.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Outsmart College', platform: 'YouTube', role: 'Statistics educator',
+      url: 'https://www.youtube.com/watch?v=8VWNSLmIjAw',
+      licenseNote: 'Official public YouTube upload · rights stay with Outsmart College',
+      avatar: avatarDataUri('Outsmart College'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '8VWNSLmIjAw', title: 'Correlation vs Causation: What Is a Confounding Variable?', channel: 'Outsmart College',
+      url: 'https://www.youtube.com/watch?v=8VWNSLmIjAw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Correlation is a pattern; causation needs a mechanism, timing and a comparison.',
+      'Confounders explain both variables at once — find them before you recommend action.',
+      'Simpson’s paradox: an overall trend can reverse inside every subgroup.',
+    ],
+    readingBody: [
+      'Recommending action from correlation is how organisations spend money on the wrong thing with confidence.',
+      'Ask three questions: does the cause precede the effect, is there a mechanism, and is there a comparison group?',
+      'Segment before you conclude. Aggregate trends hide reversal inside groups surprisingly often.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Pattern is not cause. Ask about timing, mechanism and comparison.', es: 'Patrón no es causa.', fr: 'Corrélation n’est pas causalité.', yo: 'Ìbáṣepọ̀ kì í ṣe ìdí.' },
+      },
+      {
+        id: 'c2', time: '09:50', seconds: 590,
+        text: { en: 'Look for the confounder that explains both. It is usually money, season or size.', es: 'Busca el factor de confusión.', fr: 'Cherchez le facteur de confusion.', yo: 'Wá ohun tí ó ń ṣàlàyé méjèèjì.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da217-q1', prompt: 'What does causation require beyond correlation?',
+        options: [
+          'More data',
+          'Mechanism, timing and a comparison',
+          'A bigger chart',
+          'Significance',
+        ],
+        correctIndex: 1, explanation: 'Evidence of process.',
+        revisionTopic: 'Statistics', revisionLessonId: 'da-217', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da217-q2', prompt: 'What is Simpson’s paradox?',
+        options: [
+          'A typo',
+          'A trend that reverses within subgroups',
+          'A sample bias',
+          'A chart error',
+        ],
+        correctIndex: 1, explanation: 'Aggregation hides reversal.',
+        revisionTopic: 'Statistics', revisionLessonId: 'da-217', revisionTimestamp: '09:50',
+      },
+    ],
+  },
+  {
+    id: 'da-218', pathwayId: 'data-analysis', moduleId: 'da-m6',
+    title: 'Level 4 · Sample Size and Reading an A/B Result', summary: 'Enough data to believe the answer: sample size, significance, effect size and why "significant" is not "important".', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Map the Mess', platform: 'YouTube', role: 'Analytics educator',
+      url: 'https://www.youtube.com/watch?v=qItpKVY2XTU',
+      licenseNote: 'Official public YouTube upload · rights stay with Map the Mess',
+      avatar: avatarDataUri('Map the Mess'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'qItpKVY2XTU', title: 'Is Your A/B Test Big Enough? Sample Size Explained', channel: 'Map the Mess',
+      url: 'https://www.youtube.com/watch?v=qItpKVY2XTU',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Decide the sample size before the test, using the smallest effect worth acting on.',
+      'Significance is not importance: report the effect size and its confidence interval.',
+      'Stopping early when the result looks good inflates false positives.',
+    ],
+    readingBody: [
+      'Most "winning" tests in small samples are noise. A pre-computed sample size is the cheapest protection.',
+      'Practical significance asks whether the change is big enough to be worth the cost of shipping it.',
+      'Guardrail metrics stop you from shipping a win that damages something else.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Sample size before the test, based on the smallest effect you would act on.', es: 'Tamaño de muestra antes de la prueba.', fr: 'Taille d’échantillon avant le test.', yo: 'Ìwọ̀n àpẹẹrẹ ṣáájú ìdánwò.' },
+      },
+      {
+        id: 'c2', time: '11:20', seconds: 680,
+        text: { en: 'Significant is not important. Report the size of the effect.', es: 'Significativo no es importante.', fr: 'Significatif n’est pas important.', yo: 'Pàtàkì kì í ṣe ìtumọ̀ ńlá.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da218-q1', prompt: 'When should sample size be decided?',
+        options: [
+          'After results',
+          'Before the test',
+          'Never',
+          'At the end',
+        ],
+        correctIndex: 1, explanation: 'Pre-registration.',
+        revisionTopic: 'Statistics', revisionLessonId: 'da-218', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da218-q2', prompt: 'What does significance not tell you?',
+        options: [
+          'Direction',
+          'Whether the effect is important',
+          'Validity',
+          'Sample',
+        ],
+        correctIndex: 1, explanation: 'Effect size matters.',
+        revisionTopic: 'Statistics', revisionLessonId: 'da-218', revisionTimestamp: '11:20',
+      },
+    ],
+  },
+  {
+    id: 'da-219', pathwayId: 'data-analysis', moduleId: 'da-m6',
+    title: 'Level 4 · Data Quality Checks and Handover', summary: 'Studio: run ten quality checks on a real dataset — completeness, uniqueness, validity, ranges, outliers, freshness — and document them.', durationMinutes: 24,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Data analyst',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Check completeness, uniqueness, validity, range and freshness before analysing.',
+      'Log every check result next to the dataset so the next analyst trusts it.',
+      'State known limitations in the report, not in a private note.',
+    ],
+    readingBody: [
+      'A dataset without a quality log is a rumour with columns.',
+      'Ten checks take twenty minutes and prevent the most common reporting embarrassment.',
+      'Documenting limitations is a senior behaviour; it protects both the analysis and the analyst.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Five families: complete, unique, valid, in-range, fresh. Check them all.', es: 'Completo, único, válido, en rango, fresco.', fr: 'Complet, unique, valide, dans la plage, récent.', yo: 'Kíkún, àìlẹ́gbẹ́, títọ́, ìwọ̀n, tuntun.' },
+      },
+      {
+        id: 'c2', time: '12:40', seconds: 760,
+        text: { en: 'Put the limitations in the report. Hiding them is how trust dies.', es: 'Pon las limitaciones en el informe.', fr: 'Mettez les limites dans le rapport.', yo: 'Fi àwọn ààlà sínú ìròyìn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'da219-q1', prompt: 'Which is not one of the five check families?',
+        options: [
+          'Completeness',
+          'Uniqueness',
+          'Freshness',
+          'Colour',
+        ],
+        correctIndex: 1, explanation: 'Not a data check.',
+        revisionTopic: 'Quality', revisionLessonId: 'da-219', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'da219-q2', prompt: 'Where do limitations belong?',
+        options: [
+          'Private notes',
+          'In the report',
+          'In chat',
+          'Nowhere',
+        ],
+        correctIndex: 1, explanation: 'Transparency.',
+        revisionTopic: 'Reporting', revisionLessonId: 'da-219', revisionTimestamp: '12:40',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -16563,8 +17173,8 @@ export const INITIAL_STATE: AppState = {
       summary:
         'Clean a real dataset, question it in code, and turn it into one honest dashboard and a one-page recommendation someone can act on.',
       coverImage: MEDIA.dataCover,
-      estimatedWeeks: 14,
-      totalHours: 60,
+      estimatedWeeks: 22,
+      totalHours: 134,
       prerequisites: [
         'Comfort with a spreadsheet and basic arithmetic',
         'A free Google or Microsoft account for sheets and dashboards',
@@ -16580,42 +17190,58 @@ export const INITIAL_STATE: AppState = {
       modules: [
         {
           id: 'da-m1',
-          title: 'Module 1 · Clean Data, Real Questions',
+          title: 'Module 1 · Analyst Foundations',
           stageLabel: 'Level 1',
-          description: 'Table shape, pivots, duplicate hunting — the hygiene every later number depends on.',
-          estimatedHours: 14,
-          lessonIds: ['da-201', 'da-204', 'da-205'],
+          description: 'What an analyst actually does, Excel formulas that carry the work, spreadsheets that hold up, and pivot tables.',
+          estimatedHours: 20,
+          lessonIds: ['da-101', 'da-102', 'da-201', 'da-205'],
         },
         {
           id: 'da-m2',
-          title: 'Module 2 · Python & SQL',
+          title: 'Module 2 · Clean Data, Real Questions',
           stageLabel: 'Level 2',
-          description: 'Ask questions of real databases and script the analysis so it runs again next month.',
-          estimatedHours: 18,
-          lessonIds: ['da-202', 'da-206', 'da-207'],
+          description: 'Data types and validation, cleaning text and dates, cleaning before analysis, and joining tables on a key.',
+          estimatedHours: 22,
+          lessonIds: ['da-103', 'da-104', 'da-204', 'da-105'],
         },
         {
           id: 'da-m3',
-          title: 'Module 3 · Dashboards That Earn Trust',
+          title: 'Module 3 · Python & SQL',
           stageLabel: 'Level 3',
-          description: 'Power BI, Power Query automation and Tableau, each ending in a published visual.',
-          estimatedHours: 16,
-          lessonIds: ['da-203', 'da-208', 'da-209', 'da-210'],
+          description: 'SQL for analysts, GROUP BY and HAVING, window functions, pandas groupby and merge.',
+          estimatedHours: 28,
+          lessonIds: ['da-202', 'da-206', 'da-213', 'da-214', 'da-215', 'da-207'],
         },
         {
           id: 'da-m4',
-          title: 'Module 4 · Statistics You Actually Use',
+          title: 'Module 4 · Dashboards That Earn Trust',
+          stageLabel: 'Level 3',
+          description: 'Power BI, Power Query, Tableau and the dashboards people actually use.',
+          estimatedHours: 20,
+          lessonIds: ['da-203', 'da-208', 'da-209', 'da-210'],
+        },
+        {
+          id: 'da-m5',
+          title: 'Module 5 · Visual Storytelling',
           stageLabel: 'Level 4',
-          description: 'Distributions, bins and skew — which summary statistic you are allowed to report.',
-          estimatedHours: 6,
-          lessonIds: ['da-211', 'da-212'],
+          description: 'Choosing the right chart, histograms and what they hide, distributions before averages.',
+          estimatedHours: 14,
+          lessonIds: ['da-216', 'da-211', 'da-212'],
+        },
+        {
+          id: 'da-m6',
+          title: 'Module 6 · Statistics & Evidence',
+          stageLabel: 'Level 4',
+          description: 'Correlation and confounding, sample size and A/B results, and a data quality handover lab.',
+          estimatedHours: 18,
+          lessonIds: ['da-217', 'da-218', 'da-219'],
         },
         {
           id: 'da-m9',
-          title: 'Module 5 · Capstone',
+          title: 'Module 7 · Capstone',
           stageLabel: 'Capstone',
-          description: 'A real question, end to end: one chart, one recommendation, one evidence note.',
-          estimatedHours: 6,
+          description: 'One chart that changes a decision — with the evidence, the limits and the recommendation.',
+          estimatedHours: 12,
           lessonIds: ['da-301'],
         },
       ],
