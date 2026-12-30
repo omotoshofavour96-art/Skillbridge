@@ -9556,6 +9556,672 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'cy-181', pathwayId: 'cybersecurity', moduleId: 'cy-t6',
+    title: 'Level 2 · Incident Response Playbooks', summary: 'Turning the lifecycle into steps someone can follow at 3am: triggers, roles, decision points and stop conditions.', durationMinutes: 26,
+    format: 'Video class',
+    creator: {
+      name: 'TERM_Justin Tolman', platform: 'YouTube', role: 'Incident response practitioner',
+      url: 'https://www.youtube.com/watch?v=PCbtJ-GudLk',
+      licenseNote: 'Official public YouTube upload · rights stay with TERM_Justin Tolman',
+      avatar: avatarDataUri('TERM_Justin Tolman'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'PCbtJ-GudLk', title: 'CISA Cybersecurity Incident Response Playbook', channel: 'TERM_Justin Tolman',
+      url: 'https://www.youtube.com/watch?v=PCbtJ-GudLk',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A playbook names the trigger, the owner, the steps and the exit condition.',
+      'Separate playbooks per scenario: ransomware, BEC, insider, lost device.',
+      'Rehearse it; an unread playbook is a wish.',
+    ],
+    readingBody: [
+      'Incident response fails under pressure when decisions are made for the first time during the incident.',
+      'The CISA playbook structure is worth copying: preparation, detection and analysis, containment, post-incident activity, with named roles at each stage.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Trigger, owner, steps, exit condition. Four lines make a playbook usable.', es: 'Disparador, responsable, pasos, condición de salida.', fr: 'Déclencheur, responsable, étapes, condition de sortie.', yo: 'Ìbẹ̀rẹ̀, ẹni tí ó ni, ìgbésẹ̀, ìpari.' },
+      },
+      {
+        id: 'c2', time: '14:30', seconds: 870,
+        text: { en: 'One playbook per scenario. Ransomware and BEC share nothing but adrenaline.', es: 'Un manual por escenario. Ransomware y BEC no comparten nada.', fr: 'Un playbook par scénario. Rançongiciel et fraude BEC n’ont rien en commun.', yo: 'Ìwé ìtọ́sọ́nà kan fún ìṣẹ̀lẹ̀ kọ̀ọ̀kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy181-q1', prompt: 'What must a playbook define?',
+        options: [
+          'Everything',
+          'Trigger, owner, steps and exit condition',
+          'A tool',
+          'A budget',
+        ],
+        correctIndex: 1, explanation: 'That structure survives pressure.',
+        revisionTopic: 'Playbooks', revisionLessonId: 'cy-181', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy181-q2', prompt: 'Why separate playbooks per scenario?',
+        options: [
+          'Paperwork',
+          'Different scenarios need different decisions and roles',
+          'To look organised',
+          'Compliance',
+        ],
+        correctIndex: 1, explanation: 'Generic playbooks get ignored mid-incident.',
+        revisionTopic: 'Scenarios', revisionLessonId: 'cy-181', revisionTimestamp: '14:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-182', pathwayId: 'cybersecurity', moduleId: 'cy-t6',
+    title: 'Level 3 · Tabletop Exercises', summary: 'Running a two-hour rehearsal that exposes the real gaps: scenario design, injects, and the report nobody wants but everybody needs.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Confident Resilience', platform: 'YouTube', role: 'Resilience facilitator',
+      url: 'https://www.youtube.com/watch?v=8SeUfI0aH7Y',
+      licenseNote: 'Official public YouTube upload · rights stay with Confident Resilience',
+      avatar: avatarDataUri('Confident Resilience'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '8SeUfI0aH7Y', title: 'Scenario Building Basics: How to Facilitate a Cyber Exercise', channel: 'Confident Resilience',
+      url: 'https://www.youtube.com/watch?v=8SeUfI0aH7Y',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Design the scenario around a decision, not around a technology.',
+      'Invite the people who make decisions: operations, legal, comms, leadership.',
+      'The output is a list of gaps with owners, not a score.',
+    ],
+    readingBody: [
+      'A tabletop is cheap compared to the incident it prevents. Its value is discovering that nobody knows who calls the regulator.',
+      'Injects — new information delivered mid-exercise — are what turn a discussion into a rehearsal.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Design around a decision, not a tool. "Do we shut the line down?" is the exercise.', es: 'Diseña alrededor de una decisión, no de una herramienta.', fr: 'Concevez autour d’une décision, pas d’un outil.', yo: 'Ṣètò ní àyíká ìpinnu, kì í ṣe irinṣẹ́.' },
+      },
+      {
+        id: 'c2', time: '13:40', seconds: 820,
+        text: { en: 'Injects turn discussion into rehearsal. Hand them new facts mid-scenario.', es: 'Los inyectos convierten la charla en ensayo.', fr: 'Les injections transforment la discussion en répétition.', yo: 'Àwọn ìfikún yí ìjíròrò padà sí ìdánrawò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy182-q1', prompt: 'What should a scenario be built around?',
+        options: [
+          'A tool',
+          'A decision the organisation must make',
+          'A vendor',
+          'A timeline',
+        ],
+        correctIndex: 1, explanation: 'Decisions reveal gaps.',
+        revisionTopic: 'Tabletop', revisionLessonId: 'cy-182', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy182-q2', prompt: 'What is an inject?',
+        options: [
+          'A new tool',
+          'New information introduced mid-exercise',
+          'A report',
+          'A role',
+        ],
+        correctIndex: 1, explanation: 'Injects create realistic pressure.',
+        revisionTopic: 'Injects', revisionLessonId: 'cy-182', revisionTimestamp: '13:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-183', pathwayId: 'cybersecurity', moduleId: 'cy-t6',
+    title: 'Level 4 · Crisis Communication', summary: 'What to say, to whom, and in what order when something breaks: holding statements, regulator clocks and the cost of guessing.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Write the holding statement before you need it.',
+      'Know your notification clocks: regulator, customers, partners.',
+      'One spokesperson, one channel, frequent short updates.',
+    ],
+    readingBody: [
+      'Communication failures turn incidents into reputational events. Saying "we are investigating and will update at 14:00" is usually better than silence or speculation.',
+      'Legal obligations on breach notification have deadlines; discovering them during the incident is the mistake.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Holding statement first, facts later. Silence reads as concealment.', es: 'Declaración inicial primero, hechos después. El silencio parece ocultamiento.', fr: 'Communiqué initial d’abord, faits ensuite. Le silence ressemble à une dissimulation.', yo: 'Ìkéde àkọ́kọ́ kọ́kọ́, òtítọ́ lẹ́yìn. Ìdákẹ́ dàbí ìfarapamọ́.' },
+      },
+      {
+        id: 'c2', time: '11:20', seconds: 680,
+        text: { en: 'One spokesperson, one channel, updates on the clock you promised.', es: 'Un portavoz, un canal, actualizaciones según el horario prometido.', fr: 'Un porte-parole, un canal, mises à jour à l’heure promise.', yo: 'Agbẹnusọ kan, ọ̀nà kan, ìmúdójúìwọ̀n ní àkókò tí o ṣèlérí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy183-q1', prompt: 'Why prepare a holding statement?',
+        options: [
+          'For marketing',
+          'It buys time without silence during verification',
+          'To hide the incident',
+          'Because lawyers ask',
+        ],
+        correctIndex: 1, explanation: 'Calm acknowledgement is better than silence.',
+        revisionTopic: 'Comms', revisionLessonId: 'cy-183', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy183-q2', prompt: 'What must be known in advance?',
+        options: [
+          'The attacker',
+          'Notification deadlines and who is responsible',
+          'The final cause',
+          'The budget',
+        ],
+        correctIndex: 1, explanation: 'Clocks and owners must be pre-agreed.',
+        revisionTopic: 'Obligations', revisionLessonId: 'cy-183', revisionTimestamp: '11:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-184', pathwayId: 'cybersecurity', moduleId: 'cy-t7',
+    title: 'Level 2 · Cloud IAM and Misconfiguration', summary: 'The two settings that cause most cloud incidents: who can do what, and what is accidentally public.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'Identity Management Institute', platform: 'YouTube', role: 'Identity and security institute',
+      url: 'https://www.youtube.com/watch?v=f4Rz-j8Bjl0',
+      licenseNote: 'Official public YouTube upload · rights stay with Identity Management Institute',
+      avatar: avatarDataUri('Identity Management Institute'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'f4Rz-j8Bjl0', title: 'Common Cloud Security Misconfigurations Explained', channel: 'Identity Management Institute',
+      url: 'https://www.youtube.com/watch?v=f4Rz-j8Bjl0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Public storage buckets remain the most common cloud breach.',
+      'Wildcard permissions and long-lived keys are the second and third.',
+      'Automate configuration checks; manual review does not scale.',
+    ],
+    readingBody: [
+      'Cloud incidents are configuration incidents. The provider keeps the platform patched; your permissions and exposure are yours.',
+      'A weekly automated scan for public resources, unused keys and wildcard roles prevents the majority of embarrassing findings.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Public bucket, wildcard role, old access key. Fix these three first.', es: 'Bucket público, rol comodín, clave antigua. Arregla esos tres primero.', fr: 'Bucket public, rôle générique, ancienne clé. Corrigez ces trois.', yo: 'Bọ́kítì gbangba, ipa gbogbo, kókó àtijọ́. Tún àwọn mẹ́ta ṣe.' },
+      },
+      {
+        id: 'c2', time: '12:00', seconds: 720,
+        text: { en: 'Automate the checks. Manual review does not survive a growing estate.', es: 'Automatiza las comprobaciones. La revisión manual no escala.', fr: 'Automatisez les contrôles. La revue manuelle ne passe pas à l’échelle.', yo: 'Ṣe àwọn àyẹ̀wò ní àdáṣe. Àyẹ̀wò ọwọ́ kò lè gbèrú.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy184-q1', prompt: 'What causes most cloud breaches?',
+        options: [
+          'Provider failure',
+          'Customer misconfiguration',
+          'Bad cables',
+          'Slow internet',
+        ],
+        correctIndex: 1, explanation: 'Your side of the line is configuration.',
+        revisionTopic: 'Cloud', revisionLessonId: 'cy-184', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy184-q2', prompt: 'Which three checks matter most?',
+        options: [
+          'Cost, latency, uptime',
+          'Public resources, wildcard permissions, stale keys',
+          'Logs, metrics, traces',
+          'Users, groups, tags',
+        ],
+        correctIndex: 1, explanation: 'Those three cover the common causes.',
+        revisionTopic: 'Checks', revisionLessonId: 'cy-184', revisionTimestamp: '12:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-185', pathwayId: 'cybersecurity', moduleId: 'cy-t7',
+    title: 'Level 3 · Container and Kubernetes Security', summary: 'Where containers change the risk model: images, registries, runtime permissions and the cluster’s network defaults.', durationMinutes: 28,
+    format: 'Video class',
+    creator: {
+      name: 'TechWorld with Nana', platform: 'YouTube', role: 'Cloud engineering educator',
+      url: 'https://www.youtube.com/watch?v=oBf5lrmquYI',
+      licenseNote: 'Official public YouTube upload · rights stay with TechWorld with Nana',
+      avatar: avatarDataUri('TechWorld with Nana'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'oBf5lrmquYI', title: 'Kubernetes Security Best Practices', channel: 'TechWorld with Nana',
+      url: 'https://www.youtube.com/watch?v=oBf5lrmquYI',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Scan images in the pipeline, not after deployment.',
+      'Run as non-root with read-only filesystems wherever possible.',
+      'Default network policy should be deny, then open what is needed.',
+    ],
+    readingBody: [
+      'Containers are not a security boundary by themselves; the isolation depends on configuration that defaults are only now starting to make safe.',
+      'The most common cluster finding is a workload running as root with broad service account permissions and network access to everything.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Scan images in the pipeline. After deployment is too late.', es: 'Escanea imágenes en la tubería. Después del despliegue es tarde.', fr: 'Scannez les images dans la chaîne. Après le déploiement, il est trop tard.', yo: 'Ṣàyẹ̀wò àwọn àwòrán nínú pipeline. Lẹ́yìn ìgbékalẹ̀ ti pẹ́.' },
+      },
+      {
+        id: 'c2', time: '16:40', seconds: 1000,
+        text: { en: 'Deny by default at the network layer, then open what the service needs.', es: 'Denegar por defecto en la red y luego abrir lo necesario.', fr: 'Refusez par défaut sur le réseau, puis ouvrez le nécessaire.', yo: 'Dènà ní àkọ́kọ́ ní nẹ́tíwọ́kì, lẹ́yìn náà ṣí ohun tí ó nílò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy185-q1', prompt: 'When should images be scanned?',
+        options: [
+          'Weekly in production',
+          'In the build pipeline before deployment',
+          'Annually',
+          'Never',
+        ],
+        correctIndex: 1, explanation: 'Shift left catches it before exposure.',
+        revisionTopic: 'Containers', revisionLessonId: 'cy-185', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy185-q2', prompt: 'What is the safer network default?',
+        options: [
+          'Allow all',
+          'Deny, then open required paths',
+          'Allow internal only',
+          'Allow by port only',
+        ],
+        correctIndex: 1, explanation: 'Deny-by-default limits lateral movement.',
+        revisionTopic: 'Network policy', revisionLessonId: 'cy-185', revisionTimestamp: '16:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-186', pathwayId: 'cybersecurity', moduleId: 'cy-t7',
+    title: 'Level 4 · Cloud Logging and Monitoring', summary: 'What the provider records for you: audit trails, flow logs and the queries that answer "who changed this?"', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'TrustedCISO', platform: 'YouTube', role: 'Cloud security advisor',
+      url: 'https://www.youtube.com/watch?v=I4cQlHK369Y',
+      licenseNote: 'Official public YouTube upload · rights stay with TrustedCISO',
+      avatar: avatarDataUri('TrustedCISO'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'I4cQlHK369Y', title: 'Cloud Logging & Monitoring Explained (CloudTrail, SIEM)', channel: 'TrustedCISO',
+      url: 'https://www.youtube.com/watch?v=I4cQlHK369Y',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Enable control-plane audit logs before you need them; they are often off by default.',
+      'Ship logs to a separate account so an attacker cannot delete them.',
+      'Alert on privilege changes and key creation first.',
+    ],
+    readingBody: [
+      'Cloud audit logs answer the two questions that matter in an investigation: who changed it, and from where.',
+      'Because they are worth destroying, they belong in a separate account with write-only access from production.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Enable audit logs first. They are the only record of who changed what.', es: 'Activa los registros de auditoría primero.', fr: 'Activez les journaux d’audit d’abord.', yo: 'Mú àwọn àkọsílẹ̀ àyẹ̀wò ṣiṣẹ́ kọ́kọ́.' },
+      },
+      {
+        id: 'c2', time: '14:20', seconds: 860,
+        text: { en: 'Ship logs out of the account. An attacker with access will delete them.', es: 'Envía los registros fuera de la cuenta.', fr: 'Exportez les journaux hors du compte.', yo: 'Gbé àwọn àkọsílẹ̀ jáde kúrò nínú àkọsílẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy186-q1', prompt: 'Why ship logs to a separate account?',
+        options: [
+          'Cost',
+          'So they survive an attacker with account access',
+          'Speed',
+          'Compliance only',
+        ],
+        correctIndex: 1, explanation: 'Separation protects evidence integrity.',
+        revisionTopic: 'Logging', revisionLessonId: 'cy-186', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy186-q2', prompt: 'Which events deserve first alerts?',
+        options: [
+          'Every read',
+          'Privilege changes and key creation',
+          'Login failures only',
+          'Deletes only',
+        ],
+        correctIndex: 1, explanation: 'Identity changes are high signal.',
+        revisionTopic: 'Alerting', revisionLessonId: 'cy-186', revisionTimestamp: '14:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-187', pathwayId: 'cybersecurity', moduleId: 'cy-t8',
+    title: 'Audit Types and Evidence', summary: 'Internal, external, certification and compliance audits: what each asks for, and how to keep evidence ready.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Damson Cloud', platform: 'YouTube', role: 'Cloud consultancy',
+      url: 'https://www.youtube.com/watch?v=mvAJNMqVie4',
+      licenseNote: 'Official public YouTube upload · rights stay with Damson Cloud',
+      avatar: avatarDataUri('Damson Cloud'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'mvAJNMqVie4', title: 'What is a Security Audit?', channel: 'Damson Cloud',
+      url: 'https://www.youtube.com/watch?v=mvAJNMqVie4',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Every audit question ends in evidence: a screenshot, a config export, a signed policy.',
+      'Collect evidence continuously; reconstructed evidence looks fabricated.',
+      'Distinguish control existence from control operation.',
+    ],
+    readingBody: [
+      'Audits are not adversarial when evidence is routine. The organisations that suffer are the ones assembling proof in the final week.',
+      'A shared evidence folder, dated monthly, removes most audit pain.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Evidence, not assurance. "We do that" is not an answer an auditor can use.', es: 'Evidencia, no afirmaciones. "Lo hacemos" no es respuesta auditable.', fr: 'Des preuves, pas des affirmations. « Nous le faisons » ne suffit pas.', yo: 'Ẹ̀rí, kì í ṣe ìdánilójú. "A ń ṣe é" kì í ṣe èsì.' },
+      },
+      {
+        id: 'c2', time: '10:40', seconds: 640,
+        text: { en: 'Collect monthly and dated. Reconstructed evidence looks invented.', es: 'Recolecta mensualmente y con fecha.', fr: 'Collectez chaque mois avec la date.', yo: 'Kó ìgbà gbogbo ní oṣù pẹ̀lú ọjọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy187-q1', prompt: 'What does an audit question ultimately require?',
+        options: [
+          'An opinion',
+          'Evidence that the control exists and runs',
+          'A policy only',
+          'A tool',
+        ],
+        correctIndex: 1, explanation: 'Evidence is the currency.',
+        revisionTopic: 'Audit', revisionLessonId: 'cy-187', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy187-q2', prompt: 'Why collect evidence continuously?',
+        options: [
+          'To fill time',
+          'Reconstructed evidence looks fabricated and fails',
+          'Auditors prefer volume',
+          'It is cheaper',
+        ],
+        correctIndex: 1, explanation: 'Contemporaneous records are credible.',
+        revisionTopic: 'Evidence', revisionLessonId: 'cy-187', revisionTimestamp: '10:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-188', pathwayId: 'cybersecurity', moduleId: 'cy-t8',
+    title: 'ISO 27001 and SOC 2 in Practice', summary: 'What certifying actually requires: scope, risk treatment, the ISMS cycle, and where SOC 2 differs.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'GRC Solutions', platform: 'YouTube', role: 'GRC consultancy',
+      url: 'https://www.youtube.com/watch?v=x792wXSeAhA',
+      licenseNote: 'Official public YouTube upload · rights stay with GRC Solutions',
+      avatar: avatarDataUri('GRC Solutions'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'x792wXSeAhA', title: 'What is ISO 27001? A Brief Summary of the Standard', channel: 'GRC Solutions',
+      url: 'https://www.youtube.com/watch?v=x792wXSeAhA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'ISO 27001 certifies a management system, not a product.',
+      'Scope decides cost: fewer systems in scope, less evidence to maintain.',
+      'SOC 2 reports on controls against trust criteria, usually for customers.',
+    ],
+    readingBody: [
+      'Certification is a management cycle — plan, do, check, act — with a risk register at the centre and an auditor confirming the cycle runs.',
+      'Most first-time pain comes from an ambitious scope they cannot sustain after the certificate arrives.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'ISO 27001 certifies the system that manages security, not the security itself.', es: 'ISO 27001 certifica el sistema que gestiona la seguridad, no la seguridad.', fr: 'L’ISO 27001 certifie le système qui gère la sécurité, pas la sécurité.', yo: 'ISO 27001 ń jẹ́rìí ètò tí ń ṣàkóso ààbò, kì í ṣe ààbò fúnra rẹ̀.' },
+      },
+      {
+        id: 'c2', time: '12:10', seconds: 730,
+        text: { en: 'Scope decides cost. Every system you include must be evidenced forever.', es: 'El alcance decide el costo. Cada sistema incluido exige evidencia para siempre.', fr: 'Le périmètre décide du coût. Chaque système inclus exige des preuves à vie.', yo: 'Ìwọ̀n pinnu iye. Gbogbo ètò tí o kópa nílò ẹ̀rí títí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy188-q1', prompt: 'What does ISO 27001 certify?',
+        options: [
+          'A product',
+          'A management system for information security',
+          'A network',
+          'A vendor',
+        ],
+        correctIndex: 1, explanation: 'The ISMS is the object of certification.',
+        revisionTopic: 'ISO 27001', revisionLessonId: 'cy-188', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy188-q2', prompt: 'What drives certification cost?',
+        options: [
+          'Employee count only',
+          'Scope: how many systems and processes are included',
+          'The auditor’s brand',
+          'The country',
+        ],
+        correctIndex: 1, explanation: 'Scope is the main lever.',
+        revisionTopic: 'Scope', revisionLessonId: 'cy-188', revisionTimestamp: '12:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-189', pathwayId: 'cybersecurity', moduleId: 'cy-t8',
+    title: 'Writing Policies People Actually Follow', summary: 'Short, specific, owned rules instead of forty pages nobody read: structure, review cycle and enforcement.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'CyberPilot', platform: 'YouTube', role: 'IT governance channel',
+      url: 'https://www.youtube.com/watch?v=ttEz4oQuLcA',
+      licenseNote: 'Official public YouTube upload · rights stay with CyberPilot',
+      avatar: avatarDataUri('CyberPilot'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'ttEz4oQuLcA', title: 'How to write an IT security policy', channel: 'CyberPilot',
+      url: 'https://www.youtube.com/watch?v=ttEz4oQuLcA',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A policy states a rule and a reason in one page; procedures hold the detail.',
+      'Every policy needs an owner and a review date.',
+      'If a rule cannot be enforced or measured, it is a poster, not a control.',
+    ],
+    readingBody: [
+      'Policies fail when they are long, unowned and unenforceable. The test is whether an auditor could check compliance in ten minutes.',
+      'Fewer, sharper policies beat a library. Start with access, data handling, and acceptable use.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Rule plus reason on one page. Detail belongs in a procedure.', es: 'Regla y razón en una página. El detalle va en el procedimiento.', fr: 'Règle et raison sur une page. Le détail va dans la procédure.', yo: 'Òfin àti ìdí lórí ojú-ìwé kan. Àlàyé wà nínú ìlànà.' },
+      },
+      {
+        id: 'c2', time: '09:50', seconds: 590,
+        text: { en: 'No owner, no date, no policy. Assign both or it will not be reviewed.', es: 'Sin responsable ni fecha no hay política.', fr: 'Pas de responsable, pas de date, pas de politique.', yo: 'Kò sí olówó, kò sí ọjọ́, kò sí ìlànà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy189-q1', prompt: 'What belongs in a policy?',
+        options: [
+          'Every procedure step',
+          'A rule, a reason, an owner and a review date',
+          'A tool list',
+          'A glossary',
+        ],
+        correctIndex: 1, explanation: 'Brevity plus accountability.',
+        revisionTopic: 'Policy', revisionLessonId: 'cy-189', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy189-q2', prompt: 'When is a rule not a control?',
+        options: [
+          'When it is written down',
+          'When it cannot be enforced or measured',
+          'When it is old',
+          'When it is long',
+        ],
+        correctIndex: 1, explanation: 'Unenforceable rules are decoration.',
+        revisionTopic: 'Controls', revisionLessonId: 'cy-189', revisionTimestamp: '09:50',
+      },
+    ],
+  },
+  {
+    id: 'cy-190', pathwayId: 'cybersecurity', moduleId: 'cy-t4',
+    title: 'Level 2 · Business Email Compromise', summary: 'The highest-loss fraud pattern in most markets: a supplier email with changed bank details, and the phone call that stops it.', durationMinutes: 16,
+    format: 'Video class',
+    creator: {
+      name: 'Money Crimes Decoded', platform: 'YouTube', role: 'Financial crime educator',
+      url: 'https://www.youtube.com/watch?v=pYwG79_n5N8',
+      licenseNote: 'Official public YouTube upload · rights stay with Money Crimes Decoded',
+      avatar: avatarDataUri('Money Crimes Decoded'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'pYwG79_n5N8', title: 'How Business Email Compromise Steals Billions — The BEC Playbook', channel: 'Money Crimes Decoded',
+      url: 'https://www.youtube.com/watch?v=pYwG79_n5N8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Verify any bank-detail change by calling a number you already had.',
+      'Thread hijacking uses a real mailbox — the address is not the signal.',
+      'Two-person approval on payments is the control that actually works.',
+    ],
+    readingBody: [
+      'BEC needs no malware: a compromised or spoofed mailbox plus urgency is enough to move six figures.',
+      'Detection is procedural. A callback to a known number and a second approver stop nearly every variant.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Changed bank details? Ring the number you already had, not the one in the email.', es: '¿Datos bancarios cambiados? Llama al número que ya tenías.', fr: 'Coordonnées bancaires modifiées ? Appelez le numéro déjà connu.', yo: 'Àlàyé báńkì yí padà? Pe nọ́mbà tí o ti ní tẹ́lẹ̀.' },
+      },
+      {
+        id: 'c2', time: '09:20', seconds: 560,
+        text: { en: 'Two approvers on payments. One click is one mistake away from a loss.', es: 'Dos aprobadores en pagos.', fr: 'Deux approbateurs pour les paiements.', yo: 'Ẹlẹ́rìí méjì fún ìsanwó.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy190-q1', prompt: 'What is the core BEC defence?',
+        options: [
+          'Antivirus',
+          'Out-of-band verification of changes',
+          'Email banners',
+          'Spam filters',
+        ],
+        correctIndex: 1, explanation: 'Independent verification defeats the pretext.',
+        revisionTopic: 'BEC', revisionLessonId: 'cy-190', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy190-q2', prompt: 'Why is a real mailbox not a signal of safety?',
+        options: [
+          'Mailboxes expire',
+          'A compromised mailbox sends genuine-looking mail',
+          'Addresses change',
+          'Malware hides',
+        ],
+        correctIndex: 1, explanation: 'Thread hijacking uses real accounts.',
+        revisionTopic: 'Hijacking', revisionLessonId: 'cy-190', revisionTimestamp: '09:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-191', pathwayId: 'cybersecurity', moduleId: 'cy-t4',
+    title: 'Level 3 · Vishing and Phone Pretexting', summary: 'When the attacker calls: the scripts they use, why caller ID lies, and the questions that break the pretext.', durationMinutes: 14,
+    format: 'Video class',
+    creator: {
+      name: 'Jay Mayor', platform: 'YouTube', role: 'Security awareness educator',
+      url: 'https://www.youtube.com/watch?v=5Zuz9ncz1eU',
+      licenseNote: 'Official public YouTube upload · rights stay with Jay Mayor',
+      avatar: avatarDataUri('Jay Mayor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '5Zuz9ncz1eU', title: 'What Is Vishing, and How Can You Spot a Scam Call?', channel: 'Jay Mayor',
+      url: 'https://www.youtube.com/watch?v=5Zuz9ncz1eU',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Caller ID is trivially spoofed; it is not evidence of identity.',
+      'Urgency plus a request for credentials or payment is the pattern.',
+      'Hang up and call back on a published number — always.',
+    ],
+    readingBody: [
+      'Voice adds pressure that email cannot: a person waiting makes verification feel rude.',
+      'The defence is a scripted habit rather than judgement in the moment: hang up, call the published number, confirm.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Caller ID proves nothing. It is a field the caller controls.', es: 'El identificador de llamadas no prueba nada.', fr: 'L’identifiant d’appel ne prouve rien.', yo: 'Ìdánimọ̀ ìpè kò jẹ́rìí nnkan.' },
+      },
+      {
+        id: 'c2', time: '07:40', seconds: 460,
+        text: { en: 'Hang up and call back on the number you looked up yourself.', es: 'Cuelga y vuelve a llamar al número que buscaste.', fr: 'Raccrochez et rappelez le numéro que vous avez trouvé.', yo: 'Pa ẹ̀rọ, kí o sì pè padà lórí nọ́mbà tí o wá fúnra rẹ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy191-q1', prompt: 'What does caller ID prove?',
+        options: [
+          'Identity',
+          'Nothing; it can be spoofed',
+          'Seniority',
+          'Location',
+        ],
+        correctIndex: 1, explanation: 'Spoofing makes it unreliable.',
+        revisionTopic: 'Vishing', revisionLessonId: 'cy-191', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy191-q2', prompt: 'What is the correct response?',
+        options: [
+          'Answer questions politely',
+          'Hang up and call back on a published number',
+          'Give a partial answer',
+          'Transfer to a colleague',
+        ],
+        correctIndex: 1, explanation: 'Out-of-band verification breaks the pretext.',
+        revisionTopic: 'Response', revisionLessonId: 'cy-191', revisionTimestamp: '07:40',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -11314,7 +11980,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Track',
           description: 'Phishing, pretexting and the attacker mindset behind both.',
           estimatedHours: 8,
-          lessonIds: ['cy-113', 'cy-103'],
+          lessonIds: ['cy-113', 'cy-103', 'cy-190', 'cy-191'],
         },
         {
           id: 'cy-t5',
@@ -11330,7 +11996,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Track',
           description: 'The lifecycle from detection to lessons learned.',
           estimatedHours: 8,
-          lessonIds: ['cy-120'],
+          lessonIds: ['cy-120', 'cy-181', 'cy-182', 'cy-183'],
         },
         {
           id: 'cy-t7',
@@ -11338,7 +12004,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Track',
           description: 'Shared responsibility and the misconfigurations that cause most breaches.',
           estimatedHours: 6,
-          lessonIds: ['cy-124'],
+          lessonIds: ['cy-124', 'cy-184', 'cy-185', 'cy-186'],
         },
         {
           id: 'cy-t8',
@@ -11346,7 +12012,7 @@ export const INITIAL_STATE: AppState = {
           stageLabel: 'Track',
           description: 'NIST, risk registers and vulnerability management as an assurance loop.',
           estimatedHours: 14,
-          lessonIds: ['cy-123', 'cy-118'],
+          lessonIds: ['cy-123', 'cy-118', 'cy-187', 'cy-188', 'cy-189'],
         },
         {
           id: 'cy-t9',

@@ -382,3 +382,19 @@ Build 1,233.48 kB. **150 lessons, 8 pathways. Cybersecurity 57 → 81 lessons, 2
 QA: cyber roadmap 22 modules · 38 wks / 244 h, iframe plays, ERRORS none, no duplicate or orphan lessons.
 
 `curriculum-audit.md` added: all eight pathways graded, depth-pass plan for the six thin ones (Graphic Design first).
+
+## Round 13 — finishing Cybersecurity (2026-12-30)
+
+Build 1,261.26 kB. **161 lessons, 8 pathways. Cybersecurity 81 → 92 lessons.** No module has fewer than 3 lessons; nothing orphaned.
+
+Filled the four thin tracks:
+- Incident Response 1 → 4: lifecycle · **playbooks** (CISA, PCbtJ-GudLk) · **tabletop exercises** (8SeUfI0aH7Y) · crisis communication
+- Cloud Security 1 → 4: shared responsibility · **cloud IAM & misconfiguration** (f4Rz-j8Bjl0) · **Kubernetes security** (TechWorld with Nana oBf5lrmquYI) · **cloud logging** (I4cQlHK369Y)
+- GRC & Audit 2 → 5: NIST · vulnerability management · **audit types & evidence** · **ISO 27001 / SOC 2** · **policy writing**
+- Attacks & Social Engineering 2 → 4: phishing · attacker mindset · **BEC** · **vishing**
+
+QA: 22 modules · 38 wks / 244 h, iframe plays, ERRORS none, no orphans.
+
+### Cybersecurity is now structurally complete
+Foundation (10) + 20 tracks (3-8 lessons each, Levels 1-6) + capstone = 92 lessons.
+Remaining cyber depth if ever requested: Levels 5-7 specialisation inside individual tracks.
