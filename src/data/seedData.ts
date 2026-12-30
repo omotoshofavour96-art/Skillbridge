@@ -8157,6 +8157,1405 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'cy-157', pathwayId: 'cybersecurity', moduleId: 'cy-t13',
+    title: 'Level 1 · Cryptography Foundations', summary: 'What cryptography can and cannot do: keys, algorithms, and the difference between confidentiality, integrity and authenticity.', durationMinutes: 26,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Crypto gives you confidentiality, integrity or authenticity — pick which you need.',
+      'Never invent your own algorithm or mode; use vetted libraries.',
+      'Key management is the hard part; the maths is the easy part.',
+    ],
+    readingBody: [
+      'Cryptography fails in practice through key handling, not mathematics: keys in source code, keys shared over chat, keys nobody rotates.',
+      'A useful mental model is three questions: can others read it, can others change it, and can I prove who sent it. Each answer is a different tool.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Secrecy, integrity, authenticity. Three questions, three different tools.', es: 'Secreto, integridad, autenticidad. Tres preguntas, tres herramientas.', fr: 'Secret, intégrité, authenticité. Trois questions, trois outils.', yo: 'Àṣírí, ìtọ́jú, òtítọ́ orísun. Ìbéèrè mẹ́ta, irinṣẹ́ mẹ́ta.' },
+      },
+      {
+        id: 'c2', time: '14:20', seconds: 860,
+        text: { en: 'Keys, not maths, are where crypto fails in real organisations.', es: 'Las claves, no las matemáticas, es donde falla la criptografía.', fr: 'Les clés, pas les maths, font échouer la cryptographie.', yo: 'Kókó, kì í ṣe ìṣirò, ni ibi tí cryptography ti kùnà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy157-q1', prompt: 'Where does cryptography usually fail?',
+        options: [
+          'The algorithm',
+          'Key management',
+          'The network',
+          'The hardware',
+        ],
+        correctIndex: 1, explanation: 'Key handling is the practical weak point.',
+        revisionTopic: 'Crypto', revisionLessonId: 'cy-157', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy157-q2', prompt: 'Which three properties can crypto provide?',
+        options: [
+          'Speed, size, cost',
+          'Confidentiality, integrity, authenticity',
+          'Backup, restore, sync',
+          'Logging, alerting, scoring',
+        ],
+        correctIndex: 1, explanation: 'Choose the property your requirement names.',
+        revisionTopic: 'Properties', revisionLessonId: 'cy-157', revisionTimestamp: '14:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-158', pathwayId: 'cybersecurity', moduleId: 'cy-t13',
+    title: 'Level 2 · PKI and Certificates', summary: 'Trust at scale: certificate authorities, chains, revocation — and why an expired certificate still breaks production.', durationMinutes: 24,
+    format: 'Video class',
+    creator: {
+      name: 'Practical Networking', platform: 'YouTube', role: 'Networking educator',
+      url: 'https://www.youtube.com/watch?v=Jefr7wFLu3M',
+      licenseNote: 'Official public YouTube upload · rights stay with Practical Networking',
+      avatar: avatarDataUri('Practical Networking'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'Jefr7wFLu3M', title: 'Public Key Infrastructure - What is a PKI?', channel: 'Practical Networking',
+      url: 'https://www.youtube.com/watch?v=Jefr7wFLu3M',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A certificate binds an identity to a public key, signed by someone the client already trusts.',
+      'The chain must validate end to end: root, intermediate, leaf.',
+      'Expiry and revocation are operational controls — monitor them like uptime.',
+    ],
+    readingBody: [
+      'PKI is how the internet avoids meeting in person: a small number of trusted roots sign intermediates, which sign your certificate.',
+      'Most PKI incidents are operational — an expired certificate, a missing intermediate, an internal CA nobody documented.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'A certificate is a signed statement: this key belongs to this name.', es: 'Un certificado es una declaración firmada: esta clave pertenece a este nombre.', fr: 'Un certificat est une déclaration signée : cette clé appartient à ce nom.', yo: 'Ìwé-ẹ̀rí jẹ́ ìkéde tí a fọwọ́ sí: kókó yìí jẹ́ ti orúkọ yìí.' },
+      },
+      {
+        id: 'c2', time: '13:40', seconds: 820,
+        text: { en: 'Monitor expiry like uptime. An expired certificate is an outage you scheduled.', es: 'Monitorea la caducidad como el uptime. Un certificado vencido es una caída que programaste.', fr: 'Surveillez l’expiration comme la disponibilité. Un certificat expiré est une panne planifiée.', yo: 'Ṣọ́ àkókò ìparí bí àkókò iṣẹ́. Ìwé-ẹ̀rí tí ó parí jẹ́ ìdákẹ́ tí o ṣètò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy158-q1', prompt: 'What does a certificate bind?',
+        options: [
+          'A password to a user',
+          'An identity to a public key, signed by a trusted party',
+          'A port to a service',
+          'A hash to a file',
+        ],
+        correctIndex: 1, explanation: 'That binding is the whole purpose.',
+        revisionTopic: 'PKI', revisionLessonId: 'cy-158', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy158-q2', prompt: 'What causes most PKI incidents?',
+        options: [
+          'Weak algorithms',
+          'Operational issues like expiry and missing intermediates',
+          'Attackers breaking RSA',
+          'Slow networks',
+        ],
+        correctIndex: 1, explanation: 'Operations beat mathematics for failure.',
+        revisionTopic: 'Operations', revisionLessonId: 'cy-158', revisionTimestamp: '13:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-159', pathwayId: 'cybersecurity', moduleId: 'cy-t13',
+    title: 'Level 3 · The TLS Handshake in Practice', summary: 'What actually happens in the first 200 milliseconds of an HTTPS connection, and where attackers try to interrupt it.', durationMinutes: 12,
+    format: 'Video class',
+    creator: {
+      name: 'ByteByteGo', platform: 'YouTube', role: 'Systems design educator',
+      url: 'https://www.youtube.com/watch?v=j9QmMEWmcfo',
+      licenseNote: 'Official public YouTube upload · rights stay with ByteByteGo',
+      avatar: avatarDataUri('ByteByteGo'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'j9QmMEWmcfo', title: 'SSL, TLS, HTTPS Explained', channel: 'ByteByteGo',
+      url: 'https://www.youtube.com/watch?v=j9QmMEWmcfo',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'TLS agrees a key asymmetrically, then protects traffic symmetrically.',
+      'Certificates prove the server; downgrade and interception are the attack paths.',
+      'Modern TLS versions remove most legacy weaknesses — support TLS 1.2+ and disable the rest.',
+    ],
+    readingBody: [
+      'The handshake is a negotiation: hello, certificate, key exchange, finished. Every step has an attacker who would like to interrupt it.',
+      'Understanding the handshake explains why "it says the certificate is invalid" matters more than "the site is slow".',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Asymmetric to agree, symmetric to carry. That pattern repeats everywhere.', es: 'Asimétrico para acordar, simétrico para transportar.', fr: 'Asymétrique pour négocier, symétrique pour transporter.', yo: 'Asymmetric fún àdéhùn, symmetric fún gbígbé.' },
+      },
+      {
+        id: 'c2', time: '07:10', seconds: 430,
+        text: { en: 'A certificate warning is an interception signal. Never click through it on a work machine.', es: 'Una advertencia de certificado es señal de intercepción.', fr: 'Un avertissement de certificat signale une interception.', yo: 'Ìkìlọ̀ ìwé-ẹ̀rí jẹ́ àmì ìdásí. Má ṣe kọjá rẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy159-q1', prompt: 'Why does TLS use both key types?',
+        options: [
+          'Tradition',
+          'Asymmetric solves key exchange, symmetric is fast for data',
+          'To double the work',
+          'For compression',
+        ],
+        correctIndex: 1, explanation: 'Each covers the other’s weakness.',
+        revisionTopic: 'TLS', revisionLessonId: 'cy-159', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy159-q2', prompt: 'What should you do with a certificate warning at work?',
+        options: [
+          'Click through',
+          'Stop and report',
+          'Reload',
+          'Use HTTP',
+        ],
+        correctIndex: 1, explanation: 'It is the visible sign of interception.',
+        revisionTopic: 'Warnings', revisionLessonId: 'cy-159', revisionTimestamp: '07:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-160', pathwayId: 'cybersecurity', moduleId: 'cy-t14',
+    title: 'Level 1 · Secure by Design', summary: 'Building security into a system instead of bolting it on: defaults, least privilege, and the cost of fixing late.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Secure defaults beat user discipline: the safe option should be the easy one.',
+      'Every privilege you grant is one you must review forever.',
+      'Security debt compounds; a design flaw costs a hundred times more after launch.',
+    ],
+    readingBody: [
+      'Engineering security means deciding what the system is allowed to do before it exists, not adding a firewall when it ships.',
+      'The cheapest control in most designs is removing capability: fewer admin rights, fewer exposed endpoints, fewer stored fields.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'The safe option should be the easy option. Otherwise nobody chooses it.', es: 'La opción segura debe ser la fácil. Si no, nadie la elige.', fr: 'L’option sûre doit être la plus simple. Sinon, personne ne la choisit.', yo: 'Àyànfẹ́ ààbò gbọdọ̀ jẹ́ èyí tí ó rọrùn.' },
+      },
+      {
+        id: 'c2', time: '12:00', seconds: 720,
+        text: { en: 'Remove capability before adding a control. Fewer powers, fewer incidents.', es: 'Quita capacidad antes de añadir un control.', fr: 'Retirez la capacité avant d’ajouter un contrôle.', yo: 'Yọ agbára kí o tó fi ìṣètò kún.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy160-q1', prompt: 'What is a secure default?',
+        options: [
+          'A setting nobody changes',
+          'The safe option being the easy option',
+          'A long password',
+          'A firewall rule',
+        ],
+        correctIndex: 1, explanation: 'Defaults decide real-world behaviour.',
+        revisionTopic: 'Defaults', revisionLessonId: 'cy-160', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy160-q2', prompt: 'Why does design matter more than add-ons?',
+        options: [
+          'It looks better',
+          'Design flaws cost far more to fix after launch',
+          'Add-ons are illegal',
+          'Designers are cheaper',
+        ],
+        correctIndex: 1, explanation: 'Late fixes multiply cost and risk.',
+        revisionTopic: 'Design', revisionLessonId: 'cy-160', revisionTimestamp: '12:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-161', pathwayId: 'cybersecurity', moduleId: 'cy-t14',
+    title: 'Level 2 · STRIDE Threat Modeling', summary: 'A twenty-minute method that finds design flaws before code exists: six questions, one diagram, a list you can act on.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Netsec Explained', platform: 'YouTube', role: 'Security engineer',
+      url: 'https://www.youtube.com/watch?v=rEnJYNkUde0',
+      licenseNote: 'Official public YouTube upload · rights stay with Netsec Explained',
+      avatar: avatarDataUri('Netsec Explained'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'rEnJYNkUde0', title: 'STRIDE Threat Modeling for Beginners - In 20 Minutes', channel: 'Netsec Explained',
+      url: 'https://www.youtube.com/watch?v=rEnJYNkUde0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Draw the system, mark trust boundaries, then ask STRIDE at each boundary.',
+      'Spoofing, Tampering, Repudiation, Information disclosure, Denial, Elevation.',
+      'A threat model with no owner and no date is a drawing.',
+    ],
+    readingBody: [
+      'Threat modelling is the cheapest security activity available: one hour of design review prevents weeks of remediation.',
+      'The value is the argument it forces — where exactly does unauthenticated input cross into a trusted zone?',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Mark the trust boundaries. Threats live where data crosses them.', es: 'Marca los límites de confianza. Las amenazas viven ahí.', fr: 'Marquez les frontières de confiance. Les menaces y vivent.', yo: 'Sàmì àwọn ààlà ìgbẹ́kẹ̀lé. Àwọn ewu wà níbẹ̀.' },
+      },
+      {
+        id: 'c2', time: '11:30', seconds: 690,
+        text: { en: 'Six questions per boundary: spoof, tamper, repudiate, disclose, deny, elevate.', es: 'Seis preguntas por límite: suplantar, alterar, repudiar, divulgar, negar, elevar.', fr: 'Six questions par frontière : usurper, altérer, nier, divulguer, dénier, élever.', yo: 'Ìbéèrè mẹ́fà fún ààlà kọ̀ọ̀kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy161-q1', prompt: 'Where should STRIDE questions be asked?',
+        options: [
+          'Every line of code',
+          'At trust boundaries in the design',
+          'Only in production',
+          'In the test plan',
+        ],
+        correctIndex: 1, explanation: 'Boundaries are where threats cross.',
+        revisionTopic: 'STRIDE', revisionLessonId: 'cy-161', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy161-q2', prompt: 'What makes a threat model useful?',
+        options: [
+          'A nice diagram',
+          'Owners and dates on each threat with a mitigation',
+          'A tool export',
+          'Length',
+        ],
+        correctIndex: 1, explanation: 'Actionability is the measure.',
+        revisionTopic: 'Practice', revisionLessonId: 'cy-161', revisionTimestamp: '11:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-162', pathwayId: 'cybersecurity', moduleId: 'cy-t14',
+    title: 'Level 3 · Defense in Depth', summary: 'Layers that assume each other will fail: prevention, detection, containment and recovery working as one design.', durationMinutes: 12,
+    format: 'Video class',
+    creator: {
+      name: 'Professor Messer', platform: 'YouTube', role: 'CompTIA instructor',
+      url: 'https://www.youtube.com/watch?v=1nUXQHr4l9g',
+      licenseNote: 'Official public YouTube upload · rights stay with Professor Messer',
+      avatar: avatarDataUri('Professor Messer'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '1nUXQHr4l9g', title: 'Defense in Depth - CompTIA Network+', channel: 'Professor Messer',
+      url: 'https://www.youtube.com/watch?v=1nUXQHr4l9g',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Assume every layer fails and design the next one accordingly.',
+      'Layers must be independent; three controls on the same assumption are one control.',
+      'Detection and recovery are layers too, not afterthoughts.',
+    ],
+    readingBody: [
+      'Defense in depth is an admission of reality: patches miss, users click, vendors break. The design question is what happens next.',
+      'Independence is what matters. A firewall and a WAF both blocking the same traffic patterns do not constitute depth.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Every layer fails. Design the next one as if it already did.', es: 'Cada capa falla. Diseña la siguiente como si ya hubiera fallado.', fr: 'Chaque couche échoue. Concevez la suivante comme si c’était déjà arrivé.', yo: 'Gbogbo ìpele kùnà. Ṣe èyí tí ó tẹ̀lé bí ẹni pé ó ti kùnà.' },
+      },
+      {
+        id: 'c2', time: '07:40', seconds: 460,
+        text: { en: 'Three controls sharing one assumption are one control.', es: 'Tres controles con una suposición son un solo control.', fr: 'Trois contrôles partageant une hypothèse sont un seul contrôle.', yo: 'Ìṣètò mẹ́ta tí ó pín ìrònú kan jẹ́ ìṣètò kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy162-q1', prompt: 'What assumption does defense in depth make?',
+        options: [
+          'Nothing fails',
+          'Layers can fail, so design for it',
+          'Attackers are external',
+          'Users are trained',
+        ],
+        correctIndex: 1, explanation: 'Failure-tolerant design is the point.',
+        revisionTopic: 'Layers', revisionLessonId: 'cy-162', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy162-q2', prompt: 'What makes layers real depth?',
+        options: [
+          'Their count',
+          'Independence of assumptions',
+          'Their cost',
+          'Their vendor',
+        ],
+        correctIndex: 1, explanation: 'Correlated controls fail together.',
+        revisionTopic: 'Independence', revisionLessonId: 'cy-162', revisionTimestamp: '07:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-163', pathwayId: 'cybersecurity', moduleId: 'cy-t15',
+    title: 'Level 1 · Zero Trust Architecture', summary: 'NIST 800-207 in plain terms: no implicit trust from network location, verify explicitly, assume breach.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'The CISO Perspective', platform: 'YouTube', role: 'Security leadership channel',
+      url: 'https://www.youtube.com/watch?v=5Kq64vOgE10',
+      licenseNote: 'Official public YouTube upload · rights stay with The CISO Perspective',
+      avatar: avatarDataUri('The CISO Perspective'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '5Kq64vOgE10', title: 'What Is Zero Trust Architecture (ZTA)? NIST 800-207', channel: 'The CISO Perspective',
+      url: 'https://www.youtube.com/watch?v=5Kq64vOgE10',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Network location is not identity; being inside the LAN grants nothing by itself.',
+      'Every request is authorised on identity, device and context.',
+      'Assume breach: log, segment and limit blast radius as design goals.',
+    ],
+    readingBody: [
+      'Zero trust replaces "inside equals trusted" with per-request verification, which matters once staff, contractors and workloads all sit outside a single network.',
+      'It is a journey of policy and identity, not a product you buy; vendors label everything zero trust, including firewalls.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Inside the network is not an identity. Verify every request.', es: 'Estar dentro de la red no es una identidad. Verifica cada petición.', fr: 'Être dans le réseau n’est pas une identité. Vérifiez chaque requête.', yo: 'Ìwà nínú nẹ́tíwọ́kì kì í ṣe ìdánimọ̀. Ṣàyẹ̀wò gbogbo ìbéèrè.' },
+      },
+      {
+        id: 'c2', time: '14:10', seconds: 850,
+        text: { en: 'Assume breach. Segmentation and logging are design goals, not extras.', es: 'Asume la brecha. La segmentación y el registro son objetivos de diseño.', fr: 'Supposez la compromission. Segmentation et journaux sont des objectifs.', yo: 'Rò pé a ti ṣẹ́gun. Ìpín àti àkọsílẹ̀ jẹ́ góòlù àpẹẹrẹ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy163-q1', prompt: 'What does zero trust stop trusting?',
+        options: [
+          'Passwords',
+          'Network location as proof of identity',
+          'Certificates',
+          'Backups',
+        ],
+        correctIndex: 1, explanation: 'Context and identity replace position.',
+        revisionTopic: 'Zero trust', revisionLessonId: 'cy-163', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy163-q2', prompt: 'What is zero trust in practice?',
+        options: [
+          'A product category',
+          'Policy, identity and per-request authorisation',
+          'A VPN',
+          'A firewall tier',
+        ],
+        correctIndex: 1, explanation: 'It is architecture, not a purchase.',
+        revisionTopic: 'Architecture', revisionLessonId: 'cy-163', revisionTimestamp: '14:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-164', pathwayId: 'cybersecurity', moduleId: 'cy-t15',
+    title: 'Level 2 · Segmentation and Least Privilege', summary: 'Drawing the lines: what should talk to what, which account needs which permission, and how to remove access safely.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Start from the minimum conversation the business needs, then open exceptions.',
+      'Segment by function and data sensitivity, not by convenience.',
+      'Access reviews are a habit, not an annual event.',
+    ],
+    readingBody: [
+      'Most large incidents become large because a compromised machine could reach a database it never needed to reach.',
+      'Least privilege applied properly is uncomfortable at first — people notice missing access — which is why it needs an owner and a review cadence.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Start from the minimum conversation, then open exceptions.', es: 'Empieza por la conversación mínima y luego abre excepciones.', fr: 'Partez de la conversation minimale, puis ouvrez des exceptions.', yo: 'Bẹ̀rẹ̀ láti ìjíròrò tí ó kéré jù, lẹ́yìn náà ṣí àwọn àyọkùrò.' },
+      },
+      {
+        id: 'c2', time: '10:30', seconds: 630,
+        text: { en: 'Segment by function and sensitivity, never by convenience.', es: 'Segmenta por función y sensibilidad, nunca por comodidad.', fr: 'Segmentez par fonction et sensibilité, jamais par commodité.', yo: 'Pín nípasẹ̀ iṣẹ́ àti ìfarahàn, kì í ṣe ìrọ̀rùn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy164-q1', prompt: 'How should segmentation start?',
+        options: [
+          'Open everything',
+          'From the minimum required conversation',
+          'From the firewall vendor',
+          'From the diagram',
+        ],
+        correctIndex: 1, explanation: 'Deny-then-justify mirrors firewall best practice.',
+        revisionTopic: 'Segmentation', revisionLessonId: 'cy-164', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy164-q2', prompt: 'Why do access reviews need a cadence?',
+        options: [
+          'Compliance only',
+          'Privileges accumulate silently without them',
+          'Users demand it',
+          'Tools require it',
+        ],
+        correctIndex: 1, explanation: 'Access drifts upward over time.',
+        revisionTopic: 'Reviews', revisionLessonId: 'cy-164', revisionTimestamp: '10:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-165', pathwayId: 'cybersecurity', moduleId: 'cy-t15',
+    title: 'Level 3 · Architecture Review and Diagrams', summary: 'Reviewing a design you did not write: the diagram conventions, the six questions, and the sign-off that means something.', durationMinutes: 24,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A diagram without data flows and trust boundaries cannot be reviewed.',
+      'Ask: what is exposed, what is trusted, what is logged, what fails open.',
+      'Sign-off should list accepted risks with owners, not a tick.',
+    ],
+    readingBody: [
+      'Architecture review is where security earns its seat: a one-hour conversation about data flow prevents a quarter of remediation.',
+      'The output is rarely "no"; it is "yes, with these five conditions and here is who owns each".',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'No data flow, no review. The diagram is the discussion.', es: 'Sin flujo de datos no hay revisión. El diagrama es la discusión.', fr: 'Pas de flux de données, pas de revue. Le diagramme est la discussion.', yo: 'Kò sí ìṣàn dátà, kò sí àyẹ̀wò. Àwòrán ni ìjíròrò.' },
+      },
+      {
+        id: 'c2', time: '15:30', seconds: 930,
+        text: { en: 'Sign-off lists accepted risks with owners. A tick means nothing.', es: 'La aprobación lista riesgos aceptados con responsables.', fr: 'La validation liste les risques acceptés avec responsables.', yo: 'Ìfọwọ́sí kọ àwọn ewu tí a gbà pẹ̀lú ẹni tí ó ni wọ́n.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy165-q1', prompt: 'What must a reviewable diagram show?',
+        options: [
+          'Colours',
+          'Data flows and trust boundaries',
+          'Vendor logos',
+          'Servers only',
+        ],
+        correctIndex: 1, explanation: 'Flows and boundaries define exposure.',
+        revisionTopic: 'Diagrams', revisionLessonId: 'cy-165', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy165-q2', prompt: 'What does meaningful sign-off contain?',
+        options: [
+          'A signature',
+          'Accepted risks with named owners',
+          'A date',
+          'A stamp',
+        ],
+        correctIndex: 1, explanation: 'Accountability is the content.',
+        revisionTopic: 'Sign-off', revisionLessonId: 'cy-165', revisionTimestamp: '15:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-166', pathwayId: 'cybersecurity', moduleId: 'cy-t16',
+    title: 'Level 1 · Mobile Security: The OWASP Mobile Top 10', summary: 'Where mobile apps leak: insecure storage, weak auth, excessive permissions and traffic that trusts anyone.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'Redfox Cybersecurity', platform: 'YouTube', role: 'Mobile security educator',
+      url: 'https://www.youtube.com/watch?v=NIlusFk4IhY',
+      licenseNote: 'Official public YouTube upload · rights stay with Redfox Cybersecurity',
+      avatar: avatarDataUri('Redfox Cybersecurity'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'NIlusFk4IhY', title: 'OWASP Mobile Top 10 Vulnerabilities Explained', channel: 'Redfox Cybersecurity',
+      url: 'https://www.youtube.com/watch?v=NIlusFk4IhY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Mobile apps live on hostile devices; assume the device is compromised.',
+      'Store secrets server-side; local storage is readable.',
+      'Certificate pinning and proper auth defeat most interception.',
+    ],
+    readingBody: [
+      'A phone is a device you do not control: rooted, jailbroken, full of other apps. That changes what "secure" means for anything stored locally.',
+      'Most reported mobile issues are the same web mistakes with a new surface — trusting the client, storing tokens insecurely, and over-requesting permissions.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Assume the device is compromised. Local storage is not a vault.', es: 'Asume que el dispositivo está comprometido. El almacenamiento local no es una caja fuerte.', fr: 'Supposez l’appareil compromis. Le stockage local n’est pas un coffre.', yo: 'Rò pé ẹ̀rọ ti ṣẹ́gun. Ìpamọ́ inú kì í ṣe àpótí ààbò.' },
+      },
+      {
+        id: 'c2', time: '11:20', seconds: 680,
+        text: { en: 'Ask for the permissions you use, and justify each one in the store listing.', es: 'Pide los permisos que usas y justifica cada uno.', fr: 'Demandez les permissions utilisées et justifiez chacune.', yo: 'Bèèrè àwọn ìyọ̀ǹda tí o ń lò, kí o sì ṣàlàyé ọ̀kọ̀ọ̀kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy166-q1', prompt: 'What must a mobile developer assume?',
+        options: [
+          'The device is trusted',
+          'The device may be compromised',
+          'Users read prompts',
+          'Network is safe',
+        ],
+        correctIndex: 1, explanation: 'Hostile device is the default.',
+        revisionTopic: 'Mobile', revisionLessonId: 'cy-166', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy166-q2', prompt: 'Where do secrets belong?',
+        options: [
+          'Local storage',
+          'Server-side, with short-lived tokens on device',
+          'In the app bundle',
+          'In logs',
+        ],
+        correctIndex: 1, explanation: 'Anything on the device is readable.',
+        revisionTopic: 'Secrets', revisionLessonId: 'cy-166', revisionTimestamp: '11:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-167', pathwayId: 'cybersecurity', moduleId: 'cy-t16',
+    title: 'Level 2 · MDM, BYOD and App Governance', summary: 'Managing phones you do not own: enrolment, separation of work data, and the policy conversation nobody wants to have.', durationMinutes: 18,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Separate work containers from personal data, or staff will resist enrolment.',
+      'Wipe work data only; the ability to wipe a personal phone destroys trust.',
+      'Approve apps by review, not by store rating.',
+    ],
+    readingBody: [
+      'BYOD fails when it feels like surveillance. The technical answer is containerisation; the human answer is a clear, short policy about what the organisation can and cannot see.',
+      'Governance is the boring part that works: a list of approved apps, an owner, and a monthly check of who is enrolled.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Separate containers, or nobody enrols. Trust is a deployment requirement.', es: 'Separa contenedores o nadie se inscribe. La confianza es requisito.', fr: 'Séparez les conteneurs, sinon personne ne s’inscrit.', yo: 'Ya àwọn àpótí lọ́tọ̀, tàbí ẹnìkan kò ní forúkọ sílẹ̀.' },
+      },
+      {
+        id: 'c2', time: '09:40', seconds: 580,
+        text: { en: 'Wipe work data only. The power to wipe a personal phone destroys trust.', es: 'Borra solo datos de trabajo. Poder borrar un teléfono personal destruye la confianza.', fr: 'Effacez seulement les données pro. Le reste détruit la confiance.', yo: 'Pa dátà iṣẹ́ nìkan. Ìyókù pa ìgbẹ́kẹ̀lé run.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy167-q1', prompt: 'Why containerise work data?',
+        options: [
+          'Performance',
+          'To separate organisational data from personal data',
+          'To save storage',
+          'To encrypt the OS',
+        ],
+        correctIndex: 1, explanation: 'Separation makes BYOD acceptable.',
+        revisionTopic: 'BYOD', revisionLessonId: 'cy-167', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy167-q2', prompt: 'What must a wipe policy avoid?',
+        options: [
+          'Removing work data',
+          'Removing personal data',
+          'Revoking tokens',
+          'Disabling apps',
+        ],
+        correctIndex: 1, explanation: 'Overreach kills enrolment.',
+        revisionTopic: 'Policy', revisionLessonId: 'cy-167', revisionTimestamp: '09:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-168', pathwayId: 'cybersecurity', moduleId: 'cy-t16',
+    title: 'Level 3 · Testing a Mobile Application', summary: 'A safe first engagement: intercept the traffic, check storage, test auth flows, and report what matters.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Start with traffic interception before touching the device.',
+      'Check: token storage, session expiry, deep links, and server-side authorisation.',
+      'Report client findings as server findings when the server should have refused.',
+    ],
+    readingBody: [
+      'Most mobile findings are really API findings. If the client can call an endpoint it should not, the flaw is authorisation on the server.',
+      'Practical testing needs an authorised scope, a test account and an intercepting proxy on a device you own.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Intercept first. The API tells you more than the app does.', es: 'Intercepta primero. La API dice más que la app.', fr: 'Interceptez d’abord. L’API en dit plus que l’app.', yo: 'Dá ìdásí kọ́kọ́. API sọ púpọ̀ ju àpp lọ.' },
+      },
+      {
+        id: 'c2', time: '12:40', seconds: 760,
+        text: { en: 'A client flaw that the server should have blocked is a server finding.', es: 'Un fallo del cliente que el servidor debió bloquear es un fallo del servidor.', fr: 'Une faille client que le serveur aurait dû bloquer est une faille serveur.', yo: 'Àṣìṣe client tí server yẹ kí ó dènà jẹ́ àṣìṣe server.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy168-q1', prompt: 'What should you test first?',
+        options: [
+          'The app icon',
+          'Intercepted traffic and the API behind it',
+          'Battery usage',
+          'The store listing',
+        ],
+        correctIndex: 1, explanation: 'Requests reveal the real surface.',
+        revisionTopic: 'Testing', revisionLessonId: 'cy-168', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy168-q2', prompt: 'When is a client bug a server bug?',
+        options: [
+          'Never',
+          'When the server should have refused the request',
+          'Always',
+          'Only on Android',
+        ],
+        correctIndex: 1, explanation: 'Authorisation belongs on the server.',
+        revisionTopic: 'Reporting', revisionLessonId: 'cy-168', revisionTimestamp: '12:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-169', pathwayId: 'cybersecurity', moduleId: 'cy-t17',
+    title: 'Level 1 · IoT Security Basics', summary: 'Cheap connected devices with default passwords and no updates: how to secure them when you cannot patch the firmware.', durationMinutes: 10,
+    format: 'Video class',
+    creator: {
+      name: 'IBM Technology', platform: 'YouTube', role: 'Technology education channel',
+      url: 'https://www.youtube.com/watch?v=7zWVxrjjIpE',
+      licenseNote: 'Official public YouTube upload · rights stay with IBM Technology',
+      avatar: avatarDataUri('IBM Technology'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '7zWVxrjjIpE', title: 'Securing Your IoT Devices', channel: 'IBM Technology',
+      url: 'https://www.youtube.com/watch?v=7zWVxrjjIpE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Change defaults and isolate the network segment first.',
+      'Assume the device will never receive updates; design around it.',
+      'Inventory connected devices — you cannot protect what you cannot list.',
+    ],
+    readingBody: [
+      'IoT devices are cheap, long-lived and rarely patched. Security therefore moves to the network around them: isolation, filtering and monitoring.',
+      'The first practical step in most organisations is discovering that nobody knew how many connected devices existed.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Change defaults, then isolate. Those two steps prevent most IoT incidents.', es: 'Cambia los valores por defecto, luego aísla.', fr: 'Changez les mots de passe par défaut, puis isolez.', yo: 'Yí àwọn àìdásí padà, lẹ́yìn náà ya sọ́tọ̀.' },
+      },
+      {
+        id: 'c2', time: '05:30', seconds: 330,
+        text: { en: 'Assume no updates ever arrive. Design for that reality.', es: 'Asume que nunca llegan actualizaciones.', fr: 'Supposez qu’aucune mise à jour n’arrivera.', yo: 'Rò pé kò sí àtúnṣe tí yóò dé.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy169-q1', prompt: 'What protects IoT devices you cannot patch?',
+        options: [
+          'Antivirus',
+          'Network isolation and filtering',
+          'Longer passwords',
+          'Encryption only',
+        ],
+        correctIndex: 1, explanation: 'Controls move to the surrounding network.',
+        revisionTopic: 'Isolation', revisionLessonId: 'cy-169', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy169-q2', prompt: 'What comes before protection?',
+        options: [
+          'A vendor contract',
+          'An inventory of connected devices',
+          'A firewall upgrade',
+          'A penetration test',
+        ],
+        correctIndex: 1, explanation: 'Unknown devices cannot be defended.',
+        revisionTopic: 'Inventory', revisionLessonId: 'cy-169', revisionTimestamp: '05:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-170', pathwayId: 'cybersecurity', moduleId: 'cy-t17',
+    title: 'Level 2 · The IoT Attack Surface', summary: 'Where connected devices are attacked: default credentials, exposed management ports, weak protocols and supply chain firmware.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Search engines index exposed devices — assume yours are findable.',
+      'Never expose management interfaces to the internet.',
+      'Firmware is supply chain: verify signatures where the vendor supports it.',
+    ],
+    readingBody: [
+      'Mass scanning finds devices by banner, not by target list. A camera with an open management port is found in minutes, not months.',
+      'The practical controls are unglamorous: segmentation, no inbound management, and a list of what is allowed to talk to what.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Assume your device is indexed. Exposure is discovered by scanning, not by intent.', es: 'Asume que tu dispositivo está indexado.', fr: 'Supposez que votre appareil est indexé.', yo: 'Rò pé a ti ṣe àkọsílẹ̀ ẹ̀rọ rẹ.' },
+      },
+      {
+        id: 'c2', time: '11:10', seconds: 670,
+        text: { en: 'No management interface from the internet. Ever.', es: 'Nunca expongas la interfaz de administración a internet.', fr: 'Jamais d’interface d’administration depuis Internet.', yo: 'Má fi ojú-ìkàwé ìṣàkóso hàn sí internet.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy170-q1', prompt: 'How are exposed devices found?',
+        options: [
+          'By insiders',
+          'By mass scanning and indexing',
+          'By vendors',
+          'By audits',
+        ],
+        correctIndex: 1, explanation: 'Discovery is automated and fast.',
+        revisionTopic: 'Exposure', revisionLessonId: 'cy-170', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy170-q2', prompt: 'Which rule is absolute?',
+        options: [
+          'Long passwords',
+          'No internet-exposed management interface',
+          'Weekly reboots',
+          'Guest Wi-Fi',
+        ],
+        correctIndex: 1, explanation: 'Management plane exposure is the top risk.',
+        revisionTopic: 'Hardening', revisionLessonId: 'cy-170', revisionTimestamp: '11:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-171', pathwayId: 'cybersecurity', moduleId: 'cy-t17',
+    title: 'Level 3 · Hardening an IoT Deployment', summary: 'A workable standard for connected devices: separate VLANs, allowlists, logging and a lifecycle plan for replacement.', durationMinutes: 18,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A segmented VLAN with an allowlist beats trusting the vendor.',
+      'Log device traffic at the boundary; anomalies show there first.',
+      'Plan replacement dates at purchase, because firmware support ends.',
+    ],
+    readingBody: [
+      'Hardening IoT is mostly network policy plus a spreadsheet: which devices, which VLAN, which destinations allowed, when replaced.',
+      'The spreadsheet is not bureaucracy — it is the only thing that survives staff turnover.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'VLAN plus allowlist. Those two decisions do most of the work.', es: 'VLAN más lista de permitidos. Esas dos decisiones hacen casi todo.', fr: 'VLAN et liste blanche. Ces deux décisions font l’essentiel.', yo: 'VLAN pẹ̀lú àkójọ ìyọ̀nda. Àwọn ìpinnu méjì yẹn ṣe ọ̀pọ̀ iṣẹ́.' },
+      },
+      {
+        id: 'c2', time: '09:20', seconds: 560,
+        text: { en: 'Record the replacement date at purchase. Firmware support always ends.', es: 'Registra la fecha de reemplazo al comprar.', fr: 'Notez la date de remplacement à l’achat.', yo: 'Kọ ọjọ́ ìrọ́pò nígbà ìràwọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy171-q1', prompt: 'Which two controls carry most of the risk reduction?',
+        options: [
+          'Antivirus and firewall',
+          'Segmented VLAN plus destination allowlist',
+          'Long passwords and MFA',
+          'Backups and imaging',
+        ],
+        correctIndex: 1, explanation: 'Network policy contains cheap devices.',
+        revisionTopic: 'Hardening', revisionLessonId: 'cy-171', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy171-q2', prompt: 'Why record a replacement date?',
+        options: [
+          'Accounting',
+          'Firmware support ends and unpatched devices accumulate',
+          'Warranty',
+          'Storage',
+        ],
+        correctIndex: 1, explanation: 'Lifecycle planning prevents legacy risk.',
+        revisionTopic: 'Lifecycle', revisionLessonId: 'cy-171', revisionTimestamp: '09:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-172', pathwayId: 'cybersecurity', moduleId: 'cy-t18',
+    title: 'Level 1 · IT Security versus OT Security', summary: 'Why the factory floor is not the office: availability first, fragile protocols, and change control that can stop production.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Cloud Explainers', platform: 'YouTube', role: 'OT security educator',
+      url: 'https://www.youtube.com/watch?v=Q5p4i771zRg',
+      licenseNote: 'Official public YouTube upload · rights stay with Cloud Explainers',
+      avatar: avatarDataUri('Cloud Explainers'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'Q5p4i771zRg', title: 'IT Security vs OT Security: Core Differences & Purdue Model', channel: 'Cloud Explainers',
+      url: 'https://www.youtube.com/watch?v=Q5p4i771zRg',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'In OT, availability outranks confidentiality: stopping the line is a safety event.',
+      'Legacy protocols have no authentication; compensating controls sit around them.',
+      'Never scan or patch OT casually — test windows are negotiated with operations.',
+    ],
+    readingBody: [
+      'Security priorities invert on the plant floor. A rebooting server is an inconvenience; a rebooting controller can injure someone.',
+      'This is why OT work is mostly architecture and governance — segmentation, passive monitoring and change windows — rather than the tools you would use in IT.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Availability first. Stopping the line is a safety event, not a ticket.', es: 'Disponibilidad primero. Parar la línea es un evento de seguridad.', fr: 'Disponibilité d’abord. Arrêter la ligne est un événement de sûreté.', yo: 'Wíwà kọ́kọ́. Dídi ìlà dúró jẹ́ ìṣẹ̀lẹ̀ ààbò.' },
+      },
+      {
+        id: 'c2', time: '10:20', seconds: 620,
+        text: { en: 'Passive monitoring, not scanning. Active tools break fragile devices.', es: 'Monitoreo pasivo, no escaneo.', fr: 'Surveillance passive, pas de scan.', yo: 'Ìbójútó àìlọ́wọ́, kì í ṣe àyẹ̀wò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy172-q1', prompt: 'Which property outranks the others in OT?',
+        options: [
+          'Confidentiality',
+          'Availability',
+          'Integrity',
+          'Anonymity',
+        ],
+        correctIndex: 1, explanation: 'Production and safety come first.',
+        revisionTopic: 'OT', revisionLessonId: 'cy-172', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy172-q2', prompt: 'Why prefer passive monitoring in OT?',
+        options: [
+          'Cost',
+          'Active scanning can disrupt fragile devices',
+          'Speed',
+          'Simplicity',
+        ],
+        correctIndex: 1, explanation: 'Availability risk decides the method.',
+        revisionTopic: 'Monitoring', revisionLessonId: 'cy-172', revisionTimestamp: '10:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-173', pathwayId: 'cybersecurity', moduleId: 'cy-t18',
+    title: 'Level 2 · The Purdue Model and Segmentation', summary: 'The reference architecture for industrial networks: levels zero to five, the DMZ, and why the boundary that matters is between 3 and 3.5.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'SANS ICS Security', platform: 'YouTube', role: 'SANS ICS Security',
+      url: 'https://www.youtube.com/watch?v=c81YnS-Syik',
+      licenseNote: 'Official public YouTube upload · rights stay with SANS ICS Security',
+      avatar: avatarDataUri('SANS ICS Security'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: 'c81YnS-Syik', title: 'Review of the Purdue Network Model', channel: 'SANS ICS Security',
+      url: 'https://www.youtube.com/watch?v=c81YnS-Syik',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Levels 0-2 are the process, 3 is operations, 3.5 is the industrial DMZ, 4-5 are enterprise.',
+      'All traffic between IT and OT passes the DMZ — no direct paths.',
+      'Conduits are documented, one-way where possible.',
+    ],
+    readingBody: [
+      'Purdue gives a shared vocabulary so engineers and security staff can argue about the same drawing.',
+      'The control that matters most in practice is the industrial DMZ: it removes the direct route from an office laptop to a controller.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Nothing goes from the office to the controller directly. The DMZ is the only path.', es: 'Nada va de la oficina al controlador directamente. La DMZ es el único camino.', fr: 'Rien ne va du bureau au contrôleur directement. La DMZ est le seul chemin.', yo: 'Kò sí ohun tí ó lọ láti ọ́fíìsì sí controller tààrà. DMZ ni ọ̀nà.' },
+      },
+      {
+        id: 'c2', time: '13:00', seconds: 780,
+        text: { en: 'Document the conduits. Undocumented paths are how incidents cross the boundary.', es: 'Documenta los conductos. Las rutas no documentadas cruzan la frontera.', fr: 'Documentez les conduits. Les chemins non documentés traversent la frontière.', yo: 'Kọ àwọn ọ̀nà. Ọ̀nà tí a kò kọ ni ibi tí ìṣẹ̀lẹ̀ ń kọjá.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy173-q1', prompt: 'What sits between IT and OT?',
+        options: [
+          'A firewall on the same VLAN',
+          'An industrial DMZ',
+          'A VPN',
+          'A proxy',
+        ],
+        correctIndex: 1, explanation: 'The DMZ removes direct paths.',
+        revisionTopic: 'Purdue', revisionLessonId: 'cy-173', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy173-q2', prompt: 'Why document conduits?',
+        options: [
+          'For auditors',
+          'Undocumented paths are how compromise spreads across zones',
+          'To speed traffic',
+          'For naming',
+        ],
+        correctIndex: 1, explanation: 'Visibility is the control.',
+        revisionTopic: 'Conduits', revisionLessonId: 'cy-173', revisionTimestamp: '13:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-174', pathwayId: 'cybersecurity', moduleId: 'cy-t18',
+    title: 'Level 3 · Responding to an OT Incident', summary: 'When the plant is affected: safety first, manual fallback, evidence preservation and the decision nobody wants to make.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Safety and production decisions belong to operations, not the security team.',
+      'Know the manual fallback before you need it.',
+      'Preserve evidence while keeping the process running.',
+    ],
+    readingBody: [
+      'In OT, containment can mean shutting a line. That decision needs an operations owner, a documented threshold and a rehearsal.',
+      'The best preparation is a tabletop exercise with the plant manager in the room, not the security team alone.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Operations owns safety decisions. Security advises, operations decides.', es: 'Operaciones posee las decisiones de seguridad física.', fr: 'Les opérations décident de la sûreté. La sécurité conseille.', yo: 'Iṣẹ́ ni ó ni ìpinnu ààbò. Ààbò ń gbìmọ̀ràn.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'Rehearse the manual fallback with the plant manager in the room.', es: 'Ensaya el respaldo manual con el gerente de planta presente.', fr: 'Répétez le repli manuel avec le responsable de production.', yo: 'Dán ìpadà ọwọ́ wò pẹ̀lú alákóso ilé-iṣẹ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy174-q1', prompt: 'Who owns containment decisions in OT?',
+        options: [
+          'The SOC',
+          'Operations, advised by security',
+          'The vendor',
+          'The board',
+        ],
+        correctIndex: 1, explanation: 'Production and safety accountability sits with operations.',
+        revisionTopic: 'Response', revisionLessonId: 'cy-174', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy174-q2', prompt: 'What is the best preparation?',
+        options: [
+          'A new tool',
+          'A rehearsed tabletop with operations',
+          'More logs',
+          'A policy document',
+        ],
+        correctIndex: 1, explanation: 'Rehearsal exposes the real decisions.',
+        revisionTopic: 'Readiness', revisionLessonId: 'cy-174', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-175', pathwayId: 'cybersecurity', moduleId: 'cy-t19',
+    title: 'Level 1 · Finding and Reporting Real Bugs', summary: 'How researchers actually work: scope reading, methodical testing, and a report that gets paid instead of closed.', durationMinutes: 9,
+    format: 'Video class',
+    creator: {
+      name: 'Code 4 Hack', platform: 'YouTube', role: 'Bug bounty researcher',
+      url: 'https://www.youtube.com/watch?v=3h55oZ11cAY',
+      licenseNote: 'Official public YouTube upload · rights stay with Code 4 Hack',
+      avatar: avatarDataUri('Code 4 Hack'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '3h55oZ11cAY', title: 'I Found a $500 Bug Bounty in 9 Minutes (Full Walkthrough)', channel: 'Code 4 Hack',
+      url: 'https://www.youtube.com/watch?v=3h55oZ11cAY',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Read the scope twice; out-of-scope reports are wasted work and a reputation cost.',
+      'Reproduce once, then write it down before you forget the steps.',
+      'A clear reproduction and impact gets triaged; a vague claim gets closed.',
+    ],
+    readingBody: [
+      'Research is disciplined repetition: pick an area, learn its normal behaviour, then look for the seam where the application trusts input.',
+      'The report is the product. Triage teams reject reports they cannot reproduce in minutes.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Scope first. Out-of-scope work is wasted and damages your standing.', es: 'Alcance primero. El trabajo fuera de alcance es desperdicio.', fr: 'Périmètre d’abord. Hors périmètre, c’est du temps perdu.', yo: 'Ìwọ̀n kọ́kọ́. Iṣẹ́ tí kò sí nínú ìwọ̀n jẹ́ àṣedànù.' },
+      },
+      {
+        id: 'c2', time: '06:30', seconds: 390,
+        text: { en: 'Reproduce, then write it down immediately. Memory invents steps.', es: 'Reproduce y escríbelo de inmediato.', fr: 'Reproduisez puis écrivez tout de suite.', yo: 'Tún ṣe é, kí o sì kọ ọ́ lẹ́sẹ̀kẹsẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy175-q1', prompt: 'What comes before testing?',
+        options: [
+          'A tool',
+          'Reading the scope',
+          'A blog post',
+          'A sponsor',
+        ],
+        correctIndex: 1, explanation: 'Scope defines legal and useful work.',
+        revisionTopic: 'Research', revisionLessonId: 'cy-175', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy175-q2', prompt: 'What gets a report triaged?',
+        options: [
+          'Length',
+          'Clear reproduction steps and impact',
+          'A clever title',
+          'A video',
+        ],
+        correctIndex: 1, explanation: 'Reproducibility drives action.',
+        revisionTopic: 'Reporting', revisionLessonId: 'cy-175', revisionTimestamp: '06:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-176', pathwayId: 'cybersecurity', moduleId: 'cy-t19',
+    title: 'Level 2 · Responsible Disclosure', summary: 'The ethics and mechanics of disclosure: timelines, vendor contact, coordinated release and when to escalate.', durationMinutes: 18,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Give the vendor a private channel and a reasonable window — typically 90 days.',
+      'Document every contact attempt with dates.',
+      'Escalate only when the vendor is silent or hostile, and say so plainly.',
+    ],
+    readingBody: [
+      'Disclosure is a negotiation with the public interest in the room. The professional path is private first, documented, and time-bound.',
+      'Never publish a working exploit for a system you do not own; publish the fix path when the vendor has had a fair window.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Private first, documented always, time-bound to about 90 days.', es: 'Privado primero, documentado siempre, unos 90 días.', fr: 'Privé d’abord, documenté toujours, environ 90 jours.', yo: 'Àṣírí kọ́kọ́, àkọsílẹ̀ nígbà gbogbo, nǹkan bí ọjọ́ 90.' },
+      },
+      {
+        id: 'c2', time: '10:50', seconds: 650,
+        text: { en: 'Log every contact attempt with dates. Silence is not consent.', es: 'Registra cada intento de contacto con fechas.', fr: 'Notez chaque tentative de contact avec la date.', yo: 'Kọ gbogbo ìgbìyànjú ìbáṣepọ̀ pẹ̀lú ọjọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy176-q1', prompt: 'What is the standard disclosure window?',
+        options: [
+          '24 hours',
+          'About 90 days',
+          'Two years',
+          'Never disclosing',
+        ],
+        correctIndex: 1, explanation: 'Vendors need realistic remediation time.',
+        revisionTopic: 'Disclosure', revisionLessonId: 'cy-176', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy176-q2', prompt: 'Why document contact attempts?',
+        options: [
+          'Bureaucracy',
+          'They justify escalation and demonstrate good faith',
+          'For social media',
+          'For billing',
+        ],
+        correctIndex: 1, explanation: 'Evidence supports the timeline decision.',
+        revisionTopic: 'Ethics', revisionLessonId: 'cy-176', revisionTimestamp: '10:50',
+      },
+    ],
+  },
+  {
+    id: 'cy-177', pathwayId: 'cybersecurity', moduleId: 'cy-t19',
+    title: 'Level 3 · From Finding to CVE', summary: 'Turning a finding into a citable record: the CVE process, CVSS scoring and the write-up others will reference.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A CVE is an identifier, not a trophy; it requires a vendor and a description.',
+      'Score with CVSS but explain the real-world impact in words.',
+      'Write for the patch engineer, not for the applause.',
+    ],
+    readingBody: [
+      'Public vulnerability records are infrastructure: they let others detect, patch and reason about the same issue years later.',
+      'The scoring is mechanical; the writing is not. "Remote attacker can read all invoices" beats a vector string every time.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'An identifier is not a trophy. Write for whoever must patch it.', es: 'Un identificador no es un trofeo. Escribe para quien debe parchearlo.', fr: 'Un identifiant n’est pas un trophée. Écrivez pour celui qui corrige.', yo: 'Ìdánimọ̀ kì í ṣe ife. Kọ fún ẹni tí yóò túnṣe.' },
+      },
+      {
+        id: 'c2', time: '13:20', seconds: 800,
+        text: { en: 'Score with CVSS, then explain the consequence in one sentence a manager repeats.', es: 'Puntúa con CVSS y explica la consecuencia en una frase.', fr: 'Notez avec CVSS puis expliquez la conséquence en une phrase.', yo: 'Ṣe àmì pẹ̀lú CVSS, kí o sì ṣàlàyé èsì ní gbólóhùn kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy177-q1', prompt: 'What is a CVE?',
+        options: [
+          'A reward',
+          'A public identifier for a specific vulnerability',
+          'A scanner',
+          'A score',
+        ],
+        correctIndex: 1, explanation: 'It is an identifier, tied to a product.',
+        revisionTopic: 'CVE', revisionLessonId: 'cy-177', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy177-q2', prompt: 'What belongs beside the CVSS score?',
+        options: [
+          'A logo',
+          'A plain-language consequence',
+          'A video',
+          'A price',
+        ],
+        correctIndex: 1, explanation: 'Decision makers act on the sentence.',
+        revisionTopic: 'Impact', revisionLessonId: 'cy-177', revisionTimestamp: '13:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-178', pathwayId: 'cybersecurity', moduleId: 'cy-t20',
+    title: 'Level 1 · What a Security Leader Actually Does', summary: 'The CISO role beyond the title: risk ownership, budget, board communication and the decisions nobody else can make.', durationMinutes: 16,
+    format: 'Video class',
+    creator: {
+      name: 'CISO Tradecraft®', platform: 'YouTube', role: 'CISO community',
+      url: 'https://www.youtube.com/watch?v=6l0G_RsNrzQ',
+      licenseNote: 'Official public YouTube upload · rights stay with CISO Tradecraft®',
+      avatar: avatarDataUri('CISO Tradecraft®'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    video: {
+      provider: 'youtube', id: '6l0G_RsNrzQ', title: 'What is a CISO?', channel: 'CISO Tradecraft®',
+      url: 'https://www.youtube.com/watch?v=6l0G_RsNrzQ',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A security leader owns risk decisions and the language used to describe them.',
+      'Board communication is about consequence and choice, not tooling.',
+      'The job is prioritisation under scarcity, permanently.',
+    ],
+    readingBody: [
+      'The shift from practitioner to leader is a shift from solving problems to choosing which problems get resources.',
+      'Boards do not fund vulnerability counts; they fund avoided consequences they can name and own.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Consequence and choice, not tooling. That is what a board funds.', es: 'Consecuencia y elección, no herramientas. Eso financia un consejo.', fr: 'Conséquence et choix, pas outillage. Voilà ce qu’un conseil finance.', yo: 'Èsì àti àṣàyàn, kì í ṣe irinṣẹ́. Ìyẹn ni ìgbìmọ̀ ń náwó fún.' },
+      },
+      {
+        id: 'c2', time: '09:30', seconds: 570,
+        text: { en: 'Prioritisation under scarcity is the permanent job description.', es: 'Priorizar bajo escasez es el trabajo permanente.', fr: 'Prioriser sous contrainte est le métier permanent.', yo: 'Fífi ipò àkọ́kọ́ ṣe iṣẹ́ lábẹ́ àìtó ni iṣẹ́ ayérayé.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy178-q1', prompt: 'What does a security leader own?',
+        options: [
+          'Every alert',
+          'Risk decisions and how they are described',
+          'The firewall',
+          'The SOC rota',
+        ],
+        correctIndex: 1, explanation: 'Risk ownership is the role.',
+        revisionTopic: 'Leadership', revisionLessonId: 'cy-178', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy178-q2', prompt: 'What do boards fund?',
+        options: [
+          'Tool counts',
+          'Named consequences they can own',
+          'Certifications',
+          'Dashboards',
+        ],
+        correctIndex: 1, explanation: 'Consequence language releases budget.',
+        revisionTopic: 'Board', revisionLessonId: 'cy-178', revisionTimestamp: '09:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-179', pathwayId: 'cybersecurity', moduleId: 'cy-t20',
+    title: 'Level 2 · Building the Business Case', summary: 'Turning a security gap into a funded decision: the risk statement, the options, the cost of doing nothing.', durationMinutes: 22,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Frame as: risk, options, cost, recommendation, decision needed.',
+      'Always price the do-nothing option.',
+      'Give three options — the board needs a middle path.',
+    ],
+    readingBody: [
+      'A business case is a decision document. It exists so someone senior can say yes in one meeting.',
+      'Quantify where you can, and be explicit where you cannot; invented figures destroy the case when challenged.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Risk, options, cost, recommendation, decision. One page.', es: 'Riesgo, opciones, costo, recomendación, decisión. Una página.', fr: 'Risque, options, coût, recommandation, décision. Une page.', yo: 'Ewu, àṣàyàn, iye, ìdábàá, ìpinnu. Ojú-ìwé kan.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'Always price doing nothing. The default is a decision too.', es: 'Siempre valora no hacer nada. El statu quo también es una decisión.', fr: 'Chiffrez toujours l’inaction. Le statu quo est aussi une décision.', yo: 'Ṣe iye fún àìṣe nnkan. Ìpò àìṣe jẹ́ ìpinnu pẹ̀lú.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy179-q1', prompt: 'What must a business case include?',
+        options: [
+          'A tool comparison',
+          'Risk, options, cost and a recommendation with the decision needed',
+          'A vendor quote',
+          'A timeline only',
+        ],
+        correctIndex: 1, explanation: 'It is a decision document.',
+        revisionTopic: 'Business case', revisionLessonId: 'cy-179', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy179-q2', prompt: 'Why price the do-nothing option?',
+        options: [
+          'To look thorough',
+          'The status quo is itself a decision with cost',
+          'Because finance requires it',
+          'To blame others',
+        ],
+        correctIndex: 1, explanation: 'Defaults need explicit costing.',
+        revisionTopic: 'Options', revisionLessonId: 'cy-179', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-180', pathwayId: 'cybersecurity', moduleId: 'cy-t20',
+    title: 'Level 3 · An Awareness Programme That Works', summary: 'Why annual slides fail, and what replaces them: short frequent nudges, safe reporting, and measuring behaviour instead of clicks.', durationMinutes: 20,
+    format: 'Studio walkthrough',
+    creator: {
+      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Practising practitioner',
+      url: 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: 'Written for SkillBridge · no third-party media',
+      avatar: avatarDataUri('SkillBridge mentor'),
+    },
+    thumbnail: MEDIA.frontendWarm,
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Short and frequent beats long and annual.',
+      'Make reporting a mistake safe, or you will not hear about it.',
+      'Measure behaviour (reporting rate, MFA adoption), not completion.',
+    ],
+    readingBody: [
+      'Awareness training fails when it punishes the people it is meant to help; the metric that matters is how fast a mistake is reported.',
+      'The strongest programme is technical: fewer dangerous actions available, so the person matters less.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Short and frequent beats long and annual. Nobody remembers an hour in March.', es: 'Corto y frecuente supera largo y anual.', fr: 'Court et fréquent bat long et annuel.', yo: 'Kúkúrú àti loorekoore ju gígùn àti ọdọọdún lọ.' },
+      },
+      {
+        id: 'c2', time: '11:00', seconds: 660,
+        text: { en: 'Measure behaviour, not completion. Reporting rate beats a certificate list.', es: 'Mide conducta, no finalización.', fr: 'Mesurez le comportement, pas l’achèvement.', yo: 'Díwọ̀n ìwà, kì í ṣe ìparí.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy180-q1', prompt: 'What training format works best?',
+        options: [
+          'One long annual session',
+          'Short frequent nudges',
+          'A PDF policy',
+          'A poster',
+        ],
+        correctIndex: 1, explanation: 'Frequency beats duration for retention.',
+        revisionTopic: 'Awareness', revisionLessonId: 'cy-180', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy180-q2', prompt: 'Which metric reflects a healthy culture?',
+        options: [
+          'Completion rate',
+          'Fast, high reporting of mistakes',
+          'Exam scores',
+          'Number of emails sent',
+        ],
+        correctIndex: 1, explanation: 'Reporting measures trust and detection.',
+        revisionTopic: 'Metrics', revisionLessonId: 'cy-180', revisionTimestamp: '11:00',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -9860,8 +11259,8 @@ export const INITIAL_STATE: AppState = {
       difficulty: 'Beginner',
       summary: 'Understand how systems break, then defend one for real: audit a system you own, fix three findings and publish the report.',
       coverImage: MEDIA.studyRoomTwo,
-      estimatedWeeks: 32,
-      totalHours: 200,
+      estimatedWeeks: 38,
+      totalHours: 244,
       prerequisites: [
         'Comfort using a computer and its settings',
         'Willingness to work only on systems you own or have written permission to test',
@@ -9980,6 +11379,70 @@ export const INITIAL_STATE: AppState = {
           description: 'Families and delivery, then static, dynamic, YARA and Ghidra analysis in a safe lab.',
           estimatedHours: 26,
           lessonIds: ['cy-114', 'cy-115', 'cy-152', 'cy-153', 'cy-154', 'cy-155'],
+        },
+        {
+          id: 'cy-t13',
+          title: 'Track · Cryptography',
+          stageLabel: 'Track',
+          description: 'What crypto can and cannot do, PKI and certificates, and the TLS handshake in practice.',
+          estimatedHours: 12,
+          lessonIds: ['cy-157', 'cy-158', 'cy-159'],
+        },
+        {
+          id: 'cy-t14',
+          title: 'Track · Security Engineering',
+          stageLabel: 'Track',
+          description: 'Secure by design, STRIDE threat modelling and defense in depth.',
+          estimatedHours: 12,
+          lessonIds: ['cy-160', 'cy-161', 'cy-162'],
+        },
+        {
+          id: 'cy-t15',
+          title: 'Track · Security Architecture',
+          stageLabel: 'Track',
+          description: 'Zero trust, segmentation and least privilege, and architecture review.',
+          estimatedHours: 14,
+          lessonIds: ['cy-163', 'cy-164', 'cy-165'],
+        },
+        {
+          id: 'cy-t16',
+          title: 'Track · Mobile Security',
+          stageLabel: 'Track',
+          description: 'OWASP Mobile Top 10, MDM and BYOD governance, and testing an app.',
+          estimatedHours: 12,
+          lessonIds: ['cy-166', 'cy-167', 'cy-168'],
+        },
+        {
+          id: 'cy-t17',
+          title: 'Track · IoT Security',
+          stageLabel: 'Track',
+          description: 'Device basics, the IoT attack surface and hardening a deployment.',
+          estimatedHours: 10,
+          lessonIds: ['cy-169', 'cy-170', 'cy-171'],
+        },
+        {
+          id: 'cy-t18',
+          title: 'Track · Industrial Cybersecurity (OT)',
+          stageLabel: 'Track',
+          description: 'IT versus OT, the Purdue model, and responding when the plant is affected.',
+          estimatedHours: 14,
+          lessonIds: ['cy-172', 'cy-173', 'cy-174'],
+        },
+        {
+          id: 'cy-t19',
+          title: 'Track · Security Research',
+          stageLabel: 'Track',
+          description: 'Finding real bugs, responsible disclosure and the path from finding to CVE.',
+          estimatedHours: 12,
+          lessonIds: ['cy-175', 'cy-176', 'cy-177'],
+        },
+        {
+          id: 'cy-t20',
+          title: 'Track · Cybersecurity Management',
+          stageLabel: 'Track',
+          description: 'The leadership role, building the business case and an awareness programme that works.',
+          estimatedHours: 14,
+          lessonIds: ['cy-178', 'cy-179', 'cy-180'],
         },
         {
           id: 'cy-m9',
@@ -10121,6 +11584,94 @@ export const INITIAL_STATE: AppState = {
           y: 220,
           prerequisiteIds: ['cy-sn8'],
           lessonId: 'cy-152',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn13',
+          label: 'Cryptography',
+          stage: 'Systems',
+          level: 8,
+          x: 60,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-157',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn14',
+          label: 'Security engineering',
+          stage: 'Systems',
+          level: 8,
+          x: 230,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-160',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn15',
+          label: 'Architecture',
+          stage: 'Systems',
+          level: 8,
+          x: 400,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-163',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn16',
+          label: 'Mobile',
+          stage: 'Systems',
+          level: 8,
+          x: 570,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-166',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn17',
+          label: 'IoT',
+          stage: 'Systems',
+          level: 8,
+          x: 740,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-169',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn18',
+          label: 'Industrial/OT',
+          stage: 'Systems',
+          level: 8,
+          x: 900,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-172',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn19',
+          label: 'Research',
+          stage: 'Systems',
+          level: 8,
+          x: 1070,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-175',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn20',
+          label: 'Management',
+          stage: 'Systems',
+          level: 8,
+          x: 1240,
+          y: 320,
+          prerequisiteIds: ['cy-sn8'],
+          lessonId: 'cy-178',
           status: 'locked',
         },
       ],

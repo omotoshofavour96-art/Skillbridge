@@ -365,3 +365,20 @@ Local QA: cyber roadmap 14 modules · 32 wks / 200 h, TI present, iframe plays, 
 Also: Level 5 Threat Hunting with Intelligence (IBM VNp35Uw_bSM) added to Security Operations; Attacks track narrowed to social engineering.
 
 Remaining cyber tracks: Security Engineering · Security Architecture · Mobile · IoT · Industrial · Cryptography · Security Research · Cybersecurity Management.
+
+## Round 12 — the last eight cyber tracks (2026-12-30)
+
+Build 1,233.48 kB. **150 lessons, 8 pathways. Cybersecurity 57 → 81 lessons, 22 modules, 38 wks · 244 h.**
+
+- Cryptography: Foundations · PKI (Practical Networking Jefr7wFLu3M) · TLS handshake (ByteByteGo j9QmMEWmcfo)
+- Security Engineering: Secure by design · STRIDE (Netsec Explained rEnJYNkUde0) · Defense in depth (Messer 1nUXQHr4l9g)
+- Security Architecture: Zero trust (The CISO Perspective 5Kq64vOgE10) · Segmentation · Architecture review
+- Mobile: OWASP Mobile Top 10 (Redfox NIlusFk4IhY) · MDM/BYOD · Testing an app
+- IoT: Basics (IBM 7zWVxrjjIpE) · Attack surface · Hardening
+- Industrial/OT: IT vs OT (Q5p4i771zRg) · Purdue model (SANS ICS c81YnS-Syik) · OT incident response
+- Security Research: Bug hunting (Code 4 Hack 3h55oZ11cAY) · Responsible disclosure · Finding → CVE
+- Management: CISO role (CISO Tradecraft 6l0G_RsNrzQ) · Business case · Awareness that works
+
+QA: cyber roadmap 22 modules · 38 wks / 244 h, iframe plays, ERRORS none, no duplicate or orphan lessons.
+
+`curriculum-audit.md` added: all eight pathways graded, depth-pass plan for the six thin ones (Graphic Design first).
