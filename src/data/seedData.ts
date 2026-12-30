@@ -4430,6 +4430,1104 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
+    id: 'cy-107', pathwayId: 'cybersecurity', moduleId: 'cy-m1',
+    title: 'Networking Basics: The OSI Model', summary: 'The seven layers, what each one does, and why "it is always DNS" is a networking joke you will eventually make yourself.', durationMinutes: 14,
+    format: 'Video class',
+    creator: {
+      name: 'KodeKloud', platform: 'YouTube', role: 'Cloud training platform',
+      url: 'https://www.youtube.com/watch?v=xuan1dN9bKw',
+      licenseNote: 'Official public YouTube upload · rights stay with KodeKloud',
+      avatar: avatarDataUri('KodeKloud'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'xuan1dN9bKw', title: 'The OSI Model: 7 Layers Explained with HTTP Request', channel: 'KodeKloud',
+      url: 'https://www.youtube.com/watch?v=xuan1dN9bKw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Seven layers, each answering one question: cable, address, delivery, routing, session, format, meaning.',
+      'Diagnose bottom-up: physical first, then address, then port, then application.',
+      'Every security control lives at a specific layer — knowing which one tells you where to place it.',
+    ],
+    readingBody: [
+      'The OSI model is a troubleshooting ladder. When something does not work, you walk up it: is the cable in, is there an IP, can I reach the port, does the service respond, is the data correct.',
+      'It is also a map of where attacks happen: ARP spoofing at layer two, IP spoofing at three, port scanning at four, SQL injection at seven. Once you can name the layer, you can name the defence.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Bottom-up troubleshooting: cable, address, port, service, data.', es: 'Solución de abajo hacia arriba: cable, dirección, puerto, servicio, datos.', fr: 'Dépannage de bas en haut : câble, adresse, port, service, données.', yo: 'Àtúnṣe láti ìsàlẹ̀: okun, àdírẹ́sì, port, iṣẹ́, dátà.' },
+      },
+      {
+        id: 'c2', time: '07:30', seconds: 450,
+        text: { en: 'Every control sits at a layer. Name the layer and you have named the defence.', es: 'Cada control vive en una capa. Nombra la capa y nombras la defensa.', fr: 'Chaque contrôle vit à une couche. Nommez la couche, vous nommez la défense.', yo: 'Gbogbo ìṣètò wà ní ìpele kan. Sọ ìpele náà, o ti sọ ààbò náà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy107-q1', prompt: 'How do you troubleshoot with the OSI model?',
+        options: [
+          'Top-down only',
+          'Bottom-up, one layer at a time',
+          'Skip to layer 7',
+          'Replace hardware first',
+        ],
+        correctIndex: 1, explanation: 'The ladder prevents guessing.',
+        revisionTopic: 'Troubleshooting', revisionLessonId: 'cy-107', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy107-q2', prompt: 'Why map controls to layers?',
+        options: [
+          'For exams',
+          'It tells you where a control belongs and what it can stop',
+          'It looks technical',
+          'It speeds the cable',
+        ],
+        correctIndex: 1, explanation: 'Layer knowledge turns attack names into defence placements.',
+        revisionTopic: 'Layers', revisionLessonId: 'cy-107', revisionTimestamp: '07:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-108', pathwayId: 'cybersecurity', moduleId: 'cy-m1',
+    title: 'Linux From the Command Line', summary: 'The commands a security analyst types every day: files, permissions, processes, logs, and the pipe that turns them into answers.', durationMinutes: 60,
+    format: 'Video class',
+    creator: {
+      name: 'KodeKloud', platform: 'YouTube', role: 'Cloud training platform',
+      url: 'https://www.youtube.com/watch?v=a3ujwK65dgs',
+      licenseNote: 'Official public YouTube upload · rights stay with KodeKloud',
+      avatar: avatarDataUri('KodeKloud'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'a3ujwK65dgs', title: 'Linux Crash Course for Beginners | Free Linux Lab Access', channel: 'KodeKloud',
+      url: 'https://www.youtube.com/watch?v=a3ujwK65dgs',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'ls, cd, cat, grep, ps, chmod, sudo — ten commands cover most daily work.',
+      'The pipe is the superpower: filter a log, count it, sort it, and you have an answer.',
+      '/var/log holds the evidence; knowing where evidence lives is half of investigating.',
+    ],
+    readingBody: [
+      'Most servers you will defend run Linux, and most of the job happens in a terminal because that is where logs and permissions are visible.',
+      'Learn three habits: read before you write, check permissions before you run, and never paste a command you do not understand from a forum into a root shell.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Ten commands, one pipe. grep finds it, sort orders it, uniq counts it.', es: 'Diez comandos, una tubería. grep lo encuentra, sort lo ordena, uniq lo cuenta.', fr: 'Dix commandes, un tube. grep trouve, sort ordonne, uniq compte.', yo: 'Òfin mẹ́wàá, páìpù kan. grep rí i, sort tò ó, uniq kà á.' },
+      },
+      {
+        id: 'c2', time: '31:00', seconds: 1860,
+        text: { en: 'Logs live in /var/log. Know where the evidence is before you need it.', es: 'Los registros viven en /var/log. Conoce dónde está la evidencia antes de necesitarla.', fr: 'Les journaux vivent dans /var/log. Sachez où est la preuve avant d’en avoir besoin.', yo: 'Àkọsílẹ̀ wà ní /var/log. Mọ ibi tí ẹ̀rí wà kí o tó nílò rẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy108-q1', prompt: 'Where do most Linux system logs live?',
+        options: [
+          '/home',
+          '/var/log',
+          '/etc',
+          '/tmp',
+        ],
+        correctIndex: 1, explanation: 'That directory is the first place an analyst looks.',
+        revisionTopic: 'Linux logs', revisionLessonId: 'cy-108', revisionTimestamp: '31:00',
+      },
+      {
+        id: 'cy108-q2', prompt: 'What does the pipe let you do?',
+        options: [
+          'Run two commands in parallel',
+          'Pass one command’s output into the next',
+          'Compress files',
+          'Edit permissions',
+        ],
+        correctIndex: 1, explanation: 'Chaining filters is how log questions get answered.',
+        revisionTopic: 'Shell skills', revisionLessonId: 'cy-108', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-109', pathwayId: 'cybersecurity', moduleId: 'cy-m2',
+    title: 'Passwords & Multi-Factor Authentication', summary: 'Why the password is the weakest link, how MFA actually stops an attacker, and what passkeys change.', durationMinutes: 9,
+    format: 'Video class',
+    creator: {
+      name: 'IBM Technology', platform: 'YouTube', role: 'Technology education channel',
+      url: 'https://www.youtube.com/watch?v=L3alw3iXaio',
+      licenseNote: 'Official public YouTube upload · rights stay with IBM Technology',
+      avatar: avatarDataUri('IBM Technology'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'L3alw3iXaio', title: 'What is Multi-Factor Authentication', channel: 'IBM Technology',
+      url: 'https://www.youtube.com/watch?v=L3alw3iXaio',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Three factors: something you know, have, are — MFA means two different kinds.',
+      'MFA stops credential stuffing cold, which is why phishing now targets the token, not the password.',
+      'Passkeys remove the shared secret entirely; they are phishing-resistant by design.',
+    ],
+    readingBody: [
+      'A stolen password is reusable by anyone on earth. A second factor makes the theft useless unless the attacker is also in your pocket, which is why the whole phishing industry has pivoted to stealing session tokens.',
+      'When you choose controls, prefer the ones that are phishing-resistant by design over the ones that rely on the user noticing something odd.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Know, have, are. Two different factors, or it is not MFA.', es: 'Saber, tener, ser. Dos factores distintos, o no es MFA.', fr: 'Savoir, avoir, être. Deux facteurs différents, sinon ce n’est pas du MFA.', yo: 'Mọ̀, ní, jẹ́. Ẹ̀ka méjì ọ̀tọ̀ọ̀tọ̀, tàbí kì í ṣe MFA.' },
+      },
+      {
+        id: 'c2', time: '05:30', seconds: 330,
+        text: { en: 'Attackers now steal the session token instead of the password. Design for that.', es: 'Ahora roban el token de sesión, no la contraseña. Diseña para eso.', fr: 'Ils volent désormais le jeton de session, pas le mot de passe. Concevez pour cela.', yo: 'Wọ́n ń jí token ìpàdé dípò ọ̀rọ̀ ìpamọ́. Ṣètò fún ìyẹn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy109-q1', prompt: 'What counts as MFA?',
+        options: [
+          'Two passwords',
+          'A password plus a code from an app',
+          'A long password',
+          'A security question',
+        ],
+        correctIndex: 1, explanation: 'The factors must be different kinds.',
+        revisionTopic: 'MFA', revisionLessonId: 'cy-109', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy109-q2', prompt: 'Why are passkeys stronger?',
+        options: [
+          'They are longer',
+          'No shared secret exists, so phishing cannot replay it',
+          'They need no device',
+          'They expire daily',
+        ],
+        correctIndex: 1, explanation: 'Phishing resistance comes from removing the reusable secret.',
+        revisionTopic: 'Passkeys', revisionLessonId: 'cy-109', revisionTimestamp: '05:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-110', pathwayId: 'cybersecurity', moduleId: 'cy-m2',
+    title: 'Hashing and Digital Signatures', summary: 'One-way maths you rely on every day: how a hash proves nothing changed, and how a signature proves who sent it.', durationMinutes: 14,
+    format: 'Video class',
+    creator: {
+      name: 'Professor Messer', platform: 'YouTube', role: 'CompTIA instructor',
+      url: 'https://www.youtube.com/watch?v=EcGmQjl6XEo',
+      licenseNote: 'Official public YouTube upload · rights stay with Professor Messer',
+      avatar: avatarDataUri('Professor Messer'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'EcGmQjl6XEo', title: 'Hashing and Digital Signatures - CompTIA Security+ SY0-701', channel: 'Professor Messer',
+      url: 'https://www.youtube.com/watch?v=EcGmQjl6XEo',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A hash is one-way: same input, same digest, no way back.',
+      'A digital signature signs the hash with a private key — integrity plus origin.',
+      'Hashes verify integrity; they do not hide data. Encrypt if you need secrecy.',
+    ],
+    readingBody: [
+      'File integrity, password storage and code signing all rest on the same idea: a short fingerprint that changes completely if even one byte changes.',
+      'Signatures work because only one party can produce the signature and everyone can verify it. That asymmetry is the backbone of trust on the internet.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'One byte changes, the whole hash changes. That is the whole trick.', es: 'Un byte cambia y todo el hash cambia. Ese es el truco.', fr: 'Un octet change et tout le hachage change. C’est toute l’astuce.', yo: 'Báìtì kan yí padà, gbogbo hash yí padà. Ìyẹn ni ìtàn náà.' },
+      },
+      {
+        id: 'c2', time: '08:10', seconds: 490,
+        text: { en: 'Signatures prove origin and integrity. They do not hide the document.', es: 'Las firmas prueban origen e integridad. No ocultan el documento.', fr: 'Les signatures prouvent l’origine et l’intégrité. Elles ne cachent pas le document.', yo: 'Ìfọwọ́sí fi orísun àti ìtọ́jú hàn. Kò fi àkọsílẹ̀ náà pamọ́.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy110-q1', prompt: 'What does a hash guarantee?',
+        options: [
+          'Secrecy',
+          'That the data is unchanged',
+          'Who sent it',
+          'Compression',
+        ],
+        correctIndex: 1, explanation: 'Integrity is the hash property; origin needs a signature.',
+        revisionTopic: 'Hashing', revisionLessonId: 'cy-110', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy110-q2', prompt: 'What makes a digital signature verifiable by anyone?',
+        options: [
+          'It is public',
+          'The signer uses a private key and others verify with the public key',
+          'It is encrypted twice',
+          'It is notarised',
+        ],
+        correctIndex: 1, explanation: 'Asymmetric keys let many verify one signer.',
+        revisionTopic: 'Signatures', revisionLessonId: 'cy-110', revisionTimestamp: '08:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-111', pathwayId: 'cybersecurity', moduleId: 'cy-m2',
+    title: 'Encryption: Symmetric vs Asymmetric', summary: 'Two keys or one? The difference that decides speed, key distribution, and where each is used in the real world.', durationMinutes: 16,
+    format: 'Video class',
+    creator: {
+      name: 'Professor Messer', platform: 'YouTube', role: 'CompTIA instructor',
+      url: 'https://www.youtube.com/watch?v=pArLLJmgX10',
+      licenseNote: 'Official public YouTube upload · rights stay with Professor Messer',
+      avatar: avatarDataUri('Professor Messer'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'pArLLJmgX10', title: 'Symmetric and Asymmetric Encryption - CompTIA Security+ SY0-501', channel: 'Professor Messer',
+      url: 'https://www.youtube.com/watch?v=pArLLJmgX10',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Symmetric is fast and needs a shared secret; asymmetric is slower and solves key exchange.',
+      'Real systems use both: asymmetric to agree a key, symmetric to carry the traffic.',
+      'Encryption at rest and in transit are separate decisions with separate keys.',
+    ],
+    readingBody: [
+      'Symmetric encryption fails at scale because every pair of users needs its own key. Asymmetric encryption is slow but solves distribution — which is why TLS begins with a handshake and then switches to a fast symmetric session.',
+      'That handshake pattern repeats everywhere: use the slow, hard-to-share key to protect a fast temporary one, then throw the temporary one away.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Fast with a shared secret, or slow with a solved exchange. Real systems use both.', es: 'Rápido con secreto compartido, o lento con intercambio resuelto. Los sistemas reales usan ambos.', fr: 'Rapide avec un secret partagé, ou lent avec échange résolu. Les systèmes réels utilisent les deux.', yo: 'Yára pẹ̀lú àṣírí pínpín, tàbí lọ́ra pẹ̀lú pàṣípààrọ̀. Àwọn ẹ̀rọ gidi ń lo méjèèjì.' },
+      },
+      {
+        id: 'c2', time: '10:40', seconds: 640,
+        text: { en: 'Asymmetric agrees a key; symmetric carries the data. That is the TLS pattern.', es: 'El asimétrico acuerda la clave; el simétrico lleva los datos. Ese es el patrón TLS.', fr: 'L’asymétrique négocie la clé ; le symétrique transporte les données. C’est le schéma TLS.', yo: 'Asymmetric ń gbà kókó; symmetric ń gbé dátà. Ìyẹn ni ọ̀nà TLS.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy111-q1', prompt: 'Why do systems combine symmetric and asymmetric encryption?',
+        options: [
+          'For fun',
+          'Asymmetric solves key exchange, symmetric is fast',
+          'To double security',
+          'Because standards require it',
+        ],
+        correctIndex: 1, explanation: 'Each covers the other’s weakness.',
+        revisionTopic: 'Encryption', revisionLessonId: 'cy-111', revisionTimestamp: '10:40',
+      },
+      {
+        id: 'cy111-q2', prompt: 'What problem does asymmetric encryption solve?',
+        options: [
+          'Speed',
+          'Secure key distribution between strangers',
+          'Storage size',
+          'Password reuse',
+        ],
+        correctIndex: 1, explanation: 'Public/private pairs remove the shared-secret problem.',
+        revisionTopic: 'Key exchange', revisionLessonId: 'cy-111', revisionTimestamp: '00:00',
+      },
+    ],
+  },
+  {
+    id: 'cy-112', pathwayId: 'cybersecurity', moduleId: 'cy-m2',
+    title: 'Identity in the Cloud', summary: 'Where identity lives once everything moves to Microsoft 365 or Azure: tenants, roles, conditional access, and the mistakes that open the door.', durationMinutes: 28,
+    format: 'Video class',
+    creator: {
+      name: 'Simplilearn', platform: 'YouTube', role: 'Security educator',
+      url: 'https://www.youtube.com/watch?v=AtAb_8Av4iU',
+      licenseNote: 'Official public YouTube upload · rights stay with Simplilearn',
+      avatar: avatarDataUri('Simplilearn'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'AtAb_8Av4iU', title: 'Azure Active Directory Tutorial for Beginners', channel: 'Simplilearn',
+      url: 'https://www.youtube.com/watch?v=AtAb_8Av4iU',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Cloud identity is the new perimeter: the account is the castle, not the office network.',
+      'Least privilege plus conditional access beats a long password every time.',
+      'Dormant accounts and guest invites are the two most common audit findings.',
+    ],
+    readingBody: [
+      'When staff work from anywhere, the network stops being a boundary and identity becomes the control plane. That is why cloud identity breaches hurt more than network ones.',
+      'A quarterly review of who has access, why, and whether they still need it prevents more incidents than most tools you can buy.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'The account is the perimeter now. Protect it like a building.', es: 'La cuenta es el perímetro. Protégela como un edificio.', fr: 'Le compte est le périmètre. Protégez-le comme un bâtiment.', yo: 'Àkọsílẹ̀ ni ààlà báyìí. Dáàbò bo ó bí ilé.' },
+      },
+      {
+        id: 'c2', time: '18:20', seconds: 1100,
+        text: { en: 'Dormant accounts and guest invites: check them quarterly, not annually.', es: 'Cuentas inactivas e invitados: revísalos cada trimestre.', fr: 'Comptes dormants et invitations : vérifiez chaque trimestre.', yo: 'Àkọsílẹ̀ tí kò ṣiṣẹ́ àti ìpè àlejò: yẹ̀wò ní ìdá mẹ́ta.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy112-q1', prompt: 'Why is identity the modern perimeter?',
+        options: [
+          'Because networks are gone',
+          'Users and data live outside the office network, so the account is the control point',
+          'Passwords got longer',
+          'Firewalls are obsolete',
+        ],
+        correctIndex: 1, explanation: 'Access decisions happen at the identity layer now.',
+        revisionTopic: 'Cloud identity', revisionLessonId: 'cy-112', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy112-q2', prompt: 'Which audit finding is most common?',
+        options: [
+          'Encrypted disks',
+          'Dormant accounts and unmanaged guest access',
+          'Strong MFA',
+          'Patch compliance',
+        ],
+        correctIndex: 1, explanation: 'Stale access is the quiet, widespread risk.',
+        revisionTopic: 'Access review', revisionLessonId: 'cy-112', revisionTimestamp: '18:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-113', pathwayId: 'cybersecurity', moduleId: 'cy-m3',
+    title: 'Phishing & Social Engineering', summary: 'The attack that needs no exploit: pretexting, urgency, authority — and the tells that give it away in the first ten seconds.', durationMinutes: 7,
+    format: 'Video class',
+    creator: {
+      name: 'Simplilearn', platform: 'YouTube', role: 'Security educator',
+      url: 'https://www.youtube.com/watch?v=XBkzBrXlle0',
+      licenseNote: 'Official public YouTube upload · rights stay with Simplilearn',
+      avatar: avatarDataUri('Simplilearn'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'XBkzBrXlle0', title: 'Phishing Explained In 6 Minutes | What Is A Phishing Attack?', channel: 'Simplilearn',
+      url: 'https://www.youtube.com/watch?v=XBkzBrXlle0',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Most breaches start with a person, not a vulnerability.',
+      'Attackers use authority, urgency and fear because those short-circuit checking.',
+      'The defendable habits: verify through a second channel, slow down, report early.',
+    ],
+    readingBody: [
+      'Phishing works because it targets the part of us that wants to be helpful and does not want to be in trouble. The message is engineered to make checking feel rude.',
+      'The single most effective control is a culture where reporting a mistake is safe. An organisation that punishes clicking gets silence, and silence is how incidents become breaches.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Authority, urgency, fear. Those three are the whole toolkit.', es: 'Autoridad, urgencia, miedo. Esas tres son toda la caja de herramientas.', fr: 'Autorité, urgence, peur. Ces trois font tout l’outillage.', yo: 'Àṣẹ, kánjúkánjú, ẹ̀rù. Àwọn mẹ́ta yẹn ni gbogbo irinṣẹ́.' },
+      },
+      {
+        id: 'c2', time: '04:30', seconds: 270,
+        text: { en: 'Verify by a second channel. Never using the contact details the message gave you.', es: 'Verifica por un segundo canal, nunca con los datos que dio el mensaje.', fr: 'Vérifiez par un second canal, jamais avec les coordonnées du message.', yo: 'Ṣàyẹ̀wò nípasẹ̀ ọ̀nà kejì, kì í ṣe àwọn àlàyé tí ìṣẹ́ náà fún ọ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy113-q1', prompt: 'Which lever do phishing emails most exploit?',
+        options: [
+          'Curiosity about technology',
+          'Authority and urgency',
+          'Long documents',
+          'Encryption',
+        ],
+        correctIndex: 1, explanation: 'Pressure to act fast is the core of the con.',
+        revisionTopic: 'Social engineering', revisionLessonId: 'cy-113', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy113-q2', prompt: 'What is the correct verification method?',
+        options: [
+          'Reply to the email',
+          'Use a second, known channel to confirm',
+          'Click and check the page',
+          'Ask a colleague to click first',
+        ],
+        correctIndex: 1, explanation: 'Independent verification breaks the pretext.',
+        revisionTopic: 'Verification', revisionLessonId: 'cy-113', revisionTimestamp: '04:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-114', pathwayId: 'cybersecurity', moduleId: 'cy-m3',
+    title: 'Malware: An Overview', summary: 'The families that matter — virus, worm, trojan, ransomware, rootkit — and the delivery routes that put them on a machine.', durationMinutes: 13,
+    format: 'Video class',
+    creator: {
+      name: 'Professor Messer', platform: 'YouTube', role: 'CompTIA instructor',
+      url: 'https://www.youtube.com/watch?v=-eZs8wjjGGE',
+      licenseNote: 'Official public YouTube upload · rights stay with Professor Messer',
+      avatar: avatarDataUri('Professor Messer'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: '-eZs8wjjGGE', title: 'An Overview of Malware - CompTIA Security+ SY0-701', channel: 'Professor Messer',
+      url: 'https://www.youtube.com/watch?v=-eZs8wjjGGE',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Malware is classified by how it spreads and what it does, not by its file extension.',
+      'Ransomware is a business model: exfiltrate, then encrypt, then charge twice.',
+      'Detection is weaker than prevention and response — assume some infections succeed.',
+    ],
+    readingBody: [
+      'Knowing the family tells you the response: a worm means isolate the network segment, ransomware means check your backups immediately, a rootkit means the machine may never be trustworthy again.',
+      'Ransomware has shifted to double extortion — steal data first, then encrypt. This is why backups alone are no longer a complete answer; exfiltration detection matters just as much.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Classify by spread and by action. The family tells you the response.', es: 'Clasifica por propagación y por acción. La familia indica la respuesta.', fr: 'Classez par propagation et par action. La famille indique la réponse.', yo: 'Pín nípa ìtànkálẹ̀ àti ìṣe. Ẹbí náà sọ èsì náà.' },
+      },
+      {
+        id: 'c2', time: '09:15', seconds: 555,
+        text: { en: 'Ransomware steals first, encrypts second. Backups are necessary, not sufficient.', es: 'El ransomware roba primero y cifra después. Los respaldos son necesarios, no suficientes.', fr: 'Le rançongiciel vole d’abord, chiffre ensuite. Les sauvegardes sont nécessaires, pas suffisantes.', yo: 'Ransomware ń jí kọ́kọ́, ó ń pa mọ́ lẹ́yìn. Ìpamọ́ ṣe pàtàkì, kò tó.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy114-q1', prompt: 'What defines a worm?',
+        options: [
+          'It encrypts files',
+          'It self-propagates across networks without user action',
+          'It hides in memory',
+          'It asks for money',
+        ],
+        correctIndex: 1, explanation: 'Self-propagation is the defining trait.',
+        revisionTopic: 'Malware types', revisionLessonId: 'cy-114', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy114-q2', prompt: 'Why are backups alone insufficient against modern ransomware?',
+        options: [
+          'They are slow',
+          'Attackers also steal data and threaten to leak it',
+          'They cost money',
+          'They are encrypted',
+        ],
+        correctIndex: 1, explanation: 'Double extortion makes confidentiality the second hostage.',
+        revisionTopic: 'Ransomware', revisionLessonId: 'cy-114', revisionTimestamp: '09:15',
+      },
+    ],
+  },
+  {
+    id: 'cy-115', pathwayId: 'cybersecurity', moduleId: 'cy-m3',
+    title: 'Malware Beyond the Headlines', summary: 'Fileless attacks, logic bombs, spyware, cryptominers and the grey areas — the variants that pass a basic antivirus scan.', durationMinutes: 12,
+    format: 'Video class',
+    creator: {
+      name: 'Professor Messer', platform: 'YouTube', role: 'CompTIA instructor',
+      url: 'https://www.youtube.com/watch?v=nu27ovJ5rqw',
+      licenseNote: 'Official public YouTube upload · rights stay with Professor Messer',
+      avatar: avatarDataUri('Professor Messer'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'nu27ovJ5rqw', title: 'Other Malware Types - CompTIA Security+ SY0-701', channel: 'Professor Messer',
+      url: 'https://www.youtube.com/watch?v=nu27ovJ5rqw',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Fileless malware lives in memory and scripts, so disk scanning misses it.',
+      'Cryptominers are the quiet intruder: performance and power bills are the symptom.',
+      'Behaviour detection beats signature detection for these families.',
+    ],
+    readingBody: [
+      'Once attackers stopped dropping binaries on disk, signature scanning lost most of its power. Detection moved to behaviour: what process spawned what, and at what time.',
+      'This is why endpoint telemetry and log correlation matter more than any single antivirus product, and why an analyst who can read process trees is worth more than a licence.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'No file, no signature. Fileless malware is found by behaviour, not by scanning.', es: 'Sin archivo, sin firma. El malware fileless se detecta por comportamiento.', fr: 'Pas de fichier, pas de signature. Le malware sans fichier se détecte par comportement.', yo: 'Kò sí fáìlì, kò sí ìfọwọ́sí. A ń rí malware fileless nípa ìwà.' },
+      },
+      {
+        id: 'c2', time: '07:20', seconds: 440,
+        text: { en: 'Unexplained CPU and a hot laptop? Check for a miner before you blame the laptop.', es: '¿CPU alta y portátil caliente? Busca un minero antes de culpar al portátil.', fr: 'CPU élevé et portable chaud ? Cherchez un mineur avant d’accuser le portable.', yo: 'CPU tí ó ga àti kọ̀mpútà gbígbóná? Wo miner kí o tó ẹ̀bi kọ̀mpútà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy115-q1', prompt: 'Why does signature scanning miss fileless malware?',
+        options: [
+          'It is encrypted',
+          'Nothing is written to disk to match against',
+          'It runs at night',
+          'It uses IPv6',
+        ],
+        correctIndex: 1, explanation: 'Behaviour, not files, is the evidence.',
+        revisionTopic: 'Detection', revisionLessonId: 'cy-115', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy115-q2', prompt: 'Which symptom suggests a cryptominer?',
+        options: [
+          'Blue screen',
+          'Sustained high CPU and heat with no user workload',
+          'Deleted files',
+          'Slow internet only',
+        ],
+        correctIndex: 1, explanation: 'Miners consume compute continuously.',
+        revisionTopic: 'Cryptomining', revisionLessonId: 'cy-115', revisionTimestamp: '07:20',
+      },
+    ],
+  },
+  {
+    id: 'cy-116', pathwayId: 'cybersecurity', moduleId: 'cy-m3',
+    title: 'Nmap: Finding What Is Exposed', summary: 'The first tool most analysts run and the first one attackers run: what is listening, on which port, and what that tells you.', durationMinutes: 20,
+    format: 'Video class',
+    creator: {
+      name: 'NetworkChuck', platform: 'YouTube', role: 'Network engineering educator',
+      url: 'https://www.youtube.com/watch?v=4t4kBkMsDbQ',
+      licenseNote: 'Official public YouTube upload · rights stay with NetworkChuck',
+      avatar: avatarDataUri('NetworkChuck'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: '4t4kBkMsDbQ', title: 'Nmap Tutorial to find Network Vulnerabilities', channel: 'NetworkChuck',
+      url: 'https://www.youtube.com/watch?v=4t4kBkMsDbQ',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'An open port is a door; the service behind it decides the risk.',
+      'Scan only systems you are authorised to scan — scanning is an action with legal weight.',
+      'Compare a scan against your own inventory; every unexplained port is a finding.',
+    ],
+    readingBody: [
+      'Nmap answers one question: what is listening. That question is the start of both an attack and an audit, which is why authorisation comes before the command.',
+      'The professional habit is to scan your own estate on a schedule and compare results. A new port appearing is often the earliest visible sign that something was installed.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Open port, unknown service, no ticket: that is a finding, not a curiosity.', es: 'Puerto abierto, servicio desconocido, sin ticket: es un hallazgo.', fr: 'Port ouvert, service inconnu, pas de ticket : c’est un constat.', yo: 'Port tí ó ṣí, iṣẹ́ tí a kò mọ̀, kò sí tíkẹ́ẹ̀tì: àwárí ni.' },
+      },
+      {
+        id: 'c2', time: '11:40', seconds: 700,
+        text: { en: 'Authorisation first. A scan without scope is an incident you caused.', es: 'Autorización primero. Un escaneo sin alcance es un incidente que causaste.', fr: 'Autorisation d’abord. Un scan sans périmètre est un incident que vous avez causé.', yo: 'Ìyọ̀ǹda kọ́kọ́. Scan láìsí ìwọ̀n jẹ́ ìṣẹ̀lẹ̀ tí ìwọ fà.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy116-q1', prompt: 'What does Nmap tell you?',
+        options: [
+          'Passwords',
+          'What hosts and ports are listening',
+          'Who is logged in',
+          'File contents',
+        ],
+        correctIndex: 1, explanation: 'Discovery of exposed services is its job.',
+        revisionTopic: 'Scanning', revisionLessonId: 'cy-116', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy116-q2', prompt: 'What is the right defensive use of Nmap?',
+        options: [
+          'Scan competitors',
+          'Scan your own estate on a schedule and compare',
+          'Scan random IPs to learn',
+          'Never use it',
+        ],
+        correctIndex: 1, explanation: 'Comparing against inventory surfaces drift early.',
+        revisionTopic: 'Defensive scanning', revisionLessonId: 'cy-116', revisionTimestamp: '11:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-117', pathwayId: 'cybersecurity', moduleId: 'cy-m3',
+    title: 'Wireshark: Reading the Packets', summary: 'See the traffic itself: capture a session, follow a stream, and spot the plaintext credentials people still send.', durationMinutes: 45,
+    format: 'Video class',
+    creator: {
+      name: 'Chris Greer', platform: 'YouTube', role: 'Packet analysis instructor',
+      url: 'https://www.youtube.com/watch?v=OU-A2EmVrKQ',
+      licenseNote: 'Official public YouTube upload · rights stay with Chris Greer',
+      avatar: avatarDataUri('Chris Greer'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'OU-A2EmVrKQ', title: 'Learn Wireshark! Tutorial for BEGINNERS', channel: 'Chris Greer',
+      url: 'https://www.youtube.com/watch?v=OU-A2EmVrKQ',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Packets are ground truth; logs are someone’s summary of them.',
+      'Filters are the skill — the difference between an analyst and a person staring at noise.',
+      'Plaintext protocols leak credentials; seeing it once changes how you design.',
+    ],
+    readingBody: [
+      'A packet capture is the only evidence that cannot be argued with: it is what actually crossed the wire. That is why it settles disputes about "the network being slow".',
+      'Start with display filters rather than capture filters, and always capture to disk before analysing — the interesting traffic happens while you are still reading.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Logs are opinions. Packets are evidence.', es: 'Los registros son opiniones. Los paquetes son evidencia.', fr: 'Les journaux sont des opinions. Les paquets sont des preuves.', yo: 'Àkọsílẹ̀ jẹ́ èrò. Àwọn pákẹ́ẹ̀tì jẹ́ ẹ̀rí.' },
+      },
+      {
+        id: 'c2', time: '22:10', seconds: 1330,
+        text: { en: 'Capture to disk first, analyse second. The traffic you need happens while you are reading.', es: 'Captura a disco primero, analiza después.', fr: 'Capturez sur disque d’abord, analysez ensuite.', yo: 'Gbé sínú disiki kọ́kọ́, ṣàyẹ̀wò lẹ́yìn.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy117-q1', prompt: 'Why is packet capture the strongest evidence?',
+        options: [
+          'It is encrypted',
+          'It records what actually crossed the wire',
+          'It is written by admins',
+          'It is small',
+        ],
+        correctIndex: 1, explanation: 'Ground truth settles disputes.',
+        revisionTopic: 'Packet analysis', revisionLessonId: 'cy-117', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy117-q2', prompt: 'What should you do before analysing traffic?',
+        options: [
+          'Close the laptop',
+          'Capture to disk',
+          'Delete filters',
+          'Restart the switch',
+        ],
+        correctIndex: 1, explanation: 'Live analysis loses the event you were waiting for.',
+        revisionTopic: 'Capture practice', revisionLessonId: 'cy-117', revisionTimestamp: '22:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-118', pathwayId: 'cybersecurity', moduleId: 'cy-m4',
+    title: 'Vulnerability Management', summary: 'Finding, ranking and actually fixing weaknesses: why a scanner report is not a programme and CVSS alone cannot prioritise.', durationMinutes: 22,
+    format: 'Video class',
+    creator: {
+      name: 'PurpleSec', platform: 'YouTube', role: 'Cyber security consultancy',
+      url: 'https://www.youtube.com/watch?v=RE6_Lo2wSIg',
+      licenseNote: 'Official public YouTube upload · rights stay with PurpleSec',
+      avatar: avatarDataUri('PurpleSec'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'RE6_Lo2wSIg', title: 'What Is Vulnerability Management? (Explained By Experts)', channel: 'PurpleSec',
+      url: 'https://www.youtube.com/watch?v=RE6_Lo2wSIg',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A vulnerability programme is a loop: discover, prioritise, remediate, verify, report.',
+      'Prioritise by exposure and business impact, not by CVSS score alone.',
+      'Measure time-to-fix, not number of findings — findings are easy, fixes are the work.',
+    ],
+    readingBody: [
+      'Anyone can run a scanner and produce four thousand lines of red. The job is deciding which twenty things to fix this month, and being able to defend that choice.',
+      'A vulnerable service nobody can reach is a lower priority than a medium finding on the internet-facing login page. Context is the entire discipline.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Reachable and important beats a high score you cannot exploit.', es: 'Alcanzable e importante supera a una puntuación alta que no puedes explotar.', fr: 'Accessible et important bat un score élevé inexploitable.', yo: 'Tí ó lè dé àti pàtàkì ju àmì gíga tí o kò lè lò lọ.' },
+      },
+      {
+        id: 'c2', time: '13:50', seconds: 830,
+        text: { en: 'Report time-to-fix. The count of findings is a vanity metric.', es: 'Reporta el tiempo de corrección. El número de hallazgos es vanidad.', fr: 'Rapportez le délai de correction. Le nombre de constats est vaniteux.', yo: 'Sọ àkókò àtúnṣe. Iye àwárí jẹ́ àmì ìgbéraga.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy118-q1', prompt: 'What belongs in the prioritisation?',
+        options: [
+          'CVSS score only',
+          'Exposure, business impact and exploitability',
+          'Age of the scanner',
+          'Number of findings',
+        ],
+        correctIndex: 1, explanation: 'Context decides what to fix first.',
+        revisionTopic: 'Prioritisation', revisionLessonId: 'cy-118', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy118-q2', prompt: 'Which metric best shows programme health?',
+        options: [
+          'Total findings',
+          'Mean time to remediate',
+          'Scanner licence count',
+          'Number of scans',
+        ],
+        correctIndex: 1, explanation: 'Fixing speed reflects the actual loop working.',
+        revisionTopic: 'Metrics', revisionLessonId: 'cy-118', revisionTimestamp: '13:50',
+      },
+    ],
+  },
+  {
+    id: 'cy-119', pathwayId: 'cybersecurity', moduleId: 'cy-m4',
+    title: 'SIEM & Log Analysis', summary: 'Where alerts come from: ingesting logs, writing a search, and knowing why an alert fired instead of just closing it.', durationMinutes: 35,
+    format: 'Video class',
+    creator: {
+      name: 'Jon Good', platform: 'YouTube', role: 'Security instructor',
+      url: 'https://www.youtube.com/watch?v=3CiRs6WaWaU',
+      licenseNote: 'Official public YouTube upload · rights stay with Jon Good',
+      avatar: avatarDataUri('Jon Good'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: '3CiRs6WaWaU', title: 'Splunk Tutorial for Beginners (Cyber Security Tools)', channel: 'Jon Good',
+      url: 'https://www.youtube.com/watch?v=3CiRs6WaWaU',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'A SIEM is a search engine over logs plus rules that watch for patterns.',
+      'The search skill matters more than the tool: fields, time ranges, and correlation.',
+      'Never close an alert without writing what you checked and why.',
+    ],
+    readingBody: [
+      'A SOC lives on one loop: alert, triage, investigate, decide, document. The tool is just where the loop happens.',
+      'The most valuable habit in that loop is the note. Six months later, during an audit or a repeat incident, your written reasoning is the only thing that distinguishes analysis from guessing.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Alert, triage, investigate, decide, document. The loop never changes.', es: 'Alerta, triaje, investigación, decisión, documentación.', fr: 'Alerte, triage, enquête, décision, documentation.', yo: 'Ìkìlọ̀, ìyẹ̀wò, ìwádìí, ìpinnu, àkọsílẹ̀.' },
+      },
+      {
+        id: 'c2', time: '19:45', seconds: 1185,
+        text: { en: 'No note, no analysis. Write what you checked, not just what you closed.', es: 'Sin nota no hay análisis. Escribe lo que revisaste.', fr: 'Pas de note, pas d’analyse. Écrivez ce que vous avez vérifié.', yo: 'Kò sí àkọsílẹ̀, kò sí ìtúpalẹ̀. Kọ ohun tí o yẹ̀wò.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy119-q1', prompt: 'What is a SIEM?',
+        options: [
+          'An antivirus',
+          'A search and correlation layer over logs',
+          'A firewall',
+          'A backup tool',
+        ],
+        correctIndex: 1, explanation: 'It centralises and correlates log signals.',
+        revisionTopic: 'SIEM', revisionLessonId: 'cy-119', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy119-q2', prompt: 'What must accompany a closed alert?',
+        options: [
+          'Nothing',
+          'A written record of what was checked and why',
+          'A screenshot only',
+          'A manager’s signature',
+        ],
+        correctIndex: 1, explanation: 'Documented reasoning is the analyst’s product.',
+        revisionTopic: 'Triage', revisionLessonId: 'cy-119', revisionTimestamp: '19:45',
+      },
+    ],
+  },
+  {
+    id: 'cy-120', pathwayId: 'cybersecurity', moduleId: 'cy-m4',
+    title: 'Incident Response Lifecycle', summary: 'Prepare, detect, contain, eradicate, recover, learn — the six phases, and the decisions made under pressure in the first hour.', durationMinutes: 18,
+    format: 'Video class',
+    creator: {
+      name: 'Cyber Security Entertainment', platform: 'YouTube', role: 'Incident response educator',
+      url: 'https://www.youtube.com/watch?v=u_5swJ1C27k',
+      licenseNote: 'Official public YouTube upload · rights stay with Cyber Security Entertainment',
+      avatar: avatarDataUri('Cyber Security Entertainment'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'u_5swJ1C27k', title: 'Incident Response Explained: 7 Steps and NIST SP 800-61', channel: 'Cyber Security Entertainment',
+      url: 'https://www.youtube.com/watch?v=u_5swJ1C27k',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Preparation is the only phase you control calmly; the rest happen under stress.',
+      'Containment before eradication — stop the bleeding, then operate.',
+      'The lessons-learned phase is where a bad incident becomes a good programme.',
+    ],
+    readingBody: [
+      'The first hour of an incident is mostly decisions, not tools: isolate or monitor, notify or wait, preserve or reboot. Having those decided in advance is what preparation means.',
+      'Preserve evidence before you fix. Rebooting a compromised host may end the incident and destroy the only record of how it started.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Contain first. Stop the bleeding, then investigate the wound.', es: 'Contén primero. Detén la hemorragia y luego investiga la herida.', fr: 'Contenez d’abord. Arrêtez l’hémorragie, puis enquêtez.', yo: 'Dènà kọ́kọ́. Dá ẹ̀jẹ̀ dúró, kí o tó ṣàyẹ̀wò ọgbẹ́.' },
+      },
+      {
+        id: 'c2', time: '12:30', seconds: 750,
+        text: { en: 'Preserve evidence before you reboot. The fix can destroy the explanation.', es: 'Preserva la evidencia antes de reiniciar.', fr: 'Préservez les preuves avant de redémarrer.', yo: 'Pa ẹ̀rí mọ́ kí o tó tún ẹ̀rọ bẹ̀rẹ̀.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy120-q1', prompt: 'What comes before eradication?',
+        options: [
+          'Recovery',
+          'Containment',
+          'Reporting to press',
+          'Rebuilding',
+        ],
+        correctIndex: 1, explanation: 'Stopping spread precedes cleaning.',
+        revisionTopic: 'IR phases', revisionLessonId: 'cy-120', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy120-q2', prompt: 'Why preserve evidence first?',
+        options: [
+          'For paperwork',
+          'Rebooting or cleaning can destroy how the incident started',
+          'It is optional',
+          'To speed recovery',
+        ],
+        correctIndex: 1, explanation: 'Root cause investigation dies with the evidence.',
+        revisionTopic: 'Evidence', revisionLessonId: 'cy-120', revisionTimestamp: '12:30',
+      },
+    ],
+  },
+  {
+    id: 'cy-121', pathwayId: 'cybersecurity', moduleId: 'cy-m4',
+    title: 'MITRE ATT&CK in Practice', summary: 'The shared vocabulary of attacker behaviour: tactics, techniques and procedures — and how to use it for detection instead of decoration.', durationMinutes: 14,
+    format: 'Video class',
+    creator: {
+      name: 'mitrecorp (The MITRE Corporation)', platform: 'YouTube', role: 'MITRE Corporation',
+      url: 'https://www.youtube.com/watch?v=Yxv1suJYMI8',
+      licenseNote: 'Official public YouTube upload · rights stay with mitrecorp (The MITRE Corporation)',
+      avatar: avatarDataUri('mitrecorp (The MITRE Corporation)'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'Yxv1suJYMI8', title: 'MITRE ATT&CK® Framework', channel: 'mitrecorp (The MITRE Corporation)',
+      url: 'https://www.youtube.com/watch?v=Yxv1suJYMI8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Tactics are the why, techniques are the how, procedures are the specific implementation.',
+      'Map your detections to techniques to see the blind spots you cannot otherwise see.',
+      'ATT&CK is a planning tool for coverage, not a checklist to prove you are safe.',
+    ],
+    readingBody: [
+      'The framework exists because security teams, vendors and governments were all describing the same behaviour with different words. One shared vocabulary turned those descriptions into data.',
+      'Used properly, you pick the techniques an actor relevant to your industry actually uses, then ask what would detect each one. The gaps are your roadmap.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Tactic is why, technique is how, procedure is exactly how they did it here.', es: 'La táctica es el porqué, la técnica el cómo, el procedimiento el cómo exacto.', fr: 'La tactique est le pourquoi, la technique le comment, la procédure le comment exact.', yo: 'Tactic ni ìdí, technique ni bí, procedure ni bí wọ́n ṣe é gan.' },
+      },
+      {
+        id: 'c2', time: '08:40', seconds: 520,
+        text: { en: 'Map detections to techniques. The empty cells are your roadmap.', es: 'Mapea detecciones a técnicas. Las celdas vacías son tu hoja de ruta.', fr: 'Mappez les détections aux techniques. Les cases vides sont votre feuille de route.', yo: 'Ṣe àwòrán àwọn àwárí sí technique. Àwọn pálẹ́ òfo ni ọ̀nà rẹ.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy121-q1', prompt: 'What is a technique in ATT&CK?',
+        options: [
+          'The goal',
+          'How the goal is achieved',
+          'The vendor tool',
+          'The victim',
+        ],
+        correctIndex: 1, explanation: 'Tactics are goals; techniques are methods.',
+        revisionTopic: 'ATT&CK', revisionLessonId: 'cy-121', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy121-q2', prompt: 'How should ATT&CK be used?',
+        options: [
+          'As a compliance certificate',
+          'As coverage mapping against relevant actors',
+          'As a firewall config',
+          'As a password policy',
+        ],
+        correctIndex: 1, explanation: 'Coverage gaps drive the security roadmap.',
+        revisionTopic: 'Detection coverage', revisionLessonId: 'cy-121', revisionTimestamp: '08:40',
+      },
+    ],
+  },
+  {
+    id: 'cy-122', pathwayId: 'cybersecurity', moduleId: 'cy-m4',
+    title: 'A Day in the SOC', summary: 'Tier 1, 2 and 3 in practice: what an analyst actually does for eight hours, what gets escalated, and how to survive the queue.', durationMinutes: 16,
+    format: 'Video class',
+    creator: {
+      name: 'RJC', platform: 'YouTube', role: 'SOC analyst educator',
+      url: 'https://www.youtube.com/watch?v=ubdBqGhjCNs',
+      licenseNote: 'Official public YouTube upload · rights stay with RJC',
+      avatar: avatarDataUri('RJC'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'ubdBqGhjCNs', title: 'Tier 1 vs Tier 2 vs Tier 3 SOC Analyst – What’s the REAL Difference', channel: 'RJC',
+      url: 'https://www.youtube.com/watch?v=ubdBqGhjCNs',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Tier 1 filters noise; tier 2 investigates; tier 3 hunts and builds.',
+      'Your speed at triage comes from templates and good questions, not from talent.',
+      'Ask to see the raw logs. Ticket-only analysts stall in their careers.',
+    ],
+    readingBody: [
+      'Most of a tier 1 day is alert queue management: confirm, enrich, decide, document, escalate. The craft is noticing the one alert that is different.',
+      'Career growth comes from the same habit in every tier — following a signal back to its source until you understand it, then automating or documenting what you learned.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Tier 1 filters, tier 2 investigates, tier 3 hunts and builds.', es: 'Nivel 1 filtra, nivel 2 investiga, nivel 3 caza y construye.', fr: 'Niveau 1 filtre, niveau 2 enquête, niveau 3 chasse et construit.', yo: 'Ìpele 1 ń yọ, ìpele 2 ń ṣàyẹ̀wò, ìpele 3 ń ṣọdẹ, ó sì ń kọ́.' },
+      },
+      {
+        id: 'c2', time: '11:10', seconds: 670,
+        text: { en: 'Always look at the raw log behind the ticket. That habit is the promotion.', es: 'Mira siempre el log crudo detrás del ticket. Ese hábito es el ascenso.', fr: 'Regardez toujours le journal brut derrière le ticket. Cette habitude est la promotion.', yo: 'Wo àkọsílẹ̀ àkọ́kọ́ lẹ́yìn tíkẹ́ẹ̀tì. Ìwà yẹn ni ìgbéga.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy122-q1', prompt: 'What separates the SOC tiers?',
+        options: [
+          'Salary only',
+          'Depth: filtering, investigating, hunting and building',
+          'Shift length',
+          'Tool vendor',
+        ],
+        correctIndex: 1, explanation: 'Work depth defines the level.',
+        revisionTopic: 'SOC roles', revisionLessonId: 'cy-122', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy122-q2', prompt: 'What habit accelerates a SOC career?',
+        options: [
+          'Closing tickets fast',
+          'Reading the raw logs and following signals to source',
+          'Avoiding escalations',
+          'Waiting for instructions',
+        ],
+        correctIndex: 1, explanation: 'Understanding beats throughput for growth.',
+        revisionTopic: 'Growth', revisionLessonId: 'cy-122', revisionTimestamp: '11:10',
+      },
+    ],
+  },
+  {
+    id: 'cy-123', pathwayId: 'cybersecurity', moduleId: 'cy-m5',
+    title: 'The NIST Cybersecurity Framework', summary: 'The five functions — identify, protect, detect, respond, recover — and how to talk to management about risk without jargon.', durationMinutes: 14,
+    format: 'Video class',
+    creator: {
+      name: 'Mike Chapple', platform: 'YouTube', role: 'Security professor & author',
+      url: 'https://www.youtube.com/watch?v=_KXqDNVmpu8',
+      licenseNote: 'Official public YouTube upload · rights stay with Mike Chapple',
+      avatar: avatarDataUri('Mike Chapple'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: '_KXqDNVmpu8', title: 'CertMike Explains NIST Cybersecurity Framework', channel: 'Mike Chapple',
+      url: 'https://www.youtube.com/watch?v=_KXqDNVmpu8',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Five functions: identify, protect, detect, respond, recover.',
+      'Frameworks give shared language, not a score to boast about.',
+      'Executives fund risk reduction they can see; jargon loses the room.',
+    ],
+    readingBody: [
+      'The framework is a way to organise work and explain it upward: what we have, what we protect, what we would notice, what we would do, and how we come back.',
+      'Its value in a small organisation is the gap list. Walk the five functions, note what is missing, and you have a prioritised programme that fits on one page.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'Identify, protect, detect, respond, recover. Five questions, one page.', es: 'Identificar, proteger, detectar, responder, recuperar. Cinco preguntas, una página.', fr: 'Identifier, protéger, détecter, répondre, récupérer. Cinq questions, une page.', yo: 'Dámọ̀, dáàbò, ṣàwárí, dáhùn, gbapadà. Ìbéèrè márùn-ún, ojú-ìwé kan.' },
+      },
+      {
+        id: 'c2', time: '07:25', seconds: 445,
+        text: { en: 'Frameworks give language. They do not give you a score to brag about.', es: 'Los marcos dan lenguaje, no una puntuación para presumir.', fr: 'Les cadres donnent un langage, pas un score à vanter.', yo: 'Àwọn framework fún ọ ní èdè, kì í ṣe àmì láti ṣògo.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy123-q1', prompt: 'Which are the five core functions?',
+        options: [
+          'Scan, patch, block, log, report',
+          'Identify, protect, detect, respond, recover',
+          'Plan, do, check, act, repeat',
+          'Test, fix, retest, sign off, archive',
+        ],
+        correctIndex: 1, explanation: 'Those five organise the whole programme.',
+        revisionTopic: 'NIST CSF', revisionLessonId: 'cy-123', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy123-q2', prompt: 'What is the practical value for a small team?',
+        options: [
+          'A certificate',
+          'A one-page gap list that prioritises work',
+          'A vendor discount',
+          'A legal shield',
+        ],
+        correctIndex: 1, explanation: 'Gap analysis turns the framework into a plan.',
+        revisionTopic: 'Gap analysis', revisionLessonId: 'cy-123', revisionTimestamp: '07:25',
+      },
+    ],
+  },
+  {
+    id: 'cy-124', pathwayId: 'cybersecurity', moduleId: 'cy-m5',
+    title: 'Cloud Security Basics', summary: 'Shared responsibility, misconfigured buckets, and why the cloud does not remove the need for someone to own security.', durationMinutes: 11,
+    format: 'Video class',
+    creator: {
+      name: 'IBM Technology', platform: 'YouTube', role: 'Technology education channel',
+      url: 'https://www.youtube.com/watch?v=jI8IKpjiCSM',
+      licenseNote: 'Official public YouTube upload · rights stay with IBM Technology',
+      avatar: avatarDataUri('IBM Technology'),
+    },
+    thumbnail: MEDIA.studyRoomTwo,
+    video: {
+      provider: 'youtube', id: 'jI8IKpjiCSM', title: 'What is Cloud Security?', channel: 'IBM Technology',
+      url: 'https://www.youtube.com/watch?v=jI8IKpjiCSM',
+      note: 'Official public upload — views and earnings stay with the creator.',
+    },
+    captionsAvailable: true,
+    keyTakeaways: [
+      'Shared responsibility: the provider secures the cloud, you secure what you put in it.',
+      'Most cloud breaches are misconfiguration, not provider failure.',
+      'Identity, encryption and network exposure are the three settings to check first.',
+    ],
+    readingBody: [
+      'The cloud removed the data centre, not the responsibility. The provider patches the hypervisor; you still own the permissions on the bucket.',
+      'Because configuration is now the risk, the control is review: automated checks that flag public storage, excessive roles and unencrypted data before someone exploits them.',
+    ],
+    transcript: [
+      {
+        id: 'c1', time: '00:00', seconds: 0,
+        text: { en: 'They secure the building. You secure the room you built inside it.', es: 'Ellos protegen el edificio. Tú proteges la sala que construiste dentro.', fr: 'Ils sécurisent le bâtiment. Vous sécurisez la pièce que vous y construisez.', yo: 'Wọ́n ń dáàbò bo ilé. Ìwọ ń dáàbò bo yàrá tí o kọ́ sínú rẹ̀.' },
+      },
+      {
+        id: 'c2', time: '06:30', seconds: 390,
+        text: { en: 'Most cloud incidents are misconfiguration. Configure, then verify automatically.', es: 'La mayoría de incidentes cloud son mala configuración. Configura y verifica automáticamente.', fr: 'La plupart des incidents cloud sont des erreurs de configuration. Configurez puis vérifiez.', yo: 'Ọ̀pọ̀ ìṣẹ̀lẹ̀ cloud jẹ́ àṣìṣe ìṣètò. Ṣètò, kí o sì ṣàyẹ̀wò lẹ́ẹ̀kọ̀ọ̀kan.' },
+      },
+    ],
+    quiz: [
+      {
+        id: 'cy124-q1', prompt: 'What does shared responsibility mean?',
+        options: [
+          'The provider secures everything',
+          'The provider secures the platform; you secure your configuration and data',
+          'You own the hardware',
+          'Nobody is responsible',
+        ],
+        correctIndex: 1, explanation: 'Your side of the line is configuration and data.',
+        revisionTopic: 'Cloud model', revisionLessonId: 'cy-124', revisionTimestamp: '00:00',
+      },
+      {
+        id: 'cy124-q2', prompt: 'What causes most cloud breaches?',
+        options: [
+          'Provider outages',
+          'Customer misconfiguration',
+          'Bad cables',
+          'Slow internet',
+        ],
+        correctIndex: 1, explanation: 'Open buckets and loose roles are the usual culprits.',
+        revisionTopic: 'Misconfiguration', revisionLessonId: 'cy-124', revisionTimestamp: '06:30',
+      },
+    ],
+  },
+  {
     id: 'gd-exam',
     pathwayId: 'graphic-design',
     moduleId: 'gd-m5',
@@ -6133,8 +7231,8 @@ export const INITIAL_STATE: AppState = {
       difficulty: 'Beginner',
       summary: 'Understand how systems break, then defend one for real: audit a system you own, fix three findings and publish the report.',
       coverImage: MEDIA.studyRoomTwo,
-      estimatedWeeks: 10,
-      totalHours: 38,
+      estimatedWeeks: 16,
+      totalHours: 96,
       prerequisites: [
         'Comfort using a computer and its settings',
         'Willingness to work only on systems you own or have written permission to test',
@@ -6142,6 +7240,7 @@ export const INITIAL_STATE: AppState = {
       outcomes: [
         'Explain security in terms of confidentiality, integrity and availability',
         'Trace the attacker lifecycle and map a control to each stage',
+        'Explain MFA, hashing and encryption well enough to defend a design decision',
         'Deliver a scoped audit report with evidence, severity and fixes',
       ],
       platforms: ['OWASP Top 10', 'MITRE ATT&CK', 'Cisco Skills for All'],
@@ -6150,34 +7249,50 @@ export const INITIAL_STATE: AppState = {
       modules: [
         {
           id: 'cy-m1',
-          title: 'Module 1 · What Security Really Is',
+          title: 'Module 1 · Foundations',
           stageLabel: 'Level 1',
-          description: 'The three goals, how traffic moves, and what a firewall actually permits.',
-          estimatedHours: 9,
-          lessonIds: ['cy-101', 'cy-102'],
+          description: 'The three goals, the OSI ladder, firewalls and the Linux shell — the ground floor.',
+          estimatedHours: 16,
+          lessonIds: ['cy-101', 'cy-107', 'cy-102', 'cy-108'],
         },
         {
           id: 'cy-m2',
-          title: 'Module 2 · Think Like an Attacker',
+          title: 'Module 2 · Identity & Data',
           stageLabel: 'Level 2',
-          description: 'Recon, scan, exploit — practised legally in a lab, written up like a professional.',
-          estimatedHours: 16,
-          lessonIds: ['cy-103', 'cy-104'],
+          description: 'Passwords, MFA, hashing, encryption and cloud identity — how trust is actually built.',
+          estimatedHours: 14,
+          lessonIds: ['cy-109', 'cy-110', 'cy-111', 'cy-112'],
         },
         {
           id: 'cy-m3',
-          title: 'Module 3 · Fundamentals That Never Expire',
+          title: 'Module 3 · Attacks & Attacker Mindset',
           stageLabel: 'Level 3',
-          description: 'The base layer of identity, permission, encryption and logs, plus the career map.',
-          estimatedHours: 10,
-          lessonIds: ['cy-105', 'cy-106'],
+          description: 'Phishing, malware families, Nmap and Wireshark — then a legal first test in the lab.',
+          estimatedHours: 22,
+          lessonIds: ['cy-113', 'cy-103', 'cy-114', 'cy-115', 'cy-116', 'cy-117', 'cy-104'],
+        },
+        {
+          id: 'cy-m4',
+          title: 'Module 4 · Defend & Operate',
+          stageLabel: 'Level 4',
+          description: 'Vulnerability management, a SIEM, incident response, ATT&CK and a day in the SOC.',
+          estimatedHours: 22,
+          lessonIds: ['cy-118', 'cy-119', 'cy-120', 'cy-121', 'cy-122'],
+        },
+        {
+          id: 'cy-m5',
+          title: 'Module 5 · Governance, Cloud & Career',
+          stageLabel: 'Level 5',
+          description: 'NIST, cloud responsibility, the fundamentals that never expire and the career map.',
+          estimatedHours: 14,
+          lessonIds: ['cy-123', 'cy-124', 'cy-105', 'cy-106'],
         },
         {
           id: 'cy-m9',
-          title: 'Module 4 · Capstone · Audit One Real Thing',
+          title: 'Module 6 · Capstone · Audit One Real Thing',
           stageLabel: 'Capstone',
           description: 'Scope, audit, remediate three findings and publish the report.',
-          estimatedHours: 6,
+          estimatedHours: 8,
           lessonIds: ['cy-901'],
         },
       ],
@@ -6187,7 +7302,7 @@ export const INITIAL_STATE: AppState = {
           label: 'Security basics',
           stage: 'Foundations',
           level: 1,
-          x: 100,
+          x: 60,
           y: 120,
           prerequisiteIds: [],
           lessonId: 'cy-101',
@@ -6195,34 +7310,56 @@ export const INITIAL_STATE: AppState = {
         },
         {
           id: 'cy-sn2',
-          label: 'Attack mindset',
+          label: 'Identity & crypto',
           stage: 'Craft',
           level: 2,
-          x: 310,
+          x: 230,
           y: 120,
           prerequisiteIds: ['cy-sn1'],
-          lessonId: 'cy-104',
+          lessonId: 'cy-109',
           status: 'locked',
         },
         {
           id: 'cy-sn3',
-          label: 'Defence fundamentals',
+          label: 'Attacks',
           stage: 'Practice',
           level: 3,
-          x: 520,
+          x: 400,
           y: 120,
           prerequisiteIds: ['cy-sn2'],
-          lessonId: 'cy-105',
+          lessonId: 'cy-113',
           status: 'locked',
         },
         {
           id: 'cy-sn4',
-          label: 'Audit report',
-          stage: 'Capstone',
+          label: 'Defence ops',
+          stage: 'Systems',
           level: 4,
-          x: 720,
+          x: 570,
           y: 120,
           prerequisiteIds: ['cy-sn3'],
+          lessonId: 'cy-118',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn5',
+          label: 'Governance',
+          stage: 'Systems',
+          level: 5,
+          x: 740,
+          y: 120,
+          prerequisiteIds: ['cy-sn4'],
+          lessonId: 'cy-123',
+          status: 'locked',
+        },
+        {
+          id: 'cy-sn6',
+          label: 'Audit report',
+          stage: 'Capstone',
+          level: 6,
+          x: 900,
+          y: 120,
+          prerequisiteIds: ['cy-sn5'],
           lessonId: 'cy-901',
           status: 'locked',
         },

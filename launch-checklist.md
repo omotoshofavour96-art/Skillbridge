@@ -288,3 +288,18 @@ Bug fixed during QA: two capstone lessons had `title: None` written as a bare TS
 
 ### Still missing
 Mobile App Development · Video Editing · Creative Publishing (animation + e-book) · PWA offline mode.
+
+## Round 8 — Cybersecurity rebuilt basics-first (18 new lessons)
+
+Build 1,051.21 kB. **82 lessons, 8 pathways.** Cybersecurity 7 → 25 lessons, 6 modules, 16 wks · 96 h.
+Integrity: no duplicate lesson/module/skill-node ids, all lessons inside modules.
+
+Order is now simple → complex:
+1. Foundations: What Security Really Is (Simplilearn) · **OSI Model** (KodeKloud xuan1dN9bKw) · Networks & Firewalls (Simplilearn) · **Linux command line** (KodeKloud a3ujwK65dgs)
+2. Identity & Data: **Passwords & MFA** (IBM L3alw3iXaio) · **Hashing & Digital Signatures** (Professor Messer EcGmQjl6XEo) · **Symmetric vs Asymmetric Encryption** (Professor Messer pArLLJmgX10) · **Cloud identity / Entra** (Simplilearn AtAb_8Av4iU)
+3. Attacks: **Phishing & Social Engineering** (Simplilearn XBkzBrXlle0) · Think Like an Attacker (Loi) · **Malware overview** (Messer -eZs8wjjGGE) · **Other malware** (Messer nu27ovJ5rqw) · **Nmap** (NetworkChuck 4t4kBkMsDbQ) · **Wireshark** (Chris Greer OU-A2EmVrKQ) · Your First Authorised Test (Loi)
+4. Defend & Operate: **Vulnerability Management** (PurpleSec RE6_Lo2wSIg) · **SIEM/Splunk** (Jon Good 3CiRs6WaWaU) · **Incident Response** (u_5swJ1C27k) · **MITRE ATT&CK** (official MITRECorp Yxv1suJYMI8) · **A Day in the SOC** (RJC ubdBqGhjCNs)
+5. Governance & Career: **NIST CSF** (Mike Chapple _KXqDNVmpu8) · **Cloud Security** (IBM jI8IKpjiCSM) · Fundamentals (InfoSec Pat) · Career (InfoSec Pat)
+6. Capstone · Audit One Real Thing
+
+Local QA: 8/8 pathways, cyber roadmap 6 modules · 16 wks · 96 h, iframe plays inWWhr5tnEA, ERRORS none.
