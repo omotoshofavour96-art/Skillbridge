@@ -6,7 +6,7 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 
 | Pathway | Lessons | Modules | Grade | Verdict |
 |---|---|---|---|---|
-| Cybersecurity & Ethical Hacking | 81 | 22 | **A** | Foundation + 21 tracks (Ops, Network, IAM, Attacks, Pentest, IR, Cloud, GRC, AppSec, Forensics, Threat Intel, Malware, Cryptography, Engineering, Architecture, Mobile, IoT, OT, Research, Management) + capstone |
+| Cybersecurity & Ethical Hacking | **92** | 22 | **A** | **COMPLETE as a job-ready course.** Foundation (10 lessons) + 20 tracks (3-8 lessons, Levels 1-6) + capstone. No module under 3 lessons. Only optional depth left: Levels 5-7 specialisation inside single tracks |
 | AI Automation & Agents | 19 | 6 | **B+** | Full structure, foundation → 4 tracks → capstone. Depth still short of Cyber |
 | Data Analysis & Dashboards | 13 | 5 | **B** | Excel → pandas → SQL → BI → stats → capstone. Missing: data cleaning at scale, Excel modelling depth, more practice |
 | Data Storytelling | 8 | 4 | **B-** | Strong teachers (Knaflic, HBR, TED-Ed, Duarte). Missing: slide craft, executive briefing drills |
@@ -15,7 +15,9 @@ Scale: **A** = full course (foundation + levelled tracks + capstone, no gaps a h
 | Product & UX Design | 6 | 4 | **C** | Missing: wireframing, prototyping, design systems, handoff, portfolio case study depth |
 | Backend Development | 6 | 4 | **C** | Missing: databases in depth, caching, queues, observability, security hardening, API design |
 
-## Depth pass plan for the six C/B pathways (next waves)
+## Depth pass plan for the six C/B pathways (Cyber is finished — these are next)
+
+**Order agreed: finish one before starting the next. Graphic Design is first.**
 
 Each gets the same shape Cyber now has:
 
