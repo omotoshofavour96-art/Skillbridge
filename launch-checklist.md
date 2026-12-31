@@ -659,3 +659,30 @@ Mobile was the weakest course on the site: 16 lessons, 6 modules, and **10 of th
 **Fixed while building:** the placement panel printed "Module 4: Module 4 · Data, Offline & Media" because module titles already begin with their own number. The panel now strips that prefix before composing the label — this affected every pathway, not just Mobile.
 
 **Housekeeping — open item:** two throw-away QA accounts (`mobqa-…`, `placement-…` at `@skillbridge.test`) were created by this round's tests and **could not be purged**, because the Supabase connector in this session now only sees the `subnova` and `Agritel` projects — access to `dfjgmzoghykwlwandiie` returned 403. They hold no real data and cannot see anyone else's. Purge them with `node qa/purge-qa.cjs <email> <email>` or once project access is restored: `delete from auth.users where email like '%@skillbridge.test';`.
+
+## Round 27 — Animation rebuilt as a full course (2026-12-30)
+
+Animation was the worst course on the site by the owner's own standard: **15 lessons, 6 modules, and 8 of those 15 had no video**. It is now the same shape as the rebuilt Mobile course.
+
+**31 lessons, 8 modules, 110 hours, 20 weeks — 30 of 31 lessons carry a verified official video** (the 31st is the capstone studio, which is a submission, not a lecture). Every ID was confirmed through `youtube.com/oembed` and re-checked for embeddability before being written into the data.
+
+| Module | Lessons | What it covers |
+| --- | --- | --- |
+| 1 · Foundations | 4 | what motion design is, the 12 principles, timing and spacing, choosing tools |
+| 2 · Keyframes & Curves | 4 | interpolation, easing, the graph editor, parenting/nulls/anchors |
+| 3 · After Effects Craft | 4 | first project done properly, trim paths, masks and mattes, text animation |
+| 4 · Brand & Product Motion | 4 | logo idents, kinetic typography, Lottie export, script to storyboard |
+| 5 · Character & 3D | 4 | DUIK rigging, walk cycles, puppet pin, Blender 3D |
+| 6 · Sound & Finish | 3 | sound design and frame sync, finishing touches, colour consistency |
+| 7 · Export & Delivery | 3 | codecs and alpha, one animation in five formats, aspect ratios and spec sheets |
+| 8 · Business & Capstone | 5 | pricing in naira, client revisions, showreel, first job, the shipped explainer |
+
+**Sources are official and practitioner-led:** School of Motion, TED-Ed, Alan Becker (the 12 principles and walk cycles), Adobe's own channel (parenting and nulls), Ben Marriott, Jake In Motion (graph editor, DUIK), Motion Nations, 7 Minute AE Tutorials, Ryan King Art (Blender), MoGraph Mentor, The Futur, Motion Hatch, Videomaker, Guerrilla Filmmaking. Every lesson names the creator, links the original, and states that views and earnings stay with the creator — nothing re-hosted.
+
+**Each lesson:** a one-sentence promise, three takeaways, three to four paragraphs of plain notes, a local analogy (danfo, market stall, bus conductor, tailors' dress form), two caption cues in English/Spanish/French/Yoruba, and a two-question quiz wired into revision links.
+
+**Verified** (`qa/round27-animation.cjs`, all green): pathway opens with 8 modules and 20 wks · 110h; all eight module headings render; the capstone is listed; the placement picker opens *The Graph Editor Is Where Animation Gets Made* as "Lesson 7 of 31"; the video plays in-app in a YouTube iframe; short notes and the analogy render; the Quick Challenge shows the real question and marks an answer correct. No console errors. All 30 video IDs re-checked as embeddable. `npx tsc --noEmit` clean, `npm run build` ✓ (1,904.10 kB / 542.23 kB gzip).
+
+**Course count now:** Animation 31 · Mobile 31 · Cybersecurity 103 · Frontend 28 · AI Automation 26 · Product & UX 26 · Backend 25 · Graphic Design 25 · Data Analysis 23 · Data Storytelling 20 · E-book 15 · Video Editing 15 = **368 lessons** across 12 pathways.
+
+**Still thin (next candidates):** E-book Publishing (15 lessons, 9 without video) and Video Editing (15 lessons, all with video but shallow). The Supabase connector is still returning 403 for `dfjgmzoghykwlwandiie`, so QA accounts from rounds 26-27 (`mobqa-…`, `placement-…`, `aniqa-…` @skillbridge.test) remain and must be purged with `node qa/purge-qa.cjs <email>…` once the email is known or project access returns.

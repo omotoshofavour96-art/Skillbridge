@@ -7,7 +7,10 @@ const ALLOW = [
   'academind','fireship','flutter','google for developers','android developers','apple developer',
   'firebase','supabase','notjust.dev','sonny sangha','software mansion','callstack','js mastery',
   'hitesh choudhary','webscoop','dave gray','traversy media','javascript mastery','undirected',
-  'theo - t3.gg','kevin powell','dev ed','codedamn','hackernoon','engineer man','ben awad'
+  'theo - t3.gg','kevin powell','dev ed','codedamn','hackernoon','engineer man','ben awad',
+  'alan becker','blender','blender guru','adobe','school of motion','ben marriott','jake in motion',
+  'eyedesyn','motion design school','gfx mentor','mobox graphics','video copilot','lottiefiles',
+  'polyfjord','grant abbitt','cg cookie','surfaced studio','andrew price','derek elliott','corridor crew'
 ];
 
 const decode = (s) => s.replace(/\\u0026/g, '&').replace(/\\"/g, '"').replace(/\s+/g, ' ').trim();
