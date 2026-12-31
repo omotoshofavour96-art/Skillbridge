@@ -915,3 +915,38 @@ Round 39's scoping is only as good as the pathway a tutor picks, so the picker c
 - Proof: `17A-lock-first-lesson.png`, `17C-lock-new-pathway.png`, `17D-lock-picker.png`, `17E-lock-admin-badge.png`.
 
 **Housekeeping:** demo lessons and every `lock-*@skillbridge.test` account deleted — shelf 0 rows, `auth.users` 1.
+
+## Round 41 — you can only book a tutor whose free lesson you finished (2026-12-31)
+
+The trust ladder is now complete. A learner cannot pay a stranger they have never seen teach: the request form
+stays shut until that tutor's free lesson has been finished.
+
+**The three groups on Tutor sessions**
+1. **Ready to book — you have watched their lesson** (green). The card names the lesson: *"You finished 'Spacing
+   That Survives a Small Screen' — you can book"*, with a `You finished 1` chip. These are the only bookable tutors
+   and the only ones the request form can address.
+2. **Finish their lesson to unlock a session** (dashed card, not selectable). *"Watch their lesson and mark it
+   complete — then you can book Amina."* The lesson link sits right there; watching is free.
+3. **Not booking yet — no free lesson to watch.** Roster tutors who have published nothing cannot be unlocked and
+   therefore never book, stated plainly rather than hidden.
+
+Below the picker, when nothing is unlocked yet, an amber panel replaces the form: **"One lesson first, then you can
+book"** — explaining that the lesson costs nothing and nothing is charged until a session is agreed.
+
+**Enforcement** — `bookableTutors = tutors on your pathway AND finished (watchedCount > 0)`. The request form only
+renders when that set is non-empty, and `submit` re-checks it: *"Watch their free lesson and mark it complete first —
+then you can book them."* Locked cards are `disabled`, so they cannot even be selected.
+
+**Verified end to end with one real account** (`qa/.watchgate.cjs`, 390×844, `ERRORS: none`)
+- Visit 1, joined Graphic Design, nothing watched: locked section ✓ · "Ready to book" absent ✓ · request form absent ✓
+  · one-lesson panel present ✓ · roster blocked ✓
+- Opens the lesson, presses **Mark complete**
+- Visit 2: "Ready to book" present ✓ · unlocked note naming the lesson ✓ · request form present ✓ ·
+  heading reads **"3 · Tell Amina Bello what you need"** ✓
+- Proof `18A-gate-locked.png`, `18B-gate-unlocked.png`.
+
+**Honest limit:** "watched" currently means *marked complete*, because that is the only signal the app has. A learner
+could press it without watching. Stricter options if wanted: require the lesson's quick check, or count only after
+X% of the video duration.
+
+**Housekeeping:** demo lesson and every `watch-*@skillbridge.test` account deleted — shelf 0 rows, `auth.users` 1.

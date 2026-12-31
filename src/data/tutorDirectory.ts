@@ -36,6 +36,8 @@ export interface DirectoryTutor {
   sampleLessonTitle?: string;
   /** How many of *this* learner's completed lessons were theirs. */
   watchedCount: number;
+  /** Titles of the lessons this learner has actually finished with this tutor. */
+  watchedLessonTitles: string[];
   openSessions: boolean;
   roster: boolean;
   /** Every pathway this tutor teaches in — what the card shows as chips. */
@@ -121,6 +123,7 @@ export function buildTutorDirectory(opts: {
       sampleLessonId: `tl-${bucket.rows[0].id}`,
       sampleLessonTitle: bucket.rows[0].title,
       watchedCount: bucket.watched,
+      watchedLessonTitles: bucket.rows.filter((r) => completed.has(`tl-${r.id}`)).map((r) => r.title),
       openSessions: seat ? true : first.tutor_open_sessions,
       roster: Boolean(seat),
       pathwayTitles: Array.from(
@@ -145,6 +148,7 @@ export function buildTutorDirectory(opts: {
       lessonCount: 0,
       lessonTitles: [],
       watchedCount: 0,
+      watchedLessonTitles: [],
       openSessions: true,
       roster: true,
       pathwayTitles: m.pathways,

@@ -496,10 +496,20 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
 
   const myLessonTutors = pathwayScope.length ? fromLessons.filter(onMyPathways) : [];
   const myRosterTutors = pathwayScope.length ? rosterOnly.filter(onMyPathways) : [];
-  const bookableTutors = useMemo(
-    () => [...myLessonTutors, ...myRosterTutors],
-    [myLessonTutors, myRosterTutors]
-  );
+
+  /**
+   * The last gate: you may only book a tutor whose free lesson you have actually
+   * finished. Watching is free, so the trust goes one way — see them teach first,
+   * then ask for their time. Tutors you have not watched stay visible with their
+   * lesson beside them, never as a name you can pay.
+   */
+  const hasWatched = (t: DirectoryTutor) => t.watchedCount > 0;
+  const readyTutors = myLessonTutors.filter(hasWatched);
+  const lockedLessonTutors = myLessonTutors.filter((t) => !hasWatched(t));
+  /** Roster tutors with no free lesson yet cannot be unlocked, so they never book. */
+  const lockedRosterTutors = myRosterTutors.filter((t) => !hasWatched(t));
+
+  const bookableTutors = readyTutors;
   const bookableIds = bookableTutors.map((t) => t.id);
 
   // Selection rules: by default the tutor from the lesson you can watch is picked,
@@ -590,7 +600,11 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
     e.preventDefault();
     if (!account) return;
     if (!selectedTutor || !bookableIds.includes(selectedTutor.id)) {
-      setFormError('Pick a tutor who teaches a pathway you are on.');
+      setFormError('Pick a tutor who teaches a pathway you are on, after you have watched their free lesson.');
+      return;
+    }
+    if (selectedTutor.watchedCount < 1) {
+      setFormError('Watch their free lesson and mark it complete first — then you can book them.');
       return;
     }
     setSubmitting(true);
@@ -621,24 +635,30 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
     }
   };
 
-  const renderTutor = (t: DirectoryTutor) => {
+  const renderTutor = (t: DirectoryTutor, lockedReason?: string) => {
     const selected = t.id === mentorId;
+    const locked = Boolean(lockedReason);
     const rec = records[t.id];
     return (
       <div
         key={t.id}
         className={`flex h-full flex-col rounded-2xl border p-4 transition-colors ${
-          selected ? 'border-[#173B70] bg-[#F7FAFE] ring-2 ring-[#173B70]/15' : 'border-[#DFE6EF] bg-white hover:border-[#C9D8EC]'
+          locked
+            ? 'border-dashed border-[#DFE6EF] bg-[#FBFCFE]'
+            : selected
+            ? 'border-[#173B70] bg-[#F7FAFE] ring-2 ring-[#173B70]/15'
+            : 'border-[#DFE6EF] bg-white hover:border-[#C9D8EC]'
         }`}
       >
         <button
           type="button"
+          disabled={locked}
           onClick={() => {
             setMentorId(t.id);
             setSelectionTouched(true);
           }}
           aria-pressed={selected}
-          className="flex w-full gap-3 text-left"
+          className={`flex w-full gap-3 text-left ${locked ? 'cursor-default' : ''}`}
         >
           <img
             src={t.avatar}
@@ -658,7 +678,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
                 </span>
                 {t.watchedCount > 0 ? (
                   <span className="rounded-full bg-[#E7F4ED] px-2 py-0.5 text-[#115E38]">
-                    You watched {t.watchedCount}
+                    You finished {t.watchedCount}
                   </span>
                 ) : null}
               </p>
@@ -710,13 +730,26 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
             ) : null}
           </div>
         </button>
+        {lockedReason ? (
+          <p className="mt-2.5 flex items-start gap-1.5 text-[11.5px] font-semibold text-[#8A5A00]">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {lockedReason}
+          </p>
+        ) : (
+          <p className="mt-2.5 flex items-start gap-1.5 text-[11.5px] font-semibold text-[#115E38]">
+            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {t.watchedLessonTitles[0]
+              ? `You finished “${t.watchedLessonTitles[0].slice(0, 46)}${t.watchedLessonTitles[0].length > 46 ? '…' : ''}” — you can book`
+              : 'You have watched their lesson — you can book'}
+          </p>
+        )}
         {t.sampleLessonId && onOpenLesson ? (
           <button
             type="button"
             onClick={() => onOpenLesson(t.sampleLessonId as string)}
-            className="mt-2.5 inline-flex items-center gap-1.5 self-start text-[11.5px] font-bold text-[#06636D] underline underline-offset-2"
+            className="mt-2 inline-flex items-center gap-1.5 self-start text-[11.5px] font-bold text-[#06636D] underline underline-offset-2"
           >
-            <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" /> Watch their free lesson
+            <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            {t.watchedCount > 0 ? 'Watch their lesson again' : 'Watch their free lesson'}
           </button>
         ) : null}
       </div>
@@ -820,45 +853,60 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
         </div>
       </section>
 
-      {/* Tutors — only the people who teach a pathway this learner is on */}
+      {/* Tutors — same pathway, and only bookable once you have finished their lesson */}
       <section>
         <h2 className="text-[16px] font-bold text-[#172B4D]">2 · Choose your tutor</h2>
-        <p className="mt-1 text-[12.5px] text-[#5F7087]">
+        <p className="mt-1 text-[12.5px] leading-relaxed text-[#5F7087]">
           {pathwayScope.length > 0
-            ? `Only tutors who teach ${pathwayScope.slice(0, 2).join(' or ')}${pathwayScope.length > 2 ? ` and ${pathwayScope.length - 2} more` : ''} appear here — the pathways you are on. A tutor is never offered outside the pathway they teach.`
+            ? `Only tutors who teach ${pathwayScope.slice(0, 2).join(' or ')}${pathwayScope.length > 2 ? ` and ${pathwayScope.length - 2} more` : ''} appear here — and you can book one only after you have finished their free lesson. Watching costs nothing; it is how you know what you are paying for.`
             : 'Join a pathway and the tutors who teach it appear here. Nothing is offered outside your own pathways.'}
         </p>
 
-        {myLessonTutors.length > 0 ? (
+        {bookableTutors.length > 0 ? (
           <>
-            <h3 className="mt-4 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#06636D]">
-              <PlayCircle className="h-4 w-4" aria-hidden="true" /> From the lessons you can watch
+            <h3 className="mt-4 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#115E38]">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Ready to book — you have watched their lesson
             </h3>
             <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {myLessonTutors.map(renderTutor)}
+              {bookableTutors.map((t) => renderTutor(t))}
             </div>
           </>
         ) : null}
 
-        {myRosterTutors.length > 0 ? (
+        {lockedLessonTutors.length > 0 ? (
           <>
-            <h3 className="mt-6 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
-              Bookable on your pathway
+            <h3 className="mt-6 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Finish their lesson to unlock a session
             </h3>
             <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {myRosterTutors.map(renderTutor)}
+              {lockedLessonTutors.map((t) =>
+                renderTutor(t, `Watch their lesson and mark it complete — then you can book ${t.name.split(' ')[0]}.`)
+              )}
             </div>
           </>
         ) : null}
 
-        {bookableTutors.length === 0 ? (
+        {lockedRosterTutors.length > 0 ? (
+          <>
+            <h3 className="mt-6 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Not booking yet — no free lesson to watch
+            </h3>
+            <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {lockedRosterTutors.map((t) =>
+                renderTutor(t, `${t.name.split(' ')[0]} has not published a free lesson yet, so there is nothing of theirs to watch first.`)
+              )}
+            </div>
+          </>
+        ) : null}
+
+        {myLessonTutors.length === 0 && myRosterTutors.length === 0 ? (
           <div className="mt-3 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-4">
             <p className="text-[13px] font-bold text-[#173B70]">
               {pathwayScope.length > 0 ? 'No tutor teaches your pathways yet' : 'Join a pathway first'}
             </p>
             <p className="mt-1 text-[12.5px] leading-relaxed text-[#33445C]">
               {pathwayScope.length > 0
-                ? 'You are the first here. As soon as a tutor publishes a free lesson on your pathway, they appear on this page and you can ask them for one-to-one time. Every lesson stays free in the meantime — nothing about your learning is waiting on this.'
+                ? 'As soon as a tutor publishes a free lesson on your pathway, they appear here with the lesson beside them. Every lesson stays free in the meantime — nothing about your learning is waiting on this.'
                 : 'Tutor sessions are attached to a pathway, because the whole point is a tutor who knows the work you are doing. Open Pathways, join the one you want, and come back — the tutors who teach it will be here.'}
             </p>
           </div>
@@ -866,6 +914,21 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
       </section>
 
       {/* Request form — only exists when there is a tutor on this learner's pathway */}
+      {bookableTutors.length === 0 && lockedLessonTutors.length > 0 ? (
+        <section className="rounded-2xl border border-[#F3E0B5] bg-[#FDF8EB] p-5">
+          <h2 className="flex items-center gap-2 text-[15px] font-bold text-[#4A3A16]">
+            <Lock className="h-4 w-4" aria-hidden="true" /> One lesson first, then you can book
+          </h2>
+          <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#4A3A16]">
+            {lockedLessonTutors.length === 1
+              ? `${lockedLessonTutors[0].name} teaches on your pathway.`
+              : `${lockedLessonTutors.length} tutors teach on your pathway.`}{' '}
+            Open the free lesson above, watch it and mark it complete — the request form unlocks straight away. Nothing
+            is charged for the lesson, and there is nothing to pay until you and a tutor agree a session.
+          </p>
+        </section>
+      ) : null}
+
       {bookableTutors.length > 0 ? (
       <section className="rounded-2xl border border-[#DFE6EF] bg-white p-6">
         <h2 className="text-[16px] font-bold text-[#172B4D]">3 · Tell {selectedTutor?.name ?? 'your tutor'} what you need</h2>
