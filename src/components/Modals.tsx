@@ -173,70 +173,182 @@ export const SearchModal: React.FC<{
 };
 
 /* ---------- 2. Gentle Break Reminder ---------- */
+/* The five minutes end by themselves: when the clock reaches zero the learner
+   lands straight in their lesson workspace — nothing left to press. The timer
+   is anchored to a wall-clock deadline, so a throttled or background tab still
+   finishes on time instead of drifting. */
+const BREAK_SECONDS = 300;
+const RETURN_GRACE_MS = 2600;
+
 export const BreakModal: React.FC<{
   onClose: () => void;
   onProtectRestDay: () => void;
-}> = ({ onClose, onProtectRestDay }) => {
-  const [seconds, setSeconds] = useState(300);
+  /** Where the learner goes when the five minutes are up. */
+  returnLabel?: string;
+  /** Fired once when the countdown reaches zero (after a short acknowledgment). */
+  onComplete?: () => void;
+}> = ({ onClose, onProtectRestDay, returnLabel, onComplete }) => {
+  const [remaining, setRemaining] = useState(BREAK_SECONDS);
   const [running, setRunning] = useState(true);
+  const [finished, setFinished] = useState(false);
+  const deadlineRef = React.useRef<number | null>(null);
 
+  // Count down against a real deadline rather than counting ticks.
   useEffect(() => {
-    if (!running) return;
-    const id = window.setInterval(() => {
-      setSeconds((s) => (s > 0 ? s - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [running]);
+    if (!running || finished) {
+      deadlineRef.current = null;
+      return;
+    }
+    if (deadlineRef.current === null) deadlineRef.current = Date.now() + remaining * 1000;
+    const tick = () => {
+      const deadline = deadlineRef.current;
+      if (deadline === null) return;
+      const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+      setRemaining(left);
+      if (left === 0) setFinished(true);
+    };
+    const id = window.setInterval(tick, 500);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', tick);
+    };
+    // `remaining` is read only when the clock (re)starts; the deadline carries it
+    // from there so a paused/resumed tab does not drift or skip.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, finished]);
 
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
+  // Once the break is over, acknowledge it for a couple of seconds, then move.
+  useEffect(() => {
+    if (!finished) return;
+    const id = window.setTimeout(() => {
+      if (onComplete) onComplete();
+      else onClose();
+    }, RETURN_GRACE_MS);
+    return () => window.clearTimeout(id);
+  }, [finished, onComplete, onClose]);
+
+  const mins = Math.floor(remaining / 60);
+  const secs = remaining % 60;
+  const elapsedShare = Math.min(1, (BREAK_SECONDS - remaining) / BREAK_SECONDS);
+  const destination = returnLabel ? returnLabel : 'your workspace';
 
   return (
     <ModalShell title="Time for a calm breather" onClose={onClose} maxWidth="max-w-md">
       <div className="text-center space-y-4">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEF6E1] text-[#734A00]">
-          <Coffee className="h-7 w-7" />
-        </div>
-        <h3 className="text-[20px] font-bold text-[#172B4D]">Step away for five minutes</h3>
-        <p className="text-[14px] leading-relaxed text-[#475870]">
-          Learning sticks better when you balance watching, practice, and rest. Stretch your shoulders, sip water, and rest your eyes from the screen.
-        </p>
-
-        <div className="rounded-xl bg-[#F5F7FA] border border-[#DFE5EE] py-5">
-          <div className="font-mono text-[38px] font-bold text-[#173B70] tnum">
-            {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
-          </div>
-          <p className="text-[12px] text-[#5F7087] mt-1">
-            Taking a break never resets your SkillBridge streak.
-          </p>
+        <div
+          className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl ${
+            finished ? 'bg-[#E6F4F1] text-[#087F8C]' : 'bg-[#FEF6E1] text-[#734A00]'
+          }`}
+        >
+          {finished ? <CheckCircle2 className="h-7 w-7" /> : <Coffee className="h-7 w-7" />}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-          <button
-            type="button"
-            onClick={() => setRunning((r) => !r)}
-            className="rounded-xl border border-[#DFE5EE] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#172B4D] hover:bg-[#F5F7FA]"
-          >
-            {running ? 'Pause breather' : 'Resume breather'}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onProtectRestDay();
-              onClose();
-            }}
-            className="rounded-xl bg-[#087F8C] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#06636D]"
-          >
-            Mark as rest day
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl bg-[#173B70] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#112C56]"
-          >
-            Back to learning
-          </button>
-        </div>
+        {finished ? (
+          <>
+            <h3 className="text-[20px] font-bold text-[#172B4D]" data-break-state="complete">
+              Break complete
+            </h3>
+            <p className="text-[14px] leading-relaxed text-[#475870]">
+              Taking you straight back to {destination} — nothing to press.
+            </p>
+            <div className="rounded-xl bg-[#E6F4F1] border border-[#BFE3DC] px-4 py-3">
+              <div className="text-[13px] font-semibold text-[#0F5F53]">
+                Picking up exactly where you stopped.
+              </div>
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/70">
+                <div
+                  className="h-full rounded-full bg-[#087F8C] animate-view"
+                  style={{ width: '100%' }}
+                />
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (onComplete) onComplete();
+                else onClose();
+              }}
+              className="rounded-xl bg-[#173B70] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#112C56]"
+            >
+              Go now
+            </button>
+          </>
+        ) : (
+          <>
+            <h3 className="text-[20px] font-bold text-[#172B4D]">Step away for five minutes</h3>
+            <p className="text-[14px] leading-relaxed text-[#475870]">
+              Learning sticks better when you balance watching, practice, and rest. Stretch your
+              shoulders, sip water, and rest your eyes from the screen.
+            </p>
+
+            <div className="rounded-xl bg-[#F5F7FA] border border-[#DFE5EE] py-5">
+              <div
+                className="font-mono text-[38px] font-bold text-[#173B70] tnum"
+                data-break-clock
+                role="timer"
+                aria-live="off"
+              >
+                {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
+              </div>
+              <div className="mx-auto mt-3 flex h-1.5 w-40 overflow-hidden rounded-full bg-[#DFE5EE]">
+                <div
+                  className="h-full rounded-full bg-[#087F8C] transition-[width] duration-500"
+                  style={{ width: `${Math.round(elapsedShare * 100)}%` }}
+                />
+              </div>
+              <p className="text-[12px] text-[#5F7087] mt-3">
+                Taking a break never resets your SkillBridge streak.
+              </p>
+            </div>
+
+            <p
+              className="rounded-xl border border-[#CFE3F5] bg-[#F1F7FE] px-3.5 py-2.5 text-[12.5px] font-semibold text-[#173B70]"
+              data-break-return
+            >
+              When the five minutes are up we take you straight back to {destination} — no button
+              to press.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setRunning((r) => !r)}
+                className="rounded-xl border border-[#DFE5EE] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#172B4D] hover:bg-[#F5F7FA]"
+              >
+                {running ? 'Pause breather' : 'Resume breather'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRemaining(0);
+                  setFinished(true);
+                }}
+                className="rounded-xl border border-[#DFE5EE] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#172B4D] hover:bg-[#F5F7FA]"
+              >
+                I am ready now
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onProtectRestDay();
+                  onClose();
+                }}
+                className="rounded-xl bg-[#087F8C] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#06636D]"
+              >
+                Mark as rest day
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="mx-auto block text-[12.5px] font-semibold text-[#5F7087] underline decoration-dotted underline-offset-2 hover:text-[#172B4D]"
+            >
+              Skip the breather, back to learning now
+            </button>
+          </>
+        )}
       </div>
     </ModalShell>
   );

@@ -985,3 +985,35 @@ The "Mark complete" button still records completion; completion and watching are
 to measure. If that is too generous, the next tightening is a two-question check on the lesson after the meter fills.
 
 **Housekeeping:** demo lesson and every `meter-*` / `mode-*@skillbridge.test` account deleted — shelf 0, `auth.users` 1.
+
+## Round 43 — the breather ends by itself and puts you back in your lesson (2026-12-31)
+
+The five-minute break used to count down to `00:00` and then just sit there. Finishing a rest meant finding and
+pressing **Back to learning** — a small thing that felt like the app had stalled on you.
+
+**What happens now** — `src/components/Modals.tsx` (`BreakModal`), `src/App.tsx` (`handleBreakComplete`)
+- The clock reaches `00:00` **on its own** and the panel flips to *"Break complete — taking you straight back to
+  \"<lesson>\" — nothing to press."* Two seconds later the modal closes itself and the learner is **in Lesson
+  Studio, on the exact lesson they left**, with a toast confirming it.
+- The countdown is anchored to a real wall-clock deadline (`Date.now() + 300 000`), not to interval ticks, so a
+  backgrounded or throttled tab still finishes on time instead of drifting. Pause holds the remaining time; resume
+  restarts the deadline from it.
+- Where they land depends on where they were: opened from Overview, Practice or anywhere outside the player, the
+  return takes them **into** the lesson workspace (that is the "working space"). Opened inside a lesson, they stay
+  on it — the modal was only an overlay, so the video, scroll position and watch meter are untouched.
+- The panel now says where they are going *before* the five minutes are up: *"When the five minutes are up we take
+  you straight back to \"<lesson>\" — no button to press."* No surprises.
+- Control is kept, not removed: **Pause breather**, **I am ready now** (ends the rest early and takes the same
+  automatic route) and **Mark as rest day** stay, plus a quiet *"Skip the breather, back to learning now"* link.
+
+**Verified on the built app** (390×844, `ERRORS: none`)
+- **The real five minutes** (`qa/.breakreturn.cjs`, break opened from **Overview**): clock `04:58 → 03:59 → 02:59 →
+  01:59 → 00:59`, then `t+299s BREAK COMPLETE` — reached without a single press. Modal closed itself **2.2 s** later,
+  landing on *Lesson Studio · Visual Hierarchy & Balanced Composition*, toast *"Break over — back to …"*,
+  **Overview: false**. Proof `20A-break-open.png`, `20B-break-complete.png`, `20C-break-returned.png`.
+- **Opened from inside the lesson** (`qa/.breakreturn2.cjs`): finished early with *I am ready now*, modal gone, still
+  on the lesson, toast *"Break over — you are right back in your lesson"*. Proof `20D-break-return-lesson.png`.
+- `npx tsc --noEmit` clean · `npm run build` OK (`dist/index.html` 2,100.53 kB).
+
+**Untouched on purpose:** the study-timer → break hand-off still fires the same way; only the *return* got automatic.
+Nothing about the watch meter, the tutor gate or the two honest limits stated in Round 42 changed.

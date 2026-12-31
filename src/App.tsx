@@ -472,6 +472,27 @@ function Workspace() {
     navigate('lesson');
   };
 
+  /* The five-minute breather ends by itself. When it does, the learner lands in
+     their lesson workspace: no "back to learning" press, no lost place. */
+  const breakReturnLabel = activeLesson
+    ? `"${activeLesson.title}"`
+    : 'your lesson workspace';
+
+  const handleBreakComplete = () => {
+    setBreakOpen(false);
+    if (activeView === 'lesson') {
+      showToast('Break over — you are right back in your lesson');
+      return;
+    }
+    if (activeLesson) {
+      handleResumeLesson(activeLesson.id);
+      showToast(`Break over — back to "${activeLesson.title}"`);
+    } else {
+      navigate('lesson');
+      showToast('Break over — back to your workspace');
+    }
+  };
+
   const handleToggleMission = (missionId: string) => {
     setState((prev) => {
       const target = prev.missions.find((m) => m.id === missionId);
@@ -1132,7 +1153,12 @@ function Workspace() {
       )}
 
       {breakOpen && (
-        <BreakModal onClose={() => setBreakOpen(false)} onProtectRestDay={handleProtectRestDay} />
+        <BreakModal
+          onClose={() => setBreakOpen(false)}
+          onProtectRestDay={handleProtectRestDay}
+          returnLabel={breakReturnLabel}
+          onComplete={handleBreakComplete}
+        />
       )}
 
       {settingsOpen && (
