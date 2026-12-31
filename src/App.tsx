@@ -49,6 +49,8 @@ import { AdminView } from './components/views/AdminView';
 import { avatarDataUri } from './utils/avatar';
 import { isoDate, shortDate } from './utils/dates';
 
+const LAST_LESSON_KEY = 'skillbridge.last-lesson.v1';
+
 /* ------------------------------------------------------------------ */
 /* State persistence, scoped to the signed-in account                  */
 /* ------------------------------------------------------------------ */
@@ -139,6 +141,15 @@ function Workspace() {
     return primary?.id ?? 'graphic-design';
   });
   const [selectedLessonId, setSelectedLessonId] = useState<string>(() => {
+    // Return the learner to the lesson they last opened, so choosing a pathway
+    // (e.g. cybersecurity) is not undone by tapping "Lesson Player" later.
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(LAST_LESSON_KEY);
+    } catch {
+      stored = null;
+    }
+    if (stored && LESSONS.some((l) => l.id === stored)) return stored;
     const primary = state.pathways.find((p) => p.enrolled) ?? state.pathways[0];
     const first =
       primary?.lastLessonId ?? primary?.modules.flatMap((m) => m.lessonIds).find(Boolean) ?? LESSONS[0]?.id;
@@ -339,6 +350,11 @@ function Workspace() {
     const l = LESSONS.find((item) => item.id === lessonId);
     if (l) setSelectedPathwayId(l.pathwayId);
     setSelectedLessonId(lessonId);
+    try {
+      window.localStorage.setItem(LAST_LESSON_KEY, lessonId);
+    } catch {
+      /* storage blocked — the in-session selection still works */
+    }
     setState((prev) => ({
       ...prev,
       activePathwayId: l?.pathwayId ?? prev.activePathwayId,

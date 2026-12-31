@@ -287,6 +287,18 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                     <span className="font-semibold text-white">{lesson.video.channel}</span>&apos;s channel.
                   </span>
                 </div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/10 bg-[#0F1E36] px-4 py-2 text-[11.5px] text-[#9FB4D0]">
+                  <span>Player not loading? Some mobile networks and in-app browsers block embedded YouTube.</span>
+                  <a
+                    href={lesson.video.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#23B5C4] underline decoration-[#23B5C4]/40 underline-offset-2 hover:text-white"
+                  >
+                    Open this video on YouTube
+                  </a>
+                  <span className="text-[#6E86A6]">(same official upload, views still go to the creator)</span>
+                </div>
               </div>
             ) : !state.lowBandwidthMode && !lesson.isExam ? (
               <div className="relative aspect-[16/9] max-h-[380px] w-full bg-[#172B4D] overflow-hidden">
@@ -414,7 +426,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                     {lesson.summary}
                   </p>
 
-                  {pathwayLessons.length > 1 ? (
+                  {allLessons.length > 1 ? (
                     <div className="flex flex-wrap items-center gap-2 pt-1.5">
                       <label
                         htmlFor="lesson-jump"
@@ -428,19 +440,28 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                         onChange={(e) => {
                           if (e.target.value !== lesson.id) onSelectLesson(e.target.value);
                         }}
-                        className="max-w-[280px] rounded-lg border border-[#D9DEE6] bg-white px-2.5 py-1.5 text-[12.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
+                        className="max-w-[320px] rounded-lg border border-[#D9DEE6] bg-white px-2.5 py-1.5 text-[12.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
                       >
-                        {pathwayLessons.map((l, i) => (
-                          <option key={l.id} value={l.id}>
-                            {`${i + 1}. ${l.isExam ? 'Final assessment' : l.title}${
-                              state.completedLessonIds.includes(l.id) ? ' ✓' : ''
-                            }`}
-                          </option>
-                        ))}
+                        {state.pathways.map((pw) => {
+                          const pwLessons = allLessons.filter((l) => l.pathwayId === pw.id);
+                          if (pwLessons.length === 0) return null;
+                          return (
+                            <optgroup key={pw.id} label={pw.title}>
+                              {pwLessons.map((l, i) => (
+                                <option key={l.id} value={l.id}>
+                                  {`${i + 1}. ${l.isExam ? 'Final assessment' : l.title}${
+                                    state.completedLessonIds.includes(l.id) ? ' \u2713' : ''
+                                  }`}
+                                </option>
+                              ))}
+                            </optgroup>
+                          );
+                        })}
                       </select>
                       <span className="text-[11.5px] text-[#5F7087]">
-                        Lesson {lessonIndex >= 0 ? lessonIndex + 1 : 1} of {pathwayLessons.length} — nothing is
-                        locked, start wherever you need.
+                        Lesson {lessonIndex >= 0 ? lessonIndex + 1 : 1} of {pathwayLessons.length} in{' '}
+                        {state.pathways.find((pw) => pw.id === lesson.pathwayId)?.title ?? 'this pathway'} — every
+                        pathway is listed, nothing is locked.
                       </span>
                     </div>
                   ) : null}
