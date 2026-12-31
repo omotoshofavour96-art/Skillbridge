@@ -133,7 +133,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 onChange={(e) => onUpdateRules({ requireMentorBeforePortfolio: e.target.checked })}
                 className="h-4 w-4 accent-[#087F8C]"
               />
-              Mentor check before portfolio
+              Tutor check before portfolio
             </label>
           </div>
         </div>
@@ -312,14 +312,14 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 <th className="px-6 py-3 font-bold">Role</th>
                 <th className="px-6 py-3 font-bold">Learn &amp; submit projects</th>
                 <th className="px-6 py-3 font-bold">Submit original lessons</th>
-                <th className="px-6 py-3 font-bold">Give mentor feedback</th>
+                <th className="px-6 py-3 font-bold">Give tutor feedback</th>
                 <th className="px-6 py-3 font-bold">Publish &amp; moderate</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EDF1F6]">
               {[
                 { role: 'Learner', a: 'Full access', b: '—', c: 'Peer notes only', d: 'Flag reports only' },
-                { role: 'Tutor & mentor', a: 'Full access', b: 'Draft & submit', c: 'Rubric & feedback', d: 'Flag reports' },
+                { role: 'Tutor', a: 'Full access', b: 'Draft & submit', c: 'Rubric & feedback', d: 'Flag reports' },
                 { role: 'Administrator', a: 'Full access', b: 'Review & publish', c: 'Oversight', d: 'Approve & moderate' },
               ].map((row) => (
                 <tr key={row.role}>

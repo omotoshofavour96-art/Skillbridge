@@ -98,7 +98,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     { step: '1', label: 'Watch or read', detail: 'Curated multi-platform lessons', icon: PlayCircle, done: true },
     { step: '2', label: 'Quick challenge', detail: 'Immediate feedback & retries', icon: Layers, done: true },
     { step: '3', label: 'Skill exam', detail: 'Targeted revision tips', icon: ClipboardCheck, active: true },
-    { step: '4', label: 'Practical project', detail: 'Mentor-reviewed brief', icon: FolderKanban, done: false },
+    { step: '4', label: 'Practical project', detail: 'Tutor-reviewed brief', icon: FolderKanban, done: false },
     { step: '5', label: 'Portfolio proof', detail: 'You choose what to publish', icon: ShieldCheck, done: false },
   ];
 
@@ -225,7 +225,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </article>
 
-          {/* Mentor Review Portfolio Candidate Banner (only when ready) */}
+          {/* Tutor Review Portfolio Candidate Banner (only when ready) */}
           {pendingCandidate && (
             <section className="rounded-2xl border border-[#F0D38C] bg-[#FEF6E1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">

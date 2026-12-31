@@ -298,7 +298,7 @@ export const CertificateModal: React.FC<{
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#EDF1F6] text-left">
           <div>
             <div className="font-serif italic text-[17px] text-[#173B70]">Chidi Nwosu</div>
-            <div className="text-[11px] text-[#5F7087]">Lead Mentor, Design Pathways</div>
+            <div className="text-[11px] text-[#5F7087]">Lead Tutor, Design Pathways</div>
           </div>
           <div className="text-center sm:text-right">
             <div className="font-mono text-[11.5px] font-medium text-[#172B4D]">

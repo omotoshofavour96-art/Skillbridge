@@ -60,7 +60,7 @@ const SECTIONS: Record<
     {
       heading: '4. Assessment and certificates',
       body: [
-        'Quizzes, chapter exams and practical briefs are assessed by the platform and, for projects, by a mentor against a published rubric.',
+        'Quizzes, chapter exams and practical briefs are assessed by the platform and, for projects, by a tutor against a published rubric.',
         'Completion certificates are records of platform completion. They are not accredited qualifications, degrees or professional licences, and the certificate itself says so.',
       ],
     },
@@ -165,8 +165,8 @@ const SECTIONS: Record<
     {
       heading: 'Practical projects',
       body: [
-        'Projects are reviewed by a mentor against a four-part rubric: brief fit, craft and usability, accessibility, and clarity of documentation. Each criterion is scored out of five with a written note.',
-        'A project only reaches your portfolio if a mentor recommends it and you then approve it yourself. You always make the final call, and can withdraw it again at any time.',
+        'Projects are reviewed by a tutor against a four-part rubric: brief fit, craft and usability, accessibility, and clarity of documentation. Each criterion is scored out of five with a written note.',
+        'A project only reaches your portfolio if a tutor recommends it and you then approve it yourself. You always make the final call, and can withdraw it again at any time.',
       ],
     },
     {
@@ -296,7 +296,7 @@ export const TrustModal: React.FC<TrustModalProps> = ({ policy, onClose, onOpenP
                   ['Cooldown', `${assessmentRules!.cooldownMinutes} min`],
                   ['Untimed exams', assessmentRules!.allowUntimedExams ? 'Allowed' : 'Timed only'],
                   [
-                    'Mentor review',
+                    'Tutor review',
                     assessmentRules!.requireMentorBeforePortfolio ? 'Required' : 'Optional',
                   ],
                   [

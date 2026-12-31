@@ -535,7 +535,7 @@ export const PathwayDetailView: React.FC<PathwayDetailViewProps> = ({
                   Capstone Brief: Solstice Roasters Brand Identity
                 </h4>
                 <p className="text-[13px] text-[#475870] mt-0.5">
-                  Create a cohesive identity for a fictional business, gather mentor feedback, and approve the finished case study for your portfolio.
+                  Create a cohesive identity for a fictional business, gather tutor feedback, and approve the finished case study for your portfolio.
                 </p>
               </div>
             </div>

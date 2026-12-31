@@ -106,7 +106,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#172B4D]">
-            Tutor &amp; mentor studio
+            Tutor studio
           </h2>
           <p className="mt-1 text-[14px] text-[#475870] max-w-2xl">
             Submit original or properly attributed lessons for quality review, and give constructive feedback on learners’ practical projects.
@@ -285,12 +285,12 @@ export const TutorView: React.FC<TutorViewProps> = ({
           </form>
         </section>
 
-        {/* Mentor Project Review Studio */}
+        {/* Tutor Project Review Studio */}
         <section className="xl:col-span-6 card-surface rounded-2xl p-6 space-y-5">
           <div className="flex items-center gap-2.5">
             <ClipboardCheck className="h-5 w-5 text-[#173B70]" />
             <div>
-              <h3 className="text-[16.5px] font-bold text-[#172B4D]">Mentor project review queue</h3>
+              <h3 className="text-[16.5px] font-bold text-[#172B4D]">Tutor project review queue</h3>
               <p className="text-[12px] text-[#5F7087]">
                 Feedback you post here appears immediately on the learner’s Portfolio &amp; Evidence screen.
               </p>
@@ -321,7 +321,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
               <p className="mt-1 text-[12.5px] leading-relaxed text-[#475870]">
                 Projects arrive here the moment a learner submits one from a lesson’s practical brief. In this
                 device-only build you can try the whole loop yourself: submit a project as a learner, then return here
-                to score it against the rubric — the same review a real mentor would give.
+                to score it against the rubric — the same review a real tutor would give.
               </p>
             </div>
           )}
@@ -395,7 +395,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
 
                 <div>
                   <label className="block text-[12.5px] font-semibold text-[#172B4D] mb-1">
-                    Constructive mentor feedback *
+                    Constructive tutor feedback *
                   </label>
                   <textarea
                     required
@@ -422,7 +422,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
                   className="inline-flex items-center gap-2 rounded-xl bg-[#087F8C] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#06636D]"
                 >
                   <CheckCircle2 className="h-4 w-4" />
-                  Post mentor review
+                  Post tutor review
                 </button>
               </form>
             </div>
@@ -491,7 +491,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
                         {sub.reviewNote}
                       </span>
                     ) : (
-                      <span className="text-[#5F7087]">Awaiting Admin check</span>
+                      <span className="text-[#5F7087]">With the SkillBridge team</span>
                     )}
                   </td>
                 </tr>

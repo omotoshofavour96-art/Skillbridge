@@ -2,11 +2,11 @@ import { MEDIA } from './seedData';
 import { avatarDataUri } from '../utils/avatar';
 
 /**
- * Mentorship is the only paid part of SkillBridge. Nothing in the learning
+ * Tutor sessions are the only paid part of SkillBridge. Nothing in the learning
  * path — lessons, videos, projects, certificates — is ever behind a payment.
  *
  * Payment is deliberately manual for now: a learner submits a request, pays by
- * bank transfer, records the reference, and a mentor or admin confirms it from
+ * bank transfer, records the reference, and a tutor confirms it from
  * their own signed-in account. No card details ever touch this app.
  */
 export const PAYMENT = {
@@ -91,7 +91,7 @@ export const MENTORS: MentorProfile[] = [
     focus: 'Data analysis, dashboards and the Excel-to-SQL jump',
     pathways: ['Data Analysis & Dashboards', 'Data Storytelling & Analytics', 'AI Automation & Agents'],
     languages: ['English', 'Igbo', 'Pidgin'],
-    bio: 'Mentors analysts inside Nigerian businesses. Focuses on the questions a hiring manager actually asks, plus portfolio dashboards that hold up in an interview.',
+    bio: 'Coaches analysts inside Nigerian businesses. Focuses on the questions a hiring manager actually asks, plus portfolio dashboards that hold up in an interview.',
     avatar: avatarDataUri('Amaka Eze'),
     availability: 'Wed–Sat · 15:00–19:00 WAT',
   },
@@ -139,13 +139,13 @@ export const PACKAGES: MentorshipPackage[] = [
   },
   {
     id: 'session-60',
-    title: '1:1 mentorship session',
+    title: '1:1 tutor session',
     priceNg: 25000,
     priceLabel: '₦25,000',
     duration: '60 minutes · video call',
     summary: 'One focused hour on the thing slowing you down, with a written action plan afterwards.',
     includes: [
-      '60-minute video call with your chosen mentor',
+      '60-minute video call with your tutor',
       'Written action plan within 24 hours',
       'Recording on request',
       'One follow-up message',
@@ -170,11 +170,11 @@ export const PACKAGES: MentorshipPackage[] = [
   },
   {
     id: 'pack-4',
-    title: 'Six-week mentorship pack',
+    title: 'Six-week tutor pack',
     priceNg: 90000,
     priceLabel: '₦90,000',
     duration: '4 × 60 minutes over 6 weeks',
-    summary: 'A mentor alongside you for a whole pathway: roadmap, review, and accountability between sessions.',
+    summary: 'A tutor alongside you for a whole pathway: roadmap, review, and accountability between sessions.',
     includes: [
       'Four 60-minute sessions over six weeks',
       'Personal roadmap built from your pathway',

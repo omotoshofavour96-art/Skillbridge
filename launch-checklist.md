@@ -742,3 +742,42 @@ The last course below the standard: **15 lessons across 6 modules, all with vide
 **Course count now — every pathway is a full course:** Cybersecurity 103 · Mobile 31 · Animation 31 · E-book 31 · **Video Editing 31** · Frontend 28 · AI Automation 26 · Product & UX 26 · Backend 25 · Graphic Design 25 · Data Analysis 23 · Data Storytelling 20 = **400 lessons across 12 pathways**.
 
 **Database housekeeping:** QA accounts from rounds 27–29 (`aniqa-…`, `veqa-…`, `safe-mentor/learner/admin-…` @skillbridge.test) purged. Verified after: 1 user (the owner), 1 profile, 0 mentorship requests, 0 ratings, 0 seated mentors.
+
+## Round 36 — one vocabulary: learners, tutors, tutor sessions (2026-12-30)
+
+The owner asked whether "mentor" was the right word. It was not — the product has exactly two people in
+it that a learner ever meets: someone learning, and someone tutoring them. Every "mentor" a learner or
+tutor could read has been replaced, and the naming now lives in **one file** so it can be re-voiced in a
+single edit: `src/brand.ts` (`learner`, `tutor`, `sessions`, `studio`, `team`, internal `admin`).
+
+**What changed in words (not behaviour):**
+- Sidebar role tab *Mentor* → *Tutor*; nav *Mentorship* → *Tutor sessions*; workspace label
+  *Tutor & Mentor* → *Tutor Studio*.
+- TopBar *Mentorship* → *Tutor sessions* ("One-to-one time with a tutor — learning stays free") and
+  *Tutor & Mentor Workspace* → *Tutor Studio* ("Post free lessons & take one-to-one requests").
+- Sign-up: *I teach or mentor* → *I teach or tutor*, described as posting free lessons and taking
+  one-to-one requests (matches the round-34 decision).
+- Everywhere a human review is described — lesson player, portfolio, trust/policy text, dashboard,
+  pathway briefs, admin rules, tutor studio — "mentor" is now "tutor"; *Mentor check before portfolio*
+  → *Tutor check before portfolio*; "Become a mentor" → "Become a tutor".
+- The paid 1:1 catalogue: *1:1 mentorship session* → *1:1 tutor session*, *Six-week mentorship pack* →
+  *Six-week tutor pack*, and the page opens with "A tutor beside you, when you want one".
+- Attribution for SkillBridge's own lessons: creator *SkillBridge mentor* → *SkillBridge tutor* (114
+  rows in `seedData` plus 8 in the newer course files).
+- Removed the dead **Administrator access code** block from the sign-up screen — with the admin option
+  gone, that code could only ever be dead code sitting in the bundle. Tutor-facing copy that said
+  "an administrator" now says "the SkillBridge team"; the tutor status chip "Awaiting Admin check" is
+  now "With the SkillBridge team".
+
+**Verified** (`qa/.namingcheck.cjs`, 390×844, on the built app): learner pass — landing, sidebar, Tutor
+sessions, Lesson Studio and Portfolio all report `'mentor' ×0 · 'admin' ×0`; sidebar reads
+*Overview · Pathways · Lesson Player · Practice & Pace · Study Rooms · Tutor sessions · Portfolio & Certs*.
+Tutor pass — sidebar adds *Tutor Studio* with the Learner | Tutor switcher, tutor studio copy
+`'mentor' ×0 · 'admin' ×0`. Sign-up screen offers only *I am here to learn* / *I teach or tutor*.
+`npx tsc --noEmit` clean, `npm run build` ✓. Screenshots `13A-naming-learner-sidebar.png`,
+`13B-naming-tutor-sessions.png`, `13C-naming-tutor-studio.png`, `13D-naming-signup.png`.
+
+**Left alone deliberately:** database columns and service/RPC names still say `mentor_*`
+(`mentor_profiles`, `mentorship_requests`, `my_mentor_seat`, `assign_mentor_seat`). They are invisible
+to every user and renaming them means a migration with zero user-visible gain. Say the word and it can
+be done as a pure refactor.

@@ -445,7 +445,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                             <div className="text-[13px] font-semibold text-[#172B4D]">{ROLE_LABELS[role]}</div>
                             <div className="text-[11.5px] text-[#5F7087]">
                               {role === 'learner' && 'Pathways, practice, projects, portfolio and certificates.'}
-                              {role === 'tutor' && 'Lesson submissions, review status and mentor feedback.'}
+                              {role === 'tutor' && 'Lesson submissions, review status and tutor feedback.'}
                               {role === 'admin' && 'Moderation, review queue, pass rules and role grants.'}
                             </div>
                           </div>
@@ -477,7 +477,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                     </h4>
                     <p className="mt-1 text-[12px] leading-relaxed text-[#475870]">
                       Tutors submit original lessons that are reviewed for accuracy, rights and suitability before
-                      publication. Add the role above to open the Tutor &amp; Mentor workspace.
+                      publication. Add the role above to open the Tutor Studio.
                     </p>
                   </div>
                 )}

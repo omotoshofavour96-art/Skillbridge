@@ -2053,10 +2053,10 @@ export const VE_LESSONS: Lesson[] = [
     durationMinutes: 60,
     format: 'Studio walkthrough',
     creator: {
-      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Video editing mentor',
+      name: 'SkillBridge tutor', platform: 'SkillBridge', role: 'Video editing tutor',
       url: 'https://skillbridge-sigma-three.vercel.app',
       licenseNote: 'Written for SkillBridge · no third-party media',
-      avatar: avatarDataUri('SkillBridge mentor'),
+      avatar: avatarDataUri('SkillBridge tutor'),
     },
     thumbnail: 'https://images.pexels.com/photos/3379942/pexels-photo-3379942.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
     captionsAvailable: true,

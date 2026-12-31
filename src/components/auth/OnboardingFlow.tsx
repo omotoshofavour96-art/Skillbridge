@@ -32,7 +32,7 @@ const GOAL_OPTIONS = [
   'Learn at my own pace after work',
   'Prepare for a career switch',
   'Refresh skills I already have',
-  'Teach or mentor other learners',
+  'Tutor other learners',
 ];
 
 const STEPS = [

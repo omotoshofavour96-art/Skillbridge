@@ -2053,10 +2053,10 @@ export const MOBILE_LESSONS: Lesson[] = [
     durationMinutes: 60,
     format: 'Studio walkthrough',
     creator: {
-      name: 'SkillBridge mentor', platform: 'SkillBridge', role: 'Mobile engineer',
+      name: 'SkillBridge tutor', platform: 'SkillBridge', role: 'Mobile engineer',
       url: 'https://skillbridge-sigma-three.vercel.app',
       licenseNote: 'Written for SkillBridge · no third-party media',
-      avatar: avatarDataUri('SkillBridge mentor'),
+      avatar: avatarDataUri('SkillBridge tutor'),
     },
     thumbnail: 'https://images.pexels.com/photos/34803986/pexels-photo-34803986.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
     captionsAvailable: true,

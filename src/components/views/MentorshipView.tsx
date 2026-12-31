@@ -183,7 +183,7 @@ const RequestCard: React.FC<{
           </div>
           <p className="mt-1 text-[12px] leading-relaxed text-[#475870]">
             Your answer is public as a no-show count on {request.mentor_name}&rsquo;s card, but never with your name
-            attached. Two no-shows pause the mentor&rsquo;s seat until an admin reviews it.
+            attached. Two no-shows pause the tutor&rsquo;s seat until the SkillBridge team reviews it.
           </p>
           {rated ? (
             <p className="mt-2 flex items-center gap-1.5 text-[12.5px] font-semibold text-[#115E38]">
@@ -260,7 +260,7 @@ const RequestCard: React.FC<{
 
       {request.mentor_note ? (
         <p className="mt-3 rounded-xl bg-[#F5F7FA] p-3 text-[13px] leading-relaxed text-[#33445C]">
-          <strong className="font-bold">Mentor note: </strong>
+          <strong className="font-bold">Tutor note: </strong>
           {request.mentor_note}
         </p>
       ) : null}
@@ -313,7 +313,7 @@ const RequestCard: React.FC<{
                 run(
                   'ref',
                   () => markPaymentSent(request.id, reference),
-                  'Payment reference recorded — a mentor will confirm it shortly.'
+                  'Payment reference recorded — a tutor will confirm it shortly.'
                 )
               }
               className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#173B70] px-4 py-2 text-[13px] font-bold text-white disabled:opacity-60"
@@ -502,7 +502,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
 
       setSeats(probe.ready && isAdmin ? await mentorSeatDirectory() : []);
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Could not load your mentorship requests.');
+      setLoadError(err instanceof Error ? err.message : 'Could not load your tutor sessions.');
     } finally {
       setLoading(false);
     }
@@ -569,13 +569,13 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#06636D]">
-              <HeartHandshake className="h-4 w-4" aria-hidden="true" /> Mentorship
+              <HeartHandshake className="h-4 w-4" aria-hidden="true" /> Tutor sessions
             </div>
             <h1 className="mt-2 text-[26px] font-bold leading-tight text-[#172B4D]">
-              A mentor beside you, when you want one
+              A tutor beside you, when you want one
             </h1>
             <p className="mt-2 text-[14px] leading-relaxed text-[#475870]">
-              Mentorship is the only paid part of SkillBridge. Every lesson, video, project and certificate stays
+              One-to-one sessions are the only paid part of SkillBridge. Every lesson, video, project and certificate stays
               free — you can finish a whole pathway without paying anything. Use this page when you want a
               second pair of eyes, a decision checked, or help getting hired.
             </p>
@@ -585,8 +585,8 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
               <Lock className="h-4 w-4" aria-hidden="true" /> No card details here
             </div>
             <p className="mt-1 max-w-[250px]">
-              You request a session, pay by bank transfer straight to your mentor’s own account, then record the
-              reference. That mentor confirms it. No payment data is stored in this app.
+              You request a session, pay by bank transfer straight to your tutor’s own account, then record the
+              reference. That tutor confirms it. No payment data is stored in this app.
             </p>
           </div>
         </div>
@@ -659,9 +659,9 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
         </div>
       </section>
 
-      {/* Mentors */}
+      {/* Tutors */}
       <section>
-        <h2 className="text-[16px] font-bold text-[#172B4D]">2 · Choose your mentor</h2>
+        <h2 className="text-[16px] font-bold text-[#172B4D]">2 · Choose your tutor</h2>
         <p className="mt-1 text-[12.5px] text-[#5F7087]">
           Time zones are shown honestly — pick someone whose hours actually overlap yours.
         </p>
@@ -791,7 +791,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
               Request this session
             </button>
             <p className="text-[12px] text-[#5F7087]">
-              Nothing is charged here. You get transfer details on your request card, and a mentor confirms
+              Nothing is charged here. You get transfer details on your request card, and a tutor confirms
               within 24 hours.
             </p>
           </div>
@@ -810,15 +810,15 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
           <AlertCircle className="h-4 w-4" aria-hidden="true" /> Before you send anyone money, read this
         </div>
         <p className="mt-1.5 max-w-3xl text-[12.5px] leading-relaxed text-[#4A3A16]">
-          Your payment goes into the mentor&rsquo;s own bank account. SkillBridge never holds it, so we cannot reverse a
-          transfer — that is the honest trade-off of paying a mentor directly instead of through us. What we do
+          Your payment goes into the tutor&rsquo;s own bank account. SkillBridge never holds it, so we cannot reverse a
+          transfer — that is the honest trade-off of paying a tutor directly instead of through us. What we do
           instead:
         </p>
         <ul className="mt-2 grid gap-1.5 text-[12.5px] leading-relaxed text-[#4A3A16] md:grid-cols-2">
-          <li>• The account name must be the mentor&rsquo;s own name. The app refuses anything else.</li>
-          <li>• Changing the account later puts the seat under review, and learners cannot pay until an admin clears it.</li>
+          <li>• The account name must be the tutor&rsquo;s own name. The app refuses anything else.</li>
+          <li>• Changing the account later puts the seat under review, and learners cannot pay until the SkillBridge team clears it.</li>
           <li>• You see their record first: sessions delivered, average score, and any no-shows.</li>
-          <li>• Two &ldquo;it did not happen&rdquo; reports pause that mentor&rsquo;s seat until an admin reviews it.</li>
+          <li>• Two &ldquo;it did not happen&rdquo; reports pause that tutor&rsquo;s seat until the SkillBridge team reviews it.</li>
         </ul>
         <p className="mt-2 text-[12px] font-semibold leading-relaxed text-[#734A00]">
           Only ever pay the account printed inside your own request card. If anyone messages you with different bank
@@ -843,7 +843,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
           </div>
           <p className="mt-1 text-[12.5px] leading-relaxed text-[#475870]">
             Move a session with at least 24 hours notice and it carries over. A missed session without notice is
-            not refunded — mentors hold that hour for you.
+            not refunded — tutors hold that hour for you.
           </p>
         </div>
         <div className="rounded-2xl border border-[#DFE6EF] bg-white p-4">
@@ -851,7 +851,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
             <MessageCircle className="h-4 w-4 text-[#173B70]" aria-hidden="true" /> Paying is optional
           </div>
           <p className="mt-1 text-[12.5px] leading-relaxed text-[#475870]">
-            Free study rooms, peer critique and mentor feedback on projects stay exactly as they are. Mentorship
+            Free study rooms, peer critique and tutor feedback on projects stay exactly as they are. Tutor sessions
             just buys someone’s focused time.
           </p>
         </div>
@@ -865,9 +865,9 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
               <h2 className="text-[16px] font-bold text-[#172B4D]">
                 {seatName
                   ? isAdmin
-                    ? `Mentor desk · ${seatName} + every mentor`
-                    : `Mentor desk · ${seatName}`
-                  : 'Mentor desk · every mentor'}
+                    ? `Tutor desk · ${seatName} + every tutor`
+                    : `Tutor desk · ${seatName}`
+                  : 'Tutor desk · every tutor'}
               </h2>
               <StatusBadge tone="teal" icon="shield" label={`${openCount} open`} />
               {seatName ? <StatusBadge tone="navy" icon="check" label="Your seat" /> : null}
@@ -876,8 +876,8 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
               {seatName && !isAdmin
                 ? 'These are your own deals. When a learner records a transfer, check your bank account, then confirm and book the slot. Nobody else can see this money.'
                 : seatName && isAdmin
-                ? `You hold the ${seatName} seat and you are an administrator, so every mentor’s deals are listed here. The ones addressed to ${seatName} are yours to confirm.`
-                : 'Every mentor’s deals in one place, for oversight. A mentor only ever sees the deals where they hold the seat.'}
+                ? `You hold the ${seatName} seat and you oversee every tutor, so every tutor’s sessions are listed here. The ones addressed to ${seatName} are yours to confirm.`
+                : 'Every tutor’s sessions in one place, for oversight. A tutor only ever sees the sessions where they hold the seat.'}
             </p>
           </div>
 
@@ -920,13 +920,13 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
       {/* History */}
       {mine.length > 0 ? (
         <section>
-          <h2 className="text-[16px] font-bold text-[#172B4D]">Your mentorship history</h2>
+          <h2 className="text-[16px] font-bold text-[#172B4D]">Your tutor session history</h2>
           <div className="mt-3 overflow-hidden rounded-2xl border border-[#DFE6EF] bg-white">
             <table className="w-full text-left text-[12.5px]">
               <thead className="bg-[#F5F7FA] text-[11px] uppercase tracking-wide text-[#5F7087]">
                 <tr>
                   <th className="px-4 py-2 font-bold">Package</th>
-                  <th className="px-4 py-2 font-bold">Mentor</th>
+                  <th className="px-4 py-2 font-bold">Tutor</th>
                   <th className="px-4 py-2 font-bold">Amount</th>
                   <th className="px-4 py-2 font-bold">Status</th>
                   <th className="px-4 py-2 font-bold">Requested</th>
@@ -962,7 +962,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
 
       <p className="flex items-start gap-1.5 pb-2 text-[11.5px] leading-relaxed text-[#5F7087]">
         <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        Mentorship does not include a job guarantee, a certificate of employment or an accredited qualification.
+        A tutor session does not include a job guarantee, a certificate of employment or an accredited qualification.
         What it includes is a professional’s time and an honest answer.
       </p>
     </div>

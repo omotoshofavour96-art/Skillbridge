@@ -1,7 +1,7 @@
 # SkillBridge — free, human-centred learning & portfolio platform
 
 Built from the `SKILLBRIDGE.pdf` builder brief: curated beginner-to-professional pathways, real
-assessment, mentor feedback, and a portfolio that shows evidence of skill — free, no ads, no paywalls.
+assessment, tutor feedback, and a portfolio that shows evidence of skill — free, no ads, no paywalls.
 
 Nobody reaches the workspace without an account, and accounts now live in **SkillBridge's own Supabase
 project** (not a shared or borrowed one), so signing in on a second device restores the same progress.
@@ -17,8 +17,9 @@ project** (not a shared or borrowed one), so signing in on a second device resto
   and a refresh token.
 * **SkillBridge's own project** — `skillbridge`, ref `dfjgmzoghykwlwandiie`, region `eu-west-2`
   (London), organisation *Skillbridge*. Nothing is shared with any other project.
-* **Three account types chosen at sign-up** — Learner, Tutor & mentor, Administrator. Learning access is
-  always included; extra roles unlock extra workspaces in the sidebar.
+* **Two account types are offered at sign-up** — Learner and Tutor. Learning access is always included;
+  the tutor role unlocks the Tutor Studio. The administrator role exists in the database but is never
+  offered, named or hinted at anywhere a learner can reach.
 * **Roles are granted by the database, not the client.** `public.claim_role(role, code)` is the only
   function that can change roles; a trigger rejects any direct write to `profiles.roles`. Sign-up
   metadata can never bootstrap an administrator.
@@ -48,10 +49,10 @@ project** (not a shared or borrowed one), so signing in on a second device resto
   checks with explanations and retry, final assessments, practical project submission.
 * Practice & pace: flashcards, matching, missions, wellbeing controls.
 * Study rooms: discussion, helpful votes, peer review against prompts, reporting.
-* Portfolio: mentor rubric feedback, approval-before-publish, three visibility levels, external
+* Portfolio: tutor rubric feedback, approval-before-publish, three visibility levels, external
   certificates with attribution, verified evidence log, completion certificates.
-* Tutor & mentor workspace: lesson submission with rights confirmation, review status, mentor rubric
-  feedback.
+* Tutor Studio: free lesson submission with rights confirmation, review status, tutor rubric feedback,
+  and one-to-one session requests.
 * Admin & safety console: live pass rules, lesson review queue, moderation queue, permission matrix.
 
 ### Accuracy pass (this round)

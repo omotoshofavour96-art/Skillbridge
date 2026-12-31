@@ -109,13 +109,13 @@ export const PayoutForm: React.FC<{
           </h3>
           <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-[#475870]">
             This is the account learners pay into when they book you. Money goes straight to you — SkillBridge
-            never holds it and takes no cut. Only the learner who books you, and a platform administrator, can
+            never holds it and takes no cut. Only the learner who books you, and the SkillBridge team, can
             see these details.
           </p>
           <p className="mt-1.5 max-w-xl rounded-xl bg-[#F5F7FA] p-2.5 text-[11.5px] leading-relaxed text-[#33445C]">
             The account name must be <strong className="font-bold">{mentor?.name ?? 'your own name'}</strong> — the
             app rejects anyone else&rsquo;s account. If you change the account later it goes back to review, and
-            learners are not asked to pay until an administrator clears it. That protects you as much as them.
+            learners are not asked to pay until the SkillBridge team clears it. That protects you as much as them.
           </p>
         </div>
         {payoutIsUsable(payout) ? (
@@ -227,7 +227,7 @@ export const MoneySummary: React.FC<{
     {
       label: 'Money in',
       value: naira(paid),
-      hint: combined ? 'confirmed across all mentors' : 'confirmed in your account',
+      hint: combined ? 'confirmed across all tutors' : 'confirmed in your account',
       tone: 'text-[#115E38]',
     },
     {
@@ -295,7 +295,7 @@ export const SeatDirectory: React.FC<{
       await reviewMentorSeat(mentorId, approve, suspend);
       onShowToast(
         suspend
-          ? 'Seat paused. Learners can no longer be asked to pay this mentor.'
+          ? 'Seat paused. Learners can no longer be asked to pay this tutor.'
           : 'Payout details cleared for payment.'
       );
       onChanged();
@@ -326,10 +326,10 @@ export const SeatDirectory: React.FC<{
         <div>
           <h3 className="flex items-center gap-2 text-[15px] font-bold text-[#172B4D]">
             <UserCheck className="h-4 w-4 text-[#173B70]" aria-hidden="true" />
-            Mentor seats
+            Tutor seats
           </h3>
           <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-[#475870]">
-            A seat belongs to the mentor’s own SkillBridge account. Ask the mentor to sign up, then paste the email
+            A seat belongs to the tutor’s own SkillBridge account. Ask the tutor to sign up, then paste the email
             they signed up with and give them the seat. They will then see their own deals, confirm payments, and
             enter the bank details learners pay into.
           </p>
@@ -401,7 +401,7 @@ export const SeatDirectory: React.FC<{
                     <input
                       value={drafts[m.id] ?? ''}
                       onChange={(e) => setDrafts((prev) => ({ ...prev, [m.id]: e.target.value }))}
-                      placeholder="mentor@email.com"
+                      placeholder="tutor@email.com"
                       aria-label={`Email for ${m.name}`}
                       className="w-[190px] rounded-xl border border-[#D9DEE6] bg-white px-3 py-2 text-[13px] text-[#172B4D] outline-none focus:border-[#173B70]"
                     />
@@ -499,7 +499,7 @@ export const PayoutDetails: React.FC<{
       ) : null}
       <p className="mt-2 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-[#734A00]">
         <Banknote className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        This account belongs to your mentor, not to SkillBridge. Pay only the amount shown on this card.
+        This account belongs to your tutor, not to SkillBridge. Pay only the amount shown on this card.
       </p>
     </div>
   );

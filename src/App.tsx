@@ -462,7 +462,7 @@ function Workspace() {
       xp: prev.xp + 80,
       level: levelFor(prev.xp + 80),
     }));
-    showToast('Project submitted to mentor review (+80 XP)');
+    showToast('Project sent to a tutor for review (+80 XP)');
   };
 
   const handleToggleEnroll = (pathwayId: string) => {
@@ -638,7 +638,7 @@ function Workspace() {
           : p
       ),
     }));
-    showToast('Mentor review saved — the learner sees it on their portfolio.');
+    showToast('Tutor review saved — the learner sees it on their portfolio.');
   };
 
   const handleReviewSubmission = (

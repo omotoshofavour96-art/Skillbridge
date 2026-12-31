@@ -827,7 +827,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
               <div>
                 <h3 className="text-[17px] font-bold text-[#172B4D]">Practical project submission</h3>
                 <p className="text-[13.5px] text-[#475870] mt-1">
-                  Apply this module to a real brief. Once submitted, a mentor reviews your work with constructive rubric feedback before you decide whether to publish it in your portfolio.
+                  Apply this module to a real brief. Once submitted, a tutor reviews your work with constructive rubric feedback before you decide whether to publish it in your portfolio.
                 </p>
               </div>
 
@@ -835,12 +835,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                 <div className="rounded-xl border border-[#B9DFCA] bg-[#E7F4ED] p-5 space-y-3">
                   <div className="flex items-center gap-2 text-[#115E38] font-bold">
                     <CheckCircle2 className="h-5 w-5" />
-                    Submitted to the Mentor Review Queue!
+                    Sent to a tutor for review!
                   </div>
                   <p className="text-[13px] text-[#172B4D]">
                     {role === 'tutor' || role === 'admin'
-                      ? 'Open the Tutor & Mentor workspace to review submitted work with the rubric, or view every project inside your Portfolio.'
-                      : 'A mentor reviews your work against the published rubric. You can follow the review status in your Portfolio at any time.'}
+                      ? 'Open the Tutor Studio to review submitted work with the rubric, or view every project inside your Portfolio.'
+                      : 'A tutor reviews your work against the published rubric. You can follow the review status in your Portfolio at any time.'}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {role !== 'tutor' && role !== 'admin' && (
@@ -849,7 +849,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                         onClick={onOpenAccount}
                         className="rounded-xl border border-[#B9DFCA] bg-white px-4 py-2 text-[13px] font-semibold text-[#115E38] hover:bg-[#F3FAF6]"
                       >
-                        Become a mentor
+                        Become a tutor
                       </button>
                     )}
                     <button
@@ -913,7 +913,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                       className="inline-flex items-center gap-2 rounded-xl bg-[#087F8C] px-5 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#06636D]"
                     >
                       <FolderKanban className="h-4 w-4" />
-                      Send for mentor feedback
+                      Ask a tutor for feedback
                     </button>
                   </div>
                 </form>

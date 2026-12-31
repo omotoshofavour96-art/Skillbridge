@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { Role, ViewId } from '../types';
+import { BRAND } from '../brand';
 
 interface SidebarProps {
   activeView: ViewId;
@@ -45,8 +46,8 @@ interface NavItem {
 }
 
 const ROLE_TABS: { id: Role; label: string }[] = [
-  { id: 'learner', label: 'Learner' },
-  { id: 'tutor', label: 'Mentor' },
+  { id: 'learner', label: BRAND.learner },
+  { id: 'tutor', label: BRAND.tutor },
   { id: 'admin', label: 'Admin' },
 ];
 
@@ -74,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'lesson', label: 'Lesson Player', icon: PlayCircle },
     { id: 'practice', label: 'Practice & Pace', icon: Layers },
     { id: 'community', label: 'Study Rooms', icon: Users },
-    { id: 'mentorship', label: 'Mentorship', icon: HeartHandshake },
+    { id: 'mentorship', label: BRAND.sessions, icon: HeartHandshake },
     {
       id: 'portfolio',
       label: 'Portfolio & Certs',
@@ -87,7 +88,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const allWorkspaceItems: NavItem[] = [
     {
       id: 'tutor',
-      label: 'Tutor & Mentor',
+      label: BRAND.studio,
       icon: PenTool,
       badge: openPendingCount > 0 ? openPendingCount : undefined,
       badgeTone: 'teal',
@@ -191,7 +192,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>Free &amp; human-centered</span>
           </div>
           <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#475870]">
-            Every lesson, video and certificate is free — no ads, no pressure. Mentorship is the only paid extra, and only if you want it.
+            Every lesson, video and certificate is free — no ads, no pressure. One-to-one time with a tutor is the only paid extra, and only if you want it.
           </p>
         </div>
       </nav>

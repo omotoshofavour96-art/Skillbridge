@@ -7,7 +7,6 @@ import {
   Eye,
   EyeOff,
   GraduationCap,
-  KeyRound,
   LifeBuoy,
   Loader2,
   Lock,
@@ -50,8 +49,8 @@ const ROLE_OPTIONS: {
   },
   {
     id: 'tutor',
-    title: 'I teach or mentor',
-    description: 'Submit original lessons and give rubric feedback on projects.',
+    title: 'I teach or tutor',
+    description: 'Post free lessons learners can study, and take one-to-one requests.',
     icon: PenTool,
   },
 ];
@@ -76,7 +75,9 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
   const [signUpPassword, setSignUpPassword] = useState('');
   const [showSignUpPassword, setShowSignUpPassword] = useState(false);
   const [role, setRole] = useState<AccountRole>('learner');
-  const [accessCode, setAccessCode] = useState('');
+  // Administrator access is never requested on this screen — it is granted from the
+  // database by the people who own the platform, so no learner ever sees the concept.
+  const accessCode = '';
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // Reset
@@ -202,7 +203,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
             Keep the proof.
           </h1>
           <p className="mt-4 text-[15px] leading-relaxed text-white/80 max-w-lg">
-            Structured pathways from beginner to professional, honest assessments, mentor feedback and a
+            Structured pathways from beginner to professional, honest assessments, tutor feedback and a
             portfolio that shows what you can actually do — not just what you watched.
           </p>
 
@@ -216,7 +217,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
               {
                 icon: ShieldCheck,
                 title: 'Assessment with meaning',
-                detail: 'Quick checks, chapter exams and practical briefs reviewed by a mentor against a published rubric.',
+                detail: 'Quick checks, chapter exams and practical briefs reviewed by a tutor against a published rubric.',
               },
               {
                 icon: Users,
@@ -566,30 +567,6 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
                       certificate. You can ask to teach later from your account.
                     </p>
                   </fieldset>
-
-                  {role === 'admin' && (
-                    <div>
-                      <label htmlFor="signup-code" className="block text-[12.5px] font-semibold text-[#172B4D] mb-1.5">
-                        Administrator access code
-                      </label>
-                      <div className="relative">
-                        <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5F7087]" aria-hidden="true" />
-                        <input
-                          id="signup-code"
-                          type="text"
-                          value={accessCode}
-                          onChange={(e) => setAccessCode(e.target.value)}
-                          placeholder="Provided by your workspace owner"
-                          aria-invalid={errorField === 'accessCode'}
-                          className={`${inputClass('accessCode')} pl-10 uppercase tracking-wide`}
-                        />
-                      </div>
-                      <p className="mt-1 text-[11.5px] text-[#5F7087]">
-                        Administrator access is issued by the workspace owner. Ask them for the code — it is never
-                        printed on this page.
-                      </p>
-                    </div>
-                  )}
 
                   <div>
                     <label className="flex items-start gap-2.5 text-[12px] leading-relaxed text-[#475870] cursor-pointer">

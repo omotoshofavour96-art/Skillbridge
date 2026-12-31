@@ -1,4 +1,5 @@
 import { Role } from '../types';
+import { BRAND } from '../brand';
 
 export type AccountRole = Role;
 
@@ -43,8 +44,8 @@ export type AuthResult =
   | { ok: false; error: string; field?: string };
 
 export const ROLE_LABELS: Record<AccountRole, string> = {
-  learner: 'Learner',
-  tutor: 'Tutor & mentor',
-  admin: 'Administrator',
+  learner: BRAND.learner,
+  tutor: BRAND.tutor,
+  admin: BRAND.admin,
 };
 

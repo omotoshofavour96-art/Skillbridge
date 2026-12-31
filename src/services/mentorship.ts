@@ -28,7 +28,7 @@ export interface NewRequestInput {
 
 function require_backend(): void {
   if (!isBackendConfigured) {
-    throw new Error('Mentorship needs the account service. Check your connection and try again.');
+    throw new Error('Tutor sessions need the account service. Check your connection and try again.');
   }
 }
 
@@ -36,10 +36,10 @@ export async function createMentorshipRequest(input: NewRequestInput): Promise<M
   require_backend();
   const pack = PACKAGE_BY_ID[input.packageId];
   const mentor = MENTOR_BY_ID[input.mentorId];
-  if (!pack) throw new Error('Choose a mentorship package first.');
-  if (!mentor) throw new Error('Choose a mentor first.');
+  if (!pack) throw new Error('Choose a session first.');
+  if (!mentor) throw new Error('Choose a tutor first.');
   if (input.goal.trim().length < 20) {
-    throw new Error('Tell your mentor a little more — at least one full sentence about what you want from the session.');
+    throw new Error('Tell your tutor a little more — at least one full sentence about what you want from the session.');
   }
 
   const { data, error } = await supabase
@@ -149,11 +149,11 @@ export async function staffUpdateRequest(id: string, decision: StaffDecision): P
 export const STATUS_COPY: Record<MentorshipStatus, { label: string; help: string }> = {
   awaiting_payment: {
     label: 'Awaiting payment',
-    help: 'Transfer the session fee, then record your reference below so a mentor can match it.',
+    help: 'Transfer the session fee, then record your reference below so your tutor can match it.',
   },
   payment_sent: {
     label: 'Payment recorded',
-    help: 'Your reference is with the mentor team. Confirmation usually lands within 24 hours, Monday to Saturday.',
+    help: 'Your reference is with the tutor team. Confirmation usually lands within 24 hours, Monday to Saturday.',
   },
   confirmed: {
     label: 'Confirmed',
@@ -161,7 +161,7 @@ export const STATUS_COPY: Record<MentorshipStatus, { label: string; help: string
   },
   completed: {
     label: 'Completed',
-    help: 'Session delivered. Your mentor note stays here for reference.',
+    help: 'Session delivered. Your tutor note stays here for reference.',
   },
   cancelled: {
     label: 'Cancelled',
@@ -332,7 +332,7 @@ export async function mentorSeatDirectory(): Promise<MentorSeat[]> {
   require_backend();
   const { data, error } = await supabase.rpc('mentor_seat_directory');
   if (error) {
-    if (isMissingObject(error)) throw new Error('Mentor seats are not switched on yet.');
+    if (isMissingObject(error)) throw new Error('Tutor seats are not switched on yet.');
     throw new Error(error.message);
   }
   return (data ?? []) as MentorSeat[];
@@ -340,7 +340,7 @@ export async function mentorSeatDirectory(): Promise<MentorSeat[]> {
 
 export async function assignMentorSeat(mentorId: string, email: string): Promise<void> {
   require_backend();
-  if (!email.includes('@')) throw new Error('Enter the email the mentor signed up with.');
+  if (!email.includes('@')) throw new Error('Enter the email the tutor signed up with.');
   const { error } = await supabase.rpc('assign_mentor_seat', {
     p_mentor_id: mentorId,
     p_email: email.trim(),

@@ -283,26 +283,26 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
               <div className="lg:col-span-7 p-6 space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <StatusBadge tone="amber" icon="clock" label="Mentor recommended" />
+                    <StatusBadge tone="amber" icon="clock" label="Tutor recommended" />
                     <span className="text-[12px] text-[#5F7087]">{proj.clientLabel}</span>
                   </div>
                   <h4 className="text-[20px] font-bold text-[#172B4D]">{proj.title}</h4>
                   <p className="text-[13.5px] leading-relaxed text-[#475870]">{proj.summary}</p>
 
-                  {/* Mentor feedback + Rubric */}
+                  {/* Tutor feedback + Rubric */}
                   {proj.mentorFeedback && (
                     <div className="rounded-xl bg-[#FAFBFD] border border-[#DFE5EE] p-4 space-y-3">
                       <div className="flex items-center gap-2.5">
                         {proj.mentorAvatar && (
                           <img
                             src={proj.mentorAvatar}
-                            alt={proj.mentorName || 'Mentor'}
+                            alt={proj.mentorName || 'Tutor'}
                             className="h-8 w-8 rounded-full object-cover border border-[#DFE5EE]"
                           />
                         )}
                         <div>
                           <div className="text-[13px] font-bold text-[#172B4D]">
-                            Mentor feedback · {proj.mentorName}
+                            Tutor feedback · {proj.mentorName}
                           </div>
                           <div className="text-[11px] text-[#5F7087]">Reviewed {proj.mentorReviewedAt}</div>
                         </div>
@@ -373,7 +373,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
                   Your published portfolio is empty right now
                 </h4>
                 <p className="mt-1 text-[13px] leading-relaxed text-[#475870]">
-                  That is expected: work only appears here after you submit a practical project, a mentor reviews it
+                  That is expected: work only appears here after you submit a practical project, a tutor reviews it
                   against the rubric, and you approve publishing it yourself. Nothing is ever published for you.
                 </p>
               </div>
@@ -456,7 +456,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
                   <div className="text-[14px] font-bold text-[#172B4D]">{proj.title}</div>
                   <div className="text-[12px] text-[#5F7087]">Submitted {proj.submittedAt} · {proj.pathwayTitle}</div>
                 </div>
-                <StatusBadge tone="teal" icon="clock" label="Awaiting mentor feedback" />
+                <StatusBadge tone="teal" icon="clock" label="Awaiting tutor feedback" />
               </div>
             ))}
           </div>
@@ -480,7 +480,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
           {state.certificates.length === 0 && (
             <p className="rounded-xl border border-dashed border-[#DFE5EE] bg-[#FAFBFD] px-4 py-3 text-[12.5px] leading-relaxed text-[#475870]">
               No pathway certificate yet. A certificate is issued once every core unit is complete, the final
-              assessment is passed and the capstone project has been mentor-reviewed — it then records your average
+              assessment is passed and the capstone project has been tutor-reviewed — it then records your average
               score, logged hours and a verification code.
             </p>
           )}
