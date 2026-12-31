@@ -370,22 +370,42 @@ function Workspace() {
     () => publishedLessonsFrom(publishedTutorLessons, state.pathways),
     [publishedTutorLessons, state.pathways]
   );
-  const allLessons = useMemo(
-    () => [...LESSONS, ...communityLessons, ...shelfLessons],
+  /**
+   * A tutor lesson belongs to the pathway it was posted in. A graphic design
+   * lesson is for graphic design learners — it never appears in another
+   * pathway's lists, so nobody is shown work that has nothing to do with what
+   * they are studying. A direct link still opens it.
+   */
+  const tutorLessonsAll = useMemo(
+    () => [...communityLessons, ...shelfLessons],
     [communityLessons, shelfLessons]
   );
+  const enrolledPathwayIds = useMemo(
+    () => new Set(state.pathways.filter((p) => p.enrolled).map((p) => p.id)),
+    [state.pathways]
+  );
+  const tutorLessonsForYou = useMemo(
+    () => tutorLessonsAll.filter((l) => enrolledPathwayIds.has(l.pathwayId)),
+    [tutorLessonsAll, enrolledPathwayIds]
+  );
+  const allLessons = useMemo(() => [...LESSONS, ...tutorLessonsForYou], [tutorLessonsForYou]);
 
-  /** Tutors, ordered by "you have already seen them teach". */
+  /** Tutors, ordered by "teaches a pathway you are on, and you have seen them teach". */
   const tutorDirectory = useMemo(
     () =>
       buildTutorDirectory({
         published: publishedTutorLessons,
         completedLessonIds: state.completedLessonIds,
+        enrolledPathwayTitles: state.pathways.filter((p) => p.enrolled).map((p) => p.title),
+        activePathwayTitle: state.pathways.find((p) => p.id === state.activePathwayId)?.title,
       }),
-    [publishedTutorLessons, state.completedLessonIds]
+    [publishedTutorLessons, state.completedLessonIds, state.pathways, state.activePathwayId]
   );
 
-  const activeLesson = allLessons.find((l) => l.id === selectedLessonId) || allLessons[0];
+  const activeLesson =
+    allLessons.find((l) => l.id === selectedLessonId) ||
+    tutorLessonsAll.find((l) => l.id === selectedLessonId) ||
+    allLessons[0];
 
   const openPendingCount = state.tutorSubmissions.filter((s) => s.status === 'pending').length;
   const openReportsCount = state.reports.filter((r) => r.status === 'open').length;
@@ -892,7 +912,7 @@ function Workspace() {
               state={state}
               onOpenPathway={handleOpenPathway}
               onToggleEnroll={handleToggleEnroll}
-              tutorLessons={communityLessons}
+              tutorLessons={tutorLessonsForYou}
               onOpenLesson={(id) => {
                 handleResumeLesson(id);
                 navigate('lesson');

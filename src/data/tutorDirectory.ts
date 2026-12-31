@@ -38,6 +38,10 @@ export interface DirectoryTutor {
   watchedCount: number;
   openSessions: boolean;
   roster: boolean;
+  /** Every pathway this tutor teaches in — what the card shows as chips. */
+  pathwayTitles: string[];
+  /** True when at least one of those pathways is one this learner is on. */
+  matchesYou: boolean;
 }
 
 const slug = (name: string) =>
@@ -59,13 +63,28 @@ export interface TutorDirectory {
   all: DirectoryTutor[];
 }
 
+const samePathway = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
 export function buildTutorDirectory(opts: {
   published: TutorLessonRow[];
   completedLessonIds?: string[];
   roster?: MentorProfile[];
+  /** The pathways this learner is actually on. Empty means "not chosen yet". */
+  enrolledPathwayTitles?: string[];
+  /** The pathway they are looking at right now, used when they have not enrolled. */
+  activePathwayTitle?: string;
 }): TutorDirectory {
   const roster = opts.roster ?? MENTORS;
   const completed = new Set(opts.completedLessonIds ?? []);
+  // A learner only hears from tutors who teach something they are studying, unless
+  // they have not picked anything yet — then nothing is filtered.
+  const mine = (opts.enrolledPathwayTitles ?? []).length
+    ? opts.enrolledPathwayTitles ?? []
+    : opts.activePathwayTitle
+    ? [opts.activePathwayTitle]
+    : [];
+  const onMyPathway = (titles: string[]) =>
+    mine.length === 0 || titles.some((t) => mine.some((m) => samePathway(m, t)));
 
   const byTutor = new Map<string, { rows: TutorLessonRow[]; watched: number }>();
   opts.published
@@ -104,6 +123,10 @@ export function buildTutorDirectory(opts: {
       watchedCount: bucket.watched,
       openSessions: seat ? true : first.tutor_open_sessions,
       roster: Boolean(seat),
+      pathwayTitles: Array.from(
+        new Set([...(seat?.pathways ?? []), ...bucket.rows.map((r) => r.pathway_title)].filter(Boolean))
+      ),
+      matchesYou: false,
     });
   });
 
@@ -124,10 +147,21 @@ export function buildTutorDirectory(opts: {
       watchedCount: 0,
       openSessions: true,
       roster: true,
+      pathwayTitles: m.pathways,
+      matchesYou: false,
     }));
 
   // Only tutors who have said yes to one-to-one requests are offered for booking.
-  const bookable = fromLessons.filter((t) => t.openSessions);
+  const bookable = fromLessons
+    .filter((t) => t.openSessions)
+    .map((t) => ({ ...t, matchesYou: onMyPathway(t.pathwayTitles) }));
 
-  return { fromLessons: bookable, rosterOnly, all: [...bookable, ...rosterOnly] };
+  // Tutors on the learner's own pathways come first; everyone else stays reachable
+  // behind one tap, never silently removed.
+  bookable.sort((a, b) => Number(b.matchesYou) - Number(a.matchesYou));
+  const rosterSorted = rosterOnly
+    .map((t) => ({ ...t, matchesYou: onMyPathway(t.pathwayTitles) }))
+    .sort((a, b) => Number(b.matchesYou) - Number(a.matchesYou));
+
+  return { fromLessons: bookable, rosterOnly: rosterSorted, all: [...bookable, ...rosterSorted] };
 }

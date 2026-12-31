@@ -19,7 +19,7 @@ import {
 import { useAuth } from '../../auth/AuthContext';
 import { AppState, MentorshipRequest, MentorPayout, MentorSeat, MentorRecord } from '../../types';
 import { StatusBadge } from '../StatusBadge';
-import { DirectoryTutor, TutorDirectory } from '../../data/tutorDirectory';
+import { buildTutorDirectory, DirectoryTutor, TutorDirectory } from '../../data/tutorDirectory';
 import {
   MENTORS,
   PACKAGES,
@@ -474,9 +474,23 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
   const [packageId, setPackageId] = useState<string>('session-60');
   const [mentorId, setMentorId] = useState<string>(MENTORS[0].id);
 
+  // With no directory (signed out of the backend) the roster alone is still shown.
+  const emptyDirectory = useMemo(() => buildTutorDirectory({ published: [] }), []);
   const fromLessons = directory?.fromLessons ?? [];
-  const rosterOnly = directory?.rosterOnly ?? MENTORS.map((m) => ({ ...m, lessonCount: 0, lessonTitles: [], watchedCount: 0, openSessions: true, roster: true }));
+  const rosterOnly = directory?.rosterOnly ?? emptyDirectory.rosterOnly;
   const selectedTutor: DirectoryTutor | undefined = directory?.all.find((t) => t.id === mentorId);
+
+  /** Tutors who teach a pathway this learner is on come first; the rest stay one tap away. */
+  const myLessonTutors = fromLessons.filter((t) => t.matchesYou);
+  const otherLessonTutors = fromLessons.filter((t) => !t.matchesYou);
+  const myRosterTutors = rosterOnly.filter((t) => t.matchesYou);
+  const otherRosterTutors = rosterOnly.filter((t) => !t.matchesYou);
+  const otherTutors = [...otherLessonTutors, ...otherRosterTutors];
+  const [showOtherTutors, setShowOtherTutors] = useState(false);
+  const pathwayScope = useMemo(() => {
+    const titles = state.pathways.filter((p) => p.enrolled).map((p) => p.title);
+    return titles.length > 0 ? titles : [];
+  }, [state.pathways]);
   const [goal, setGoal] = useState('');
   const [preferred, setPreferred] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -625,6 +639,18 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
             {t.availability ? (
               <p className="mt-1.5 text-[11.5px] font-semibold text-[#06636D]">{t.availability}</p>
             ) : null}
+            {t.pathwayTitles.length > 0 ? (
+              <p className="mt-1.5 flex flex-wrap gap-1">
+                {t.pathwayTitles.slice(0, 2).map((title) => (
+                  <span
+                    key={title}
+                    className="rounded-full bg-[#EBF1F8] px-2 py-0.5 text-[10.5px] font-semibold text-[#173B70]"
+                  >
+                    {title}
+                  </span>
+                ))}
+              </p>
+            ) : null}
             {t.languages.length > 0 ? (
               <p className="mt-1 text-[11.5px] text-[#5F7087]">Speaks {t.languages.join(', ')}</p>
             ) : null}
@@ -762,43 +788,65 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
         </div>
       </section>
 
-      {/* Tutors — the people whose lessons a learner can already watch come first */}
+      {/* Tutors — scoped to the pathways this learner is actually on */}
       <section>
         <h2 className="text-[16px] font-bold text-[#172B4D]">2 · Choose your tutor</h2>
         <p className="mt-1 text-[12.5px] text-[#5F7087]">
-          Start with someone you have already watched teach. Their lesson is free — the session is the only paid part.
+          {pathwayScope.length > 0
+            ? `Showing tutors who teach ${pathwayScope.slice(0, 2).join(' or ')}${pathwayScope.length > 2 ? ` and ${pathwayScope.length - 2} more` : ''} — the pathways you are on.`
+            : 'You have not started a pathway yet, so every tutor is shown. Pick a pathway and this list narrows to it.'}
         </p>
 
-        {fromLessons.length > 0 ? (
+        {myLessonTutors.length > 0 ? (
           <>
             <h3 className="mt-4 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#06636D]">
               <PlayCircle className="h-4 w-4" aria-hidden="true" /> From the lessons you can watch
             </h3>
             <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {fromLessons.map(renderTutor)}
-            </div>
-            <h3 className="mt-6 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
-              SkillBridge tutor roster
-            </h3>
-            <p className="mt-1 text-[12px] text-[#5F7087]">
-              Publish a lesson and you move into the group above.
-            </p>
-            <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {rosterOnly.map(renderTutor)}
+              {myLessonTutors.map(renderTutor)}
             </div>
           </>
-        ) : (
+        ) : null}
+
+        {myRosterTutors.length > 0 ? (
           <>
-            <p className="mt-3 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-3 text-[12.5px] leading-relaxed text-[#33445C]">
-              No tutor has published a free lesson yet, so there is nobody here you have already watched. The roster
-              below is who you can book today — as tutors publish lessons they move to the top of this page with the
-              lesson beside them.
-            </p>
-            <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {rosterOnly.map(renderTutor)}
+            <h3 className="mt-6 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
+              Bookable on your pathway
+            </h3>
+            <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {myRosterTutors.map(renderTutor)}
             </div>
           </>
-        )}
+        ) : null}
+
+        {myLessonTutors.length === 0 && myRosterTutors.length === 0 ? (
+          <p className="mt-3 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-3 text-[12.5px] leading-relaxed text-[#33445C]">
+            Nobody teaches your pathways yet. You can still look at the tutors from other pathways below — a tutor
+            only appears for the pathway they actually teach, so this list grows as tutors publish.
+          </p>
+        ) : null}
+
+        {otherTutors.length > 0 ? (
+          <div className="mt-5">
+            <button
+              type="button"
+              onClick={() => setShowOtherTutors((v) => !v)}
+              aria-expanded={showOtherTutors}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE5EE] bg-white px-3 py-2 text-[12px] font-bold text-[#475870] hover:bg-[#F5F7FA]"
+            >
+              {showOtherTutors ? 'Hide' : 'Show'} tutors from other pathways ({otherTutors.length})
+            </button>
+            {showOtherTutors ? (
+              <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {otherTutors.map(renderTutor)}
+              </div>
+            ) : (
+              <p className="mt-2 text-[11.5px] text-[#5F7087]">
+                A tutor is only offered for the pathway they teach, so these sit out of the way.
+              </p>
+            )}
+          </div>
+        ) : null}
       </section>
 
       {/* Request form */}

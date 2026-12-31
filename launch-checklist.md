@@ -823,3 +823,31 @@ Now a tutor's lesson goes to a **shared shelf** and the people on that shelf are
 
 **Housekeeping:** demo rows and all `@skillbridge.test` accounts deleted — shelf 0 rows, `auth.users` back to 1
 (the owner). The owner's account still holds `learner + admin`.
+
+## Round 38 — a lesson belongs to its pathway (2026-12-31)
+
+The owner asked the sharp question: if a tutor posts a graphic design lesson, why would a mobile learner see it?
+They should not. Every tutor lesson is now scoped to the pathway it was posted under — for the lesson itself and
+for the tutor offering sessions.
+
+**Rules now enforced in the app**
+- A tutor lesson appears in a learner's world only when **that learner is on the lesson's pathway** (joined it):
+  not in the "Free lessons from tutors on your pathways" strip, not in the lesson jump list, not in the pathway
+  roadmap of any other pathway. A direct link still opens it — nothing is broken, it is simply not advertised.
+- **Tutor sessions are scoped the same way.** The page says *"Showing tutors who teach X — the pathways you are on"*,
+  lists **From the lessons you can watch** and **Bookable on your pathway** first, and puts everyone else behind one
+  honest button: *"Show tutors from other pathways (n)"*. Every card now carries pathway chips so the fit is visible.
+- A learner who has joined nothing yet is told so, and sees every tutor rather than an empty page.
+- Tutor Studio tells the tutor, next to the form: *"Only learners on **{pathway}** will see this lesson, and only they
+  will find you on Tutor sessions for it. Post under more than one pathway if you teach more than one."*
+
+**Verified with two real accounts on the built app** (`qa/.pathwayscope.cjs`, 390×844)
+- Learner on **Mobile App Development only** — enrolled `["Mobile App Development"]` · catalogue strip **absent** ·
+  lesson **absent** from the catalogue and from all 12 jump-list groups · tutor **not** offered up front, sitting
+  behind `Show tutors from other pathways (1)` and revealed only when the learner asks.
+- Learner on **Graphic Design & Brand Identity only** — strip **present**, lesson present in the catalogue **and** in
+  the jump list, tutor offered first under *From the lessons you can watch*.
+- `ERRORS: none`. Proof: `15C-scope-mobile-sessions.png` (scoped list + toggle), `15A/15B-scope-*.png`.
+
+**Housekeeping:** the demo lesson and all `scope-*@skillbridge.test` accounts were deleted — shelf 0 rows,
+`auth.users` back to 1. The owner's account still holds `learner + admin`.

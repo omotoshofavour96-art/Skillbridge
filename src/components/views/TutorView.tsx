@@ -165,6 +165,11 @@ export const TutorView: React.FC<TutorViewProps> = ({
               </div>
             </div>
 
+            <p className="rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] px-3 py-2 text-[11.5px] leading-relaxed text-[#33445C]">
+              Only learners on <strong>{pathwayTitle}</strong> will see this lesson, and only they will find you on
+              Tutor sessions for it. Post under more than one pathway if you teach more than one.
+            </p>
+
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-[12.5px] font-semibold text-[#172B4D] mb-1">Creator name</label>

@@ -14,7 +14,7 @@ interface CatalogueViewProps {
   state: AppState;
   onOpenPathway: (pathwayId: string) => void;
   onToggleEnroll: (pathwayId: string) => void;
-  /** Approved lessons posted by tutors — free for every learner. */
+  /** Approved tutor lessons that belong to a pathway this learner is on. */
   tutorLessons?: Lesson[];
   onOpenLesson?: (lessonId: string) => void;
 }
@@ -113,7 +113,7 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
         <section className="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h3 className="text-[17px] font-bold text-[#172B4D]">Free lessons from tutors</h3>
+              <h3 className="text-[17px] font-bold text-[#172B4D]">Free lessons from tutors on your pathways</h3>
               <p className="mt-0.5 text-[12.5px] text-[#475870] max-w-2xl">
                 Posted by tutors, checked by the SkillBridge team, free for everyone. Each one plays in-app and can be
                 marked complete like any other lesson.
