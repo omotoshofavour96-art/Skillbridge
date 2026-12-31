@@ -390,6 +390,15 @@ function Workspace() {
   );
   const allLessons = useMemo(() => [...LESSONS, ...tutorLessonsForYou], [tutorLessonsForYou]);
 
+  /** Seconds watched are banked as they happen; the app never lowers a record. */
+  const handleWatchProgress = useCallback((lessonId: string, seconds: number) => {
+    setState((prev) => {
+      const banked = prev.watchSeconds ?? {};
+      if ((banked[lessonId] ?? 0) >= seconds) return prev;
+      return { ...prev, watchSeconds: { ...banked, [lessonId]: seconds } };
+    });
+  }, []);
+
   /** The pathways this tutor has already had a lesson approved on. */
   const myVerifiedPathways = useMemo(() => {
     if (!account) return [];
@@ -405,11 +414,12 @@ function Workspace() {
     () =>
       buildTutorDirectory({
         published: publishedTutorLessons,
-        completedLessonIds: state.completedLessonIds,
+        watchSeconds: state.watchSeconds,
+        lessonDurations: Object.fromEntries(shelfLessons.map((l) => [l.id, l.durationMinutes])),
         enrolledPathwayTitles: state.pathways.filter((p) => p.enrolled).map((p) => p.title),
         activePathwayTitle: state.pathways.find((p) => p.id === state.activePathwayId)?.title,
       }),
-    [publishedTutorLessons, state.completedLessonIds, state.pathways, state.activePathwayId]
+    [publishedTutorLessons, state.watchSeconds, shelfLessons, state.pathways, state.activePathwayId]
   );
 
   const activeLesson =
@@ -963,6 +973,8 @@ function Workspace() {
               }
               onOpenPortfolio={() => navigate('portfolio')}
               onOpenAccount={() => setAccountOpen(true)}
+              watchedSeconds={state.watchSeconds?.[activeLesson.id] ?? 0}
+              onWatchProgress={handleWatchProgress}
             />
           )}
 

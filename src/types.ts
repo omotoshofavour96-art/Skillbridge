@@ -364,6 +364,11 @@ export interface AppState {
   streakDays: number;
   restDaysProtected: number;
   completedLessonIds: string[];
+  /**
+   * Seconds genuinely played (or spent, when the player is blocked) per lesson.
+   * A tutor can only be booked once this reaches WATCH_SHARE of the lesson.
+   */
+  watchSeconds: Record<string, number>;
   bookmarkedLessonIds: string[];
   quizAttempts: Record<string, QuizAttempt>;
   flashcardMasteredIds: string[];

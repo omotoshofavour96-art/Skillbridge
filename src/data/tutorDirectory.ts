@@ -1,4 +1,5 @@
 import { TutorLessonRow } from '../types';
+import { watchShareFor, WATCH_SHARE } from '../utils/watch';
 import { MentorProfile, MENTORS } from './mentorship';
 import { avatarDataUri } from '../utils/avatar';
 
@@ -34,8 +35,10 @@ export interface DirectoryTutor {
   sampleLessonId?: string;
   /** Its title, printed on the card so the learner recognises it. */
   sampleLessonTitle?: string;
-  /** How many of *this* learner's completed lessons were theirs. */
+  /** How many of *this* learner's lessons were genuinely watched (past the share). */
   watchedCount: number;
+  /** The best watch progress across their lessons, 0–1, for honest "x% watched". */
+  watchShare: number;
   /** Titles of the lessons this learner has actually finished with this tutor. */
   watchedLessonTitles: string[];
   openSessions: boolean;
@@ -69,7 +72,10 @@ const samePathway = (a: string, b: string) => a.trim().toLowerCase() === b.trim(
 
 export function buildTutorDirectory(opts: {
   published: TutorLessonRow[];
-  completedLessonIds?: string[];
+  /** Seconds watched per lesson id (`tl-<row id>`), from the learner's record. */
+  watchSeconds?: Record<string, number>;
+  /** Lesson id → duration in minutes, so a lesson's threshold can be worked out. */
+  lessonDurations?: Record<string, number>;
   roster?: MentorProfile[];
   /** The pathways this learner is actually on. Empty means "not chosen yet". */
   enrolledPathwayTitles?: string[];
@@ -77,7 +83,15 @@ export function buildTutorDirectory(opts: {
   activePathwayTitle?: string;
 }): TutorDirectory {
   const roster = opts.roster ?? MENTORS;
-  const completed = new Set(opts.completedLessonIds ?? []);
+  const seconds = opts.watchSeconds ?? {};
+  const durations = opts.lessonDurations ?? {};
+  const shareFor = (row: TutorLessonRow) => {
+    const lessonId = `tl-${row.id}`;
+    const minutes = durations[lessonId] ?? row.duration_minutes ?? 0;
+    if (!minutes) return 0;
+    return watchShareFor({ durationMinutes: minutes }, seconds[lessonId]);
+  };
+  const watched = (row: TutorLessonRow) => shareFor(row) >= WATCH_SHARE;
   // A learner only hears from tutors who teach something they are studying, unless
   // they have not picked anything yet — then nothing is filtered.
   const mine = (opts.enrolledPathwayTitles ?? []).length
@@ -95,7 +109,7 @@ export function buildTutorDirectory(opts: {
       const key = slug(row.tutor_name);
       const bucket = byTutor.get(key) ?? { rows: [], watched: 0 };
       bucket.rows.push(row);
-      if (completed.has(`tl-${row.id}`)) bucket.watched += 1;
+      if (watched(row)) bucket.watched += 1;
       byTutor.set(key, bucket);
     });
 
@@ -123,7 +137,8 @@ export function buildTutorDirectory(opts: {
       sampleLessonId: `tl-${bucket.rows[0].id}`,
       sampleLessonTitle: bucket.rows[0].title,
       watchedCount: bucket.watched,
-      watchedLessonTitles: bucket.rows.filter((r) => completed.has(`tl-${r.id}`)).map((r) => r.title),
+      watchShare: bucket.rows.reduce((best, r) => Math.max(best, shareFor(r)), 0),
+      watchedLessonTitles: bucket.rows.filter(watched).map((r) => r.title),
       openSessions: seat ? true : first.tutor_open_sessions,
       roster: Boolean(seat),
       pathwayTitles: Array.from(
@@ -148,6 +163,7 @@ export function buildTutorDirectory(opts: {
       lessonCount: 0,
       lessonTitles: [],
       watchedCount: 0,
+      watchShare: 0,
       watchedLessonTitles: [],
       openSessions: true,
       roster: true,

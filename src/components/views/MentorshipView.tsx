@@ -604,7 +604,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
       return;
     }
     if (selectedTutor.watchedCount < 1) {
-      setFormError('Watch their free lesson and mark it complete first — then you can book them.');
+      setFormError('Watch their free lesson first — 60% of the video unlocks them — then you can book.');
       return;
     }
     setSubmitting(true);
@@ -876,11 +876,16 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
         {lockedLessonTutors.length > 0 ? (
           <>
             <h3 className="mt-6 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Finish their lesson to unlock a session
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Watch their lesson to unlock a session
             </h3>
             <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {lockedLessonTutors.map((t) =>
-                renderTutor(t, `Watch their lesson and mark it complete — then you can book ${t.name.split(' ')[0]}.`)
+                renderTutor(
+                  t,
+                  t.watchShare > 0
+                    ? `${Math.round(t.watchShare * 100)}% watched — keep going and you can book ${t.name.split(' ')[0]}.`
+                    : `Watch their lesson first — then you can book ${t.name.split(' ')[0]}.`
+                )
               )}
             </div>
           </>
@@ -923,8 +928,9 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
             {lockedLessonTutors.length === 1
               ? `${lockedLessonTutors[0].name} teaches on your pathway.`
               : `${lockedLessonTutors.length} tutors teach on your pathway.`}{' '}
-            Open the free lesson above, watch it and mark it complete — the request form unlocks straight away. Nothing
-            is charged for the lesson, and there is nothing to pay until you and a tutor agree a session.
+            Open the free lesson above and watch it — the request form unlocks at 60% of the video, and the meter under
+            the player shows exactly how far you are. Nothing is charged for the lesson, and there is nothing to pay
+            until you and a tutor agree a session.
           </p>
         </section>
       ) : null}

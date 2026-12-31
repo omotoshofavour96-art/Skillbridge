@@ -16908,6 +16908,8 @@ export const INITIAL_STATE: AppState = {
   streakDays: 6,
   restDaysProtected: 2,
   completedLessonIds: ['gd-101', 'gd-201', 'fe-101'],
+  watchSeconds: {},
+  // (watchSeconds grows as lessons are actually played — never seeded)
   bookmarkedLessonIds: ['gd-301'],
   quizAttempts: {
     'gd-101': {

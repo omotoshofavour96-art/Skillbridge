@@ -31,6 +31,8 @@ import {
 import { StatusBadge } from '../StatusBadge';
 import { MEDIA } from '../../data/seedData';
 import { shortDate } from '../../utils/dates';
+import { clock, watchThresholdSeconds, WATCH_SHARE } from '../../utils/watch';
+import { useWatchProgress } from '../../hooks/useWatchProgress';
 
 interface LessonPlayerViewProps {
   lesson: Lesson;
@@ -47,6 +49,10 @@ interface LessonPlayerViewProps {
   onToggleLowBandwidth: () => void;
   onOpenPortfolio: () => void;
   onOpenAccount: () => void;
+  /** Seconds of this lesson already watched, from the learner's own record. */
+  watchedSeconds?: number;
+  /** Bank newly watched seconds — the app keeps the highest value it sees. */
+  onWatchProgress?: (lessonId: string, seconds: number) => void;
 }
 
 const LANGUAGE_LABELS: Record<LanguageCode, string> = {
@@ -71,6 +77,8 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   onOpenBreak,
   onToggleLowBandwidth,
   onOpenPortfolio,
+  watchedSeconds = 0,
+  onWatchProgress,
 }) => {
   const [tab, setTab] = useState<'lesson' | 'quiz' | 'project'>(
     lesson.isExam ? 'quiz' : 'lesson'
@@ -98,6 +106,28 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   const isCompleted = state.completedLessonIds.includes(lesson.id);
   const isBookmarked = state.bookmarkedLessonIds.includes(lesson.id);
   const previousAttempt = state.quizAttempts[lesson.id];
+
+  // Watching: seconds only accrue while the lesson is genuinely on screen — and,
+  // when the player can report back, only while the video is actually playing.
+  const watchThreshold = watchThresholdSeconds(lesson);
+  const watchedNow = Math.max(watchedSeconds, 0);
+  const watchDone = watchedNow >= watchThreshold;
+  const watchPct = Math.min(100, Math.round((watchedNow / watchThreshold) * 100));
+  const [playerState, setPlayerState] = useState<{ apiReady: boolean; playing: boolean }>({
+    apiReady: false,
+    playing: false,
+  });
+
+  useWatchProgress({
+    lessonKey: lesson.id,
+    lessonId: lesson.id,
+    hasVideo: Boolean(lesson.video) && !state.lowBandwidthMode && !lesson.isExam,
+    provider: lesson.video?.provider === 'vimeo' ? 'vimeo' : 'youtube',
+    enabled: Boolean(onWatchProgress) && !lesson.isExam,
+    banked: watchedNow,
+    onProgress: (id, seconds) => onWatchProgress?.(id, seconds),
+    onPlayerState: setPlayerState,
+  });
 
   // Reset local player & quiz state when switching lesson
   useEffect(() => {
@@ -273,8 +303,11 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
               <div className="w-full bg-[#0F1E36]">
                 <div className="relative aspect-[16/9] max-h-[420px] w-full">
                   <iframe
+                    data-watch-key={lesson.id}
                     className="absolute inset-0 h-full w-full"
-                    src={`https://www.${lesson.video.provider === 'youtube' ? 'youtube-nocookie' : 'vimeo'}.com/embed/${lesson.video.id}?rel=0&modestbranding=1`}
+                    src={`https://www.${lesson.video.provider === 'youtube' ? 'youtube-nocookie' : 'vimeo'}.com/embed/${lesson.video.id}?rel=0&modestbranding=1${
+                      lesson.video.provider === 'youtube' ? '&enablejsapi=1' : ''
+                    }`}
                     title={`${lesson.video.title} — ${lesson.video.channel}`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -473,6 +506,39 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                     </div>
                   ) : null}
                 </div>
+
+                {!lesson.isExam && (
+                  <div className="mb-3 rounded-xl border border-[#DFE6EF] bg-[#FAFBFD] p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[12px] font-bold text-[#172B4D]">
+                        {watchDone ? 'Watched' : 'Watching counts here'}
+                      </span>
+                      <span className="tnum text-[11.5px] font-semibold text-[#5F7087]">
+                        {watchDone
+                          ? `${clock(watchedNow)} played — this tutor is unlocked`
+                          : `${clock(watchedNow)} of ${clock(watchThreshold)} · ${watchPct}%`}
+                      </span>
+                    </div>
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E4EAF2]">
+                      <div
+                        className={`h-full rounded-full transition-[width] duration-500 ${watchDone ? 'bg-[#0E7C4A]' : 'bg-[#087F8C]'}`}
+                        style={{ width: `${watchPct}%` }}
+                        role="progressbar"
+                        aria-valuenow={watchPct}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label="Lesson watched"
+                      />
+                    </div>
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-[#5F7087]">
+                      {watchDone
+                        ? 'You can now ask this tutor for a one-to-one session. Nothing about the lesson itself was ever locked.'
+                        : Boolean(lesson.video) && !state.lowBandwidthMode && playerState.apiReady && !playerState.playing
+                        ? `Press play — the meter counts the video, not the page. ${Math.round(WATCH_SHARE * 100)}% unlocks that tutor for a one-to-one session.`
+                        : `Seconds count while the video plays — ${Math.round(WATCH_SHARE * 100)}% of the lesson unlocks that tutor for a one-to-one session. Watching is always free.`}
+                    </p>
+                  </div>
+                )}
 
                 {!lesson.isExam && (
                   <button

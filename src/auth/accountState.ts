@@ -106,6 +106,7 @@ export function createStateForAccount(account: Account): AppState {
     streakDays: 0,
     restDaysProtected: 0,
     completedLessonIds: [],
+    watchSeconds: {},
     bookmarkedLessonIds: [],
     quizAttempts: {},
     flashcardMasteredIds: [],

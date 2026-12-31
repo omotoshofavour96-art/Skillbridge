@@ -950,3 +950,38 @@ could press it without watching. Stricter options if wanted: require the lesson'
 X% of the video duration.
 
 **Housekeeping:** demo lesson and every `watch-*@skillbridge.test` account deleted — shelf 0 rows, `auth.users` 1.
+
+## Round 42 — "watched" now means played, with a real meter (2026-12-31)
+
+Round 41 gated booking on a *click* ("Mark complete"). This round makes watching mean something: seconds are
+counted, and 60% of the lesson's stated length is required before a tutor unlocks.
+
+**How seconds are counted** — `src/hooks/useWatchProgress.ts`, `src/utils/watch.ts`
+- Preferred source: the **official YouTube IFrame API** (`enablejsapi=1`, `onStateChange`). Seconds accrue only while
+  the player reports `PLAYING` — pause, buffer, ended or never-started all stop the clock. If the player is ready and
+  the learner has not pressed play, the page says so: *"Press play — the meter counts the video, not the page."*
+- Fallback source: engaged time while the lesson is on screen and the tab is visible. This covers what the app
+  already warns about — a network or in-app browser that blocks YouTube — and text-first lessons, where the lesson
+  genuinely *is* the reading. A hidden tab never counts, in either mode.
+- Threshold: `max(45 s, 60% of durationMinutes)`. Progress is banked per lesson in `state.watchSeconds`
+  (`null`-safe for older accounts) and only ever increases — it syncs with the rest of the learner state.
+
+**In the player** — a meter under the video: `3:24 of 7:12 · 47%`, a progress bar, and on reaching the share
+*"Watched — 7:12 played, this tutor is unlocked"*. The copy states the real numbers, never "mostly watched".
+The "Mark complete" button still records completion; completion and watching are now two different things.
+
+**In Tutor sessions** — the gate uses watch seconds, not the completed list: a dashed tutor card shows either
+*"Watch their lesson first"* or the honest partial *"35% watched — keep going and you can book Amina."*
+
+**Verified on the built app** (390×844)
+- **Video mode** (`qa/.watchmodes.cjs MODE=video`): the player API reports ready, nothing plays, and the meter stays
+  `0:00 of 0:45 · 0%` for 70 seconds — page-open time is **not** credit. `Press-play hint: true`. Sessions stays
+  locked. This is the strictness that was asked for.
+- **Reading mode** (`MODE=reading`, Text-first toggle): `0:15 · 33%` → `0:30 · 67%` → `0:40 · 89%` →
+  `0:55 played — this tutor is unlocked` → Tutor sessions shows **Ready to book**. `ERRORS: none`.
+- Proof `19D-mode-video.png`, `19D-mode-reading.png`, `19A/19B/19C-meter-*.png`.
+
+**Honest limit:** in text-first mode "watched" means time with the lesson text on screen, because there is no video
+to measure. If that is too generous, the next tightening is a two-question check on the lesson after the meter fills.
+
+**Housekeeping:** demo lesson and every `meter-*` / `mode-*@skillbridge.test` account deleted — shelf 0, `auth.users` 1.
