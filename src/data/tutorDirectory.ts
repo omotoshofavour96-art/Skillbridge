@@ -1,6 +1,6 @@
 import { TutorLessonRow } from '../types';
 import { watchShareFor, WATCH_SHARE } from '../utils/watch';
-import { MentorProfile, MENTORS } from './mentorship';
+import { MentorProfile } from './mentorship';
 import { avatarDataUri } from '../utils/avatar';
 
 /**
@@ -47,6 +47,11 @@ export interface DirectoryTutor {
   pathwayTitles: string[];
   /** True when at least one of those pathways is one this learner is on. */
   matchesYou: boolean;
+  /** The tutor's own offer, exactly as they posted it. */
+  priceNg: number;
+  sessionMinutes: number;
+  offerIncludes: string[];
+  offerAvailability: string;
 }
 
 const slug = (name: string) =>
@@ -82,7 +87,8 @@ export function buildTutorDirectory(opts: {
   /** The pathway they are looking at right now, used when they have not enrolled. */
   activePathwayTitle?: string;
 }): TutorDirectory {
-  const roster = opts.roster ?? MENTORS;
+  // No invented roster: a tutor exists here only if they posted a real lesson.
+  const roster = opts.roster ?? [];
   const seconds = opts.watchSeconds ?? {};
   const durations = opts.lessonDurations ?? {};
   const shareFor = (row: TutorLessonRow) => {
@@ -145,6 +151,10 @@ export function buildTutorDirectory(opts: {
         new Set([...(seat?.pathways ?? []), ...bucket.rows.map((r) => r.pathway_title)].filter(Boolean))
       ),
       matchesYou: false,
+      priceNg: Math.max(0, first.price_ng ?? 0),
+      sessionMinutes: first.session_minutes ?? 60,
+      offerIncludes: (first.offer_includes ?? []).filter(Boolean),
+      offerAvailability: first.availability ?? '',
     });
   });
 
@@ -169,6 +179,10 @@ export function buildTutorDirectory(opts: {
       roster: true,
       pathwayTitles: m.pathways,
       matchesYou: false,
+      priceNg: 0,
+      sessionMinutes: 60,
+      offerIncludes: [],
+      offerAvailability: m.availability ?? '',
     }));
 
   // Only tutors who have said yes to one-to-one requests are offered for booking.

@@ -596,6 +596,64 @@ function Workspace() {
     showToast('Project sent to a tutor for review (+80 XP)');
   };
 
+  /** A learner adds their own piece of work — with a photo — to their portfolio. */
+  const handleAddPortfolioPiece = (piece: {
+    title: string;
+    summary: string;
+    image: string;
+    link: string;
+    skills: string[];
+  }) => {
+    const pathway = state.pathways.find((p) => p.enrolled) ?? state.pathways[0];
+    setState((prev) => ({
+      ...prev,
+      projects: [
+        {
+          id: `proj-${Date.now()}`,
+          title: piece.title,
+          clientLabel: 'Self-directed work',
+          pathwayId: pathway?.id ?? '',
+          pathwayTitle: pathway?.title ?? 'General',
+          learnerName: prev.learnerName,
+          summary: piece.summary,
+          deliverables: [],
+          submissionUrl: piece.link,
+          image: piece.image,
+          skills: piece.skills,
+          status: 'submitted',
+          submittedAt: isoDate(),
+          approvedForPortfolio: true,
+          visibility: prev.portfolioVisibility,
+        },
+        ...prev.projects,
+      ],
+      xp: prev.xp + 20,
+      level: levelFor(prev.xp + 20),
+    }));
+    showToast('Added to your portfolio — it shows on your public page now');
+  };
+
+  const handleAddExperience = (entry: {
+    role: string;
+    organisation: string;
+    startLabel: string;
+    endLabel: string;
+    summary: string;
+  }) => {
+    setState((prev) => ({
+      ...prev,
+      experience: [{ id: `exp-${Date.now()}`, ...entry }, ...(prev.experience ?? [])],
+    }));
+    showToast('Experience added to your portfolio');
+  };
+
+  const handleRemoveExperience = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      experience: (prev.experience ?? []).filter((entry) => entry.id !== id),
+    }));
+  };
+
   const handleToggleEnroll = (pathwayId: string) => {
     setState((prev) => {
       const target = prev.pathways.find((p) => p.id === pathwayId);
@@ -620,56 +678,6 @@ function Workspace() {
   const handleProtectRestDay = () => {
     setState((prev) => ({ ...prev, restDaysProtected: prev.restDaysProtected + 1 }));
     showToast('Rest day protected — your gentle pace continues tomorrow.');
-  };
-
-  const handlePostMessage = (roomId: string, body: string) => {
-    setState((prev) => ({
-      ...prev,
-      discussionMessages: [
-        ...prev.discussionMessages,
-        {
-          id: `msg-${Date.now()}`,
-          roomId,
-          author: prev.learnerName,
-          roleLabel: `Learner · ${prev.pathways.find((p) => p.enrolled)?.title ?? 'SkillBridge'}`,
-          avatar: prev.learnerAvatar,
-          timestamp: 'just now',
-          body,
-          helpfulCount: 0,
-        },
-      ],
-    }));
-    showToast('Posted to study room');
-  };
-
-  const handleHelpfulMessage = (msgId: string) => {
-    setState((prev) => ({
-      ...prev,
-      discussionMessages: prev.discussionMessages.map((m) =>
-        m.id === msgId ? { ...m, helpfulCount: m.helpfulCount + 1 } : m
-      ),
-    }));
-  };
-
-  const handleSubmitPeerReview = (
-    reviewId: string,
-    payload: { strength: string; suggestion: string; question: string }
-  ) => {
-    setState((prev) => ({
-      ...prev,
-      xp: prev.xp + 35,
-      level: levelFor(prev.xp + 35),
-      peerReviews: prev.peerReviews.map((pr) =>
-        pr.id === reviewId
-          ? {
-              ...pr,
-              feedbackCount: pr.yourFeedback ? pr.feedbackCount : pr.feedbackCount + 1,
-              yourFeedback: { ...payload, submittedAt: shortDate() },
-            }
-          : pr
-      ),
-    }));
-    showToast('Constructive feedback shared (+35 XP)');
   };
 
   const handleCreateReport = (reason: string) => {
@@ -751,6 +759,10 @@ function Workspace() {
         durationMinutes: sub.durationMinutes,
         format: sub.format,
         hasCaptions: sub.hasCaptions,
+        priceNg: sub.priceNg,
+        sessionMinutes: sub.sessionMinutes,
+        offerIncludes: sub.offerIncludes,
+        availability: sub.availability,
       })
         .then(() => {
           showToast('Lesson submitted for review — it is on the shared shelf once SkillBridge approves it.');
@@ -1049,9 +1061,7 @@ function Workspace() {
           {activeView === 'community' && (
             <CommunityView
               state={state}
-              onPostMessage={handlePostMessage}
-              onHelpfulMessage={handleHelpfulMessage}
-              onSubmitPeerReview={handleSubmitPeerReview}
+              onShowToast={showToast}
               onFlagItem={(item) => setFlagTarget(item)}
             />
           )}
@@ -1088,6 +1098,9 @@ function Workspace() {
               }}
               onOpenCertificate={(cert) => setActiveCertificate(cert)}
               onOpenAddExternalCert={() => setExtCertOpen(true)}
+              onAddPiece={handleAddPortfolioPiece}
+              onAddExperience={handleAddExperience}
+              onRemoveExperience={handleRemoveExperience}
               onGoToPathways={() => navigate('pathway')}
               onShowToast={showToast}
             />

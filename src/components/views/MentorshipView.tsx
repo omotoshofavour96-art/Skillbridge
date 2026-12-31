@@ -22,10 +22,8 @@ import { StatusBadge } from '../StatusBadge';
 import { buildTutorDirectory, DirectoryTutor, TutorDirectory } from '../../data/tutorDirectory';
 import {
   MENTORS,
-  PACKAGES,
   PAYMENT,
   MENTOR_BY_ID,
-  PACKAGE_BY_ID,
 } from '../../data/mentorship';
 import {
   STATUS_COPY,
@@ -471,7 +469,8 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [packageId, setPackageId] = useState<string>('session-60');
+  /** Kept only as a fallback record id; the money and title come from the tutor. */
+  const packageId = 'tutor-offer';
   const [mentorId, setMentorId] = useState<string>(MENTORS[0].id);
 
   // With no directory (signed out of the backend) the roster alone is still shown.
@@ -577,7 +576,13 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
   }, [refresh]);
 
   const activeRequest = mine.find((r) => r.status !== 'cancelled');
-  const pack = PACKAGE_BY_ID[packageId];
+  const offerSummary = selectedTutor
+    ? selectedTutor.priceNg > 0
+      ? `${selectedTutor.sessionMinutes}-minute session · ₦${selectedTutor.priceNg.toLocaleString(
+          'en-NG'
+        )} · set by ${selectedTutor.name}`
+      : `${selectedTutor.name} has not set a price for one-to-one time`
+    : 'Choose a tutor below.';
 
   const canManage = (r: MentorshipRequest) =>
     isAdmin || (seatsEnabled && Boolean(seatMentorId) && r.mentor_id === seatMentorId);
@@ -615,6 +620,15 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
         learnerName: account.fullName,
         learnerEmail: account.email,
         packageId,
+        offer: selectedTutor
+          ? {
+              title: `${selectedTutor.sessionMinutes}-minute one-to-one with ${selectedTutor.name}`,
+              priceNg: selectedTutor.priceNg,
+              minutes: selectedTutor.sessionMinutes,
+              includes: selectedTutor.offerIncludes,
+              availability: selectedTutor.offerAvailability,
+            }
+          : undefined,
         mentorId,
         mentorName: selectedTutor?.name,
         pathwayTitle,
@@ -810,46 +824,61 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
         </section>
       ) : null}
 
-      {/* Packages */}
+      {/* Their offer — the tutor's own price, written by the tutor */}
       <section>
-        <h2 className="text-[16px] font-bold text-[#172B4D]">1 · Choose what you need</h2>
-        <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          {PACKAGES.map((p) => {
-            const selected = p.id === packageId;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setPackageId(p.id)}
-                aria-pressed={selected}
-                className={`flex h-full flex-col rounded-2xl border p-4 text-left transition-colors ${
-                  selected
-                    ? 'border-[#173B70] bg-[#F7FAFE] ring-2 ring-[#173B70]/15'
-                    : 'border-[#DFE6EF] bg-white hover:border-[#C9D8EC]'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-[14.5px] font-bold text-[#172B4D]">{p.title}</h3>
-                  {p.recommended ? (
-                    <span className="rounded-full bg-[#F4B942] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-[#3A2B06]">
-                      Popular
-                    </span>
-                  ) : null}
+        <h2 className="text-[16px] font-bold text-[#172B4D]">1 · What your tutor is offering</h2>
+        <p className="mt-1 text-[12.5px] leading-relaxed text-[#5F7087]">
+          The price, the length and what is included come from your tutor — SkillBridge does not set
+          them. Watching their free lesson stays free, always.
+        </p>
+        <div className="mt-3">
+          {!selectedTutor ? (
+            <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-[#FAFBFD] p-5 text-[13px] text-[#5F7087]">
+              Choose a tutor below and their own offer appears here.
+            </div>
+          ) : selectedTutor.priceNg > 0 ? (
+            <article className="rounded-2xl border border-[#173B70] bg-[#F7FAFE] p-5 ring-2 ring-[#173B70]/10">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div className="text-[11.5px] font-bold uppercase tracking-[0.05em] text-[#087F8C]">
+                    {selectedTutor.name} · their own offer
+                  </div>
+                  <h3 className="text-[16.5px] font-bold text-[#172B4D]">
+                    {selectedTutor.sessionMinutes}-minute one-to-one with {selectedTutor.name}
+                  </h3>
                 </div>
-                <p className="tnum mt-1 text-[18px] font-bold text-[#173B70]">{p.priceLabel}</p>
-                <p className="text-[11.5px] font-semibold text-[#5F7087]">{p.duration}</p>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-[#475870]">{p.summary}</p>
-                <ul className="mt-2 space-y-1 text-[12px] text-[#33445C]">
-                  {p.includes.slice(0, 3).map((i) => (
-                    <li key={i} className="flex gap-1.5">
+                <div className="text-right">
+                  <div className="tnum text-[22px] font-bold text-[#173B70]">
+                    ₦{selectedTutor.priceNg.toLocaleString('en-NG')}
+                  </div>
+                  <div className="text-[11.5px] font-semibold text-[#5F7087]">
+                    set by the tutor
+                  </div>
+                </div>
+              </div>
+              {selectedTutor.offerIncludes.length > 0 && (
+                <ul className="mt-3 space-y-1.5 text-[12.5px] text-[#33445C]">
+                  {selectedTutor.offerIncludes.map((line) => (
+                    <li key={line} className="flex gap-1.5">
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0E7C4A]" aria-hidden="true" />
-                      <span>{i}</span>
+                      <span>{line}</span>
                     </li>
                   ))}
                 </ul>
-              </button>
-            );
-          })}
+              )}
+              {selectedTutor.offerAvailability && (
+                <p className="mt-3 text-[12px] font-semibold text-[#173B70]">
+                  Available: {selectedTutor.offerAvailability}
+                </p>
+              )}
+            </article>
+          ) : (
+            <div className="rounded-2xl border border-[#CFE3F5] bg-[#F1F7FE] p-5 text-[13px] text-[#173B70]">
+              <strong>{selectedTutor.name} has not set a price.</strong> They teach their free
+              lesson and take questions in the study rooms — no paid session is on offer from them
+              yet. You can still watch the lesson and ask them there.
+            </div>
+          )}
         </div>
       </section>
 
@@ -939,7 +968,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
       <section className="rounded-2xl border border-[#DFE6EF] bg-white p-6">
         <h2 className="text-[16px] font-bold text-[#172B4D]">3 · Tell {selectedTutor?.name ?? 'your tutor'} what you need</h2>
         <p className="mt-1 text-[12.5px] text-[#5F7087]">
-          {pack ? `${pack.title} · ${pack.priceLabel} · ${pack.duration}` : 'Choose a package above.'}
+          {offerSummary}
         </p>
 
         <form onSubmit={submit} className="mt-4 grid gap-4">

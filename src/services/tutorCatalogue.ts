@@ -13,7 +13,7 @@ import { TutorLessonRow } from '../types';
 const TABLE = 'tutor_lessons';
 
 const COLUMNS =
-  'id, author_id, tutor_name, tutor_headline, tutor_city, tutor_languages, tutor_open_sessions, title, pathway_title, module_title, source_url, summary, duration_minutes, format, has_captions, status, review_note, created_at, reviewed_at';
+  'id, author_id, tutor_name, tutor_headline, tutor_city, tutor_languages, tutor_open_sessions, title, pathway_title, module_title, source_url, summary, duration_minutes, format, has_captions, status, review_note, created_at, reviewed_at, price_ng, session_minutes, offer_includes, availability';
 
 export interface NewTutorLesson {
   tutorName: string;
@@ -28,6 +28,11 @@ export interface NewTutorLesson {
   durationMinutes: number;
   format: string;
   hasCaptions: boolean;
+  /** The tutor's own price for one-to-one time. 0 = they only teach for free. */
+  priceNg?: number;
+  sessionMinutes?: number;
+  offerIncludes?: string[];
+  availability?: string;
 }
 
 /** Approved lessons — what every learner can watch right now. */
@@ -99,6 +104,10 @@ export async function publishTutorLesson(
       duration_minutes: lesson.durationMinutes,
       format: lesson.format,
       has_captions: lesson.hasCaptions,
+      price_ng: lesson.priceNg ?? null,
+      session_minutes: lesson.sessionMinutes ?? null,
+      offer_includes: lesson.offerIncludes ?? null,
+      availability: lesson.availability?.trim() || null,
       status: 'pending',
     })
     .select(COLUMNS)

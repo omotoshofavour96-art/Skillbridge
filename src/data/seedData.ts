@@ -19026,6 +19026,7 @@ export const INITIAL_STATE: AppState = {
       ],
     },
   ],
+  experience: [],
   projects: [
     {
       id: 'proj-solstice',

@@ -77,6 +77,16 @@ export function lessonAccess(state: AppState, lesson: Lesson, lessons: Lesson[])
   const pathway = state.pathways.find((p) => p.id === lesson.pathwayId);
   if (!pathway) return { unlocked: true, position: 1, total: 1 };
 
+  // A tutor's free lesson sits outside the pathway's progression: it is a
+  // taster of that tutor, not a step in the curriculum, so it never locks and
+  // never gates the next module lesson.
+  const inCurriculum = pathway.modules.some((mod) => mod.lessonIds.includes(lesson.id));
+  if (!inCurriculum) {
+    const orderedAll = orderedPathwayLessons(pathway, lessons);
+    const at = orderedAll.findIndex((l) => l.id === lesson.id);
+    return { unlocked: true, position: at >= 0 ? at + 1 : orderedAll.length, total: Math.max(1, orderedAll.length) };
+  }
+
   const ordered = orderedPathwayLessons(pathway, lessons);
   const index = ordered.findIndex((l) => l.id === lesson.id);
   const position = index >= 0 ? index + 1 : 1;

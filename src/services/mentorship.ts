@@ -20,6 +20,14 @@ export interface NewRequestInput {
   learnerName: string;
   learnerEmail: string;
   packageId: string;
+  /** The tutor's own offer. When present it replaces the fixed catalogue. */
+  offer?: {
+    title: string;
+    priceNg: number;
+    minutes: number;
+    includes: string[];
+    availability: string;
+  };
   mentorId: string;
   /** The tutor's name as the learner saw it. Needed for tutors who are not on the roster. */
   mentorName?: string;
@@ -38,11 +46,18 @@ export async function createMentorshipRequest(input: NewRequestInput): Promise<M
   require_backend();
   const pack = PACKAGE_BY_ID[input.packageId];
   const mentor = MENTOR_BY_ID[input.mentorId];
+  // A tutor's own offer wins over anything SkillBridge wrote: the tutor is the
+  // one selling their time, so the title and the amount are theirs.
+  const offerTitle = input.offer?.title?.trim();
+  const offerPrice = input.offer?.priceNg ?? 0;
   // A tutor who published a free lesson is bookable even though they are not on
   // the built-in roster, so their name travels with the request.
   const mentorName = mentor?.name ?? input.mentorName?.trim();
   const mentorId = mentor?.id ?? input.mentorId.trim();
-  if (!pack) throw new Error('Choose a session first.');
+  if (!input.offer && !pack) throw new Error('Choose a session first.');
+  if (input.offer && (!offerTitle || offerPrice <= 0)) {
+    throw new Error('This tutor has not set a price for one-to-one time yet.');
+  }
   if (!mentorName || !mentorId) throw new Error('Choose a tutor first.');
   if (input.goal.trim().length < 20) {
     throw new Error('Tell your tutor a little more — at least one full sentence about what you want from the session.');
@@ -54,9 +69,9 @@ export async function createMentorshipRequest(input: NewRequestInput): Promise<M
       learner_id: input.learnerId,
       learner_name: input.learnerName,
       learner_email: input.learnerEmail,
-      package_id: pack.id,
-      package_title: pack.title,
-      amount_ng: pack.priceNg,
+      package_id: input.offer ? `${input.packageId}:${input.offer.minutes}` : pack!.id,
+      package_title: input.offer ? offerTitle! : pack!.title,
+      amount_ng: input.offer ? offerPrice : pack!.priceNg,
       mentor_id: mentorId,
       mentor_name: mentorName,
       pathway_title: input.pathwayTitle,

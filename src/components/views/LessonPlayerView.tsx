@@ -20,6 +20,7 @@ import {
   Info,
   Sparkles,
   Lock,
+  ImagePlus,
 } from 'lucide-react';
 import {
   AppState,
@@ -35,6 +36,7 @@ import { shortDate } from '../../utils/dates';
 import { clock, watchThresholdSeconds, WATCH_SHARE } from '../../utils/watch';
 import { lessonAccess, orderedPathwayLessons } from '../../utils/scope';
 import { useWatchProgress } from '../../hooks/useWatchProgress';
+import { fileToDataUri } from '../../utils/image';
 
 interface LessonPlayerViewProps {
   lesson: Lesson;
@@ -96,9 +98,10 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   const [examSeconds, setExamSeconds] = useState((lesson.examMinutes || 15) * 60);
 
   // Practical project submission state
-  const [projTitle, setProjTitle] = useState('Solstice Roasters — Packaging & Mark Draft');
+  const [projTitle, setProjTitle] = useState('');
   const [projSummary, setProjSummary] = useState('');
   const [projUrl, setProjUrl] = useState('');
+  const [projImage, setProjImage] = useState('');
   const [projSaved, setProjSaved] = useState(false);
 
   const totalSec = lesson.durationMinutes * 60;
@@ -207,7 +210,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
       summary: projSummary.trim(),
       deliverables: ['Design rationale', 'Visual draft link'],
       submissionUrl: projUrl.trim(),
-      image: lesson.thumbnail || MEDIA.solsticeBoard,
+      image: projImage || lesson.thumbnail || MEDIA.solsticeBoard,
       skills: ['Practical task', 'Visual craft'],
       status: 'submitted',
       submittedAt: shortDate(),
@@ -1052,6 +1055,36 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                       placeholder="https://…"
                       className="w-full rounded-xl border border-[#DFE5EE] px-3.5 py-2.5 text-[13.5px]"
                     />
+                  </div>
+                  <div>
+                    <label className="block text-[13px] font-semibold text-[#172B4D] mb-1">
+                      Photo of the work
+                    </label>
+                    <label className="flex items-center gap-2.5 rounded-xl border border-dashed border-[#CBD5E1] bg-[#FAFBFD] px-3.5 py-3 text-[12.5px] font-semibold text-[#173B70] cursor-pointer">
+                      <ImagePlus className="h-4 w-4 text-[#087F8C]" />
+                      {projImage ? 'Replace the photo' : 'Add a photo (it appears in your portfolio)'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          try {
+                            setProjImage(await fileToDataUri(file));
+                          } catch {
+                            /* unreadable image — keep the lesson image */
+                          }
+                        }}
+                      />
+                    </label>
+                    {projImage && (
+                      <img
+                        src={projImage}
+                        alt="Your work"
+                        className="mt-2 h-32 w-full rounded-xl object-cover border border-[#DFE5EE]"
+                      />
+                    )}
                   </div>
                   <div className="flex justify-end">
                     <button

@@ -58,6 +58,11 @@ export const TutorView: React.FC<TutorViewProps> = ({
   const [hasCaptions, setHasCaptions] = useState(true);
   const [rightsConfirmed, setRightsConfirmed] = useState(false);
   const [sourceError, setSourceError] = useState<string | null>(null);
+  // The tutor's own one-to-one offer: they set the price, not SkillBridge.
+  const [priceNg, setPriceNg] = useState('');
+  const [sessionMinutes, setSessionMinutes] = useState(60);
+  const [offerIncludes, setOfferIncludes] = useState('');
+  const [availability, setAvailability] = useState('');
 
   // Mentor feedback state
   const [activeProjectId, setActiveProjectId] = useState<string>(
@@ -93,11 +98,21 @@ export const TutorView: React.FC<TutorViewProps> = ({
       summary: summary.trim(),
       hasCaptions,
       rightsConfirmed,
+      priceNg: Math.max(0, Math.round(Number(priceNg) || 0)),
+      sessionMinutes: Number(sessionMinutes) || 60,
+      offerIncludes: offerIncludes
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean),
+      availability: availability.trim(),
     });
     setTitle('');
     setSummary('');
     setSourceUrl('');
     setRightsConfirmed(false);
+    setPriceNg('');
+    setOfferIncludes('');
+    setAvailability('');
   };
 
   const handleFeedbackSubmit = (e: React.FormEvent) => {
@@ -292,6 +307,75 @@ export const TutorView: React.FC<TutorViewProps> = ({
                 placeholder="Describe what learners will practice and how understanding is checked…"
                 className="w-full rounded-xl border border-[#DFE5EE] px-3.5 py-2.5 text-[13px]"
               />
+            </div>
+
+            {/* The tutor's own offer — no fixed catalogue, no price set by us */}
+            <div className="rounded-xl border border-[#CFE3F5] bg-[#F1F7FE] p-3.5 space-y-3">
+              <div>
+                <div className="text-[12.5px] font-bold text-[#173B70]">
+                  Your one-to-one offer
+                </div>
+                <p className="text-[11.5px] text-[#475870]">
+                  You set this — the price, the length, what a learner gets. Separate from the free
+                  lesson above, which stays free forever.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <label className="block">
+                  <span className="mb-1 block text-[11.5px] font-semibold text-[#172B4D]">
+                    Price (₦) · 0 = free
+                  </span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={500}
+                    value={priceNg}
+                    onChange={(e) => setPriceNg(e.target.value)}
+                    placeholder="e.g. 20000"
+                    className="tnum w-full rounded-lg border border-[#D9DEE6] bg-white px-3 py-2 text-[13px]"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-[11.5px] font-semibold text-[#172B4D]">
+                    Session length
+                  </span>
+                  <select
+                    value={sessionMinutes}
+                    onChange={(e) => setSessionMinutes(Number(e.target.value))}
+                    className="w-full rounded-lg border border-[#D9DEE6] bg-white px-2.5 py-2 text-[13px]"
+                  >
+                    {[30, 45, 60, 90].map((m) => (
+                      <option key={m} value={m}>
+                        {m} minutes
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <label className="block">
+                <span className="mb-1 block text-[11.5px] font-semibold text-[#172B4D]">
+                  What they get (one per line)
+                </span>
+                <textarea
+                  rows={3}
+                  value={offerIncludes}
+                  onChange={(e) => setOfferIncludes(e.target.value)}
+                  placeholder={'Portfolio review of two pieces\nWritten action plan in 24 hours'}
+                  className="w-full rounded-lg border border-[#D9DEE6] bg-white px-3 py-2 text-[12.5px]"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-[11.5px] font-semibold text-[#172B4D]">
+                  When you are available
+                </span>
+                <input
+                  type="text"
+                  value={availability}
+                  onChange={(e) => setAvailability(e.target.value)}
+                  placeholder="e.g. Tue–Sat · 16:00–20:00 WAT"
+                  className="w-full rounded-lg border border-[#D9DEE6] bg-white px-3 py-2 text-[12.5px]"
+                />
+              </label>
             </div>
 
             <div className="space-y-2 rounded-xl bg-[#FAFBFD] border border-[#EDF1F6] p-3.5">

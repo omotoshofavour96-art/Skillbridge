@@ -216,6 +216,15 @@ export interface RubricScore {
   note: string;
 }
 
+export interface ExperienceEntry {
+  id: string;
+  role: string;
+  organisation: string;
+  startLabel: string;
+  endLabel: string;
+  summary: string;
+}
+
 export interface PortfolioProject {
   id: string;
   title: string;
@@ -279,6 +288,11 @@ export interface TutorSubmission {
   status: 'pending' | 'needs_revision' | 'approved';
   submittedAt: string;
   reviewNote?: string;
+  /** The tutor's own one-to-one offer — they set the price, not SkillBridge. */
+  priceNg?: number;
+  sessionMinutes?: number;
+  offerIncludes?: string[];
+  availability?: string;
 }
 
 /**
@@ -306,6 +320,11 @@ export interface TutorLessonRow {
   review_note: string;
   created_at: string;
   reviewed_at: string | null;
+  /** Set by the tutor when they post; null/0 means they only offer free lessons. */
+  price_ng?: number | null;
+  session_minutes?: number | null;
+  offer_includes?: string[] | null;
+  availability?: string | null;
 }
 
 export interface ModerationReport {
@@ -377,6 +396,8 @@ export interface AppState {
   missions: DailyMission[];
   pathways: Pathway[];
   projects: PortfolioProject[];
+  /** Roles the learner has actually held — part of a portfolio a client reads. */
+  experience: ExperienceEntry[];
   externalCerts: ExternalCertificate[];
   certificates: CompletionCertificate[];
   discussionMessages: DiscussionMessage[];

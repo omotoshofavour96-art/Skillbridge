@@ -1105,3 +1105,74 @@ the real title, and the mismatch warning. `ERRORS: none`.
 **Housekeeping:** test submission and every `@skillbridge.test` account deleted — shelf **0**, `auth.users` **1**.
 **Still open from Round 42:** text-first "watching" is engaged reading time. The honest next step is a recall check
 built from the lesson's own sentences (the same source the practice page now uses) before a tutor unlocks.
+
+## Round 47 — study rooms are the learners' (2026-12-29)
+
+The rooms were ours: three seeded rooms with invented hosts, planted messages, and a hard-coded "39 learners".
+Nothing a learner wrote could be seen by anyone else, because it only ever went into their own snapshot.
+
+**New shape** — Postgres tables `study_rooms` and `room_messages`, written by signed-in learners
+- `src/data/live.ts` — load/create rooms, load/post messages, count "helpful". RLS: anyone signed in can read,
+  only the author can insert, so a room or a post always has a real person behind it.
+- `CommunityView` now: **Open a room** (name, what you will work on, how it runs) → the room appears for everyone
+  on that pathway; post into it; mark helpful; report to moderators. Seeded rooms and messages are gone, and the
+  empty state says so: *"Study rooms are opened by learners, not by us."*
+- Load failures now say what happened and offer **Try again**, instead of looking like an empty room.
+
+## Round 48 — peer review is real work, with real photos (2026-12-29)
+
+- Tables `peer_work` + `peer_feedback`. **Share work** takes a title, what you were solving, an optional link and
+  **a photo of the work**; it appears in the circle immediately. Feedback is stored per piece, so the maker sees
+  the actual note, with the reviewer's name.
+- The invented review queue and its planted "your feedback" are deleted; empty states invite the first post.
+
+**Verified with two separate accounts** (`qa/.ugcqa.cjs`, `ERRORS: none` both sides)
+- A fresh account: `NO SEEDED ROOMS: true`, `NO SEEDED REVIEWS: true` → opened *"Sunday incident-response drills"*
+  → posted → shared *"Phishing triage checklist"* **with its photo**.
+- A second, different account: `SEES A'S ROOM: true`, `SEES A'S MESSAGE: true`, `SEES A'S WORK: true`, left
+  feedback → `FEEDBACK SAVED: true`. Account A reloaded: `SEES B'S FEEDBACK AFTER RELOAD: true`.
+  That cross-account result is the proof it is really shared, not local decoration.
+- Proof `23A-community-empty.png`, `23B-room-live.png`, `23C-work-posted.png`, `23D-peer-feedback.png`.
+
+## Round 49 — the tutor sets the price (2026-12-29)
+
+SkillBridge used to print four fixed packages (₦15,000 / ₦25,000 / ₦45,000 / ₦90,000) and list five invented
+"mentors". Both are gone from the booking flow.
+
+- The tutor's submission form in Tutor studio now carries **their own offer**: price in ₦ (0 = they only teach for
+  free), session length, what the learner gets (one per line) and their availability. It rides on the lesson they
+  post and lands in `tutor_lessons.price_ng / session_minutes / offer_includes / availability`.
+- **Tutor sessions** shows *"1 · What your tutor is offering"* — the selected tutor's own price, attributed
+  *"set by the tutor"*, their includes and availability. A tutor with no price reads: *"…has not set a price.
+  They teach their free lesson… no paid session is on offer from them yet."*
+- The invented roster is removed from the directory: a tutor exists only if they posted a real lesson
+  (this also makes the canonical constraint true in code, not just in principle).
+- The booking request records the tutor's title and amount, not ours (`createMentorshipRequest({ offer })`).
+- **Fixed a conflict this exposed:** the Round 45 gate was locking tutors' free lessons (they sit after the
+  curriculum), which would have made booking unreachable. A tutor's lesson is now explicitly outside the
+  pathway progression and never locks.
+
+**Verified** (`qa/.offerqa.cjs`): tutor listed and gated → watched `0:10 · 22% → 0:20 · 44% → 0:30 · 67% →
+0:50 played — this tutor is unlocked` → booking panel shows **₦20,000**, *"set by the tutor"*, their includes
+and `Tue-Sat · 16:00-20:00 WAT`; `NO FIXED SKILLBRIDGE CATALOGUE: true`. Proof `24B-tutor-offer.png`.
+
+## Round 50 — a portfolio you can actually send someone (2026-12-29)
+
+- **Add a piece** in Portfolio & Certs: title, what problem it solved, link, skills and **a photo** (downscaled to
+  a sensible size in `src/utils/image.ts`). It publishes immediately — it is the learner's own portfolio — and shows
+  on the public page.
+- The practical-task form in the Lesson Player takes a photo too, so project submissions carry the work, not a
+  stock thumbnail.
+- **Work experience** is now part of the state (`AppState.experience`) and editable in the portfolio: role,
+  organisation, from/to, one line about it. Shown in the public showcase.
+- The **client view** now shows: selected work with its photo, experience, completion certificates, external
+  credentials and skills — with honest empty states instead of blank sections.
+- **Copy for socials** builds a plain-text summary (name, headline, work, experience, certificates, share link) and
+  copies it, so it can be pasted into LinkedIn or a DM.
+
+**Verified** (`qa/.ugcqa.cjs`): `PIECE IN PORTFOLIO: true`, `PIECE HAS A PHOTO: true`, `EXPERIENCE SAVED: true`,
+and in the client view `WORK: true`, `EXPERIENCE SECTION: true`, `CERTIFICATES SECTION: true`, `IMAGE: true`.
+Proof `23E-portfolio-work.png`, `23F-client-view.png`.
+
+**Housekeeping:** test lesson, accounts and every piece of test UGC deleted — shelf 0, users 1, rooms 0, messages 0,
+work 0, feedback 0.

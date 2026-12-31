@@ -112,6 +112,7 @@ export function createStateForAccount(account: Account): AppState {
     flashcardMasteredIds: [],
     pathways,
     projects: [],
+    experience: [],
     externalCerts: [],
     certificates: [],
     // Shared community content is real platform activity, so it stays.
