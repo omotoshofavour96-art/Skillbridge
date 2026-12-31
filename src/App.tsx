@@ -390,6 +390,16 @@ function Workspace() {
   );
   const allLessons = useMemo(() => [...LESSONS, ...tutorLessonsForYou], [tutorLessonsForYou]);
 
+  /** The pathways this tutor has already had a lesson approved on. */
+  const myVerifiedPathways = useMemo(() => {
+    if (!account) return [];
+    const titles = new Set<string>();
+    publishedTutorLessons.forEach((row) => {
+      if (row.author_id === account.id && row.status === 'approved') titles.add(row.pathway_title);
+    });
+    return Array.from(titles);
+  }, [publishedTutorLessons, account]);
+
   /** Tutors, ordered by "teaches a pathway you are on, and you have seen them teach". */
   const tutorDirectory = useMemo(
     () =>
@@ -1034,6 +1044,7 @@ function Workspace() {
           {activeView === 'tutor' && roles.includes('tutor') && (
             <TutorView
               defaultCreatorName={state.learnerName}
+              verifiedPathways={myVerifiedPathways}
               onOpenLesson={(id) => {
                 handleResumeLesson(id);
                 navigate('lesson');
@@ -1048,6 +1059,7 @@ function Workspace() {
             <AdminView
               state={state}
               shelfLessons={shelfReviewQueue}
+              approvedShelfLessons={publishedTutorLessons}
               onReviewShelfLesson={handleReviewShelfLesson}
               onReviewSubmission={handleReviewSubmission}
               onResolveReport={handleResolveReport}

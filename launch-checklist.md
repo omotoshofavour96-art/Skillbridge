@@ -881,3 +881,37 @@ deleted, not hidden.
 `ERRORS: none` on all three. Proof `16A-strict-mobile.png`.
 
 **Housekeeping:** demo lesson and every `strict-*@skillbridge.test` account deleted — shelf 0 rows, `auth.users` 1.
+
+## Round 40 — a tutor's pathway picker is anchored, and the keeper sees the fit (2026-12-31)
+
+Round 39's scoping is only as good as the pathway a tutor picks, so the picker can no longer wander:
+
+**Tutor Studio**
+- If the tutor has **already had a lesson approved**, the pathway select opens with their own pathways in a group
+  called **"Your pathways — already approved"**, and every other pathway sits in **"Teach a new pathway — goes
+  through review"**. The default selection is a pathway they are already trusted on.
+- Picking anything in the second group raises an amber panel before submit: *"New pathway for you. You have not had a
+  lesson approved on **X** yet, so this one is read closely before it publishes. If it is approved, that pathway stays
+  on your list for next time."*
+- A tutor with **no approved lesson yet** keeps the full list, with the honest line: *"This first lesson is what puts
+  you on a pathway, so pick the one your work actually belongs to."*
+- Verified pathways are derived from `tutor_lessons` rows with `status = 'approved'` for that author — no new table,
+  and no way for a tutor to grant themselves one.
+
+**Admin & Safety → Free lessons waiting to publish**
+- Every pending row now carries a fit badge: **"First lesson on this pathway — check the fit"** (amber) when the
+  tutor has never had a lesson approved there, or **"Already approved on X"** (green) when they have. The keeper
+  reviews exactly the risky case, and nothing else changes colour.
+
+**Verified on the built app** (`qa/.pathwaylock.cjs`, 390×844)
+- New tutor, no history: full list + the first-lesson note. `FIRST-TIME NOTE: true`, `ERRORS: none`.
+- Same tutor after one graphic design lesson was approved: optgroups
+  `["Your pathways — already approved" → Graphic Design & Brand Identity]` and
+  `["Teach a new pathway — goes through review" → 11 pathways]`; default `Graphic Design & Brand Identity`;
+  *"You are approved on Graphic Design & Brand Identity."*
+- Switching to Frontend Web Engineering raises the amber new-pathway panel (`WARNING SHOWN ON NEW PATHWAY: true`).
+- Keeper console on a pending backend lesson from the same tutor: `Free lessons waiting to publish (1)` with the
+  **FIRST LESSON ON THIS PATHWAY — CHECK THE FIT** badge.
+- Proof: `17A-lock-first-lesson.png`, `17C-lock-new-pathway.png`, `17D-lock-picker.png`, `17E-lock-admin-badge.png`.
+
+**Housekeeping:** demo lessons and every `lock-*@skillbridge.test` account deleted — shelf 0 rows, `auth.users` 1.

@@ -14,6 +14,8 @@ interface AdminViewProps {
   state: AppState;
   /** Free lessons on the shared shelf — pending rows are waiting for this decision. */
   shelfLessons?: TutorLessonRow[];
+  /** Approved shelf lessons, used to spot a tutor posting outside their pathways. */
+  approvedShelfLessons?: TutorLessonRow[];
   onReviewShelfLesson?: (
     id: string,
     decision: 'approved' | 'needs_revision',
@@ -35,6 +37,7 @@ interface AdminViewProps {
 export const AdminView: React.FC<AdminViewProps> = ({
   state,
   shelfLessons = [],
+  approvedShelfLessons = [],
   onReviewShelfLesson,
   onReviewSubmission,
   onResolveReport,
@@ -171,7 +174,12 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 until you approve it.
               </p>
             ) : (
-              pendingShelf.map((row) => (
+              pendingShelf.map((row) => {
+                const alreadyOn = approvedShelfLessons
+                  .filter((a) => a.author_id === row.author_id && a.status === 'approved')
+                  .map((a) => a.pathway_title);
+                const firstOnPathway = !alreadyOn.includes(row.pathway_title);
+                return (
                 <div key={row.id} className="p-5 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -180,6 +188,15 @@ export const AdminView: React.FC<AdminViewProps> = ({
                         {row.tutor_name} · {row.pathway_title}
                         {row.module_title ? ` · ${row.module_title}` : ''} · {row.duration_minutes} min
                       </div>
+                      {firstOnPathway ? (
+                        <p className="mt-1 inline-flex rounded-full bg-[#FDF8EB] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-[#4A3A16]">
+                          First lesson on this pathway — check the fit
+                        </p>
+                      ) : (
+                        <p className="mt-1 inline-flex rounded-full bg-[#E7F4ED] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-[#115E38]">
+                          Already approved on {row.pathway_title}
+                        </p>
+                      )}
                     </div>
                     <StatusBadge tone="teal" icon="clock" label="Waiting for review" />
                   </div>
@@ -242,7 +259,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     </div>
                   </div>
                 </div>
-              ))
+                );
+              })
             )}
           </div>
         </section>

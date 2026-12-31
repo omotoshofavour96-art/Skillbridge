@@ -26,6 +26,11 @@ interface TutorViewProps {
   onOpenLesson?: (lessonId: string) => void;
   /** Pre-fill the creator field with the signed-in tutor's own name. */
   defaultCreatorName?: string;
+  /**
+   * Pathways this tutor has already had a lesson approved on. Their picker opens on
+   * those, because a typo here would post a graphic design lesson to mobile students.
+   */
+  verifiedPathways?: string[];
 }
 
 export const TutorView: React.FC<TutorViewProps> = ({
@@ -34,9 +39,15 @@ export const TutorView: React.FC<TutorViewProps> = ({
   onSubmitMentorFeedback,
   onOpenLesson,
   defaultCreatorName,
+  verifiedPathways = [],
 }) => {
   const [title, setTitle] = useState('');
-  const [pathwayTitle, setPathwayTitle] = useState('Graphic Design & Brand Identity');
+  const [pathwayTitle, setPathwayTitle] = useState(
+    verifiedPathways[0] || 'Graphic Design & Brand Identity'
+  );
+  /** Pathways this tutor has not been approved on yet — offered, but flagged. */
+  const newPathways = state.pathways.map((p) => p.title).filter((t) => !verifiedPathways.includes(t));
+  const teachingNewPathway = verifiedPathways.length > 0 && !verifiedPathways.includes(pathwayTitle);
   const [moduleTitle, setModuleTitle] = useState('Module 3 · Typography');
   const [creatorName, setCreatorName] = useState(defaultCreatorName || 'Your name');
   const [platform, setPlatform] = useState('Original SkillBridge Lesson');
@@ -149,9 +160,24 @@ export const TutorView: React.FC<TutorViewProps> = ({
                   onChange={(e) => setPathwayTitle(e.target.value)}
                   className="w-full rounded-xl border border-[#DFE5EE] bg-white px-3 py-2.5 text-[13px]"
                 >
-                  {state.pathways.map((p) => (
-                    <option key={p.id}>{p.title}</option>
-                  ))}
+                  {verifiedPathways.length > 0 ? (
+                    <>
+                      <optgroup label="Your pathways — already approved">
+                        {verifiedPathways.map((title) => (
+                          <option key={title}>{title}</option>
+                        ))}
+                      </optgroup>
+                      {newPathways.length > 0 ? (
+                        <optgroup label="Teach a new pathway — goes through review">
+                          {newPathways.map((title) => (
+                            <option key={title}>{title}</option>
+                          ))}
+                        </optgroup>
+                      ) : null}
+                    </>
+                  ) : (
+                    state.pathways.map((p) => <option key={p.id}>{p.title}</option>)
+                  )}
                 </select>
               </div>
               <div>
@@ -165,10 +191,29 @@ export const TutorView: React.FC<TutorViewProps> = ({
               </div>
             </div>
 
-            <p className="rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] px-3 py-2 text-[11.5px] leading-relaxed text-[#33445C]">
-              Only learners on <strong>{pathwayTitle}</strong> will see this lesson, and only they will find you on
-              Tutor sessions for it. Post under more than one pathway if you teach more than one.
-            </p>
+            {verifiedPathways.length > 0 ? (
+              <p className="text-[11.5px] leading-relaxed text-[#5F7087]">
+                You are approved on{' '}
+                <strong className="text-[#172B4D]">{verifiedPathways.join(', ')}</strong>. Post under more than one
+                pathway if you teach more than one.
+              </p>
+            ) : null}
+
+            {teachingNewPathway ? (
+              <p className="rounded-xl border border-[#F3E0B5] bg-[#FDF8EB] px-3 py-2 text-[11.5px] leading-relaxed text-[#4A3A16]">
+                <strong>New pathway for you.</strong> You have not had a lesson approved on{' '}
+                <strong>{pathwayTitle}</strong> yet, so this one is read closely before it publishes. If it is
+                approved, that pathway stays on your list for next time.
+              </p>
+            ) : (
+              <p className="rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] px-3 py-2 text-[11.5px] leading-relaxed text-[#33445C]">
+                Only learners on <strong>{pathwayTitle}</strong> will see this lesson, and only they will find you on
+                Tutor sessions for it.
+                {verifiedPathways.length === 0
+                  ? ' This first lesson is what puts you on a pathway, so pick the one your work actually belongs to.'
+                  : ''}
+              </p>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
