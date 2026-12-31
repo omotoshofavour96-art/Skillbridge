@@ -46,6 +46,7 @@ export const PathwayDetailView: React.FC<PathwayDetailViewProps> = ({
      this is purely navigation, and nothing is marked done unless they do it. */
   const [jumpTo, setJumpTo] = useState('');
   const lessonById = new Map(lessons.map((l) => [l.id, l]));
+  const shortModuleTitle = (title: string) => title.replace(/^Module\s+\d+\s*[·:-]\s*/i, '');
   const moduleEntries = pathway.modules
     .map((mod, index) => ({ mod, index }))
     .filter(({ mod }) => mod.lessonIds.some((id) => lessonById.has(id)));
@@ -55,7 +56,7 @@ export const PathwayDetailView: React.FC<PathwayDetailViewProps> = ({
     const id = entry.mod.lessonIds.find((lid) => lessonById.has(lid));
     if (!id) return null;
     const lesson = lessonById.get(id)!;
-    return { lesson, id, label: `Module ${entry.index + 1}`, title: entry.mod.title };
+    return { lesson, id, label: `Module ${entry.index + 1}`, title: shortModuleTitle(entry.mod.title) };
   };
 
   const moduleCount = moduleEntries.length;
@@ -208,7 +209,7 @@ export const PathwayDetailView: React.FC<PathwayDetailViewProps> = ({
               >
                 <option value="">Choose a module or lesson…</option>
                 {pathway.modules.map((mod, i) => (
-                  <optgroup key={mod.id} label={`Module ${i + 1} · ${mod.title}`}>
+                  <optgroup key={mod.id} label={`Module ${i + 1} · ${shortModuleTitle(mod.title)}`}>
                     {mod.lessonIds.map((id, j) => {
                       const l = lessonById.get(id);
                       if (!l) return null;
@@ -229,7 +230,7 @@ export const PathwayDetailView: React.FC<PathwayDetailViewProps> = ({
                   <strong className="font-bold text-[#172B4D]">
                     {jumpLesson.isExam ? 'the final assessment' : jumpLesson.title}
                   </strong>
-                  {jumpModule ? ` — Module ${jumpModule.index + 1} · ${jumpModule.mod.title}` : ''} ·{' '}
+                  {jumpModule ? ` — Module ${jumpModule.index + 1} · ${shortModuleTitle(jumpModule.mod.title)}` : ''} ·{' '}
                   {jumpLesson.durationMinutes} min · {jumpLesson.format}
                 </p>
               ) : (

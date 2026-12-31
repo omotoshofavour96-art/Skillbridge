@@ -632,3 +632,30 @@ The owner asked the right question: if the money lands in the mentor's own accou
 - My earlier "don't clobber typing" guard also blocked the saved payout from ever loading into the form. Replaced with an explicit `touched` flag.
 
 **What this does not do** — and needs the owner's decision: it does not give a refund. A mentor can still take one payment and vanish; what they cannot do is hide their real name behind somebody else's account, keep a live account nobody reviewed, or avoid a no-show count that suspends the seat. True protection means holding the money until the session is delivered, which needs a Paystack account and the owner's business details (escrow/split payments).
+
+## Round 26 — Mobile App Development rebuilt as a full course (2026-12-30)
+
+Mobile was the weakest course on the site: 16 lessons, 6 modules, and **10 of the 16 lessons had no video at all** — they were placeholders labelled "Studio walkthrough". It is now a real course.
+
+**31 lessons, 8 modules, 120 hours, 22 weeks — 30 of 31 lessons carry a verified official video** (the 31st is the capstone studio, which is a submission, not a lecture). Every video ID was confirmed through `youtube.com/oembed` and re-checked for embeddability (`html` present in the oEmbed response) before it was written into the data.
+
+| Module | Lessons | What it covers |
+| --- | --- | --- |
+| 1 · Foundations | 4 | what the phone actually installs, choosing a stack, Expo on a real device, the battery/data budget |
+| 2 · Screens & Layout | 4 | components and JSX, flexbox, FlatList at scale, keyboard and inputs |
+| 3 · Navigation & State | 5 | Expo Router, stacks/tabs/params, state without ceremony, fetch with real error handling, forms |
+| 4 · Data, Offline & Media | 4 | AsyncStorage honestly, SQLite and local-first sync, weak-network patterns, image cost |
+| 5 · Device & Notifications | 3 | permissions, camera and pickers, push end to end |
+| 6 · Quality | 3 | profiling re-renders, testing screens, accessibility |
+| 7 · Release Engineering | 4 | environments and secrets, Android signing and Play Console, the iPhone path, data safety form |
+| 8 · Career & Capstone | 4 | junior→senior roadmap, a CRUD app you can show, the interview loop with honest naira figures, the shipped capstone |
+
+**Sources are official first:** Expo's own channel (setup, keyboard, SQLite, image picker, environments, both production builds), Android Developers (battery vitals, data safety), Supabase (push notifications), Codevolution, Net Ninja, Programming with Mosh, Fireship, Dave Gray, React Native School, Infinite Red, notJust.dev. Every lesson states the creator, links the original upload, and says views and earnings stay with the creator — nothing is re-hosted.
+
+**Each lesson also has:** a one-sentence promise, three takeaways, four paragraphs of plain notes (`readingBody`), a "think of it like this" line written for a Nigerian reader (market stall, bike rider, generator), two caption cues in English/Spanish/French/Yoruba, and a two-question quiz that feeds the revision links.
+
+**Verified** (`qa/round26-mobile.cjs`, all green): the pathway opens with 8 modules and 22 wks · 120h; all eight module headings render; the capstone is listed; the placement picker opens *Laying Out Screens with Flexbox* as "Lesson 6 of 31"; the lesson plays in-app in a YouTube iframe; short notes and the relate line render; the Quick Challenge tab shows the real question and marks an answer correct. No console errors. `npx tsc --noEmit` clean, `npm run build` ✓ (1,822.02 kB / 516.44 kB gzip).
+
+**Fixed while building:** the placement panel printed "Module 4: Module 4 · Data, Offline & Media" because module titles already begin with their own number. The panel now strips that prefix before composing the label — this affected every pathway, not just Mobile.
+
+**Housekeeping — open item:** two throw-away QA accounts (`mobqa-…`, `placement-…` at `@skillbridge.test`) were created by this round's tests and **could not be purged**, because the Supabase connector in this session now only sees the `subnova` and `Agritel` projects — access to `dfjgmzoghykwlwandiie` returned 403. They hold no real data and cannot see anyone else's. Purge them with `node qa/purge-qa.cjs <email> <email>` or once project access is restored: `delete from auth.users where email like '%@skillbridge.test';`.
