@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Loader2, X } from 'lucide-react';
 import {
   AppState,
@@ -14,6 +14,7 @@ import {
   ViewId,
 } from './types';
 import { INITIAL_STATE, LESSONS, MEDIA } from './data/seedData';
+import { tutorLessonsFrom } from './data/community';
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import { RecoveryScreen } from './components/auth/RecoveryScreen';
 import { Account, AccountPreferences } from './auth/types';
@@ -149,7 +150,8 @@ function Workspace() {
     } catch {
       stored = null;
     }
-    if (stored && LESSONS.some((l) => l.id === stored)) return stored;
+    if (stored && [...LESSONS, ...tutorLessonsFrom(state.tutorSubmissions, state.pathways)].some((l) => l.id === stored))
+      return stored;
     const primary = state.pathways.find((p) => p.enrolled) ?? state.pathways[0];
     const first =
       primary?.lastLessonId ?? primary?.modules.flatMap((m) => m.lessonIds).find(Boolean) ?? LESSONS[0]?.id;
@@ -318,7 +320,14 @@ function Workspace() {
 
   // Derived helpers
   const activePathway = state.pathways.find((p) => p.id === selectedPathwayId) || state.pathways[0];
-  const activeLesson = LESSONS.find((l) => l.id === selectedLessonId) || LESSONS[0];
+  // Approved tutor lessons become real, playable lessons credited to their author.
+  const communityLessons = useMemo(
+    () => tutorLessonsFrom(state.tutorSubmissions, state.pathways),
+    [state.tutorSubmissions, state.pathways]
+  );
+  const allLessons = useMemo(() => [...LESSONS, ...communityLessons], [communityLessons]);
+
+  const activeLesson = allLessons.find((l) => l.id === selectedLessonId) || allLessons[0];
 
   const openPendingCount = state.tutorSubmissions.filter((s) => s.status === 'pending').length;
   const openReportsCount = state.reports.filter((r) => r.status === 'open').length;
@@ -347,7 +356,7 @@ function Workspace() {
   };
 
   const handleResumeLesson = (lessonId: string) => {
-    const l = LESSONS.find((item) => item.id === lessonId);
+    const l = allLessons.find((item) => item.id === lessonId);
     if (l) setSelectedPathwayId(l.pathwayId);
     setSelectedLessonId(lessonId);
     try {
@@ -769,7 +778,7 @@ function Workspace() {
           {activeView === 'dashboard' && (
             <DashboardView
               state={state}
-              lessons={LESSONS}
+              lessons={allLessons}
               onResumeLesson={handleResumeLesson}
               onOpenPathway={handleOpenPathway}
               onNavigate={navigate}
@@ -786,6 +795,11 @@ function Workspace() {
               state={state}
               onOpenPathway={handleOpenPathway}
               onToggleEnroll={handleToggleEnroll}
+              tutorLessons={communityLessons}
+              onOpenLesson={(id) => {
+                handleResumeLesson(id);
+                navigate('lesson');
+              }}
             />
           )}
 
@@ -793,7 +807,7 @@ function Workspace() {
             <PathwayDetailView
               pathway={activePathway}
               state={state}
-              lessons={LESSONS}
+              lessons={allLessons}
               onBack={() => navigate('catalogue')}
               onStartLesson={handleResumeLesson}
               onOpenPortfolio={() => navigate('portfolio')}
@@ -804,7 +818,7 @@ function Workspace() {
           {activeView === 'lesson' && (
             <LessonPlayerView
               lesson={activeLesson}
-              allLessons={LESSONS}
+              allLessons={allLessons}
               state={state}
               role={role}
               onSelectLesson={handleResumeLesson}
@@ -870,7 +884,7 @@ function Workspace() {
           {activeView === 'portfolio' && (
             <PortfolioView
               state={state}
-              lessons={LESSONS}
+              lessons={allLessons}
               onApproveProject={handleApproveProject}
               onSetVisibility={(vis) => {
                 setState((prev) => ({ ...prev, portfolioVisibility: vis }));
@@ -894,6 +908,11 @@ function Workspace() {
 
           {activeView === 'tutor' && roles.includes('tutor') && (
             <TutorView
+              defaultCreatorName={state.learnerName}
+              onOpenLesson={(id) => {
+                handleResumeLesson(id);
+                navigate('lesson');
+              }}
               state={state}
               onSubmitLesson={handleSubmitTutorLesson}
               onSubmitMentorFeedback={handleMentorFeedback}
@@ -954,7 +973,7 @@ function Workspace() {
       {searchOpen && (
         <SearchModal
           pathways={state.pathways}
-          lessons={LESSONS}
+          lessons={allLessons}
           onClose={() => setSearchOpen(false)}
           onSelectPathway={handleOpenPathway}
           onSelectLesson={handleResumeLesson}

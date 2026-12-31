@@ -18,6 +18,7 @@ import {
   WifiOff,
   Clock,
   Info,
+  Sparkles,
 } from 'lucide-react';
 import {
   AppState,
@@ -422,6 +423,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                   <h2 className="text-[22px] sm:text-[25px] font-bold tracking-[-0.02em] text-[#172B4D]">
                     {lesson.examTitle || lesson.title}
                   </h2>
+                  {lesson.id.startsWith('tu-') && (
+                    <div className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-[#B9DFCA] bg-[#E7F4ED] px-2.5 py-1 text-[11.5px] font-semibold text-[#115E38]">
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      Free community lesson posted by {lesson.creator.name} · reviewed by an administrator
+                    </div>
+                  )}
                   <p className="text-[14px] text-[#475870] leading-relaxed max-w-2xl">
                     {lesson.summary}
                   </p>
@@ -539,13 +546,17 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
           <div className="flex items-center gap-2 border-b border-[#DFE5EE] overflow-x-auto">
             {([
               { id: 'lesson', label: 'Lesson & Notes', icon: BookOpen },
-              {
-                id: 'quiz',
-                label: lesson.isExam
-                  ? `Final Exam (${lesson.quiz.length}Q)`
-                  : `Quick Challenge (${lesson.quiz.length}Q)`,
-                icon: ClipboardCheck,
-              },
+              ...(lesson.quiz.length > 0
+                ? [
+                    {
+                      id: 'quiz' as const,
+                      label: lesson.isExam
+                        ? `Final Exam (${lesson.quiz.length}Q)`
+                        : `Quick Challenge (${lesson.quiz.length}Q)`,
+                      icon: ClipboardCheck,
+                    },
+                  ]
+                : []),
               { id: 'project', label: 'Practical Task', icon: FolderKanban },
             ] as const).map((t) => {
               const Icon = t.icon;
@@ -940,7 +951,22 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
               </div>
             </div>
 
-            <ul className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+            {lesson.transcript.length === 0 && (
+              <ul className="space-y-2 text-[12.5px] leading-relaxed text-[#475870]">
+                <li className="rounded-lg border border-[#EDF1F6] bg-[#FAFBFD] px-3 py-2">
+                  1. Watch the video above end to end — it plays the tutor&apos;s own upload.
+                </li>
+                <li className="rounded-lg border border-[#EDF1F6] bg-[#FAFBFD] px-3 py-2">
+                  2. Read the notes in the Lesson &amp; Notes tab and note one thing you will change this week.
+                </li>
+                <li className="rounded-lg border border-[#EDF1F6] bg-[#FAFBFD] px-3 py-2">
+                  3. Press <span className="font-semibold text-[#172B4D]">Mark complete</span>. Community lessons carry no
+                  quiz — the tutor&apos;s video and notes are the whole lesson.
+                </li>
+              </ul>
+            )}
+
+            <ul className={`space-y-2 max-h-[340px] overflow-y-auto pr-1 ${lesson.transcript.length === 0 ? 'hidden' : ''}`}>
               {lesson.transcript.map((cue) => {
                 const isActive = !lesson.video && activeCue?.id === cue.id;
                 return (

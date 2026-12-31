@@ -22,17 +22,23 @@ interface TutorViewProps {
       scores: { hierarchy: number; contrast: number; craft: number };
     }
   ) => void;
+  /** Open a published tutor lesson the way a learner would see it. */
+  onOpenLesson?: (lessonId: string) => void;
+  /** Pre-fill the creator field with the signed-in tutor's own name. */
+  defaultCreatorName?: string;
 }
 
 export const TutorView: React.FC<TutorViewProps> = ({
   state,
   onSubmitLesson,
   onSubmitMentorFeedback,
+  onOpenLesson,
+  defaultCreatorName,
 }) => {
   const [title, setTitle] = useState('');
   const [pathwayTitle, setPathwayTitle] = useState('Graphic Design & Brand Identity');
   const [moduleTitle, setModuleTitle] = useState('Module 3 · Typography');
-  const [creatorName, setCreatorName] = useState('Hannah Lindström');
+  const [creatorName, setCreatorName] = useState(defaultCreatorName || 'Your name');
   const [platform, setPlatform] = useState('Original SkillBridge Lesson');
   const [sourceUrl, setSourceUrl] = useState('');
   const [durationMinutes, setDurationMinutes] = useState(15);
@@ -458,7 +464,18 @@ export const TutorView: React.FC<TutorViewProps> = ({
                   </td>
                   <td className="px-6 py-4">
                     {sub.status === 'approved' && (
-                      <StatusBadge tone="success" icon="check" label="Approved" />
+                      <div className="space-y-1.5">
+                        <StatusBadge tone="success" icon="check" label="Published · free for learners" />
+                        {onOpenLesson && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenLesson(`tu-${sub.id}`)}
+                            className="block rounded-lg border border-[#173B70] px-2.5 py-1 text-[11.5px] font-semibold text-[#173B70] hover:bg-[#EBF1F8]"
+                          >
+                            Open as a learner
+                          </button>
+                        )}
+                      </div>
                     )}
                     {sub.status === 'pending' && (
                       <StatusBadge tone="teal" icon="clock" label="Pending review" />

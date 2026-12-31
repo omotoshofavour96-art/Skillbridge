@@ -7,19 +7,24 @@ import {
   Compass,
   Info,
 } from 'lucide-react';
-import { AppState, Difficulty } from '../../types';
+import { AppState, Difficulty, Lesson } from '../../types';
 import { StatusBadge } from '../StatusBadge';
 
 interface CatalogueViewProps {
   state: AppState;
   onOpenPathway: (pathwayId: string) => void;
   onToggleEnroll: (pathwayId: string) => void;
+  /** Approved lessons posted by tutors — free for every learner. */
+  tutorLessons?: Lesson[];
+  onOpenLesson?: (lessonId: string) => void;
 }
 
 export const CatalogueView: React.FC<CatalogueViewProps> = ({
   state,
   onOpenPathway,
   onToggleEnroll,
+  tutorLessons = [],
+  onOpenLesson,
 }) => {
   const [query, setQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState<'All' | Difficulty>('All');
@@ -103,6 +108,51 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
           SkillBridge curates permitted embeds and official links from multiple creators—not a single video site. Every lesson credits its author clearly; external views or creator earnings depend on each platform and its rules.
         </p>
       </div>
+
+      {tutorLessons.length > 0 && (
+        <section className="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h3 className="text-[17px] font-bold text-[#172B4D]">Free lessons from tutors</h3>
+              <p className="mt-0.5 text-[12.5px] text-[#475870] max-w-2xl">
+                Posted by tutors, reviewed by an administrator, free for everyone. Each one plays in-app and can be
+                marked complete like any other lesson.
+              </p>
+            </div>
+            <StatusBadge tone="success" icon="check" label={`${tutorLessons.length} published`} />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {tutorLessons.map((l) => (
+              <article key={l.id} className="rounded-2xl border border-[#DFE5EE] bg-white overflow-hidden flex flex-col">
+                {!state.lowBandwidthMode && (
+                  <img src={l.thumbnail} alt="" className="h-36 w-full object-cover" loading="lazy" />
+                )}
+                <div className="p-4 flex flex-col gap-2 grow">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-[#087F8C]">
+                    {state.pathways.find((pw) => pw.id === l.pathwayId)?.title ?? 'SkillBridge'}
+                  </div>
+                  <h4 className="text-[14.5px] font-bold text-[#172B4D] leading-snug">{l.title}</h4>
+                  <p className="text-[12.5px] text-[#475870] leading-relaxed line-clamp-3">{l.summary}</p>
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+                    <span className="text-[11.5px] text-[#5F7087]">
+                      {l.creator.name} · {l.durationMinutes} min
+                    </span>
+                    {onOpenLesson && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenLesson(l.id)}
+                        className="rounded-lg bg-[#173B70] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-[#112C56]"
+                      >
+                        Open lesson
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Catalogue Grid */}
       {filtered.length === 0 ? (
