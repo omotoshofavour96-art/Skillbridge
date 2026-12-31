@@ -686,3 +686,32 @@ Animation was the worst course on the site by the owner's own standard: **15 les
 **Course count now:** Animation 31 · Mobile 31 · Cybersecurity 103 · Frontend 28 · AI Automation 26 · Product & UX 26 · Backend 25 · Graphic Design 25 · Data Analysis 23 · Data Storytelling 20 · E-book 15 · Video Editing 15 = **368 lessons** across 12 pathways.
 
 **Still thin (next candidates):** E-book Publishing (15 lessons, 9 without video) and Video Editing (15 lessons, all with video but shallow). The Supabase connector is still returning 403 for `dfjgmzoghykwlwandiie`, so QA accounts from rounds 26-27 (`mobqa-…`, `placement-…`, `aniqa-…` @skillbridge.test) remain and must be purged with `node qa/purge-qa.cjs <email>…` once the email is known or project access returns.
+
+## Round 28 — E-book Writing & Publishing rebuilt as a full course (2026-12-30)
+
+The last thin course: **15 lessons, 6 modules, and 9 of those 15 had no video**. Now it is a complete publishing pipeline.
+
+**31 lessons, 8 modules, 90 hours, 16 weeks — 30 of 31 lessons carry a verified official video** (the 31st is the capstone studio). Every ID was confirmed through `youtube.com/oembed` and re-checked as embeddable before being written into the data.
+
+| Module | Lessons | What it covers |
+| --- | --- | --- |
+| 1 · Idea & Market | 4 | how e-books make money, choosing a finishable topic, titles and subtitles, validating demand |
+| 2 · Structure | 4 | outlining non-fiction, story structure, chapter plans, sprints that finish a draft |
+| 3 · Writing Craft | 4 | openings and hooks, clean prose, sentences that flow, writing for skimmers on phones |
+| 4 · Editing | 4 | editing in passes, developmental editing, the four kinds of edit, beta readers |
+| 5 · Production | 4 | EPUB formatting, covers at thumbnail size, front/back matter, keywords and categories |
+| 6 · Publishing | 4 | Amazon KDP step by step, royalties and KDP Select, going wide, print on demand |
+| 7 · Selling & Money | 4 | direct sales (Gumroad/Selar/Paystack), pricing and launch windows, email list, no-budget marketing |
+| 8 · Rights & Capstone | 3 | ISBNs, copyright and licensing, the seven mistakes, then a published short book |
+
+**Sources:** Reedsy, Kindlepreneur, Book Launchers, Mandi Lynn, Bookfox, Abbie Emmons, Jill Bearup (real royalty numbers), Natalia Leigh, The Plottery, David Webb, selfpublishingcom, Brian Jackson, plus creators who explain the money honestly. Every lesson names the creator, links the original and states that views and earnings stay with the creator.
+
+**Nigeria-specific and honest throughout:** naira royalties arithmetic, Selar/Paystack for local sales, the KDP tax interview and 30% withholding risk, why a straight naira-dollar conversion is a bad price, and print editions for church/corporate bulk buyers.
+
+**Verified** (`qa/round28-ebook.cjs`, all green): pathway opens with 8 modules and 16 wks · 90h; all eight module headings render; capstone listed; placement picker opens *Prose That Gets Out of the Way* as "Lesson 10 of 31"; the video plays in-app; notes and the analogy render; the Quick Challenge shows the real question and marks an answer correct. All 30 video IDs re-checked as embeddable. `npx tsc --noEmit` clean, `npm run build` ✓ (1,987.69 kB / 568.31 kB gzip).
+
+**Course count now:** Mobile 31 · Animation 31 · E-book 31 · Cybersecurity 103 · Frontend 28 · AI Automation 26 · Product & UX 26 · Backend 25 · Graphic Design 25 · Data Analysis 23 · Data Storytelling 20 · Video Editing 15 = **384 lessons** across 12 pathways.
+
+**Database housekeeping:** the Supabase connector was reconnected this round, and the QA accounts left by rounds 26-27 were purged (`delete from auth.users where email like '%@skillbridge.test'`). Verified after: 1 user (the owner), 1 profile, 0 mentorship requests, 0 ratings, 0 seated mentors. The round-28 QA account was purged through the app's own delete-account path.
+
+**Only Video Editing (15 lessons) remains below the standard** — it has video on every lesson but shallow content.

@@ -10,7 +10,10 @@ const ALLOW = [
   'theo - t3.gg','kevin powell','dev ed','codedamn','hackernoon','engineer man','ben awad',
   'alan becker','blender','blender guru','adobe','school of motion','ben marriott','jake in motion',
   'eyedesyn','motion design school','gfx mentor','mobox graphics','video copilot','lottiefiles',
-  'polyfjord','grant abbitt','cg cookie','surfaced studio','andrew price','derek elliott','corridor crew'
+  'polyfjord','grant abbitt','cg cookie','surfaced studio','andrew price','derek elliott','corridor crew',
+  'brandon sanderson','reedsy','kindlepreneur','self publishing','dave chesson','grahl','writers digest',
+  'the creative penn','kindle direct publishing','amazon kdp','joe bunting','ali abdaal','abba','studypie',
+  'gumroad','paystack','draft2digital','book launchers','mandi lynn','sara cannon','journey to billions'
 ];
 
 const decode = (s) => s.replace(/\\u0026/g, '&').replace(/\\"/g, '"').replace(/\s+/g, ' ').trim();
