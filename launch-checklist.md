@@ -851,3 +851,33 @@ for the tutor offering sessions.
 
 **Housekeeping:** the demo lesson and all `scope-*@skillbridge.test` accounts were deleted — shelf 0 rows,
 `auth.users` back to 1. The owner's account still holds `learner + admin`.
+
+## Round 39 — tutor sessions are same-pathway only (2026-12-31)
+
+The owner's follow-up: if the *lesson* is pathway-scoped, the *session* must be too. Nobody should be able to book
+a tutor who does not teach what they are studying. The "show tutors from other pathways" escape hatch is gone —
+deleted, not hidden.
+
+**What changed**
+- `MentorshipView` keeps only two lists, both filtered to the learner's joined pathways: **From the lessons you can
+  watch** and **Bookable on your pathway**. Tutors outside those pathways are not rendered anywhere on the page.
+- **The request form does not exist when there is no tutor to book** — replaced by a plain panel: *"Join a pathway
+  first"* (nothing joined) or *"No tutor teaches your pathways yet"* with the honest promise that every lesson stays
+  free meanwhile.
+- **The default pick is the tutor you have watched.** The selection falls to `bookableIds[0]`, which is the lesson
+  tutor, so the form reads *"3 · Tell Amina Bello what you need"* rather than an unrelated roster name. A learner's
+  own tap is never overridden afterwards.
+- **A defensive guard on submit**: if the selected tutor is not in the bookable set, the request refuses with
+  *"Pick a tutor who teaches a pathway you are on."* — so a stale id in state can never create a booking.
+- Empty-state copy explains the rule instead of hiding it: *"A tutor is never offered outside the pathway they teach."*
+
+**Verified with three real accounts on the built app** (`qa/.strictscope.cjs`, 390×844)
+| learner joined | lesson tutor visible | roster visible | show-others switch | request form | form targets |
+|---|---|---|---|---|---|
+| Mobile App Development | **no** | Lucas Ferreira only | **gone** | present | Lucas Ferreira |
+| Graphic Design & Brand Identity | **yes** (Amina Bello) | yes, design tutors | **gone** | present | Amina Bello |
+| nothing | no | no | **gone** | **absent** | — (empty state shown) |
+
+`ERRORS: none` on all three. Proof `16A-strict-mobile.png`.
+
+**Housekeeping:** demo lesson and every `strict-*@skillbridge.test` account deleted — shelf 0 rows, `auth.users` 1.

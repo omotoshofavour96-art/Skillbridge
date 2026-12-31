@@ -478,19 +478,44 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
   const emptyDirectory = useMemo(() => buildTutorDirectory({ published: [] }), []);
   const fromLessons = directory?.fromLessons ?? [];
   const rosterOnly = directory?.rosterOnly ?? emptyDirectory.rosterOnly;
-  const selectedTutor: DirectoryTutor | undefined = directory?.all.find((t) => t.id === mentorId);
 
-  /** Tutors who teach a pathway this learner is on come first; the rest stay one tap away. */
-  const myLessonTutors = fromLessons.filter((t) => t.matchesYou);
-  const otherLessonTutors = fromLessons.filter((t) => !t.matchesYou);
-  const myRosterTutors = rosterOnly.filter((t) => t.matchesYou);
-  const otherRosterTutors = rosterOnly.filter((t) => !t.matchesYou);
-  const otherTutors = [...otherLessonTutors, ...otherRosterTutors];
-  const [showOtherTutors, setShowOtherTutors] = useState(false);
-  const pathwayScope = useMemo(() => {
-    const titles = state.pathways.filter((p) => p.enrolled).map((p) => p.title);
-    return titles.length > 0 ? titles : [];
-  }, [state.pathways]);
+  /** The pathways this learner has joined — the only ones a tutor may be booked for. */
+  const pathwayScope = useMemo(
+    () => state.pathways.filter((p) => p.enrolled).map((p) => p.title),
+    [state.pathways]
+  );
+
+  /**
+   * Strict scoping: a tutor is only offered when they teach a pathway this learner
+   * is on. Nobody outside those pathways is listed, and nobody can be booked by
+   * asking nicely — there is no "show everyone" switch any more.
+   */
+  const samePathway = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  const onMyPathways = (t: DirectoryTutor) =>
+    pathwayScope.some((mine) => t.pathwayTitles.some((theirs) => samePathway(mine, theirs)));
+
+  const myLessonTutors = pathwayScope.length ? fromLessons.filter(onMyPathways) : [];
+  const myRosterTutors = pathwayScope.length ? rosterOnly.filter(onMyPathways) : [];
+  const bookableTutors = useMemo(
+    () => [...myLessonTutors, ...myRosterTutors],
+    [myLessonTutors, myRosterTutors]
+  );
+  const bookableIds = bookableTutors.map((t) => t.id);
+
+  // Selection rules: by default the tutor from the lesson you can watch is picked,
+  // because that is the person you have already seen teach. A learner's own choice
+  // is never taken away from them, and an out-of-pathway id can never survive.
+  const [selectionTouched, setSelectionTouched] = useState(false);
+  useEffect(() => {
+    if (bookableIds.length === 0) return;
+    if (!selectionTouched || !bookableIds.includes(mentorId)) {
+      setMentorId(bookableIds[0]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookableIds.join('|'), selectionTouched]);
+
+  const selectedTutor: DirectoryTutor | undefined = bookableTutors.find((t) => t.id === mentorId);
+
   const [goal, setGoal] = useState('');
   const [preferred, setPreferred] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -564,6 +589,10 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!account) return;
+    if (!selectedTutor || !bookableIds.includes(selectedTutor.id)) {
+      setFormError('Pick a tutor who teaches a pathway you are on.');
+      return;
+    }
     setSubmitting(true);
     setFormError(null);
     try {
@@ -604,7 +633,10 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
       >
         <button
           type="button"
-          onClick={() => setMentorId(t.id)}
+          onClick={() => {
+            setMentorId(t.id);
+            setSelectionTouched(true);
+          }}
           aria-pressed={selected}
           className="flex w-full gap-3 text-left"
         >
@@ -788,13 +820,13 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
         </div>
       </section>
 
-      {/* Tutors — scoped to the pathways this learner is actually on */}
+      {/* Tutors — only the people who teach a pathway this learner is on */}
       <section>
         <h2 className="text-[16px] font-bold text-[#172B4D]">2 · Choose your tutor</h2>
         <p className="mt-1 text-[12.5px] text-[#5F7087]">
           {pathwayScope.length > 0
-            ? `Showing tutors who teach ${pathwayScope.slice(0, 2).join(' or ')}${pathwayScope.length > 2 ? ` and ${pathwayScope.length - 2} more` : ''} — the pathways you are on.`
-            : 'You have not started a pathway yet, so every tutor is shown. Pick a pathway and this list narrows to it.'}
+            ? `Only tutors who teach ${pathwayScope.slice(0, 2).join(' or ')}${pathwayScope.length > 2 ? ` and ${pathwayScope.length - 2} more` : ''} appear here — the pathways you are on. A tutor is never offered outside the pathway they teach.`
+            : 'Join a pathway and the tutors who teach it appear here. Nothing is offered outside your own pathways.'}
         </p>
 
         {myLessonTutors.length > 0 ? (
@@ -819,39 +851,24 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
           </>
         ) : null}
 
-        {myLessonTutors.length === 0 && myRosterTutors.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-3 text-[12.5px] leading-relaxed text-[#33445C]">
-            Nobody teaches your pathways yet. You can still look at the tutors from other pathways below — a tutor
-            only appears for the pathway they actually teach, so this list grows as tutors publish.
-          </p>
-        ) : null}
-
-        {otherTutors.length > 0 ? (
-          <div className="mt-5">
-            <button
-              type="button"
-              onClick={() => setShowOtherTutors((v) => !v)}
-              aria-expanded={showOtherTutors}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE5EE] bg-white px-3 py-2 text-[12px] font-bold text-[#475870] hover:bg-[#F5F7FA]"
-            >
-              {showOtherTutors ? 'Hide' : 'Show'} tutors from other pathways ({otherTutors.length})
-            </button>
-            {showOtherTutors ? (
-              <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {otherTutors.map(renderTutor)}
-              </div>
-            ) : (
-              <p className="mt-2 text-[11.5px] text-[#5F7087]">
-                A tutor is only offered for the pathway they teach, so these sit out of the way.
-              </p>
-            )}
+        {bookableTutors.length === 0 ? (
+          <div className="mt-3 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-4">
+            <p className="text-[13px] font-bold text-[#173B70]">
+              {pathwayScope.length > 0 ? 'No tutor teaches your pathways yet' : 'Join a pathway first'}
+            </p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-[#33445C]">
+              {pathwayScope.length > 0
+                ? 'You are the first here. As soon as a tutor publishes a free lesson on your pathway, they appear on this page and you can ask them for one-to-one time. Every lesson stays free in the meantime — nothing about your learning is waiting on this.'
+                : 'Tutor sessions are attached to a pathway, because the whole point is a tutor who knows the work you are doing. Open Pathways, join the one you want, and come back — the tutors who teach it will be here.'}
+            </p>
           </div>
         ) : null}
       </section>
 
-      {/* Request form */}
+      {/* Request form — only exists when there is a tutor on this learner's pathway */}
+      {bookableTutors.length > 0 ? (
       <section className="rounded-2xl border border-[#DFE6EF] bg-white p-6">
-        <h2 className="text-[16px] font-bold text-[#172B4D]">3 · Tell {selectedTutor?.name ?? MENTOR_BY_ID[mentorId]?.name ?? 'your tutor'} what you need</h2>
+        <h2 className="text-[16px] font-bold text-[#172B4D]">3 · Tell {selectedTutor?.name ?? 'your tutor'} what you need</h2>
         <p className="mt-1 text-[12.5px] text-[#5F7087]">
           {pack ? `${pack.title} · ${pack.priceLabel} · ${pack.duration}` : 'Choose a package above.'}
         </p>
@@ -928,6 +945,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
           ) : null}
         </form>
       </section>
+      ) : null}
 
       {/* Honest risk note: the money goes to a person, not to us */}
       <section className="rounded-2xl border border-[#F0D38C] bg-[#FEF9EC] p-5">
