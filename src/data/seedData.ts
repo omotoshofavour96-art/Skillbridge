@@ -16911,6 +16911,7 @@ export const INITIAL_STATE: AppState = {
   watchSeconds: {},
   // (watchSeconds grows as lessons are actually played — never seeded)
   bookmarkedLessonIds: ['gd-301'],
+  lessonChecks: {},
   quizAttempts: {
     'gd-101': {
       lessonId: 'gd-101',

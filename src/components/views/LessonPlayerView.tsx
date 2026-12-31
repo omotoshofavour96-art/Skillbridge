@@ -37,6 +37,7 @@ import { clock, watchThresholdSeconds, WATCH_SHARE } from '../../utils/watch';
 import { lessonAccess, orderedPathwayLessons } from '../../utils/scope';
 import { useWatchProgress } from '../../hooks/useWatchProgress';
 import { fileToDataUri } from '../../utils/image';
+import { buildRecallCheck, RecallQuestion } from '../../utils/recallCheck';
 
 interface LessonPlayerViewProps {
   lesson: Lesson;
@@ -57,6 +58,8 @@ interface LessonPlayerViewProps {
   watchedSeconds?: number;
   /** Bank newly watched seconds — the app keeps the highest value it sees. */
   onWatchProgress?: (lessonId: string, seconds: number) => void;
+  /** The two-question recall check was answered correctly. */
+  onLessonCheckPassed?: (lessonId: string) => void;
 }
 
 const LANGUAGE_LABELS: Record<LanguageCode, string> = {
@@ -83,6 +86,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   onOpenPortfolio,
   watchedSeconds = 0,
   onWatchProgress,
+  onLessonCheckPassed,
 }) => {
   const [tab, setTab] = useState<'lesson' | 'quiz' | 'project'>(
     lesson.isExam ? 'quiz' : 'lesson'
@@ -117,6 +121,28 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   const watchThreshold = watchThresholdSeconds(lesson);
   const watchedNow = Math.max(watchedSeconds, 0);
   const watchDone = watchedNow >= watchThreshold;
+
+  /**
+   * When there is no video to measure — a text-first lesson, or text-first mode
+   * turned on — the meter is engaged reading time. That is the softest door, so
+   * a two-question recall check from the lesson's own sentences has to be
+   * answered before this tutor unlocks.
+   */
+  const isTutorLesson = lesson.id.startsWith('tl-');
+  // Only a tutor's free lesson carries the watch gate, so only that lesson asks.
+  const needsRecall = isTutorLesson && (!lesson.video || state.lowBandwidthMode);
+  const recallPassed = Boolean(state.lessonChecks?.[lesson.id]);
+  const recallQuestions: RecallQuestion[] =
+    needsRecall && !recallPassed ? buildRecallCheck(lesson, allLessons) : [];
+  // The reading time comes first; the questions are the last thing before the
+  // tutor unlocks, never a hurdle thrown at someone who has not read a word.
+  const recallRequired =
+    needsRecall && !recallPassed && recallQuestions.length > 0 && watchDone;
+  const [recallAnswers, setRecallAnswers] = useState<Record<string, number>>({});
+  const [recallError, setRecallError] = useState<string | null>(null);
+  const recallAllCorrect =
+    recallQuestions.length > 0 &&
+    recallQuestions.every((q) => recallAnswers[q.id] === q.correctIndex);
   const watchPct = Math.min(100, Math.round((watchedNow / watchThreshold) * 100));
   const [playerState, setPlayerState] = useState<{ apiReady: boolean; playing: boolean }>({
     apiReady: false,
@@ -597,8 +623,10 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                         {watchDone ? 'Watched' : 'Watching counts here'}
                       </span>
                       <span className="tnum text-[11.5px] font-semibold text-[#5F7087]">
-                        {watchDone
+                        {watchDone && !recallRequired
                           ? `${clock(watchedNow)} played — this tutor is unlocked`
+                          : watchDone && recallRequired
+                          ? `${clock(watchedNow)} played · two questions to unlock`
                           : `${clock(watchedNow)} of ${clock(watchThreshold)} · ${watchPct}%`}
                       </span>
                     </div>
@@ -614,12 +642,78 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                       />
                     </div>
                     <p className="mt-1.5 text-[11px] leading-relaxed text-[#5F7087]">
-                      {watchDone
+                      {watchDone && !recallRequired
                         ? 'You can now ask this tutor for a one-to-one session. Nothing about the lesson itself was ever locked.'
+                        : watchDone && recallRequired
+                        ? 'Reading time is counted, so finish the two questions below to prove you read it — then this tutor unlocks.'
                         : Boolean(lesson.video) && !state.lowBandwidthMode && playerState.apiReady && !playerState.playing
                         ? `Press play — the meter counts the video, not the page. ${Math.round(WATCH_SHARE * 100)}% unlocks that tutor for a one-to-one session.`
                         : `Seconds count while the video plays — ${Math.round(WATCH_SHARE * 100)}% of the lesson unlocks that tutor for a one-to-one session. Watching is always free.`}
                     </p>
+                  </div>
+                )}
+
+                {recallRequired && (
+                  <div className="mb-3 rounded-xl border border-[#CFE3F5] bg-[#F1F7FE] p-3.5 space-y-3" data-recall-check>
+                    <div>
+                      <div className="text-[12.5px] font-bold text-[#173B70]">
+                        Two questions, then this tutor unlocks
+                      </div>
+                      <p className="mt-0.5 text-[11.5px] leading-relaxed text-[#475870]">
+                        Reading time counts here, so we check that you read it. Both answers come
+                        from this lesson's own text — the wrong ones come from other lessons.
+                      </p>
+                    </div>
+
+                    {recallQuestions.map((q, qi) => (
+                      <div key={q.id} className="space-y-1.5">
+                        <div className="text-[12px] font-semibold text-[#172B4D]">
+                          {qi + 1}. {q.prompt}
+                        </div>
+                        {q.options.map((option, oi) => {
+                          const picked = recallAnswers[q.id] === oi;
+                          return (
+                            <button
+                              key={`${q.id}-${oi}`}
+                              type="button"
+                              onClick={() => {
+                                setRecallError(null);
+                                setRecallAnswers((prev) => ({ ...prev, [q.id]: oi }));
+                              }}
+                              className={`w-full rounded-lg border px-3 py-2 text-left text-[12px] leading-snug transition-colors ${
+                                picked
+                                  ? 'border-[#173B70] bg-white font-semibold text-[#172B4D]'
+                                  : 'border-[#D9E4F2] bg-white/60 text-[#475870] hover:border-[#087F8C]'
+                              }`}
+                            >
+                              {option}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ))}
+
+                    {recallError && (
+                      <p className="text-[11.5px] font-semibold text-[#9A1D13]">{recallError}</p>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (recallAllCorrect) {
+                          onLessonCheckPassed?.(lesson.id);
+                          setRecallError(null);
+                        } else {
+                          setRecallError(
+                            'One of those is not from this lesson. Scroll back, read that part again, and retry.'
+                          );
+                        }
+                      }}
+                      disabled={Object.keys(recallAnswers).length < recallQuestions.length}
+                      className="rounded-xl bg-[#173B70] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#112C56] disabled:opacity-45"
+                    >
+                      Check my answers
+                    </button>
                   </div>
                 )}
 

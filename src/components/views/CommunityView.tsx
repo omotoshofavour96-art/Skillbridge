@@ -11,6 +11,10 @@ import {
   AlertCircle,
   CheckCircle2,
   X,
+  Lock,
+  Unlock,
+  Pin,
+  Trash2,
 } from 'lucide-react';
 import { AppState } from '../../types';
 import { StatusBadge } from '../StatusBadge';
@@ -20,6 +24,7 @@ import {
   LiveRoom,
   LiveWork,
   createRoom,
+  deleteMessage,
   loadMessages,
   loadRooms,
   loadWork,
@@ -27,6 +32,7 @@ import {
   postFeedback,
   postMessage,
   postWork,
+  setRoomClosed,
   timeAgo,
 } from '../../data/live';
 import { fileToDataUri } from '../../utils/image';
@@ -70,6 +76,8 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
   const [messagesState, setMessagesState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const [roomBusy, setRoomBusy] = useState(false);
 
   const [work, setWork] = useState<LiveWork[]>([]);
   const [workState, setWorkState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -184,6 +192,10 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim() || !activeRoomId || sending) return;
+    if (activeRoom?.closed) {
+      onShowToast('This room is closed to new posts by the learner who opened it.');
+      return;
+    }
     setSending(true);
     const result = await postMessage({
       roomId: activeRoomId,
@@ -197,6 +209,32 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
     }
     setMessages((prev) => [...prev, result.data]);
     setDraft('');
+  };
+
+  /** Only the learner who opened the room runs it. */
+  const toggleRoomClosed = async () => {
+    if (!activeRoom || roomBusy) return;
+    setRoomBusy(true);
+    const next = !activeRoom.closed;
+    const result = await setRoomClosed(activeRoom.id, next);
+    setRoomBusy(false);
+    if (!result.ok) {
+      onShowToast(result.error);
+      return;
+    }
+    setRooms((prev) => prev.map((r) => (r.id === activeRoom.id ? { ...r, closed: next } : r)));
+    onShowToast(next ? 'Room closed — the thread stays readable, new posts stop' : 'Room reopened');
+  };
+
+  const removeMessage = async (message: LiveMessage) => {
+    const result = await deleteMessage(message.id);
+    if (!result.ok) {
+      onShowToast(result.error);
+      return;
+    }
+    setMessages((prev) => prev.filter((m) => m.id !== message.id));
+    if (pinnedId === message.id) setPinnedId(null);
+    onShowToast('Post removed from the room');
   };
 
   const handleHelpful = async (message: LiveMessage) => {
@@ -414,10 +452,49 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                     {activeRoom.description}
                   </p>
                 )}
-                <p className="text-[11.5px] text-[#5F7087]">
-                  {activeRoom.authorName} · {activeRoom.pathwayTitle} · {timeAgo(activeRoom.createdAt)}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <p className="text-[11.5px] text-[#5F7087]">
+                    {activeRoom.authorName} · {activeRoom.pathwayTitle} ·{' '}
+                    {timeAgo(activeRoom.createdAt)}
+                    {activeRoom.mine && (
+                      <span className="ml-1.5 rounded bg-[#E6F4F5] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#06636D]">
+                        you run this room
+                      </span>
+                    )}
+                    {activeRoom.closed && (
+                      <span className="ml-1.5 rounded bg-[#FEF6E1] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#734A00]">
+                        closed
+                      </span>
+                    )}
+                  </p>
+                  {activeRoom.mine && (
+                    <button
+                      type="button"
+                      onClick={() => void toggleRoomClosed()}
+                      disabled={roomBusy}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#173B70] hover:bg-[#F5F7FA] disabled:opacity-50"
+                    >
+                      {activeRoom.closed ? (
+                        <Unlock className="h-3.5 w-3.5" />
+                      ) : (
+                        <Lock className="h-3.5 w-3.5" />
+                      )}
+                      {activeRoom.closed ? 'Reopen room' : 'Close room'}
+                    </button>
+                  )}
+                </div>
               </div>
+
+              {pinnedId && messages.some((m) => m.id === pinnedId) && (
+                <div className="mx-4 mt-4 rounded-xl border border-[#F0D38C] bg-[#FEF6E1] px-3.5 py-2.5">
+                  <div className="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wide text-[#734A00]">
+                    <Pin className="h-3 w-3" /> Pinned by the room host
+                  </div>
+                  <p className="mt-1 text-[12.5px] text-[#172B4D]">
+                    {messages.find((m) => m.id === pinnedId)?.body}
+                  </p>
+                </div>
+              )}
 
               <div className="p-4 space-y-3 max-h-[420px] overflow-y-auto bg-[#FAFBFD]">
                 {messagesState === 'loading' && (
@@ -477,17 +554,45 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                       </button>
                     </div>
                     <p className="text-[13.5px] leading-relaxed text-[#172B4D]">{msg.body}</p>
-                    <button
-                      type="button"
-                      onClick={() => void handleHelpful(msg)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#475870] hover:border-[#087F8C] hover:text-[#06636D]"
-                    >
-                      <ThumbsUp className="h-3 w-3" /> Helpful ({msg.helpfulCount})
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void handleHelpful(msg)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#475870] hover:border-[#087F8C] hover:text-[#06636D]"
+                      >
+                        <ThumbsUp className="h-3 w-3" /> Helpful ({msg.helpfulCount})
+                      </button>
+                      {(activeRoom.mine || msg.mine) && (
+                        <>
+                          {activeRoom.mine && (
+                            <button
+                              type="button"
+                              onClick={() => setPinnedId((current) => (current === msg.id ? null : msg.id))}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#173B70] hover:bg-[#F5F7FA]"
+                            >
+                              <Pin className="h-3 w-3" />
+                              {pinnedId === msg.id ? 'Unpin' : 'Pin'}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => void removeMessage(msg)}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#9A1D13] hover:bg-[#FDECEB]"
+                          >
+                            <Trash2 className="h-3 w-3" /> Remove
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </article>
                 ))}
               </div>
 
+              {activeRoom.closed ? (
+                <div className="p-4 border-t border-[#EDF1F6] bg-[#FEF6E1] text-[12.5px] font-semibold text-[#734A00]">
+                  This room is closed to new posts. The thread stays readable.
+                </div>
+              ) : (
               <form onSubmit={handleSend} className="p-4 border-t border-[#EDF1F6] flex gap-2.5">
                 <input
                   type="text"
@@ -506,6 +611,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                   Post
                 </button>
               </form>
+              )}
             </section>
           )}
         </div>

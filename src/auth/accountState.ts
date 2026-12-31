@@ -109,6 +109,7 @@ export function createStateForAccount(account: Account): AppState {
     watchSeconds: {},
     bookmarkedLessonIds: [],
     quizAttempts: {},
+    lessonChecks: {},
     flashcardMasteredIds: [],
     pathways,
     projects: [],

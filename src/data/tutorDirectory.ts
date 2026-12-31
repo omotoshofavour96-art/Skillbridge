@@ -86,6 +86,14 @@ export function buildTutorDirectory(opts: {
   enrolledPathwayTitles?: string[];
   /** The pathway they are looking at right now, used when they have not enrolled. */
   activePathwayTitle?: string;
+  /**
+   * Lesson ids whose progress is only reading time (text-first lesson, or
+   * text-first mode). Reading time alone must not unlock a tutor, so a passed
+   * recall check is required as well.
+   */
+  recallRequiredIds?: string[];
+  /** Lesson id → recall check passed. */
+  recallPassed?: Record<string, boolean>;
 }): TutorDirectory {
   // No invented roster: a tutor exists here only if they posted a real lesson.
   const roster = opts.roster ?? [];
@@ -97,7 +105,15 @@ export function buildTutorDirectory(opts: {
     if (!minutes) return 0;
     return watchShareFor({ durationMinutes: minutes }, seconds[lessonId]);
   };
-  const watched = (row: TutorLessonRow) => shareFor(row) >= WATCH_SHARE;
+  const recallNeeded = new Set(opts.recallRequiredIds ?? []);
+  const passed = opts.recallPassed ?? {};
+  const watched = (row: TutorLessonRow) => {
+    const lessonId = `tl-${row.id}`;
+    if (shareFor(row) < WATCH_SHARE) return false;
+    // Reading time is the softest door — the recall check closes it.
+    if (recallNeeded.has(lessonId) && !passed[lessonId]) return false;
+    return true;
+  };
   // A learner only hears from tutors who teach something they are studying, unless
   // they have not picked anything yet — then nothing is filtered.
   const mine = (opts.enrolledPathwayTitles ?? []).length

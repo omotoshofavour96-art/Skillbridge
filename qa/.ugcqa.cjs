@@ -117,6 +117,77 @@ const openNavTo = async (p, label) => {
   body = await A.p.locator('body').innerText();
   console.log('A · SEES B\'S FEEDBACK AFTER RELOAD:', /busy team will actually use it/i.test(body));
 
+  // ---- round 51: the learner who opened a room actually runs it ----
+  const openRoom = async (page, name) => {
+    const btn = page.locator(`button:has-text("${name}")`).first();
+    if (await btn.count()) { await btn.click().catch(()=>{}); await page.waitForTimeout(2200); }
+  };
+  await openRoom(A.p, 'Sunday incident-response drills');
+  body = await A.p.locator('body').innerText();
+  console.log('A · SHOWN AS HOST:', /you run this room/i.test(body));
+
+  // Pin the first post — the host decides what sits at the top
+  const pinBtn = await vis(A.p.getByRole('button', { name: /^Pin$/ }));
+  if (pinBtn) { await pinBtn.click(); await A.p.waitForTimeout(1500); }
+  body = await A.p.locator('body').innerText();
+  console.log('A · PINNED BY HOST:', /Pinned by the room host/i.test(body));
+  await A.p.screenshot({ path: 'qa/screenshots/25A-host-pinned.png' });
+
+  // A second post, so the pin and the removal are clearly separate acts
+  await A.p.locator('input[aria-label="Write a message in the study room"]').fill('Second note: bring your own laptop, the room has no spare machines.');
+  await (await vis(A.p.getByRole('button', { name: /^Post$/ }))).click();
+  await A.p.waitForTimeout(2500);
+
+  // Close the room to new posts
+  await (await vis(A.p.getByRole('button', { name: /Close room/i }))).click();
+  await A.p.waitForTimeout(2500);
+  body = await A.p.locator('body').innerText();
+  console.log('A · ROOM CLOSED:', /closed to new posts/i.test(body));
+
+  // B sees the room is closed and has no way to post into it
+  await B.p.reload({ waitUntil: 'networkidle' });
+  await B.p.waitForTimeout(5000);
+  await openNavTo(B.p, 'Study Rooms');
+  await B.p.waitForTimeout(2500);
+  await openRoom(B.p, 'Sunday incident-response drills');
+  bodyB = await B.p.locator('body').innerText();
+  console.log('B · SEES ROOM CLOSED:', /closed to new posts/i.test(bodyB));
+  console.log('B · NO COMPOSER:', (await B.p.locator('input[aria-label="Write a message in the study room"]').count()) === 0);
+  console.log('B · NO HOST CONTROLS:', (await vis(B.p.getByRole('button', { name: /Close room|Reopen room/i }))) === null);
+  await B.p.screenshot({ path: 'qa/screenshots/25B-closed-to-b.png' });
+
+  // The host removes the off-topic post, and the pin stays put
+  await A.p.reload({ waitUntil: 'networkidle' });
+  await A.p.waitForTimeout(5000);
+  await openNavTo(A.p, 'Study Rooms');
+  await A.p.waitForTimeout(2500);
+  await openRoom(A.p, 'Sunday incident-response drills');
+  const rmBtn = await vis(A.p.locator('article:has-text("Second note: bring your own laptop") button:has-text("Remove")'));
+  if (rmBtn) { await rmBtn.click(); await A.p.waitForTimeout(2800); }
+  body = await A.p.locator('body').innerText();
+  console.log('A · REMOVED A POST:', !/Second note: bring your own laptop/i.test(body));
+
+  // Reopen, and B can post again
+  await (await vis(A.p.getByRole('button', { name: /Reopen room/i }))).click();
+  await A.p.waitForTimeout(2500);
+  body = await A.p.locator('body').innerText();
+  console.log('A · ROOM REOPENED:', !/closed to new posts/i.test(body));
+
+  await B.p.reload({ waitUntil: 'networkidle' });
+  await B.p.waitForTimeout(5000);
+  await openNavTo(B.p, 'Study Rooms');
+  await B.p.waitForTimeout(2500);
+  await openRoom(B.p, 'Sunday incident-response drills');
+  const composer = await vis(B.p.locator('input[aria-label="Write a message in the study room"]'));
+  if (composer) {
+    await composer.fill('Back after the reopen — I will bring the phishing sample too.');
+    await (await vis(B.p.getByRole('button', { name: /^Post$/ }))).click();
+    await B.p.waitForTimeout(2800);
+  }
+  bodyB = await B.p.locator('body').innerText();
+  console.log('B · CAN POST AFTER REOPEN:', /Back after the reopen/i.test(bodyB));
+  await B.p.screenshot({ path: 'qa/screenshots/25C-reopened.png' });
+
   // ---- portfolio: a piece with a photo + experience, then the client view ----
   await openNavTo(A.p, 'Portfolio & Certs');
   await A.p.waitForTimeout(2000);

@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+const vis = async (l) => { for (let i=0;i<await l.count();i++) if (await l.nth(i).isVisible().catch(()=>false)) return l.nth(i); return null; };
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  await p.goto('http://127.0.0.1:8091/', { waitUntil: 'networkidle', timeout: 60000 });
+  await p.waitForTimeout(3500);
+  await p.locator('input[type="email"]').first().fill(process.env.EMAIL);
+  await p.locator('input[type="password"]').first().fill('Bridge2026learn');
+  await (await vis(p.getByRole('button', { name: /^sign in$/i }))).click();
+  await p.waitForTimeout(8000);
+  const t = await p.locator('body').innerText();
+  console.log('QUEUE:', /Free lessons waiting to publish \(1\)/.test(t));
+  console.log('FIRST-LESSON BADGE:', /first lesson on this pathway/i.test(t));
+  console.log('ALREADY-APPROVED NOTE:', /already approved on graphic design/i.test(t));
+  const h = p.getByText('Free lessons waiting to publish').first();
+  await h.scrollIntoViewIfNeeded(); await p.waitForTimeout(700);
+  await p.screenshot({ path: 'qa/screenshots/17E-lock-admin-badge.png' });
+  await b.close();
+})();

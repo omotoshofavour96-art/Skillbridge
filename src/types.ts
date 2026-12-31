@@ -392,6 +392,8 @@ export interface AppState {
   watchSeconds: Record<string, number>;
   bookmarkedLessonIds: string[];
   quizAttempts: Record<string, QuizAttempt>;
+  /** Lessons where the two-question recall check was answered correctly. */
+  lessonChecks: Record<string, boolean>;
   flashcardMasteredIds: string[];
   missions: DailyMission[];
   pathways: Pathway[];

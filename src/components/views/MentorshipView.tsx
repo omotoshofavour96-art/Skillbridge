@@ -907,11 +907,17 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({
             <h3 className="mt-6 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Watch their lesson to unlock a session
             </h3>
+            <p className="mt-1 text-[11.5px] leading-relaxed text-[#5F7087]">
+              Their free lesson is open to you right now. If it is a text lesson, the two-question
+              recall check at the end is what unlocks the session — reading time alone is not enough.
+            </p>
             <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {lockedLessonTutors.map((t) =>
                 renderTutor(
                   t,
-                  t.watchShare > 0
+                  t.watchShare >= 1
+                    ? `Lesson read — pass the two-question recall check to book ${t.name.split(' ')[0]}.`
+                    : t.watchShare > 0
                     ? `${Math.round(t.watchShare * 100)}% watched — keep going and you can book ${t.name.split(' ')[0]}.`
                     : `Watch their lesson first — then you can book ${t.name.split(' ')[0]}.`
                 )

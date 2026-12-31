@@ -426,8 +426,22 @@ function Workspace() {
         lessonDurations: Object.fromEntries(shelfLessons.map((l) => [l.id, l.durationMinutes])),
         enrolledPathwayTitles: state.pathways.filter((p) => p.enrolled).map((p) => p.title),
         activePathwayTitle: state.pathways.find((p) => p.id === state.activePathwayId)?.title,
+        // A lesson with no video, or any lesson in text-first mode, is measured
+        // by reading time — so its tutor needs the recall check as well.
+        recallRequiredIds: shelfLessons
+          .filter((l) => !l.video || state.lowBandwidthMode)
+          .map((l) => l.id),
+        recallPassed: state.lessonChecks ?? {},
       }),
-    [publishedTutorLessons, state.watchSeconds, shelfLessons, state.pathways, state.activePathwayId]
+    [
+      publishedTutorLessons,
+      state.watchSeconds,
+      shelfLessons,
+      state.pathways,
+      state.activePathwayId,
+      state.lowBandwidthMode,
+      state.lessonChecks,
+    ]
   );
 
   const activeLesson =
@@ -442,6 +456,16 @@ function Workspace() {
   ).length;
 
   const levelFor = (xp: number) => Math.max(1, Math.floor(xp / 200) + 1);
+
+  /** Two correct recall answers — the honest record that a text lesson was read. */
+  const handleLessonCheckPassed = useCallback((lessonId: string) => {
+    setState((prev) => ({
+      ...prev,
+      lessonChecks: { ...(prev.lessonChecks ?? {}), [lessonId]: true },
+    }));
+    showToast('Recall check passed — this tutor is unlocked');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const awardXp = (amount: number, label: string) => {
     setState((prev) => {
@@ -1025,6 +1049,7 @@ function Workspace() {
               onOpenPortfolio={() => navigate('portfolio')}
               onOpenAccount={() => setAccountOpen(true)}
               watchedSeconds={state.watchSeconds?.[activeLesson.id] ?? 0}
+              onLessonCheckPassed={handleLessonCheckPassed}
               onWatchProgress={handleWatchProgress}
             />
           )}

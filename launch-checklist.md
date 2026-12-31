@@ -1176,3 +1176,48 @@ Proof `23E-portfolio-work.png`, `23F-client-view.png`.
 
 **Housekeeping:** test lesson, accounts and every piece of test UGC deleted — shelf 0, users 1, rooms 0, messages 0,
 work 0, feedback 0.
+
+## Round 51 — the learner who opens a room runs it, and the text-first door is shut (2026-12-29)
+
+**A room belongs to the person who opened it.** Study rooms now have host controls, and they are only ever shown to
+the host — a learner never sees a control they are not allowed to use:
+
+- **Close / Reopen** the room. A closed room keeps its whole thread readable and replaces the composer with
+  *"This room is closed to new posts. The thread stays readable."* Server-side, not just hidden: `study_rooms.closed`
+  plus a `study_rooms_update` policy limited to `created_by = auth.uid()`.
+- **Pin** the post the room should be reading first. It rises into a *"Pinned by the room host"* banner above the
+  thread. (Pinning is a per-session view: it is the host's convenience, not a moderation record.)
+- **Remove** any post in your room. Backed by a `room_messages_delete` policy that allows the author **or** the room
+  owner — so the host can clear spam without being able to touch anyone else's room.
+- The header now says *"you run this room"* for the host and *"closed"* once it is shut.
+
+**The last soft door in the watch gate.** A learner may only book a tutor after genuinely watching their free lesson.
+When the lesson is text-first — no video, or text-first mode on — that "watching" is just time spent on the page,
+which is the easiest thing in the product to fake. So a text-first lesson now ends with **two recall questions built
+from the lesson's own sentences** (`src/utils/recallCheck.ts`):
+
+- Every question asks *"which of these is actually said in this lesson?"*; the true answers are real sentences lifted
+  from that lesson's takeaways, body text or summary, and the wrong answers are real sentences from **other** lessons.
+  Nothing is invented, so nothing can be guessed by vibe.
+- House copy (the app's own *"posted by a SkillBridge tutor…"* connective sentences) is excluded — only the tutor's
+  own teaching can be asked about.
+- The questions appear **only after** the reading-time meter is full, and the tutor unlocks only when reading time
+  **and** the check are both done. Wrong answers say *"One of those is not from this lesson. Scroll back, read that
+  part again, and retry."* The pass is stored as `lessonChecks[lessonId] = true` in the learner's saved record, so it
+  survives a reload.
+- The tutor list states the rule up front rather than springing it: *"If it is a text lesson, the two-question recall
+  check at the end is what unlocks the session — reading time alone is not enough."*
+
+**Verified** (`qa/.ugcqa.cjs`, two real accounts): `A · SHOWN AS HOST: true`, `A · PINNED BY HOST: true`,
+`A · ROOM CLOSED: true`, then on the second account `B · SEES ROOM CLOSED: true`, `B · NO COMPOSER: true`,
+`B · NO HOST CONTROLS: true`; host `A · REMOVED A POST: true`, `A · ROOM REOPENED: true`,
+`B · CAN POST AFTER REOPEN: true`. Proof `25A-host-pinned.png`, `25B-closed-to-b.png`, `25C-reopened.png`.
+**Verified** (`qa/.recallqa.cjs`, real tutor lesson, text-first): `TUTOR LISTED: true`, `LOCKED BEFORE WATCHING: true`,
+`0:10 · 22% → 0:20 · 44% → 0:30 · 67% → 0:40 · 89% → 0:50 played · two questions to unlock`,
+`RECALL PANEL SHOWN: true`, `STILL NOT UNLOCKED: true`, `TRUTHS ARE THE LESSON'S OWN SENTENCES: true`,
+`DISTRACTORS COME FROM ELSEWHERE: true`, `WRONG ANSWERS BLOCKED: true`, `NO UNLOCK AFTER WRONG ANSWERS: true`,
+`PANEL GONE AFTER RIGHT ANSWERS: true`, `CONFIRMED PASSED: true`, and after a reload `CAN BOOK: true`,
+`THEIR PRICE: true` (₦18,000, the tutor's own), `THEIR INCLUDES: true`. Proof `25D-recall-panel.png`,
+`25E-recall-wrong.png`, `25F-recall-passed.png`, `25G-tutor-unlocked.png`. `ERRORS: none` in both runs.
+
+**Housekeeping:** test lesson, test accounts and all test UGC deleted — shelf 0, users 1, rooms 0, messages 0, work 0.

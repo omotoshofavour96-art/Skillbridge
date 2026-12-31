@@ -19,6 +19,8 @@ export interface LiveRoom {
   description: string;
   createdAt: string;
   mine: boolean;
+  /** Closed rooms keep their thread readable but stop new posts. */
+  closed: boolean;
 }
 
 export interface LiveMessage {
@@ -105,7 +107,7 @@ export async function loadRooms(): Promise<LiveResult<LiveRoom[]>> {
   const who = await me();
   const { data, error } = await supabase
     .from('study_rooms')
-    .select('id, created_by, author_name, pathway_title, title, topic, description, created_at')
+    .select('id, created_by, author_name, pathway_title, title, topic, description, created_at, closed')
     .order('created_at', { ascending: false })
     .limit(60);
   if (error) return { ok: false, error: error.message };
@@ -120,6 +122,7 @@ export async function loadRooms(): Promise<LiveResult<LiveRoom[]>> {
       description: row.description ?? '',
       createdAt: row.created_at,
       mine: who ? row.created_by === who.id : false,
+      closed: Boolean(row.closed),
     })),
   };
 }
@@ -143,7 +146,7 @@ export async function createRoom(input: {
       topic: input.topic.trim(),
       description: input.description.trim(),
     })
-    .select('id, created_by, author_name, pathway_title, title, topic, description, created_at')
+    .select('id, created_by, author_name, pathway_title, title, topic, description, created_at, closed')
     .single();
   if (error || !data) return { ok: false, error: error?.message ?? 'Could not open the room.' };
   return {
@@ -157,6 +160,7 @@ export async function createRoom(input: {
       description: data.description ?? '',
       createdAt: data.created_at,
       mine: true,
+      closed: Boolean(data.closed),
     },
   };
 }
@@ -221,6 +225,22 @@ export async function postMessage(input: {
       avatar: avatarDataUri(data.author_name),
     },
   };
+}
+
+/** The room's opener decides whether it takes new posts. */
+export async function setRoomClosed(roomId: string, closed: boolean): Promise<LiveResult<boolean>> {
+  if (!isBackendConfigured) return offline();
+  const { error } = await supabase.from('study_rooms').update({ closed }).eq('id', roomId);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: closed };
+}
+
+/** A room owner may remove any post in their room; anyone may remove their own. */
+export async function deleteMessage(messageId: string): Promise<LiveResult<string>> {
+  if (!isBackendConfigured) return offline();
+  const { error } = await supabase.from('room_messages').delete().eq('id', messageId);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: messageId };
 }
 
 export async function markHelpful(messageId: string, nextCount: number): Promise<LiveResult<number>> {
