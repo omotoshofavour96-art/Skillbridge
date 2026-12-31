@@ -715,3 +715,30 @@ The last thin course: **15 lessons, 6 modules, and 9 of those 15 had no video**.
 **Database housekeeping:** the Supabase connector was reconnected this round, and the QA accounts left by rounds 26-27 were purged (`delete from auth.users where email like '%@skillbridge.test'`). Verified after: 1 user (the owner), 1 profile, 0 mentorship requests, 0 ratings, 0 seated mentors. The round-28 QA account was purged through the app's own delete-account path.
 
 **Only Video Editing (15 lessons) remains below the standard** — it has video on every lesson but shallow content.
+
+## Round 29 — Video Editing & Post-Production rebuilt as a full course (2026-12-29)
+
+The last course below the standard: **15 lessons across 6 modules, all with video but shallow** — one lesson per idea, no practice loop. It is now the deepest media course on the site.
+
+**31 lessons, 8 modules, 90 hours, 16 weeks — 30 of 31 lessons carry a verified official video** (the 31st is the capstone studio, which has no video by design). Every ID confirmed through `youtube.com/oembed` (author name matched to the channel) and re-checked as embeddable before being written.
+
+| Module | Lessons | What it covers |
+| --- | --- | --- |
+| 1 · Formats & Workflow | 4 | the six stages of an edit, choosing Premiere/Resolve/Final Cut/CapCut, folder hygiene and naming, codecs and proxy files |
+| 2 · Cutting & Assembly | 4 | ingest and bins, the rough cut and losing material, J-cuts and L-cuts, b-roll that earns its place |
+| 3 · Story & Rhythm | 4 | story structure for editors, cutting to music, rhythm and the pause, why transitions look cheap |
+| 4 · Colour Correction & Grading | 4 | correct before you grade, reading scopes, matching shots from different cameras, LUTs honestly |
+| 5 · Audio & Music | 4 | levels and LUFS, rescuing bad dialogue, licensed music, mixing dialogue with music and effects |
+| 6 · Motion & Effects | 4 | keyframes and velocity, speed ramps, clean green screen keys, motion graphics templates |
+| 7 · Delivery & Formats | 3 | export settings per platform, reframing for vertical, readable captions plus an SRT |
+| 8 · Client Work & Capstone | 4 | pricing in naira, revisions without churn, portfolio and outreach, then a 60-second brand film with three cutdowns |
+
+**Sources:** DaVinci Resolve and Adobe official channels, Darren Mostyn (professional colourist), Film Riot, Film Editing Pro, Curtis Judd (production audio), Jason Yadlovski, tutvid, StudioBinder-adjacent editors, Olufemii (codecs), Katie Steckly (b-roll), plus Nigerian creator David Mbugua on burning in subtitles. Every lesson names the creator, links the original and states that views and earnings stay with the creator.
+
+**Local, honest framing throughout:** pricing bands that reflect what Lagos clients actually pay per edit, 50% deposits and master-file release on final payment, 50 Hz electrical hum (not 60), data-cost awareness for large uploads, and captions as the primary channel for a muted, public-transport audience.
+
+**Verified** (`qa/round29-video.cjs`, all green): pathway opens with 8 modules and 16 wks · 90h; all eight module headings render; the capstone is listed; the placement picker opens *Correction Before Grading* as "Lesson 13 of 31"; the YouTube embed plays in-app; short notes and the analogy render; the Quick Challenge shows the real question and marks the answer correct. Regression harnesses re-run green after the rebuild: `qa/smoke.cjs` (ERRORS: none), `qa/round27-animation.cjs` (8 modules · 20 wks / 110 h · 31 lessons), `qa/round23b-play.cjs` (mentor seat, payout, learner confirmation, admin view), `qa/round25-safeguards.cjs` (payout-name refusal, review flag, rating). All 30 video IDs re-checked embeddable (bad: none). `npx tsc --noEmit` clean, `npm run build` ✓ (2,066.89 kB / 592.56 kB gzip).
+
+**Course count now — every pathway is a full course:** Cybersecurity 103 · Mobile 31 · Animation 31 · E-book 31 · **Video Editing 31** · Frontend 28 · AI Automation 26 · Product & UX 26 · Backend 25 · Graphic Design 25 · Data Analysis 23 · Data Storytelling 20 = **400 lessons across 12 pathways**.
+
+**Database housekeeping:** QA accounts from rounds 27–29 (`aniqa-…`, `veqa-…`, `safe-mentor/learner/admin-…` @skillbridge.test) purged. Verified after: 1 user (the owner), 1 profile, 0 mentorship requests, 0 ratings, 0 seated mentors.

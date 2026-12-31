@@ -45,7 +45,7 @@ async function resetSeat(page, mentorId) {
 }
 
 async function signup(p, { name, email, role }) {
-  await p.goto('http://127.0.0.1:8080/', { waitUntil: 'networkidle', timeout: 60000 });
+  await p.goto((process.env.QA_URL || 'http://127.0.0.1:8080') + '/', { waitUntil: 'networkidle', timeout: 60000 });
   const ca = (await vis(p.getByRole('button', { name: /create account/i }))) || (await vis(p.getByText(/^Create account$/i)));
   await ca.click(); await p.waitForTimeout(700);
   await p.locator('#signup-name').fill(name);

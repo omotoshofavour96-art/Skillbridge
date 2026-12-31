@@ -4,7 +4,7 @@ const vis = async (loc) => { for (let i=0;i<await loc.count();i++) if (await loc
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1100 } });
   const errs=[]; p.on('pageerror', e=>errs.push(String(e)));
-  await p.goto('http://127.0.0.1:8080/', { waitUntil: 'networkidle', timeout: 60000 });
+  await p.goto((process.env.QA_URL || 'http://127.0.0.1:8080') + '/', { waitUntil: 'networkidle', timeout: 60000 });
   await p.waitForTimeout(1200);
   const ca = (await vis(p.getByRole('button', { name: /create account/i }))) || (await vis(p.getByText(/^Create account$/i)));
   await ca.click(); await p.waitForTimeout(700);
