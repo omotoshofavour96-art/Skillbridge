@@ -1,4 +1,4 @@
-import { Lesson, Pathway, TutorSubmission } from '../types';
+import { Lesson, Pathway, TutorLessonRow, TutorSubmission } from '../types';
 import { avatarDataUri } from '../utils/avatar';
 
 /**
@@ -88,5 +88,71 @@ export function tutorLessonFrom(sub: TutorSubmission, pathways: Pathway[]): Less
 export function tutorLessonsFrom(submissions: TutorSubmission[], pathways: Pathway[]): Lesson[] {
   return submissions
     .map((sub) => tutorLessonFrom(sub, pathways))
+    .filter((l): l is Lesson => Boolean(l));
+}
+
+/**
+ * A free lesson from the shared shelf, credited to the tutor who posted it.
+ * The id is prefixed `tl-` so a published lesson and a not-yet-published one can
+ * never collide, and so the learner's completed-lesson record points at it.
+ */
+export function lessonFromTutorRow(row: TutorLessonRow, pathways: Pathway[]): Lesson | null {
+  const pathway =
+    pathways.find((p) => p.title === row.pathway_title) ??
+    pathways.find((p) => p.title.toLowerCase().includes(row.pathway_title.toLowerCase().split(' ')[0])) ??
+    pathways[0];
+  if (!pathway) return null;
+  const moduleId =
+    pathway.modules.find((m) => m.title.toLowerCase() === row.module_title.toLowerCase())?.id ??
+    pathway.modules[0]?.id ??
+    pathway.id;
+  const embed = embedFromUrl(row.source_url);
+
+  return {
+    id: `tl-${row.id}`,
+    pathwayId: pathway.id,
+    moduleId,
+    title: row.title,
+    summary: row.summary,
+    durationMinutes: row.duration_minutes,
+    format: (row.format as Lesson['format']) || 'Video class',
+    creator: {
+      name: row.tutor_name,
+      platform: 'SkillBridge tutor',
+      role: row.tutor_headline || 'SkillBridge tutor · free community lesson',
+      url: row.source_url || 'https://skillbridge-sigma-three.vercel.app',
+      licenseNote: `Rights confirmed by ${row.tutor_name} before review · views stay with the creator`,
+      avatar: avatarDataUri(row.tutor_name),
+    },
+    thumbnail: embed ? `https://i.ytimg.com/vi/${embed.id}/hqdefault.jpg` : FALLBACK_THUMB,
+    video: embed
+      ? {
+          provider: embed.provider,
+          id: embed.id,
+          title: row.title,
+          channel: row.tutor_name,
+          url: row.source_url,
+          note: 'Posted by a SkillBridge tutor · views and earnings stay with the creator.',
+        }
+      : undefined,
+    captionsAvailable: row.has_captions,
+    keyTakeaways: [],
+    transcript: [],
+    readingBody: [
+      row.summary,
+      embed
+        ? 'This lesson was posted by a SkillBridge tutor and checked by the SkillBridge team. Watch the video, then mark the lesson complete — community lessons do not carry a quiz.'
+        : 'This lesson was posted by a SkillBridge tutor and checked by the SkillBridge team. It is a guided reading: work through the notes, then mark the lesson complete.',
+    ],
+    relate: 'A tutor who has done the work is showing you the shortcut they wish they had.',
+    quiz: [],
+  };
+}
+
+/** Every approved lesson on the shared shelf, newest first. */
+export function publishedLessonsFrom(rows: TutorLessonRow[], pathways: Pathway[]): Lesson[] {
+  return rows
+    .filter((r) => r.status === 'approved')
+    .map((r) => lessonFromTutorRow(r, pathways))
     .filter((l): l is Lesson => Boolean(l));
 }

@@ -781,3 +781,45 @@ Tutor pass — sidebar adds *Tutor Studio* with the Learner | Tutor switcher, tu
 (`mentor_profiles`, `mentorship_requests`, `my_mentor_seat`, `assign_mentor_seat`). They are invisible
 to every user and renaming them means a migration with zero user-visible gain. Say the word and it can
 be done as a pure refactor.
+
+## Round 37 — the tutor you book is the tutor you watched (2026-12-31)
+
+Until this round a tutor's free lesson lived only inside their own account, so "the tutor whose lesson you just
+watched" was impossible: a learner's Tutor sessions page showed six fixed people they had never seen teach.
+Now a tutor's lesson goes to a **shared shelf** and the people on that shelf are the people a learner can book.
+
+**Database — `supabase/migrations/0008_tutor_lessons.sql`, applied live**
+- `public.tutor_lessons` — one row per free lesson: the tutor's name/headline/city/languages, whether they take
+  1:1 requests, the lesson itself, and `status` (`pending` → `approved` / `needs_revision`).
+- **The review gate is in the database, not the browser.** Trigger `protect_tutor_lesson_review()` forces every
+  insert to `pending` and raises `42501` if a tutor edits `status`, `review_note`, `reviewed_at` or `author_id`.
+  A trusted server-side connection (no JWT, i.e. the owner in the SQL editor) is allowed through.
+- RLS: everyone signed in reads `approved`; a tutor also reads their own drafts; only a keeper reads everything.
+- `public.is_platform_keeper()` (admin role only) and `public.review_tutor_lesson(id, decision, note)` — the
+  keeper's approve / ask-for-revision call, SECURITY DEFINER, revoked from `public`.
+
+**App**
+- `src/services/tutorCatalogue.ts` — published list, the keeper's queue, publish (forced pending), review, and a
+  per-lesson "open to 1:1 requests" switch.
+- `src/data/tutorDirectory.ts` — turns the shelf into a directory: tutors are grouped as **"From the lessons you
+  can watch"** (recognised by name, with how many lessons and how many *you* completed) and **"SkillBridge tutor
+  roster"** (the people who list hours, languages and payout seats). A roster tutor who publishes a lesson is
+  promoted into the first group, once, with their seat details intact.
+- Published lessons also join `allLessons`, so a learner can reach them from the pathway list and the jump list,
+  and they play through the same `youtube-nocookie` embed.
+- `MentorshipView` — the picker leads with the tutors you have watched, each card naming their lesson and offering
+  "Watch their free lesson"; a request now carries the tutor's name so off-roster tutors are bookable.
+- `AdminView` — new **"Free lessons waiting to publish (n)"** panel with Approve &amp; publish free / Ask for
+  revision. The old per-device list is retitled **"Submitted from this device"** so the two are never confused.
+
+**Verified end to end on the built app (390×844, two real accounts, `qa/.tutorshelf.cjs`)**
+1. Tutor signs up → Tutor Studio → posts "Spacing That Survives a Small Screen" → row lands on the shelf `pending`.
+2. Keeper approves → `status='approved'`, `reviewed_at` set. A browser account cannot do this: the trigger refuses.
+3. A *different* learner signs up → Tutor sessions shows **"From the lessons you can watch"** first:
+   `Amina Bello · Teaches Graphic Design & Brand Identity · 1 free lesson · "Spacing That Survives a Small Screen"`.
+4. "Watch their free lesson" opens the lesson, credited to the tutor, `youtube-nocookie` embed present.
+5. Keeper console shows `Free lessons waiting to publish (1)` with the approve buttons.
+6. `ERRORS: none`. Screenshots `14A`–`14E`; the card proof is `14D-shelf-tutor-cards.png`.
+
+**Housekeeping:** demo rows and all `@skillbridge.test` accounts deleted — shelf 0 rows, `auth.users` back to 1
+(the owner). The owner's account still holds `learner + admin`.

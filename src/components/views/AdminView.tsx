@@ -7,11 +7,18 @@ import {
   Users,
   BookOpen,
 } from 'lucide-react';
-import { AppState, AssessmentRules } from '../../types';
+import { AppState, AssessmentRules, TutorLessonRow } from '../../types';
 import { StatusBadge } from '../StatusBadge';
 
 interface AdminViewProps {
   state: AppState;
+  /** Free lessons on the shared shelf — pending rows are waiting for this decision. */
+  shelfLessons?: TutorLessonRow[];
+  onReviewShelfLesson?: (
+    id: string,
+    decision: 'approved' | 'needs_revision',
+    note: string
+  ) => void | Promise<void>;
   onReviewSubmission: (
     subId: string,
     status: 'approved' | 'needs_revision',
@@ -27,6 +34,8 @@ interface AdminViewProps {
 
 export const AdminView: React.FC<AdminViewProps> = ({
   state,
+  shelfLessons = [],
+  onReviewShelfLesson,
   onReviewSubmission,
   onResolveReport,
   onUpdateRules,
@@ -34,6 +43,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const [notes, setNotes] = useState<Record<string, string>>({});
 
   const pendingSubs = state.tutorSubmissions.filter((s) => s.status === 'pending');
+  const pendingShelf = shelfLessons.filter((s) => s.status === 'pending');
+  const [shelfNotes, setShelfNotes] = useState<Record<string, string>>({});
   const openReports = state.reports.filter((r) => r.status === 'open');
 
   return (
@@ -140,20 +151,116 @@ export const AdminView: React.FC<AdminViewProps> = ({
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* Free lessons waiting on the shared shelf — every learner sees these once approved */}
+        <section className="xl:col-span-12 card-surface rounded-2xl overflow-hidden">
+          <div className="px-6 py-4 bg-[#FAFBFD] border-b border-[#EDF1F6] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4.5 w-4.5 text-[#087F8C]" />
+              <h3 className="text-[15.5px] font-bold text-[#172B4D]">
+                Free lessons waiting to publish ({pendingShelf.length})
+              </h3>
+            </div>
+            <span className="text-[11.5px] font-semibold text-[#5F7087]">
+              Approving puts the lesson in front of every learner and lists the tutor on Tutor sessions
+            </span>
+          </div>
+          <div className="divide-y divide-[#EDF1F6]">
+            {pendingShelf.length === 0 ? (
+              <p className="p-5 text-[12.5px] leading-relaxed text-[#475870]">
+                Nothing waiting. A tutor's lesson lands here the moment they submit it, and no learner can watch it
+                until you approve it.
+              </p>
+            ) : (
+              pendingShelf.map((row) => (
+                <div key={row.id} className="p-5 space-y-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h4 className="text-[14.5px] font-bold text-[#172B4D]">{row.title}</h4>
+                      <div className="text-[12px] text-[#5F7087]">
+                        {row.tutor_name} · {row.pathway_title}
+                        {row.module_title ? ` · ${row.module_title}` : ''} · {row.duration_minutes} min
+                      </div>
+                    </div>
+                    <StatusBadge tone="teal" icon="clock" label="Waiting for review" />
+                  </div>
+                  <p className="text-[12.5px] leading-relaxed text-[#475870]">{row.summary}</p>
+                  <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-semibold">
+                    <StatusBadge
+                      tone={row.has_captions ? 'success' : 'error'}
+                      icon={row.has_captions ? 'check' : 'alert'}
+                      label={row.has_captions ? 'Captions ready' : 'Missing captions'}
+                    />
+                    {row.source_url ? (
+                      <a
+                        href={row.source_url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="text-[#06636D] underline underline-offset-2"
+                      >
+                        Open the source
+                      </a>
+                    ) : (
+                      <StatusBadge tone="amber" icon="alert" label="No source link" />
+                    )}
+                  </div>
+                  <div className="space-y-2.5 pt-1">
+                    <input
+                      type="text"
+                      value={shelfNotes[row.id] || ''}
+                      onChange={(e) => setShelfNotes((p) => ({ ...p, [row.id]: e.target.value }))}
+                      placeholder="Optional note for the tutor…"
+                      aria-label={`Note for ${row.tutor_name}`}
+                      className="w-full rounded-lg border border-[#DFE5EE] px-3 py-2 text-[12.5px]"
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void onReviewShelfLesson?.(
+                            row.id,
+                            'approved',
+                            shelfNotes[row.id]?.trim() || 'Checked accuracy, captions and attribution — published.'
+                          )
+                        }
+                        className="rounded-lg bg-[#0E7C4A] px-3 py-2 text-[12px] font-bold text-white hover:bg-[#0B6A3F]"
+                      >
+                        Approve &amp; publish free
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void onReviewShelfLesson?.(
+                            row.id,
+                            'needs_revision',
+                            shelfNotes[row.id]?.trim() || 'Please add a caption example and tighten the summary.'
+                          )
+                        }
+                        className="rounded-lg border border-[#DFE5EE] bg-white px-3 py-2 text-[12px] font-bold text-[#475870] hover:bg-[#F5F7FA]"
+                      >
+                        Ask for revision
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
         {/* Tutor Lesson Approval Queue */}
         <section className="xl:col-span-6 card-surface rounded-2xl overflow-hidden">
           <div className="px-6 py-4 bg-[#FAFBFD] border-b border-[#EDF1F6] flex items-center gap-2">
             <BookOpen className="h-4.5 w-4.5 text-[#087F8C]" />
             <h3 className="text-[15.5px] font-bold text-[#172B4D]">
-              Lesson review queue ({pendingSubs.length} pending)
+              Submitted from this device ({pendingSubs.length})
             </h3>
           </div>
 
           <div className="divide-y divide-[#EDF1F6]">
             {state.tutorSubmissions.length === 0 && (
               <p className="p-5 text-[12.5px] leading-relaxed text-[#475870]">
-                The queue is clear. Tutor submissions land here for a rights, accuracy and captions check before any
-                learner can see them.
+                Nothing saved on this device. Lessons a tutor submits on *their* device arrive in the shared queue
+                above — this list only holds drafts made from the account you are using now.
               </p>
             )}
             {state.tutorSubmissions.map((sub) => (

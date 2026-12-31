@@ -279,6 +279,33 @@ export interface TutorSubmission {
   reviewNote?: string;
 }
 
+/**
+ * A free lesson on the shared shelf (Supabase), not just in its author's account.
+ * approved rows are what every learner sees, and the tutor on the row is the
+ * person a learner can ask for a one-to-one session.
+ */
+export interface TutorLessonRow {
+  id: string;
+  author_id: string;
+  tutor_name: string;
+  tutor_headline: string;
+  tutor_city: string;
+  tutor_languages: string[];
+  tutor_open_sessions: boolean;
+  title: string;
+  pathway_title: string;
+  module_title: string;
+  source_url: string;
+  summary: string;
+  duration_minutes: number;
+  format: string;
+  has_captions: boolean;
+  status: 'pending' | 'needs_revision' | 'approved';
+  review_note: string;
+  created_at: string;
+  reviewed_at: string | null;
+}
+
 export interface ModerationReport {
   id: string;
   itemType: 'Discussion post' | 'Lesson submission' | 'Peer review';

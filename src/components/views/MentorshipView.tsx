@@ -10,6 +10,7 @@ import {
   Loader2,
   Lock,
   MessageCircle,
+  PlayCircle,
   ShieldCheck,
   Sparkles,
   Video,
@@ -18,6 +19,7 @@ import {
 import { useAuth } from '../../auth/AuthContext';
 import { AppState, MentorshipRequest, MentorPayout, MentorSeat, MentorRecord } from '../../types';
 import { StatusBadge } from '../StatusBadge';
+import { DirectoryTutor, TutorDirectory } from '../../data/tutorDirectory';
 import {
   MENTORS,
   PACKAGES,
@@ -45,6 +47,10 @@ import { MoneySummary, PayoutDetails, PayoutForm, SeatDirectory } from './Mentor
 interface MentorshipViewProps {
   state: AppState;
   onShowToast: (message: string) => void;
+  /** The people a learner can sit with, built from the shared free-lesson shelf. */
+  directory?: TutorDirectory;
+  /** Open a tutor's free lesson so the learner can watch before they book. */
+  onOpenLesson?: (lessonId: string) => void;
 }
 
 const statusTone = {
@@ -440,7 +446,12 @@ const RequestCard: React.FC<{
 /* Main view                                                           */
 /* ------------------------------------------------------------------ */
 
-export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToast }) => {
+export const MentorshipView: React.FC<MentorshipViewProps> = ({
+  state,
+  onShowToast,
+  directory,
+  onOpenLesson,
+}) => {
   const { account } = useAuth();
   const roles = account?.roles ?? ['learner'];
   const isAdmin = roles.includes('admin');
@@ -462,6 +473,10 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
 
   const [packageId, setPackageId] = useState<string>('session-60');
   const [mentorId, setMentorId] = useState<string>(MENTORS[0].id);
+
+  const fromLessons = directory?.fromLessons ?? [];
+  const rosterOnly = directory?.rosterOnly ?? MENTORS.map((m) => ({ ...m, lessonCount: 0, lessonTitles: [], watchedCount: 0, openSessions: true, roster: true }));
+  const selectedTutor: DirectoryTutor | undefined = directory?.all.find((t) => t.id === mentorId);
   const [goal, setGoal] = useState('');
   const [preferred, setPreferred] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -544,6 +559,7 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
         learnerEmail: account.email,
         packageId,
         mentorId,
+        mentorName: selectedTutor?.name,
         pathwayTitle,
         goal,
         preferredWindow: preferred.trim() || 'Flexible — suggest a time that works',
@@ -560,6 +576,93 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const renderTutor = (t: DirectoryTutor) => {
+    const selected = t.id === mentorId;
+    const rec = records[t.id];
+    return (
+      <div
+        key={t.id}
+        className={`flex h-full flex-col rounded-2xl border p-4 transition-colors ${
+          selected ? 'border-[#173B70] bg-[#F7FAFE] ring-2 ring-[#173B70]/15' : 'border-[#DFE6EF] bg-white hover:border-[#C9D8EC]'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => setMentorId(t.id)}
+          aria-pressed={selected}
+          className="flex w-full gap-3 text-left"
+        >
+          <img
+            src={t.avatar}
+            alt=""
+            className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-[#EBF1F8]"
+          />
+          <div className="min-w-0">
+            <h3 className="text-[14px] font-bold text-[#172B4D]">{t.name}</h3>
+            {t.city ? (
+              <p className="text-[11.5px] font-semibold text-[#5F7087]">{t.city}</p>
+            ) : null}
+            <p className="mt-1 text-[12.5px] leading-relaxed text-[#33445C]">{t.focus}</p>
+            {t.lessonCount > 0 ? (
+              <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                <span className="rounded-full bg-[#E7F1F2] px-2 py-0.5 text-[#06636D]">
+                  {t.lessonCount} free lesson{t.lessonCount === 1 ? '' : 's'}
+                </span>
+                {t.watchedCount > 0 ? (
+                  <span className="rounded-full bg-[#E7F4ED] px-2 py-0.5 text-[#115E38]">
+                    You watched {t.watchedCount}
+                  </span>
+                ) : null}
+              </p>
+            ) : null}
+            {t.sampleLessonTitle ? (
+              <p className="mt-1 line-clamp-2 text-[11.5px] italic text-[#5F7087]">
+                &ldquo;{t.sampleLessonTitle}&rdquo;
+              </p>
+            ) : null}
+            {t.availability ? (
+              <p className="mt-1.5 text-[11.5px] font-semibold text-[#06636D]">{t.availability}</p>
+            ) : null}
+            {t.languages.length > 0 ? (
+              <p className="mt-1 text-[11.5px] text-[#5F7087]">Speaks {t.languages.join(', ')}</p>
+            ) : null}
+            {rec ? (
+              <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                <span className="rounded-full bg-[#EBF1F8] px-2 py-0.5 text-[#173B70]">
+                  {(rec.sessions_delivered ?? 0) === 0
+                    ? 'New on SkillBridge'
+                    : `${rec.sessions_delivered} session${rec.sessions_delivered === 1 ? '' : 's'} delivered`}
+                </span>
+                {rec.average_score !== null && rec.average_score !== undefined ? (
+                  <span className="rounded-full bg-[#E7F4ED] px-2 py-0.5 text-[#115E38]">
+                    ★ {rec.average_score}/5
+                  </span>
+                ) : null}
+                {rec.no_shows > 0 ? (
+                  <span className="rounded-full bg-[#FDECEB] px-2 py-0.5 text-[#9A1D13]">
+                    {rec.no_shows} no-show{rec.no_shows === 1 ? '' : 's'}
+                  </span>
+                ) : null}
+                {rec.suspended ? (
+                  <span className="rounded-full bg-[#FDECEB] px-2 py-0.5 text-[#9A1D13]">Paused</span>
+                ) : null}
+              </p>
+            ) : null}
+          </div>
+        </button>
+        {t.sampleLessonId && onOpenLesson ? (
+          <button
+            type="button"
+            onClick={() => onOpenLesson(t.sampleLessonId as string)}
+            className="mt-2.5 inline-flex items-center gap-1.5 self-start text-[11.5px] font-bold text-[#06636D] underline underline-offset-2"
+          >
+            <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" /> Watch their free lesson
+          </button>
+        ) : null}
+      </div>
+    );
   };
 
   return (
@@ -659,74 +762,48 @@ export const MentorshipView: React.FC<MentorshipViewProps> = ({ state, onShowToa
         </div>
       </section>
 
-      {/* Tutors */}
+      {/* Tutors — the people whose lessons a learner can already watch come first */}
       <section>
         <h2 className="text-[16px] font-bold text-[#172B4D]">2 · Choose your tutor</h2>
         <p className="mt-1 text-[12.5px] text-[#5F7087]">
-          Time zones are shown honestly — pick someone whose hours actually overlap yours.
+          Start with someone you have already watched teach. Their lesson is free — the session is the only paid part.
         </p>
-        <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {MENTORS.map((m) => {
-            const selected = m.id === mentorId;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setMentorId(m.id)}
-                aria-pressed={selected}
-                className={`flex h-full gap-3 rounded-2xl border p-4 text-left transition-colors ${
-                  selected
-                    ? 'border-[#173B70] bg-[#F7FAFE] ring-2 ring-[#173B70]/15'
-                    : 'border-[#DFE6EF] bg-white hover:border-[#C9D8EC]'
-                }`}
-              >
-                <img
-                  src={m.avatar}
-                  alt=""
-                  className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-[#EBF1F8]"
-                />
-                <div className="min-w-0">
-                  <h3 className="text-[14px] font-bold text-[#172B4D]">{m.name}</h3>
-                  <p className="text-[11.5px] font-semibold text-[#5F7087]">
-                    {m.city} · {m.timezone}
-                  </p>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#33445C]">{m.focus}</p>
-                  <p className="mt-1.5 text-[11.5px] font-semibold text-[#06636D]">{m.availability}</p>
-                  <p className="mt-1 text-[11.5px] text-[#5F7087]">Speaks {m.languages.join(', ')}</p>
-                  {(() => {
-                    const rec = records[m.id];
-                    if (!rec) return null;
-                    const delivered = rec.sessions_delivered ?? 0;
-                    const score = rec.average_score;
-                    return (
-                      <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                        <span className="rounded-full bg-[#EBF1F8] px-2 py-0.5 text-[#173B70]">
-                          {delivered === 0 ? 'New on SkillBridge' : `${delivered} session${delivered === 1 ? '' : 's'} delivered`}
-                        </span>
-                        {score !== null && score !== undefined ? (
-                          <span className="rounded-full bg-[#E7F4ED] px-2 py-0.5 text-[#115E38]">★ {score}/5</span>
-                        ) : null}
-                        {rec.no_shows > 0 ? (
-                          <span className="rounded-full bg-[#FDECEB] px-2 py-0.5 text-[#9A1D13]">
-                            {rec.no_shows} no-show{rec.no_shows === 1 ? '' : 's'}
-                          </span>
-                        ) : null}
-                        {rec.suspended ? (
-                          <span className="rounded-full bg-[#FDECEB] px-2 py-0.5 text-[#9A1D13]">Paused</span>
-                        ) : null}
-                      </p>
-                    );
-                  })()}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+
+        {fromLessons.length > 0 ? (
+          <>
+            <h3 className="mt-4 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#06636D]">
+              <PlayCircle className="h-4 w-4" aria-hidden="true" /> From the lessons you can watch
+            </h3>
+            <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {fromLessons.map(renderTutor)}
+            </div>
+            <h3 className="mt-6 text-[12px] font-bold uppercase tracking-[0.12em] text-[#5F7087]">
+              SkillBridge tutor roster
+            </h3>
+            <p className="mt-1 text-[12px] text-[#5F7087]">
+              Publish a lesson and you move into the group above.
+            </p>
+            <div className="mt-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {rosterOnly.map(renderTutor)}
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="mt-3 rounded-xl border border-[#C9D8EC] bg-[#F7FAFE] p-3 text-[12.5px] leading-relaxed text-[#33445C]">
+              No tutor has published a free lesson yet, so there is nobody here you have already watched. The roster
+              below is who you can book today — as tutors publish lessons they move to the top of this page with the
+              lesson beside them.
+            </p>
+            <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {rosterOnly.map(renderTutor)}
+            </div>
+          </>
+        )}
       </section>
 
       {/* Request form */}
       <section className="rounded-2xl border border-[#DFE6EF] bg-white p-6">
-        <h2 className="text-[16px] font-bold text-[#172B4D]">3 · Tell {MENTOR_BY_ID[mentorId]?.name} what you need</h2>
+        <h2 className="text-[16px] font-bold text-[#172B4D]">3 · Tell {selectedTutor?.name ?? MENTOR_BY_ID[mentorId]?.name ?? 'your tutor'} what you need</h2>
         <p className="mt-1 text-[12.5px] text-[#5F7087]">
           {pack ? `${pack.title} · ${pack.priceLabel} · ${pack.duration}` : 'Choose a package above.'}
         </p>

@@ -21,6 +21,8 @@ export interface NewRequestInput {
   learnerEmail: string;
   packageId: string;
   mentorId: string;
+  /** The tutor's name as the learner saw it. Needed for tutors who are not on the roster. */
+  mentorName?: string;
   pathwayTitle: string;
   goal: string;
   preferredWindow: string;
@@ -36,8 +38,12 @@ export async function createMentorshipRequest(input: NewRequestInput): Promise<M
   require_backend();
   const pack = PACKAGE_BY_ID[input.packageId];
   const mentor = MENTOR_BY_ID[input.mentorId];
+  // A tutor who published a free lesson is bookable even though they are not on
+  // the built-in roster, so their name travels with the request.
+  const mentorName = mentor?.name ?? input.mentorName?.trim();
+  const mentorId = mentor?.id ?? input.mentorId.trim();
   if (!pack) throw new Error('Choose a session first.');
-  if (!mentor) throw new Error('Choose a tutor first.');
+  if (!mentorName || !mentorId) throw new Error('Choose a tutor first.');
   if (input.goal.trim().length < 20) {
     throw new Error('Tell your tutor a little more — at least one full sentence about what you want from the session.');
   }
@@ -51,8 +57,8 @@ export async function createMentorshipRequest(input: NewRequestInput): Promise<M
       package_id: pack.id,
       package_title: pack.title,
       amount_ng: pack.priceNg,
-      mentor_id: mentor.id,
-      mentor_name: mentor.name,
+      mentor_id: mentorId,
+      mentor_name: mentorName,
       pathway_title: input.pathwayTitle,
       goal: input.goal.trim(),
       preferred_window: input.preferredWindow,

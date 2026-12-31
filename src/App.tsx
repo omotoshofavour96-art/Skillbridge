@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Loader2, X } from 'lucide-react';
 import {
   AppState,
@@ -14,10 +14,18 @@ import {
   ViewId,
 } from './types';
 import { INITIAL_STATE, LESSONS, MEDIA } from './data/seedData';
-import { tutorLessonsFrom } from './data/community';
+import { publishedLessonsFrom, tutorLessonsFrom } from './data/community';
+import { buildTutorDirectory } from './data/tutorDirectory';
+import {
+  listPublishedTutorLessons,
+  listTutorLessonQueue,
+  publishTutorLesson,
+  reviewTutorLesson,
+} from './services/tutorCatalogue';
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import { RecoveryScreen } from './components/auth/RecoveryScreen';
 import { Account, AccountPreferences } from './auth/types';
+import { TutorLessonRow } from './types';
 import { createStateForAccount, renameInState } from './auth/accountState';
 import { readStateCache, writeStateCache } from './auth/stateCache';
 import { fetchLearnerState, saveLearnerState } from './auth/cloud';
@@ -141,6 +149,33 @@ function Workspace() {
     const primary = state.pathways.find((p) => p.enrolled) ?? state.pathways[0];
     return primary?.id ?? 'graphic-design';
   });
+  /**
+   * The shared free-lesson shelf: lessons every learner can watch, and the tutors
+   * who posted them. This is what makes "the tutor whose lesson you just watched"
+   * a real person rather than a name in a list.
+   */
+  const [publishedTutorLessons, setPublishedTutorLessons] = useState<TutorLessonRow[]>([]);
+  /** Lessons still waiting on a decision — only a keeper account receives any. */
+  const [shelfReviewQueue, setShelfReviewQueue] = useState<TutorLessonRow[]>([]);
+
+  const refreshTutorCatalogue = useCallback(async () => {
+    try {
+      setPublishedTutorLessons(await listPublishedTutorLessons());
+      setShelfReviewQueue(await listTutorLessonQueue());
+    } catch {
+      setPublishedTutorLessons([]);
+      setShelfReviewQueue([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!account) {
+      setPublishedTutorLessons([]);
+      return;
+    }
+    void refreshTutorCatalogue();
+  }, [account, refreshTutorCatalogue]);
+
   const [selectedLessonId, setSelectedLessonId] = useState<string>(() => {
     // Return the learner to the lesson they last opened, so choosing a pathway
     // (e.g. cybersecurity) is not undone by tapping "Lesson Player" later.
@@ -331,7 +366,24 @@ function Workspace() {
     () => tutorLessonsFrom(state.tutorSubmissions, state.pathways),
     [state.tutorSubmissions, state.pathways]
   );
-  const allLessons = useMemo(() => [...LESSONS, ...communityLessons], [communityLessons]);
+  const shelfLessons = useMemo(
+    () => publishedLessonsFrom(publishedTutorLessons, state.pathways),
+    [publishedTutorLessons, state.pathways]
+  );
+  const allLessons = useMemo(
+    () => [...LESSONS, ...communityLessons, ...shelfLessons],
+    [communityLessons, shelfLessons]
+  );
+
+  /** Tutors, ordered by "you have already seen them teach". */
+  const tutorDirectory = useMemo(
+    () =>
+      buildTutorDirectory({
+        published: publishedTutorLessons,
+        completedLessonIds: state.completedLessonIds,
+      }),
+    [publishedTutorLessons, state.completedLessonIds]
+  );
 
   const activeLesson = allLessons.find((l) => l.id === selectedLessonId) || allLessons[0];
 
@@ -606,7 +658,46 @@ function Workspace() {
         ...prev.tutorSubmissions,
       ],
     }));
-    showToast('Lesson submitted — now visible in the review queue.');
+    if (account) {
+      void publishTutorLesson(account.id, {
+        tutorName: sub.creatorName.trim() || account.fullName,
+        tutorHeadline: account.headline || '',
+        tutorCity: '',
+        tutorLanguages: [],
+        title: sub.title,
+        pathwayTitle: sub.pathwayTitle,
+        moduleTitle: sub.moduleTitle,
+        sourceUrl: sub.sourceUrl,
+        summary: sub.summary,
+        durationMinutes: sub.durationMinutes,
+        format: sub.format,
+        hasCaptions: sub.hasCaptions,
+      })
+        .then(() => {
+          showToast('Lesson submitted for review — it is on the shared shelf once SkillBridge approves it.');
+          void refreshTutorCatalogue();
+        })
+        .catch(() => {
+          showToast('Lesson saved on this device. The shared library could not be reached.');
+        });
+    } else {
+      showToast('Lesson submitted — now visible in the review queue.');
+    }
+  };
+
+  /** The keeper's approval of a lesson on the shared shelf. */
+  const handleReviewShelfLesson = async (
+    id: string,
+    decision: 'approved' | 'needs_revision',
+    note: string
+  ) => {
+    try {
+      await reviewTutorLesson(id, decision, note);
+      await refreshTutorCatalogue();
+      showToast(decision === 'approved' ? 'Lesson approved — every learner can watch it now.' : 'Revision requested.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'That review did not save.');
+    }
   };
 
   const handleMentorFeedback = (
@@ -884,7 +975,15 @@ function Workspace() {
           )}
 
           {activeView === 'mentorship' && (
-            <MentorshipView state={state} onShowToast={showToast} />
+            <MentorshipView
+              state={state}
+              onShowToast={showToast}
+              directory={tutorDirectory}
+              onOpenLesson={(id) => {
+                handleResumeLesson(id);
+                navigate('lesson');
+              }}
+            />
           )}
 
           {activeView === 'portfolio' && (
@@ -928,6 +1027,8 @@ function Workspace() {
           {activeView === 'admin' && roles.includes('admin') && (
             <AdminView
               state={state}
+              shelfLessons={shelfReviewQueue}
+              onReviewShelfLesson={handleReviewShelfLesson}
               onReviewSubmission={handleReviewSubmission}
               onResolveReport={handleResolveReport}
               onUpdateRules={handleUpdateRules}
