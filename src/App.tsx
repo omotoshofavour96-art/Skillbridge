@@ -56,6 +56,8 @@ import { TutorView } from './components/views/TutorView';
 import { MentorshipView } from './components/views/MentorshipView';
 import { AdminView } from './components/views/AdminView';
 import { avatarDataUri } from './utils/avatar';
+import { buildPractice } from './data/practice';
+import { lessonAccess } from './utils/scope';
 import { isoDate, shortDate } from './utils/dates';
 
 const LAST_LESSON_KEY = 'skillbridge.last-lesson.v1';
@@ -390,6 +392,12 @@ function Workspace() {
   );
   const allLessons = useMemo(() => [...LESSONS, ...tutorLessonsForYou], [tutorLessonsForYou]);
 
+  /**
+   * Practice is built from the learner's own pathway only — from the lessons
+   * they have already been unlocked, most recent first.
+   */
+  const practice = useMemo(() => buildPractice(state, allLessons), [state, allLessons]);
+
   /** Seconds watched are banked as they happen; the app never lowers a record. */
   const handleWatchProgress = useCallback((lessonId: string, seconds: number) => {
     setState((prev) => {
@@ -455,6 +463,16 @@ function Workspace() {
 
   const handleResumeLesson = (lessonId: string) => {
     const l = allLessons.find((item) => item.id === lessonId);
+    // You do not walk into lesson 2 until lesson 1's check is done. The lesson
+    // itself opens on a locked screen that says exactly what is missing.
+    if (l) {
+      const access = lessonAccess(state, l, allLessons);
+      if (!access.unlocked && access.blockedBy) {
+        showToast(
+          `Lesson ${access.position} opens after you pass the check for "${access.blockedBy.title}".`
+        );
+      }
+    }
     if (l) setSelectedPathwayId(l.pathwayId);
     setSelectedLessonId(lessonId);
     try {
@@ -1002,6 +1020,7 @@ function Workspace() {
           {activeView === 'practice' && (
             <PracticeView
               state={state}
+              practice={practice}
               onMasterFlashcard={(id) => {
                 setState((prev) => {
                   const already = prev.flashcardMasteredIds.includes(id);

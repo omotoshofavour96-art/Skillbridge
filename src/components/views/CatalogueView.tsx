@@ -28,9 +28,14 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState<'All' | Difficulty>('All');
-  const [enrolledOnly, setEnrolledOnly] = useState(false);
+  const [enrolledOnly, setEnrolledOnly] = useState(true);
+  // A learner's own pathway is the default view. Other pathways stay behind one
+  // deliberate tap, so nothing from another subject leaks into daily browsing.
+  const [browseAll, setBrowseAll] = useState(false);
+  const enrolledCount = state.pathways.filter((p) => p.enrolled).length;
 
   const filtered = state.pathways.filter((p) => {
+    if (!browseAll && !p.enrolled) return false;
     const q = query.trim().toLowerCase();
     const matchesQ =
       !q ||
@@ -49,10 +54,12 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 className="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#172B4D]">
-            Structured learning pathways
+            {browseAll ? 'Every pathway on SkillBridge' : 'Your pathway'}
           </h2>
           <p className="mt-1 text-[14px] text-[#475870] max-w-2xl">
-            Every pathway is completely free and organized from foundations to reviewed practical projects—curated across multiple trusted creators and open platforms.
+            {browseAll
+              ? 'Every pathway is completely free, organized from foundations to reviewed practical projects, and curated across trusted creators. Join one and it becomes your whole workspace.'
+              : 'This is the pathway you joined — its lessons, practice, study rooms and tutors. Other subjects stay out of your workspace unless you deliberately switch.'}
           </p>
         </div>
         <StatusBadge tone="teal" icon="shield" label="100% Free · No paywalls" />
@@ -66,7 +73,7 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by skill, topic, or platform (e.g. Figma, MDN, colour)…"
+            placeholder="Filter by skill, topic, or platform…"
             className="w-full rounded-xl border border-[#DFE5EE] bg-[#F5F7FA] pl-10 pr-4 py-2 text-[13.5px] text-[#172B4D] placeholder:text-[#5F7087] focus:bg-white focus:border-[#087F8C] focus:outline-none"
           />
         </div>
@@ -88,16 +95,31 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
           ))}
           <button
             type="button"
-            onClick={() => setEnrolledOnly((v) => !v)}
-            aria-pressed={enrolledOnly}
-            className={`rounded-xl border px-3.5 py-2 text-[12.5px] font-semibold transition-colors ${
-              enrolledOnly
-                ? 'bg-[#E6F4F5] border-[#087F8C] text-[#06636D]'
-                : 'bg-white border-[#DFE5EE] text-[#475870] hover:bg-[#F5F7FA]'
-            }`}
+            onClick={() => {
+              setBrowseAll((v) => {
+                const next = !v;
+                if (next) setEnrolledOnly(false);
+                return next;
+              });
+            }}
+            className="rounded-xl border border-[#DFE5EE] bg-white px-3.5 py-2 text-[12.5px] font-semibold text-[#173B70] hover:bg-[#F5F7FA]"
           >
-            My pathways
+            {browseAll ? `Back to my pathway (${enrolledCount})` : 'Browse other pathways'}
           </button>
+          {browseAll && (
+            <button
+              type="button"
+              onClick={() => setEnrolledOnly((v) => !v)}
+              aria-pressed={enrolledOnly}
+              className={`rounded-xl border px-3.5 py-2 text-[12.5px] font-semibold transition-colors ${
+                enrolledOnly
+                  ? 'bg-[#E6F4F5] border-[#087F8C] text-[#06636D]'
+                  : 'bg-white border-[#DFE5EE] text-[#475870] hover:bg-[#F5F7FA]'
+              }`}
+            >
+              Mine only
+            </button>
+          )}
         </div>
       </section>
 

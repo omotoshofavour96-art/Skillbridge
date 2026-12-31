@@ -68,6 +68,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const pendingCandidate = state.projects.find(
     (p) => p.status === 'portfolio_candidate' && !p.approvedForPortfolio
   );
+  const examPassed = Object.entries(state.quizAttempts).some(
+    ([id, attempt]) => attempt.passed && Boolean(lessons.find((l) => l.id === id)?.isExam)
+  );
+
   /**
    * Badges are derived from the learner's real record — never a static list —
    * so a new account never sees achievements it has not unlocked.
@@ -77,7 +81,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       case 'b1':
         return state.completedLessonIds.length >= 1;
       case 'b2':
-        return Boolean(state.quizAttempts['gd-201']?.passed);
+        // Any real check passed in the learner's own pathway — never a
+        // hard-coded lesson from someone else's subject.
+        return Object.values(state.quizAttempts).some((a) => a.passed);
       case 'b3':
         return state.peerReviews.some((r) => Boolean(r.yourFeedback));
       case 'b4':
@@ -85,7 +91,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       case 'b5':
         return state.projects.some((p) => p.approvedForPortfolio);
       case 'b6':
-        return Boolean(state.quizAttempts['gd-exam']?.passed) || state.certificates.length > 0;
+        return examPassed || state.certificates.length > 0;
       default:
         return false;
     }
@@ -306,7 +312,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => onNavigate('catalogue')}
                 className="text-[13px] font-semibold text-[#087F8C] hover:text-[#06636D] inline-flex items-center gap-1"
               >
-                Explore all {state.pathways.length}
+                Change pathway
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -517,7 +523,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <StatusBadge tone="success" icon="check" label="Calm & moderated" />
             </div>
             <p className="text-[12.5px] leading-relaxed text-[#475870]">
-              39 learners are working quietly or swapping kind design critiques right now. Drop in whenever you want company—zero cameras required.
+              Learners in {heroPathway.title} are working quietly or trading notes right now. Drop
+              in whenever you want company—zero cameras required, and you only ever share a room
+              with people on your own pathway.
             </p>
             <div className="flex gap-2">
               <button

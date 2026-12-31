@@ -162,6 +162,8 @@ export interface MysteryScenario {
 export interface DiscussionMessage {
   id: string;
   roomId: string;
+  /** Which pathway the post belongs to. Absent means the room is pathway-neutral. */
+  pathwayId?: string;
   author: string;
   roleLabel: string;
   avatar: string;

@@ -35,6 +35,11 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
   onFlagItem,
 }) => {
   const [activeRoomId, setActiveRoomId] = useState(STUDY_ROOMS[1].id);
+  // Only the learner's own pathway is visible here — a cybersecurity learner
+  // never reads a graphic-design critique, and vice versa.
+  const enrolledTitles = state.pathways.filter((p) => p.enrolled).map((p) => p.title);
+  const enrolledIds = new Set(state.pathways.filter((p) => p.enrolled).map((p) => p.id));
+  const enrolledLabel = enrolledTitles[0] ?? 'your pathway';
   const [draft, setDraft] = useState('');
   const [selectedReviewId, setSelectedReviewId] = useState<string | null>(null);
   const [strength, setStrength] = useState('');
@@ -43,8 +48,9 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
 
   const activeRoom = STUDY_ROOMS.find((r) => r.id === activeRoomId) || STUDY_ROOMS[0];
   const messages: DiscussionMessage[] = state.discussionMessages.filter(
-    (m) => m.roomId === activeRoomId
+    (m) => m.roomId === activeRoomId && (!m.pathwayId || enrolledIds.has(m.pathwayId))
   );
+  const visibleReviews = state.peerReviews.filter((r) => enrolledTitles.includes(r.pathway));
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -226,7 +232,19 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
             </div>
           </div>
 
-          {state.peerReviews.map((pr) => {
+          {visibleReviews.length === 0 && (
+            <div className="card-surface rounded-2xl p-6 text-center space-y-1.5">
+              <p className="text-[13.5px] font-semibold text-[#172B4D]">
+                Nothing waiting for review in {enrolledLabel} yet.
+              </p>
+              <p className="text-[12.5px] leading-relaxed text-[#5F7087]">
+                Work only appears here from your own pathway. Publish a project and yours can be the
+                first one the circle helps.
+              </p>
+            </div>
+          )}
+
+          {visibleReviews.map((pr) => {
             const open = selectedReviewId === pr.id;
             return (
               <article key={pr.id} className="card-surface rounded-2xl overflow-hidden">
@@ -270,7 +288,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                           type="text"
                           value={strength}
                           onChange={(e) => setStrength(e.target.value)}
-                          placeholder="e.g. Clean silhouette and warm paper texture…"
+                          placeholder="The one thing that already works…"
                           className="w-full rounded-lg border border-[#DFE5EE] px-3 py-2 text-[13px]"
                         />
                       </div>
@@ -283,7 +301,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                           type="text"
                           value={suggestion}
                           onChange={(e) => setSuggestion(e.target.value)}
-                          placeholder="e.g. Slightly widen letter spacing on the small subtitle…"
+                          placeholder="The one change that would make it clearer…"
                           className="w-full rounded-lg border border-[#DFE5EE] px-3 py-2 text-[13px]"
                         />
                       </div>
@@ -295,7 +313,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                           type="text"
                           value={question}
                           onChange={(e) => setQuestion(e.target.value)}
-                          placeholder="e.g. How did it look on a curved cup?"
+                          placeholder="What would you like to understand about it?"
                           className="w-full rounded-lg border border-[#DFE5EE] px-3 py-2 text-[13px]"
                         />
                       </div>

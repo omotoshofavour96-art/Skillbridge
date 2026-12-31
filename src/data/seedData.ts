@@ -16816,10 +16816,10 @@ export const STUDY_ROOMS: StudyRoom[] = [
   },
   {
     id: 'room-critique',
-    title: 'Typography & Logo Critique Circle',
+    title: 'Work-in-Progress Critique',
     topic: 'Kind, actionable feedback on work-in-progress',
     description:
-      'Share rough sketches, colour palettes, or menu layouts. Everyone gives one strength, one practical suggestion, and one curious question.',
+      'Share whatever you are building this week — a layout, a script, a query, a model. Everyone gives one strength, one practical suggestion, and one curious question.',
     coverImage: MEDIA.designCollab,
     learnersNow: 9,
     pace: 'Guided · Welcoming',
@@ -19116,6 +19116,7 @@ export const INITIAL_STATE: AppState = {
     {
       id: 'msg-1',
       roomId: 'room-critique',
+      pathwayId: 'graphic-design',
       author: 'Tobi Adeyemi',
       roleLabel: 'Learner · Graphic Design',
       avatar: MEDIA.mentorLucas,
@@ -19126,6 +19127,7 @@ export const INITIAL_STATE: AppState = {
     {
       id: 'msg-2',
       roomId: 'room-critique',
+      pathwayId: 'graphic-design',
       author: 'Chidi Nwosu',
       roleLabel: 'Tutor · Brand Identity',
       avatar: MEDIA.mentorChidi,

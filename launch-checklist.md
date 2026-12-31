@@ -1017,3 +1017,91 @@ pressing **Back to learning** — a small thing that felt like the app had stall
 
 **Untouched on purpose:** the study-timer → break hand-off still fires the same way; only the *return* got automatic.
 Nothing about the watch meter, the tutor gate or the two honest limits stated in Round 42 changed.
+
+**Ship status:** commit `6277c33` is built and verified locally; the push to `main` is pending a fresh GitHub token (the one previously kept in this workspace is gone), so production still serves Round 42 until it lands.
+
+## Round 44 — one pathway is your whole world (2026-12-29)
+
+A learner who chose Cybersecurity was still meeting Graphic Design: the onboarding enrolled three pathways at
+once, the practice decks were hand-written design flashcards, the study rooms carried logo-critique posts, and the
+"jump to lesson" picker listed **every lesson in every pathway**. That is now impossible.
+
+**How "in scope" is decided** — one module, `src/utils/scope.ts`
+- `enrolledPathwayIds(state)` — what the learner actually joined (never empty; falls back to their home pathway).
+- `scopedLessons`, `orderedPathwayLessons` (module order, tutor lessons last), `practiceSourceLessons`.
+- Every list on every signed-in surface goes through these helpers, so a new surface cannot quietly leak later.
+
+**What changed on screen**
+- **Onboarding asks for one pathway**, radio not checkboxes: *"Your lessons, practice, study rooms and tutors all
+  follow this one choice."* One tap = one checked choice (verified: 12 radios, exactly 1 checked).
+- **Overview** — real pathway only; badges no longer keyed to hard-coded graphic-design lesson ids (`gd-201`,
+  `gd-exam`), so a cybersecurity learner earns *their* badges; the study-room teaser talks about their pathway.
+- **Pathways** — opens on *"Your pathway"*, 1 card, with a single **Browse other pathways** gate. Default is now
+  "mine only", not "all twelve".
+- **Practice** — see Round 46.
+- **Study rooms** — the design room is now *Work-in-Progress Critique* with pathway-neutral wording; discussion
+  posts carry a `pathwayId` and only posts from the learner's pathway render (with an honest empty state); peer
+  reviews are filtered by `pathway`.
+- **Lesson Player** — the lesson picker at the top of the player listed all 12 pathways; it now lists **enrolled
+  pathways only**, in module order, with locked lessons disabled and marked `(locked)`.
+
+**Verified on the built app** (390×844, cyber learner, `ERRORS: none`)
+`LEAK SCAN` greps the rendered text for graphic-design language (`graphic design · typograph · kerning · logo ·
+brand identity · colour palette · design critique · solstice`) on: overview **clean**, pathways **clean**,
+practice **clean**, study rooms **clean**, lesson 2 **clean**. Pathway cards shown: **1**, browse gate present.
+Design room hidden. `21A-overview-cyber.png`, `21B-practice-cyber.png`.
+
+## Round 45 — you cannot skip a lesson (2026-12-29)
+
+Lesson 2 used to be one tap away, so "Mark complete" (or nothing at all) could carry someone forward. Now the
+pathway opens in order: **lesson 2 needs lesson 1's quiz or challenge passed.** Marking complete is not enough —
+that check is the thing that counts.
+
+- `lessonAccess(state, lesson, lessons)` in `scope.ts` returns `{ unlocked, blockedBy, position, total }`. The block
+  is the *immediately preceding* lesson in module order; anyone who already finished a lesson keeps it, so the gate
+  only ever moves people forward.
+- Deciding to open a locked lesson is allowed — it shows a real lock screen instead of content: *"Lesson 2 of 103 ·
+  locked for now"*, why, which lesson stands in the way, how many questions it holds, and a **Take that check now**
+  button. Nothing of the locked lesson is rendered.
+- The lesson tab strip marks locked lessons with a padlock and dashed border; the jump picker disables them.
+
+**Verified** (`qa/.scopeqa.cjs`): `LESSON 2 LOCKED: true`, lock panel present, explanation present →
+answered lesson 1's real check (answer key read from the curriculum) → **Score 2/2 (100%) · passed** →
+after returning, `LESSON 2 UNLOCKED: true`, leak scan clean. Proof `21C-lesson2-locked.png`, `21D-quiz-passed.png`,
+`21E-lesson2-open.png`.
+
+## Round 46 — practice is built from the lesson you actually watched (2026-12-29)
+
+The flashcards, the matching puzzle and the "mystery scenario" were hand-written graphic-design content, and the
+"friendly skill circle" was a list of invented classmates. All of that is gone.
+
+- New builder `src/data/practice.ts` — `buildPractice(state, lessons)` reads the learner's own pathway, keeps only
+  lessons they have been unlocked, and lifts the **real quiz questions** out of them, most recent lesson first:
+  - cards: question on the front, the lesson's own correct answer + explanation on the back, and the revision cue
+    (the timestamp where that moment sits in the lesson) as the hint;
+  - matching pairs: real question ↔ its own correct answer;
+  - the third block is now a **Lesson check** — one genuine question from that lesson, with the lesson's own
+    explanation as feedback. It replaced the invented client brief.
+- Deck filter is now the lessons themselves (`All lessons · What Security Really Is`), never a made-up deck name.
+- **The invented leaderboard is replaced by "Your own record"**: lessons done, checks passed, cards mastered,
+  minutes watched — the learner's real numbers, nobody invented beside them.
+
+**Verified:** `PRACTICE DECKS: ["All lessons","What Security Really Is"]`, the rendered check is the real
+`cy-101` question, leak scan clean.
+
+## Round 46b — the keeper now checks who really owns a video (2026-12-29)
+
+The review card showed the tutor's name and the link, so a tutor could post someone else's upload as their own.
+New `src/components/ChannelCheck.tsx`: the card asks **YouTube / Vimeo oEmbed** who published the video (no key,
+CORS-permitted, verified fetchable from the browser) and shows the real channel, the real title and the thumbnail.
+If the channel does not look like the tutor's, it says so plainly in amber: *"This upload sits on 'Envato', not on
+Amina Bello. Only approve if that is the tutor's own channel."* If the platform cannot be reached it says
+**Owner not verified** rather than pretending.
+
+**Verified on the built app** as an admin account with a pending submission
+(`qa/.channelcheck.cjs`, proof `22A-channel-check.png`): `CHANNEL CHECK STATE: differs`, copy names **Envato**,
+the real title, and the mismatch warning. `ERRORS: none`.
+
+**Housekeeping:** test submission and every `@skillbridge.test` account deleted — shelf **0**, `auth.users` **1**.
+**Still open from Round 42:** text-first "watching" is engaged reading time. The honest next step is a recall check
+built from the lesson's own sentences (the same source the practice page now uses) before a tutor unlocks.

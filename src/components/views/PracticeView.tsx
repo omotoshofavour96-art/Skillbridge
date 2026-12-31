@@ -11,16 +11,13 @@ import {
   Heart,
 } from 'lucide-react';
 import { AppState, Difficulty, SessionDuration } from '../../types';
-import {
-  FLASHCARDS,
-  MATCH_PAIRS,
-  MYSTERY_SCENARIO,
-  OPTIONAL_SKILL_CIRCLE,
-} from '../../data/seedData';
+import { PracticeBundle } from '../../data/practice';
 import { StatusBadge } from '../StatusBadge';
 
 interface PracticeViewProps {
   state: AppState;
+  /** Built from the learner's own pathway — see data/practice.ts. */
+  practice: PracticeBundle;
   onMasterFlashcard: (id: string) => void;
   onAwardXp: (amount: number, reason: string) => void;
   onUpdateWellbeing: (patch: {
@@ -33,20 +30,28 @@ interface PracticeViewProps {
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
   state,
+  practice,
   onMasterFlashcard,
   onAwardXp,
   onUpdateWellbeing,
 }) => {
   // Flashcards state
-  const [deckFilter, setDeckFilter] = useState<'All' | 'Graphic Design' | 'Accessibility' | 'Web & UX'>('All');
+  const [deckFilter, setDeckFilter] = useState<string>('All');
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
-  const visibleCards = useMemo(
-    () => FLASHCARDS.filter((c) => deckFilter === 'All' || c.deck === deckFilter),
-    [deckFilter]
+  const decks = useMemo(
+    () => Array.from(new Set(practice.cards.map((c) => c.deck))),
+    [practice.cards]
   );
+  const visibleCards = useMemo(
+    () => practice.cards.filter((c) => deckFilter === 'All' || c.deck === deckFilter),
+    [practice.cards, deckFilter]
+  );
+  const masteredHere = practice.cards.filter((c) =>
+    state.flashcardMasteredIds.includes(c.id)
+  ).length;
   const currentCard = visibleCards[cardIdx % Math.max(1, visibleCards.length)];
 
   // Matching game state
@@ -57,14 +62,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
   const shuffledDefs = useMemo(() => {
-    const arr = [...MATCH_PAIRS];
+    const arr = [...practice.pairs];
     // Deterministic light shuffle based on seed
     return arr.sort((a, b) => {
       const ha = (a.id.charCodeAt(3) * 31 + shuffleSeed * 17) % 10;
       const hb = (b.id.charCodeAt(3) * 31 + shuffleSeed * 17) % 10;
       return ha - hb;
     });
-  }, [shuffleSeed]);
+  }, [practice.pairs, shuffleSeed]);
 
   const handlePickDefinition = (defId: string) => {
     if (!selectedTermId || matchedIds.includes(defId)) return;
@@ -73,7 +78,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       const next = [...matchedIds, defId];
       setMatchedIds(next);
       setSelectedTermId(null);
-      if (next.length === MATCH_PAIRS.length) {
+      if (next.length === practice.pairs.length) {
         onAwardXp(45, 'Completed concept matching puzzle');
       }
     } else {
@@ -112,7 +117,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <div>
               <h3 className="text-[16.5px] font-bold text-[#172B4D]">Concept flashcards</h3>
               <p className="text-[12.5px] text-[#5F7087]">
-                {state.flashcardMasteredIds.length} of {FLASHCARDS.length} mastered
+                {masteredHere} of {practice.cards.length} mastered · from {practice.sources.length}{' '}
+                {practice.sources.length === 1 ? 'lesson' : 'lessons'} you have opened
               </p>
             </div>
             <select
@@ -126,10 +132,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               }}
               className="rounded-lg border border-[#DFE5EE] bg-[#F5F7FA] px-2.5 py-1.5 text-[12px] font-semibold text-[#173B70]"
             >
-              <option value="All">All decks</option>
-              <option value="Graphic Design">Graphic Design</option>
-              <option value="Accessibility">Accessibility</option>
-              <option value="Web & UX">Web &amp; UX</option>
+              <option value="All">All lessons</option>
+              {decks.map((deck) => (
+                <option key={deck} value={deck}>
+                  {deck}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -237,7 +245,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <div>
               <h3 className="text-[16.5px] font-bold text-[#172B4D]">Concept matching puzzle</h3>
               <p className="text-[12.5px] text-[#5F7087] tnum">
-                {matchedIds.length}/{MATCH_PAIRS.length} paired · {moves} tries
+                {matchedIds.length}/{practice.pairs.length} paired · {moves} tries
               </p>
             </div>
             <button
@@ -255,7 +263,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </button>
           </div>
 
-          {matchedIds.length === MATCH_PAIRS.length ? (
+          {matchedIds.length === practice.pairs.length && practice.pairs.length > 0 ? (
             <div className="rounded-2xl border border-[#B9DFCA] bg-[#E7F4ED] p-8 text-center space-y-2">
               <Award className="h-10 w-10 mx-auto text-[#16794A]" />
               <div className="text-[18px] font-bold text-[#115E38]">Every pair matched cleanly!</div>
@@ -270,7 +278,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#5F7087]">
                   1. Pick a term
                 </div>
-                {MATCH_PAIRS.map((p) => {
+                {practice.pairs.map((p) => {
                   const done = matchedIds.includes(p.id);
                   const active = selectedTermId === p.id;
                   return (
@@ -328,23 +336,24 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </section>
       </div>
 
-      {/* Mystery Real-World Scenario */}
+      {/* One real check, lifted from the lesson they just opened */}
+      {practice.scenario && (
       <section className="card-surface rounded-2xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <StatusBadge tone="amber" icon="award" label="Mystery scenario" />
-            <h3 className="text-[18px] font-bold text-[#172B4D] mt-2">{MYSTERY_SCENARIO.title}</h3>
+            <StatusBadge tone="amber" icon="award" label="Lesson check" />
+            <h3 className="text-[18px] font-bold text-[#172B4D] mt-2">{practice.scenario.title}</h3>
             <p className="text-[12.5px] font-medium text-[#087F8C]">
-              Client brief: {MYSTERY_SCENARIO.client}
+              Straight from the lesson: {practice.scenario.client}
             </p>
           </div>
         </div>
         <p className="text-[14px] leading-relaxed text-[#475870] max-w-3xl">
-          {MYSTERY_SCENARIO.brief}
+          {practice.scenario.brief}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {MYSTERY_SCENARIO.options.map((opt, idx) => {
+          {practice.scenario.options.map((opt, idx) => {
             const picked = mysteryChoice === idx;
             return (
               <button
@@ -353,7 +362,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 onClick={() => {
                   setMysteryChoice(idx);
                   if (opt.correct && mysteryChoice === null) {
-                    onAwardXp(30, 'Solved mystery scenario');
+                    onAwardXp(30, 'Answered a real lesson check');
                   }
                 }}
                 className={`rounded-xl border p-4 text-left transition-colors flex flex-col gap-2 ${
@@ -369,7 +378,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   {picked && opt.correct && <CheckCircle2 className="h-4.5 w-4.5 text-[#16794A] shrink-0" />}
                   {picked && !opt.correct && <AlertCircle className="h-4.5 w-4.5 text-[#B42318] shrink-0" />}
                 </div>
-                <p className="text-[12.5px] text-[#475870]">{opt.detail}</p>
                 {picked && (
                   <p className={`text-[12px] font-semibold pt-2 border-t border-black/10 ${opt.correct ? 'text-[#115E38]' : 'text-[#9A1D13]'}`}>
                     {opt.feedback}
@@ -380,63 +388,55 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           })}
         </div>
       </section>
+      )}
 
       {/* Bottom row: Optional Skill Circle + Wellbeing & Difficulty Controls */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Opt-in Friendly Skill Circle */}
+        {/* Your own record — real numbers, nobody else invented beside you */}
         <section className="lg:col-span-7 card-surface rounded-2xl p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF6E1] text-[#734A00]">
-                <Trophy className="h-4.5 w-4.5" />
-              </div>
-              <div>
-                <h3 className="text-[16px] font-bold text-[#172B4D]">Optional friendly skill circle</h3>
-                <p className="text-[12px] text-[#5F7087]">Zero shaming, zero mandatory ranking.</p>
-              </div>
+          <div className="flex items-start gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F4F5] text-[#06636D]">
+              <Trophy className="h-4.5 w-4.5" />
             </div>
-            <label className="inline-flex items-center gap-2 cursor-pointer rounded-xl border border-[#DFE5EE] bg-[#F5F7FA] px-3 py-1.5 text-[12.5px] font-semibold text-[#173B70]">
-              <input
-                type="checkbox"
-                checked={state.optInCompetitions}
-                onChange={(e) => onUpdateWellbeing({ optInCompetitions: e.target.checked })}
-                className="h-4 w-4 accent-[#087F8C]"
-              />
-              {state.optInCompetitions ? 'Opted in' : 'Join optionally'}
-            </label>
+            <div>
+              <h3 className="text-[16px] font-bold text-[#172B4D]">Your own record</h3>
+              <p className="text-[12px] text-[#5F7087]">
+                Only your real activity — no invented classmates, no ranking.
+              </p>
+            </div>
           </div>
 
-          {!state.optInCompetitions ? (
-            <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#FAFBFD] p-6 text-center space-y-1.5">
-              <p className="text-[13.5px] font-semibold text-[#172B4D]">
-                Your progress is private right now.
-              </p>
-              <p className="text-[12.5px] text-[#5F7087] max-w-md mx-auto">
-                Prefer quiet self-paced learning? Leave this off. Toggle it on anytime if friendly peer milestones motivate you.
-              </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+            <div className="rounded-xl bg-[#F5F7FA] border border-[#EDF1F6] p-3">
+              <div className="tnum text-[19px] font-bold text-[#173B70]">
+                {state.completedLessonIds.length}
+              </div>
+              <div className="text-[11px] font-medium text-[#5F7087]">Lessons done</div>
             </div>
-          ) : (
-            <ul className="divide-y divide-[#EDF1F6]">
-              {OPTIONAL_SKILL_CIRCLE.map((row) => (
-                <li
-                  key={row.name}
-                  className={`py-3 px-2 rounded-lg flex items-center justify-between gap-3 ${
-                    row.isYou ? 'bg-[#E6F4F5]/65' : ''
-                  }`}
-                >
-                  <div>
-                    <div className="text-[13.5px] font-bold text-[#172B4D]">{row.name}</div>
-                    <div className="text-[12px] text-[#5F7087]">
-                      {row.track} · {row.note}
-                    </div>
-                  </div>
-                  <span className="tnum rounded-full bg-white border border-[#DFE5EE] px-2.5 py-1 text-[12px] font-semibold text-[#173B70]">
-                    {row.completed} activities
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+            <div className="rounded-xl bg-[#F5F7FA] border border-[#EDF1F6] p-3">
+              <div className="tnum text-[19px] font-bold text-[#173B70]">
+                {Object.values(state.quizAttempts).filter((a) => a.passed).length}
+              </div>
+              <div className="text-[11px] font-medium text-[#5F7087]">Checks passed</div>
+            </div>
+            <div className="rounded-xl bg-[#F5F7FA] border border-[#EDF1F6] p-3">
+              <div className="tnum text-[19px] font-bold text-[#173B70]">{masteredHere}</div>
+              <div className="text-[11px] font-medium text-[#5F7087]">Cards mastered</div>
+            </div>
+            <div className="rounded-xl bg-[#F5F7FA] border border-[#EDF1F6] p-3">
+              <div className="tnum text-[19px] font-bold text-[#173B70]">
+                {Math.round(
+                  Object.values(state.watchSeconds ?? {}).reduce((sum, s) => sum + s, 0) / 60
+                )}
+              </div>
+              <div className="text-[11px] font-medium text-[#5F7087]">Minutes watched</div>
+            </div>
+          </div>
+
+          <p className="text-[12px] leading-relaxed text-[#475870]">
+            Everything above is drawn from lessons in your pathway that you have already opened. New
+            lesson, new cards — nothing from a subject you are not studying.
+          </p>
         </section>
 
         {/* Pace & Wellbeing Controls */}

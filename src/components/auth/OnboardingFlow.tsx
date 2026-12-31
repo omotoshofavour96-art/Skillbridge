@@ -64,9 +64,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   const avatar = useMemo(() => avatarDataUri(fullName), [fullName]);
   const selectedPathways = pathways.filter((p) => pathwayIds.includes(p.id));
 
-  const togglePathway = (id: string) => {
+  /** One pathway at a time: choosing a new one replaces the previous choice. */
+  const choosePathway = (id: string) => {
     setTouched(true);
-    setPathwayIds((prev) => (prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]));
+    setPathwayIds([id]);
   };
 
   const toggleGoal = (goal: string) => {
@@ -160,7 +161,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
             </div>
             <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#475870]">
               {step === 1 &&
-                'Pick at least one pathway and, if you like, what you are hoping to achieve. You can change all of this later — nothing here is locked in.'}
+                'Pick the pathway you are starting with and, if you like, what you are hoping to achieve. One pathway at a time: everything you see in the app comes from it. You can swap later — nothing here is locked in.'}
               {step === 2 &&
                 'Session length sets the study timer and how lessons are grouped. Difficulty adjusts guidance, not the standard you are assessed against.'}
               {step === 3 &&
@@ -174,8 +175,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
               <div className="space-y-5">
                 <div>
                   <h2 className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-[#5F7087] mb-2">
-                    Choose your pathways
+                    Choose your pathway
                   </h2>
+                  <p className="mb-2.5 text-[12px] leading-relaxed text-[#5F7087]">
+                    Your lessons, practice, study rooms and tutors all follow this one choice.
+                  </p>
                   <div className="space-y-2.5">
                     {pathways.map((pathway) => {
                       const active = pathwayIds.includes(pathway.id);
@@ -189,10 +193,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                           }`}
                         >
                           <input
-                            type="checkbox"
+                            type="radio"
+                            name="pathway"
                             checked={active}
-                            onChange={() => togglePathway(pathway.id)}
-                            className="mt-1 h-4 w-4 rounded accent-[#087F8C]"
+                            onChange={() => choosePathway(pathway.id)}
+                            className="mt-1 h-4 w-4 accent-[#087F8C]"
                           />
                           <span className="min-w-0">
                             <span className="flex flex-wrap items-center gap-2">
@@ -221,7 +226,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                   </div>
                   {touched && pathwayIds.length === 0 && (
                     <p role="alert" className="mt-2 text-[12px] font-semibold text-[#9A1D13]">
-                      Choose at least one pathway to continue.
+                      Choose the pathway you want to start with.
                     </p>
                   )}
                 </div>

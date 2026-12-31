@@ -19,6 +19,7 @@ import {
   Clock,
   Info,
   Sparkles,
+  Lock,
 } from 'lucide-react';
 import {
   AppState,
@@ -32,6 +33,7 @@ import { StatusBadge } from '../StatusBadge';
 import { MEDIA } from '../../data/seedData';
 import { shortDate } from '../../utils/dates';
 import { clock, watchThresholdSeconds, WATCH_SHARE } from '../../utils/watch';
+import { lessonAccess, orderedPathwayLessons } from '../../utils/scope';
 import { useWatchProgress } from '../../hooks/useWatchProgress';
 
 interface LessonPlayerViewProps {
@@ -217,7 +219,16 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
     setProjSummary('');
   };
 
-  const siblingLessons = allLessons.filter((l) => l.pathwayId === lesson.pathwayId);
+  // Tabs follow the pathway's real module order, so "up next" and the lock on
+  // the next lesson always agree with each other.
+  const siblingLessons = (() => {
+    const pathway = state.pathways.find((p) => p.id === lesson.pathwayId);
+    if (pathway) {
+      const ordered = orderedPathwayLessons(pathway, allLessons);
+      if (ordered.some((l) => l.id === lesson.id)) return ordered;
+    }
+    return allLessons.filter((l) => l.pathwayId === lesson.pathwayId);
+  })();
   const currentIdx = siblingLessons.findIndex((l) => l.id === lesson.id);
   const nextLesson = siblingLessons[currentIdx + 1];
 
@@ -227,6 +238,66 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
     return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
   };
 
+  /** Pathway order decides what is open: lesson 2 waits for lesson 1's check. */
+  const access = lessonAccess(state, lesson, allLessons);
+
+  if (!access.unlocked && access.blockedBy) {
+    const blockerAccess = lessonAccess(state, access.blockedBy, allLessons);
+    return (
+      <div className="space-y-6 animate-view">
+        <section className="card-surface rounded-2xl p-7 space-y-4 max-w-2xl" data-locked-lesson>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FEF6E1] text-[#734A00]">
+              <Lock className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#734A00]">
+                Lesson {access.position} of {access.total} · locked for now
+              </div>
+              <h2 className="text-[20px] font-bold text-[#172B4D] leading-snug">{lesson.title}</h2>
+            </div>
+          </div>
+
+          <p className="text-[14px] leading-relaxed text-[#475870]">
+            Lessons open in order, one at a time. Before this one you need to pass the quick check
+            for{' '}
+            <strong className="text-[#172B4D]">“{access.blockedBy.title}”</strong> — marking it
+            complete is not the same thing. The check is short, you can retry it, and it is built
+            from the lesson you just watched.
+          </p>
+
+          <div className="rounded-xl border border-[#CFE3F5] bg-[#F1F7FE] p-4">
+            <div className="text-[12.5px] font-bold text-[#173B70]">
+              Lesson {blockerAccess.position}: {access.blockedBy.title}
+            </div>
+            <p className="mt-1 text-[12.5px] text-[#475870]">
+              {access.blockedBy.quiz?.length ?? 0} questions ·{' '}
+              {access.blockedBy.durationMinutes} min · credited to {access.blockedBy.creator.name}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => onSelectLesson(access.blockedBy!.id)}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#173B70] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#112C56]"
+            >
+              <ClipboardCheck className="h-4 w-4" />
+              Take that check now
+            </button>
+            <button
+              type="button"
+              onClick={onOpenPortfolio}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE5EE] bg-white px-3.5 py-2.5 text-[13px] font-semibold text-[#173B70] hover:bg-[#F5F7FA]"
+            >
+              Go to my portfolio
+            </button>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 animate-view">
       {/* Top lesson switcher & utility strip */}
@@ -235,6 +306,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
           {siblingLessons.map((l, idx) => {
             const done = state.completedLessonIds.includes(l.id);
             const active = l.id === lesson.id;
+            const locked = !lessonAccess(state, l, allLessons).unlocked;
             return (
               <button
                 key={l.id}
@@ -245,10 +317,13 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                     ? 'bg-[#173B70] border-[#173B70] text-white'
                     : done
                     ? 'bg-[#E7F4ED] border-[#B9DFCA] text-[#115E38] hover:bg-[#D7EDDF]'
+                    : locked
+                    ? 'bg-[#FAFBFD] border-dashed border-[#CBD5E1] text-[#8A99AD]'
                     : 'bg-white border-[#DFE5EE] text-[#475870] hover:bg-[#F5F7FA]'
                 }`}
               >
                 {done && <CheckCircle2 className="h-3.5 w-3.5" />}
+                {locked && !done && <Lock className="h-3.5 w-3.5" />}
                 <span>{l.isExam ? 'Final Exam' : `Lesson ${idx + 1}`}</span>
               </button>
             );
@@ -482,26 +557,31 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                         }}
                         className="max-w-[320px] rounded-lg border border-[#D9DEE6] bg-white px-2.5 py-1.5 text-[12.5px] text-[#172B4D] outline-none focus:border-[#173B70]"
                       >
-                        {state.pathways.map((pw) => {
-                          const pwLessons = allLessons.filter((l) => l.pathwayId === pw.id);
+                        {state.pathways
+                          .filter((pw) => pw.enrolled)
+                          .map((pw) => {
+                          const pwLessons = orderedPathwayLessons(pw, allLessons);
                           if (pwLessons.length === 0) return null;
                           return (
                             <optgroup key={pw.id} label={pw.title}>
-                              {pwLessons.map((l, i) => (
-                                <option key={l.id} value={l.id}>
-                                  {`${i + 1}. ${l.isExam ? 'Final assessment' : l.title}${
-                                    state.completedLessonIds.includes(l.id) ? ' \u2713' : ''
-                                  }`}
-                                </option>
-                              ))}
+                              {pwLessons.map((l, i) => {
+                                const locked = !lessonAccess(state, l, allLessons).unlocked;
+                                return (
+                                  <option key={l.id} value={l.id} disabled={locked}>
+                                    {`${i + 1}. ${l.isExam ? 'Final assessment' : l.title}${
+                                      state.completedLessonIds.includes(l.id) ? ' \u2713' : ''
+                                    }${locked ? ' (locked)' : ''}`}
+                                  </option>
+                                );
+                              })}
                             </optgroup>
                           );
                         })}
                       </select>
                       <span className="text-[11.5px] text-[#5F7087]">
                         Lesson {lessonIndex >= 0 ? lessonIndex + 1 : 1} of {pathwayLessons.length} in{' '}
-                        {state.pathways.find((pw) => pw.id === lesson.pathwayId)?.title ?? 'this pathway'} — every
-                        pathway is listed, nothing is locked.
+                        {state.pathways.find((pw) => pw.id === lesson.pathwayId)?.title ?? 'this pathway'} — lessons
+                        open in order, so locked ones are marked.
                       </span>
                     </div>
                   ) : null}

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { AppState, AssessmentRules, TutorLessonRow } from '../../types';
 import { StatusBadge } from '../StatusBadge';
+import { ChannelCheck } from '../ChannelCheck';
 
 interface AdminViewProps {
   state: AppState;
@@ -220,6 +221,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
                       <StatusBadge tone="amber" icon="alert" label="No source link" />
                     )}
                   </div>
+                  {row.source_url && (
+                    <ChannelCheck sourceUrl={row.source_url} claimed={row.tutor_name} />
+                  )}
                   <div className="space-y-2.5 pt-1">
                     <input
                       type="text"
