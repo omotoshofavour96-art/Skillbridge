@@ -26,7 +26,7 @@ import {
   passwordRules,
   passwordStrength,
 } from '../../auth/credentials';
-import { LESSONS, STUDY_ROOMS } from '../../data/seedData';
+import { LESSONS } from '../../data/seedData';
 import { PolicyKey } from '../TrustModal';
 
 type Mode = 'signin' | 'signup' | 'reset';
@@ -91,7 +91,6 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
     return {
       lessons: LESSONS.length,
       creators: creators.size,
-      rooms: STUDY_ROOMS.length,
       platforms: new Set(LESSONS.map((l) => l.creator.platform)).size,
     };
   }, []);
@@ -222,7 +221,10 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
               {
                 icon: Users,
                 title: 'Study rooms that stay kind',
-                detail: `${stats.rooms} peer rooms with constructive review prompts, reporting and real moderation.`,
+                // No invented rooms and no invented count: learners open every room
+                // themselves, and the person who opens one runs it.
+                detail:
+                  'Rooms the learners open themselves — you start one, you run it, and the host can close or clear it.',
               },
             ].map((item) => {
               const Icon = item.icon;

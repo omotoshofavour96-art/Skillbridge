@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  const p = await ctx.newPage();
+  const errs = [], bad = [];
+  p.on('pageerror', (e) => errs.push(String(e)));
+  p.on('response', (r) => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
+  const res = await p.goto('https://skillbridge-sigma-three.vercel.app/', { waitUntil: 'networkidle', timeout: 90000 });
+  await p.waitForTimeout(4000);
+  console.log('STATUS:', res && res.status());
+  console.log('TITLE:', await p.title());
+  const txt = await p.locator('body').innerText();
+  console.log('BODY START:', txt.slice(0, 220).replace(/\n+/g, ' | '));
+  console.log('HAS LANDING:', /free|learn|sign/i.test(txt));
+  console.log('PAGE ERRORS:', errs.length ? errs.slice(0,3) : 'none');
+  console.log('FAILED REQUESTS:', bad.length ? bad.slice(0,5) : 'none');
+  await p.screenshot({ path: 'qa/screenshots/26A-live-prod.png' });
+  await b.close();
+})();
