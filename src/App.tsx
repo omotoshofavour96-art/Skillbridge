@@ -278,13 +278,19 @@ function Workspace() {
   const role: Role = account?.activeRole ?? 'learner';
   const roles: Role[] = account?.roles ?? ['learner'];
 
-  // Enforce role permissions whenever the role changes
+  // On sign-in (or a workspace switch) open the surface that belongs to the active
+  // role — an administrator account opens on the review console, a learner on the
+  // dashboard. Otherwise just make sure the current view is still allowed.
+  const lastRoleKey = useRef<string>('');
   useEffect(() => {
-    if (!canAccess(activeView, roles)) {
+    const key = `${account?.id ?? 'signed-out'}:${role}`;
+    const changed = lastRoleKey.current !== key;
+    lastRoleKey.current = key;
+    if (changed || !canAccess(activeView, roles)) {
       setActiveView(landingViewFor(role));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [role]);
+  }, [account?.id, role]);
 
   // Session pace countdown timer
   const [sessionSecondsLeft, setSessionSecondsLeft] = useState<number>(state.preferredSession * 60);
