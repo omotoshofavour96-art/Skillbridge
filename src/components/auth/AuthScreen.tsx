@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '../BrandLogo';
 import { useAuth } from '../../auth/AuthContext';
-import { AccountRole, ROLE_LABELS } from '../../auth/types';
+import { AccountRole } from '../../auth/types';
 import {
   EMAIL_PATTERN,
   passwordMeetsPolicy,
@@ -53,12 +53,6 @@ const ROLE_OPTIONS: {
     title: 'I teach or mentor',
     description: 'Submit original lessons and give rubric feedback on projects.',
     icon: PenTool,
-  },
-  {
-    id: 'admin',
-    title: 'I run a workspace',
-    description: 'Moderation, review queues, pass rules and role grants.',
-    icon: ShieldCheck,
   },
 ];
 
@@ -568,8 +562,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onOpenPolicy }) => {
                       })}
                     </div>
                     <p className="mt-1.5 text-[11.5px] text-[#5F7087]">
-                      Undecided? Everyone keeps full learner access — {ROLE_LABELS.learner.toLowerCase()} is your
-                      default and additional roles can be added in Account settings.
+                      Not sure? Choose learning — it includes everything: every pathway, project, portfolio and
+                      certificate. You can ask to teach later from your account.
                     </p>
                   </fieldset>
 

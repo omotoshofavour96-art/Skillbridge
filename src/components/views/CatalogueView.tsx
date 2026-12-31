@@ -115,7 +115,7 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
             <div>
               <h3 className="text-[17px] font-bold text-[#172B4D]">Free lessons from tutors</h3>
               <p className="mt-0.5 text-[12.5px] text-[#475870] max-w-2xl">
-                Posted by tutors, reviewed by an administrator, free for everyone. Each one plays in-app and can be
+                Posted by tutors, checked by the SkillBridge team, free for everyone. Each one plays in-app and can be
                 marked complete like any other lesson.
               </p>
             </div>

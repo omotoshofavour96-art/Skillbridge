@@ -42,7 +42,7 @@ const SECTIONS: Record<
       heading: '2. Your account',
       body: [
         'You need an account to use the learning workspace. You are responsible for keeping your password private and for the accuracy of the name and email on your account.',
-        'One account belongs to one person. In this build an administrator creates nothing on your behalf; the administrator access code is documented on the sign-up form so the moderation tools can be reviewed.',
+        'One account belongs to one person. Nothing is created on your behalf, and your work stays yours until you choose to share it.',
       ],
       list: [
         'You must be able to form a binding agreement in your jurisdiction to create an account.',
@@ -97,7 +97,7 @@ const SECTIONS: Record<
       heading: 'Who can see what',
       body: [
         'Your portfolio has three settings: private, viewable by link, or public inside SkillBridge. Only work you explicitly approve is ever publishable.',
-        'Mentor feedback is visible to you and to the mentor who wrote it. Reports you file are visible to administrators with your identity shown only to them.',
+        'Tutor feedback is visible to you and to the tutor who wrote it. A report you file is read by the SkillBridge team, with your identity shown only to them.',
       ],
     },
     {

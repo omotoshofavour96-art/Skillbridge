@@ -80,10 +80,13 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
   if (!account) return null;
 
+  // Learners and tutors never see role management: the workspace switcher and the
+  // administrator tools simply do not exist for them. Only an administrator sees this tab.
+  const isAdministrator = account.roles.includes('admin');
   const tabs: { id: Tab; label: string }[] = [
     { id: 'profile', label: 'Profile' },
     { id: 'security', label: 'Sign-in & security' },
-    { id: 'access', label: 'Roles & access' },
+    ...(isAdministrator ? [{ id: 'access' as const, label: 'Roles & access' }] : []),
     { id: 'data', label: 'Data & privacy' },
   ];
 

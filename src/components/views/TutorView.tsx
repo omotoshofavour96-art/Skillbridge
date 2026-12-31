@@ -123,7 +123,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
             <div>
               <h3 className="text-[16.5px] font-bold text-[#172B4D]">Submit a lesson for review</h3>
               <p className="text-[12px] text-[#5F7087]">
-                All submissions are reviewed for accuracy, rights, captions, and suitability before publication.
+                Every submission is checked for accuracy, rights, captions and suitability before it goes live to learners.
               </p>
             </div>
           </div>
@@ -255,7 +255,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
                 <span>
                   Captions or plain-text transcript included
                   {state.rules.requireCaptionsOnSubmission && (
-                    <span className="ml-1 font-semibold text-[#06636D]">(required by Admin rule)</span>
+                    <span className="ml-1 font-semibold text-[#06636D]">(required by SkillBridge policy)</span>
                   )}
                 </span>
               </label>
@@ -280,7 +280,7 @@ export const TutorView: React.FC<TutorViewProps> = ({
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#173B70] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-[#112C56] disabled:opacity-45 disabled:cursor-not-allowed"
             >
               <Send className="h-4 w-4" />
-              Submit for Admin review
+              Send for review
             </button>
           </form>
         </section>

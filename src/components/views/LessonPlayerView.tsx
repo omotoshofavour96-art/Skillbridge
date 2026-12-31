@@ -426,7 +426,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                   {lesson.id.startsWith('tu-') && (
                     <div className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-[#B9DFCA] bg-[#E7F4ED] px-2.5 py-1 text-[11.5px] font-semibold text-[#115E38]">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      Free community lesson posted by {lesson.creator.name} · reviewed by an administrator
+                      Free community lesson posted by {lesson.creator.name} · checked by the SkillBridge team
                     </div>
                   )}
                   <p className="text-[14px] text-[#475870] leading-relaxed max-w-2xl">
